@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       results: 'Натиҷаҳо'
     },
-    contentToc: {
-      title: 'Мундариҷа'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Ҷустуҷӯ…',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Бастан'
+    },
+    pageToc: {
+      title: 'Мундариҷа'
     },
     pagination: {
       first: 'Саҳифаи аввал',

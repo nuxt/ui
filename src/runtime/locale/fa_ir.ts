@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'داده‌ای یافت نشد',
       results: 'نتایج'
     },
-    contentToc: {
-      title: 'در این صفحه'
-    },
     dropdownMenu: {
       filterPlaceholder: 'جستجو…',
       noMatch: 'داده‌ای یافت نشد'
@@ -145,6 +142,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'بستن'
+    },
+    pageToc: {
+      title: 'در این صفحه'
     },
     pagination: {
       first: 'صفحه‌ی اول',

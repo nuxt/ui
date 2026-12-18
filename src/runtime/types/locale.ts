@@ -64,9 +64,6 @@ export type Messages = {
     noMatch: string
     results: string
   }
-  contentToc: {
-    title: string
-  }
   dropdownMenu: {
     filterPlaceholder: string
     noMatch: string
@@ -135,6 +132,9 @@ export type Messages = {
   }
   modal: {
     close: string
+  }
+  pageToc: {
+    title: string
   }
   pagination: {
     first: string

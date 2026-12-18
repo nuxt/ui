@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Žádná shoda',
       results: 'Výsledky'
     },
-    contentToc: {
-      title: 'Na této stránce'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Hledat…',
       noMatch: 'Žádná shoda'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Zavřít'
+    },
+    pageToc: {
+      title: 'Na této stránce'
     },
     pagination: {
       first: 'První stránka',

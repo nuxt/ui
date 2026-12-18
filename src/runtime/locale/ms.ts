@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Tiada data yang sepadan',
       results: 'Keputusan'
     },
-    contentToc: {
-      title: 'Di halaman ini'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Cari…',
       noMatch: 'Tiada data yang sepadan'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Tutup'
+    },
+    pageToc: {
+      title: 'Di halaman ini'
     },
     pagination: {
       first: 'Halaman pertama',

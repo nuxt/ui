@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Няма съвпадения',
       results: 'Резултати'
     },
-    contentToc: {
-      title: 'Съдържание'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Потърсете…',
       noMatch: 'Няма съвпадения'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Затвори'
+    },
+    pageToc: {
+      title: 'Съдържание'
     },
     pagination: {
       first: 'Първа страница',

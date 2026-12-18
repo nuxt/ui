@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'কোনো মিল পাওয়া যায়নি',
       results: 'ফলাফল'
     },
-    contentToc: {
-      title: 'এই পৃষ্ঠায়'
-    },
     dropdownMenu: {
       filterPlaceholder: 'অনুসন্ধান করুন…',
       noMatch: 'কোনো মিল পাওয়া যায়নি'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'বন্ধ করুন'
+    },
+    pageToc: {
+      title: 'এই পৃষ্ঠায়'
     },
     pagination: {
       first: 'প্রথম পৃষ্ঠা',

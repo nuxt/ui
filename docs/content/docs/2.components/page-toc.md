@@ -1,17 +1,12 @@
 ---
-title: ContentToc
+title: PageToc
 description: 'A sticky Table of Contents with automatic active anchor link highlighting.'
-category: content
-framework: nuxt
+category: page
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/content/ContentToc.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/PageToc.vue
 ---
-
-::warning{to="/docs/getting-started/integrations/content"}
-This component is only available when the `@nuxt/content` module is installed.
-::
 
 ## Usage
 
@@ -19,7 +14,7 @@ Use the `links` prop with the `page?.body?.toc?.links`{lang="ts-type"} you get w
 
 ::component-example
 ---
-name: 'content-toc-example'
+name: 'page-toc-example'
 props:
   class: 'w-full'
 ---
@@ -29,7 +24,7 @@ props:
 
 Use the `title` prop to change the title of the Table of Contents.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -40,7 +35,7 @@ ignore:
 external:
   - links
 externalTypes:
-  - ContentTocLink[]
+  - PageTocLink[]
 props:
   title: 'On this page'
   class: 'w-full'
@@ -71,7 +66,7 @@ props:
 
 Use the `color` prop to change the color of the links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -82,7 +77,7 @@ ignore:
 external:
   - links
 externalTypes:
-  - ContentTocLink[]
+  - PageTocLink[]
 props:
   color: 'neutral'
   class: 'w-full'
@@ -113,7 +108,7 @@ props:
 
 Use the `highlight` prop to display a highlighted border for the active item.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -124,7 +119,7 @@ ignore:
 external:
   - links
 externalTypes:
-  - ContentTocLink[]
+  - PageTocLink[]
 props:
   highlight: true
   class: 'w-full'
@@ -155,7 +150,7 @@ props:
 
 Use the `highlight-color` prop to change the color of the highlight. It defaults to the `color` prop.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -167,7 +162,7 @@ ignore:
 external:
   - links
 externalTypes:
-  - ContentTocLink[]
+  - PageTocLink[]
 props:
   highlight: true
   highlightColor: 'neutral'
@@ -199,7 +194,7 @@ props:
 
 Use the `highlight-variant` prop to change the style of the highlight. Defaults to `straight`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -211,7 +206,7 @@ ignore:
 external:
   - links
 externalTypes:
-  - ContentTocLink[]
+  - PageTocLink[]
 props:
   highlight: true
   highlightColor: 'primary'
@@ -267,7 +262,7 @@ props:
 
 ### Within a page
 
-Use the ContentToc component in a page to display the Table of Contents:
+Use the PageToc component in a page to display the Table of Contents:
 
 ```vue [pages/\[...slug\\].vue]{22-24}
 <script setup lang="ts">
@@ -288,11 +283,11 @@ if (!page.value) {
 
       <USeparator v-if="surround?.filter(Boolean).length" />
 
-      <UContentSurround :surround="(surround as any)" />
+      <UPageSurround :surround="(surround as any)" />
     </UPageBody>
 
     <template v-if="page?.body?.toc?.links?.length" #end>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
@@ -318,4 +313,4 @@ if (!page.value) {
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import type { ContentNavigationLink, ContentSurroundLink, PageLink } from '@nuxt/ui'
+import type { NavigationAccordionLink, PageSurroundLink, PageLink } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -9,11 +9,11 @@ const plugins = [shiki()]
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
-// Left aside. UContentNavigation is prop-driven, not content-coupled: it reads
+// Left aside. UNavigationAccordion is prop-driven, not content-coupled: it reads
 // `title`, and `active` forces the state without a route, so the tree is a
 // static array. Paths are empty so nothing navigates out of the studio: the
 // type wants the key, and both the mapper and ULink drop a falsy one.
-const navLinks = computed<ContentNavigationLink[]>(() => [{
+const navLinks = computed<NavigationAccordionLink[]>(() => [{
   path: '',
   title: 'Getting Started',
   children: [
@@ -40,7 +40,7 @@ const navLinks = computed<ContentNavigationLink[]>(() => [{
 }])
 
 // The template's prev/next pair, inert for the same reason.
-const surround: ContentSurroundLink[] = [{
+const surround: PageSurroundLink[] = [{
   path: '',
   class: 'text-start',
   title: 'Installation',
@@ -51,7 +51,7 @@ const surround: ContentSurroundLink[] = [{
   description: 'Headings, lists, links and everything Markdown supports.'
 }]
 
-// Right column: UContentToc is content-coupled and router-driven, so the
+// Right column: UPageToc is router-driven, so the
 // same sticky layout is hand-rolled with faked active states.
 const tocLinks = [
   { label: 'Writing content', active: true },
@@ -230,7 +230,7 @@ export default defineAppConfig({
       <UPage>
         <template #start>
           <UPageAside>
-            <UContentNavigation highlight :navigation="navLinks" />
+            <UNavigationAccordion highlight :navigation="navLinks" />
           </UPageAside>
         </template>
 
@@ -246,7 +246,7 @@ export default defineAppConfig({
 
             <USeparator />
 
-            <UContentSurround :surround="surround" />
+            <UPageSurround :surround="surround" />
           </UPageBody>
 
           <template #end>

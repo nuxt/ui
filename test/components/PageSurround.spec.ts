@@ -1,8 +1,8 @@
 import { describe } from 'vitest'
-import ContentSurround from '../../../src/runtime/components/content/ContentSurround.vue'
-import { renderEach } from '../../component-render'
+import PageSurround from '../../src/runtime/components/PageSurround.vue'
+import { renderEach } from '../component-render'
 
-describe('ContentSurround', () => {
+describe('PageSurround', () => {
   const surround = [{
     path: '/getting-started',
     title: 'Introduction',
@@ -15,7 +15,7 @@ describe('ContentSurround', () => {
 
   const props = { surround }
 
-  renderEach(ContentSurround, [
+  renderEach(PageSurround, [
     // Props
     ['with surround', { props }],
     ['with prevIcon', { props: { ...props, prevIcon: 'i-lucide-chevron-left' } }],

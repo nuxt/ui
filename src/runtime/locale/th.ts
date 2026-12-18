@@ -70,9 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       results: 'ผลลัพธ์'
     },
-    contentToc: {
-      title: 'ในหน้านี้'
-    },
     dropdownMenu: {
       filterPlaceholder: 'ค้นหา…',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
@@ -139,6 +136,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'ปิด'
+    },
+    pageToc: {
+      title: 'ในหน้านี้'
     },
     pagination: {
       first: 'หน้าแรก',

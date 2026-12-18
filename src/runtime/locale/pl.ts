@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Brak pasujących danych',
       results: 'Wyniki'
     },
-    contentToc: {
-      title: 'Na tej stronie'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Szukaj…',
       noMatch: 'Brak pasujących danych'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Zamknij'
+    },
+    pageToc: {
+      title: 'Na tej stronie'
     },
     pagination: {
       first: 'Pierwsza strona',

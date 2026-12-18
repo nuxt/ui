@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nincs találat',
       results: 'Eredmények'
     },
-    contentToc: {
-      title: 'Ezen az oldalon'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Keresés…',
       noMatch: 'Nincs találat'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Bezárás'
+    },
+    pageToc: {
+      title: 'Ezen az oldalon'
     },
     pagination: {
       first: 'Első oldal',

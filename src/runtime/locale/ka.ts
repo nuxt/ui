@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'შედეგები'
     },
-    contentToc: {
-      title: 'ამ გვერდზე'
-    },
     dropdownMenu: {
       filterPlaceholder: 'ძიება…',
       noMatch: 'შესატყვისი მონაცემები არ არის'
@@ -147,6 +144,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'დახურვა'
+    },
+    pageToc: {
+      title: 'ამ გვერდზე'
     },
     pagination: {
       first: 'პირველი გვერდი',

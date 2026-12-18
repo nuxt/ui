@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Inga matchande data',
       results: 'Resultat'
     },
-    contentToc: {
-      title: 'På denna sida'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Sök…',
       noMatch: 'Inga matchande data'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Stäng'
+    },
+    pageToc: {
+      title: 'På denna sida'
     },
     pagination: {
       first: 'Första sidan',

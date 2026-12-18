@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       results: 'លទ្ធផល'
     },
-    contentToc: {
-      title: 'នៅលើទំព័រនេះ'
-    },
     dropdownMenu: {
       filterPlaceholder: 'ស្វែងរក…',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
@@ -144,6 +141,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'បិទ'
+    },
+    pageToc: {
+      title: 'នៅលើទំព័រនេះ'
     },
     pagination: {
       first: 'ទំព័រដំបូង',

@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       results: 'ئەنجامەکان'
     },
-    contentToc: {
-      title: 'لەم پەڕەیەدا'
-    },
     dropdownMenu: {
       filterPlaceholder: 'گەڕان…',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە'
@@ -145,6 +142,9 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'داخستن'
+    },
+    pageToc: {
+      title: 'لەم پەڕەیەدا'
     },
     pagination: {
       first: 'پەڕەی یەکەم',

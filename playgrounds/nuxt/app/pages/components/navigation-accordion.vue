@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import theme from '#build/ui/content/content-navigation'
+import theme from '#build/ui/navigation-accordion'
 
 const colors = Object.keys(theme.variants.color)
 const variants = Object.keys(theme.variants.variant)
@@ -88,7 +88,7 @@ const navigation = [{
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs" class="gap-5">
-    <UContentNavigation
+    <UNavigationAccordion
       :navigation="navigation"
       :highlight="highlight"
       :highlight-color="highlightColor"
