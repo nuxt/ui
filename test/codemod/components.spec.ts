@@ -873,6 +873,23 @@ const Grid = resolveComponent('XPageGrid')
 </template>
 `)
     expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('`role="list"`')
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('the element `as` picked')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Grid = UI.PageGridProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UPageColumns" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`PageGridProps`'],
+      [9, '`UPageColumns`']
+    ])
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
