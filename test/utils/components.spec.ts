@@ -229,6 +229,15 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(await detectUsedComponents([dir], 'U', componentDir)).not.toContain('Tabs')
   })
 
+  it('keeps Pug positions to Vue files', async () => {
+    const dir = fixtureUsing('<UButton />')
+    writeFileSync(join(dir, 'notes.md'), 'Example:\n    prose-code\n')
+    const detected = await detectUsedComponents([dir], 'U', componentDir)
+
+    expect(detected).toContain('Button')
+    expect(detected).not.toContain('ProseCode')
+  })
+
   it('ignores names that only look like prose', async () => {
     const detected = await detectUsedComponents([fixtureUsing('<UButton class="prose-sm prose" /><style>.ProseMirror p { margin: 0 }</style><div class="prose-code:text-sm" /><div class="prose-code" /><div class="prose\n  prose-a:underline" />')], 'U', componentDir)
 
