@@ -59,12 +59,13 @@ function run(ctx: Context) {
     || (statement.type === 'ImportDeclaration' && !source.test(statement.source.value) && statement.specifiers.some((specifier: Node) => specifier.local.name === 'useContentSearch'))))
   const locale = new RegExp(`^(?:${THEME_KEYS.join('|')})\\.`)
   for (const expression of expressions(ctx)) {
-    walk(expression, (node: Node) => {
+    walk(expression, (node: Node, parent?: Node) => {
       if (!own && node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'useContentSearch') {
         report(ctx, SECTION, node.start, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
       }
-      // `t('contentSearchButton.label')` reads a removed locale key
-      const text = node.type === 'StringLiteral' ? node.value : node.type === 'TemplateLiteral' ? node.quasis[0].value.cooked : undefined
+      // `t('contentSearchButton.label')` reads a removed locale key, `t(\`contentSearch.${key}\`)` only as a translation call
+      const translated = parent?.type === 'CallExpression' && parent.callee.type === 'Identifier' && ['t', '$t'].includes(parent.callee.name)
+      const text = node.type === 'StringLiteral' ? node.value : node.type === 'TemplateLiteral' && (!node.expressions.length || translated) ? node.quasis[0].value.cooked : undefined
       if (text && locale.test(text)) {
         report(ctx, SECTION, node.start, `\`${text}\` is removed with its component, the labels of the search that replaces it are the app's own`)
       }
@@ -80,7 +81,7 @@ function run(ctx: Context) {
 
   // The v4 search modal was `data-slot="modal"`, which no slot has anymore: the selector would match every Modal root
   for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal(?![\w-])/g)) {
-    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch and DashboardSearch modal, both removed, target the Modal that replaces it')
+    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch and DashboardSearch modal, both removed. If it targeted them, target the Modal that replaces them')
   }
 
   // A name of the library, not one of the app's own components
