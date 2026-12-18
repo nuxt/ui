@@ -212,12 +212,26 @@ function setPeeking(value: boolean, delay: number) {
   clearTimeout(peekTimer)
   peekTimer = setTimeout(() => {
     peekTimer = undefined
-    peeking.value = value
+    // The `id` may be gone since the timer started
+    peeking.value = value && !!attrs.id
   }, delay)
 }
 
-function onPeekTarget(event: Event, delay: { show: number, hide: number }) {
+// Keyboard focus on the button or in the sidebar keeps a peek, the pointer moving away doesn't end it
+function focusHolds() {
+  const focused = document.activeElement
+  if (!focused?.matches?.(':focus-visible')) {
+    return false
+  }
+  return !!container.value?.contains(focused) || !!focused.closest(`[aria-controls="${CSS.escape(String(attrs.id))}"]`)
+}
+
+function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean) {
   if (!props.peek || !attrs.id || isMobile.value || open.value) {
+    // Without an `id` nothing controls the sidebar anymore: end a peek left over
+    if (peeking.value || peekTimer) {
+      setPeeking(false, 0)
+    }
     return
   }
   const target = event.target as Element | null
@@ -228,22 +242,23 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }) {
     clearTimeout(peekTimer)
     peekTimer = undefined
   } else if (!peeking.value && controls) {
-    if (!peekTimer) setPeeking(true, delay.show)
-  } else if (peeking.value || peekTimer) {
+    // Focus replaces a pending hover delay and shows it at once
+    if (!peekTimer || !pointer) setPeeking(true, delay.show)
+  } else if ((peeking.value || peekTimer) && !(pointer && focusHolds())) {
     setPeeking(false, peeking.value ? delay.hide : 0)
   }
 }
 
 // Listen on the document only while `peek` is on
 const peekTarget = () => props.peek && typeof document !== 'undefined' ? document : undefined
-useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }), { passive: true })
+useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }, true), { passive: true })
 // Leaving the window fires no `pointerover`, close from the `pointerout` with nowhere to go
 useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
-  if (!event.relatedTarget && (peeking.value || peekTimer)) {
+  if (!event.relatedTarget && (peeking.value || peekTimer) && !focusHolds()) {
     setPeeking(false, peeking.value ? 250 : 0)
   }
 }, { passive: true })
-useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }, false))
 useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
   // A pending peek too, Escape during the hover delay cancels it
   if (event.key === 'Escape' && (peeking.value || peekTimer)) {

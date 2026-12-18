@@ -139,6 +139,24 @@ describe('Sidebar', () => {
     expect(container().attributes('data-peek')).toBeUndefined()
     over(outside)
 
+    // Focus during the hover delay shows it at once
+    over(toggle)
+    await wait(50)
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBe('true')
+    over(outside)
+    await wait(300)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
+    // A sidebar that lost its `id` during the hover delay doesn't peek
+    over(toggle)
+    await wait(50)
+    await wrapper.setProps({ id: undefined } as any)
+    await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    await wrapper.setProps({ id: 'sidebar' } as any)
+
     // Touch doesn't peek
     toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
     await wait(200)
