@@ -11,38 +11,16 @@ links:
 
 ## Usage
 
-Use markdown in the default slot of the `badge` component to display a [Badge](/docs/components/badge) in your content.
+Use markdown in the default slot of the `badge` component to display a [Badge](/docs/components/badge) in your content. It renders the `Badge` component, so its [props](/docs/components/badge#api) work, except the ones that take an object.
 
 ::code-preview
 
-:::badge
-**v4.0.0**
-:::
+:badge[**v4.0.0**]
 
 #code
 
 ```mdc
-::badge
-**v4.0.0**
-::
+:badge[**v4.0.0**]
 ```
 
 ::
-
-## API
-
-### Props
-
-:component-props{prose}
-
-### Slots
-
-:component-slots{prose}
-
-## Theme
-
-:component-theme{prose}
-
-## Changelog
-
-:component-changelog{prefix="prose"}

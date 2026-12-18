@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Збігів не знайдено',
       results: 'Результати'
     },
-    contentToc: {
-      title: 'На цій сторінці'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Пошук…',
       noMatch: 'Збігів не знайдено'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Закрити бічну панель',
       open: 'Відкрити бічну панель'
+    },
+    pageToc: {
+      title: 'На цій сторінці'
     },
     pagination: {
       first: 'Перша сторінка',

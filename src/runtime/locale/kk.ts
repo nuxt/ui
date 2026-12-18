@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Сәйкес келетін деректер жоқ',
       results: 'Нәтижелер'
     },
-    contentToc: {
-      title: 'Мазмұны'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Іздеу…',
       noMatch: 'Сәйкес келетін деректер жоқ'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Жабу',
       open: 'Ашу'
+    },
+    pageToc: {
+      title: 'Мазмұны'
     },
     pagination: {
       first: 'Бірінші бет',

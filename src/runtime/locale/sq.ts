@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nuk ka të dhëna që përputhen',
       results: 'Rezultatet'
     },
-    contentToc: {
-      title: 'Në këtë faqe'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Kërko…',
       noMatch: 'Nuk ka të dhëna që përputhen'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Mbyll panelin anësor',
       open: 'Hap panelin anësor'
+    },
+    pageToc: {
+      title: 'Në këtë faqe'
     },
     pagination: {
       first: 'Faqja e parë',
