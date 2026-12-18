@@ -403,6 +403,34 @@ for (const useResizable of callbacks) {
 }
 const panel = useResizable('panel')
 `)).toEqual([13])
+
+    expect(report(`function helper(el) {
+  for (var useResizable of [localResize]) {}
+  return useResizable(el)
+}
+switch (mode) {
+  case 'custom':
+    const useResizable = localResize
+    useResizable(el)
+}
+const resize = function useResizable(el) {
+  return useResizable(null)
+}
+import { useToast as useResizable } from '@nuxt/ui/composables'
+useResizable()
+`)).toEqual([])
+    expect(run(`<script>
+import { useResizable as resize } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const panel = resize('panel')
+</script>
+
+<template>
+  <div :style="resize('a').style" />
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)).toEqual([6, 10])
   })
 
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {
@@ -901,7 +929,6 @@ variants.tv({ extend: base })
 `)
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [2, '`open` is'],
-      [2, '`resizable` is'],
       [2, '`minSize` is'],
       [3, 'The slots'],
       [11, 'The `#toggle`'],

@@ -1,7 +1,7 @@
 import type { Context, Node } from '../ast'
-import { report, walk } from '../ast'
+import { expressions, report, walk } from '../ast'
 import type { Migration } from '..'
-import { localNames, namespaceMember } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'useresizable-composable'
 
@@ -31,17 +31,26 @@ function patternNames(node: Node): string[] {
  */
 function bindingsOf(ctx: Context): Binding[] {
   const bindings: Binding[] = []
-  const visit = (node: Node, scope: Node) => {
+  // `var` binds in its function, `let` and `const` in their block
+  const visit = (node: Node, scope: Node, fn: Node, declaration?: Node) => {
     if (!node || typeof node !== 'object') return
-    if (Array.isArray(node)) return node.forEach(child => visit(child, scope))
+    if (Array.isArray(node)) return node.forEach(child => visit(child, scope, fn, declaration))
     if (typeof node.type !== 'string') return
     const isFunction = /Function|ObjectMethod|ClassMethod/.test(node.type)
-    // `for (const x of xs)` and `catch (x)` bind inside the statement only
-    const inner = ['BlockStatement', 'Program', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'CatchClause'].includes(node.type) || isFunction ? node : scope
+    // `for (const x of xs)`, `catch (x)` and a `case` bind inside the statement only
+    const inner = ['BlockStatement', 'Program', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'CatchClause', 'SwitchStatement'].includes(node.type) || isFunction ? node : scope
     if (node.type === 'ImportDeclaration') {
-      for (const specifier of node.specifiers) bindings.push({ name: specifier.local.name, start: scope.start, end: scope.end, source: SOURCE.test(node.source.value) ? 'nuxt-ui' : 'own' })
+      // Imports are seen by every script block and the template
+      for (const specifier of node.specifiers) {
+        const ours = SOURCE.test(node.source.value) && (specifier.type === 'ImportNamespaceSpecifier' || importedName(specifier) === 'useResizable')
+        bindings.push({ name: specifier.local.name, start: 0, end: Infinity, source: ours ? 'nuxt-ui' : 'own' })
+      }
     } else if (node.type === 'VariableDeclarator') {
-      for (const name of patternNames(node.id)) bindings.push({ name, start: scope.start, end: scope.end, source: 'own' })
+      const range = declaration?.kind === 'var' ? fn : scope
+      for (const name of patternNames(node.id)) bindings.push({ name, start: range.start, end: range.end, source: 'own' })
+    } else if (node.type === 'FunctionExpression' && node.id) {
+      // `function useResizable() {}` as an expression is only visible inside itself
+      bindings.push({ name: node.id.name, start: node.start, end: node.end, source: 'own' })
     } else if (node.type === 'FunctionDeclaration' && node.id) {
       bindings.push({ name: node.id.name, start: scope.start, end: scope.end, source: 'own' })
     } else if (node.type === 'CatchClause') {
@@ -51,10 +60,10 @@ function bindingsOf(ctx: Context): Binding[] {
       for (const name of (node.params ?? []).flatMap(patternNames)) bindings.push({ name, start: node.start, end: node.end, source: 'own' })
     }
     for (const key of Object.keys(node)) {
-      if (!SKIP.includes(key)) visit(node[key], node.type === 'VariableDeclaration' ? scope : inner)
+      if (!SKIP.includes(key)) visit(node[key], node.type === 'VariableDeclaration' ? scope : inner, isFunction || node.type === 'Program' ? node : fn, node.type === 'VariableDeclaration' ? node : undefined)
     }
   }
-  for (const script of ctx.scripts) visit(script, script)
+  for (const script of ctx.scripts) visit(script, script, script)
   return bindings
 }
 
@@ -71,7 +80,8 @@ function sourceAt(bindings: Binding[], name: string, offset: number): Source | u
 function run(ctx: Context) {
   const { named, namespaces } = localNames(ctx, SOURCE, ['useResizable'])
   let bindings: Binding[] | undefined
-  for (const script of ctx.scripts) {
+  // The scripts and the template, whose own `v-for` and slot bindings aren't tracked
+  for (const script of expressions(ctx)) {
     walk(script, (node) => {
       if (node.type !== 'CallExpression' && node.type !== 'OptionalCallExpression') return
       const callee = node.callee
