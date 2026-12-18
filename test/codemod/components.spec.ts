@@ -944,5 +944,20 @@ useSearch()
       [3, '`XContentSearch`'],
       [8, '`data-slot="content-search-modal"`']
     ])
+
+    const exact = run(`<script setup lang="ts">
+import { ContentSearchExample, UContentSearchPanel } from '#components'
+import type * as UI from '@nuxt/ui'
+export type { ContentSearchLink as SearchLink } from '@nuxt/ui'
+type Link = UI.ContentSearchLink
+type Button = UI.ButtonProps
+// useContentSearch()
+function useContentSearch() {}
+</script>
+`)
+    expect(exact.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`ContentSearchLink`'],
+      [5, '`ContentSearchLink`']
+    ])
   })
 })
