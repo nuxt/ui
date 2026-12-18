@@ -283,6 +283,19 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     ])
   })
 
+  it('renames the checkbox slot of CheckboxGroup', () => {
+    const { code } = run(`<template>
+  <UCheckboxGroup :items="items" :ui="{ base: 'rounded-full', item: 'p-1' }" />
+  <UTheme :ui="{ checkboxGroup: { base: 'rounded-full' } }" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UCheckboxGroup :items="items" :ui="{ checkbox: 'rounded-full', item: 'p-1' }" />
+  <UTheme :ui="{ checkboxGroup: { checkbox: 'rounded-full' } }" />
+</template>
+`)
+  })
+
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {
     const { code, reports } = migrate(`import modal from '#build/ui/modal'
 import toc from '#build/ui/content/content-toc'

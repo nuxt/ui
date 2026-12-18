@@ -26,7 +26,7 @@ const RULES: Record<string, ComponentRule> = {
     },
     slots: { root: 'field', base: 'root' }
   },
-  CheckboxGroup: { props: { max: { remove: true }, loop: { remove: true } } },
+  CheckboxGroup: { props: { max: { remove: true }, loop: { remove: true } }, slots: { base: 'checkbox' } },
   RadioGroup: { slots: { base: 'radio' } }
 }
 
