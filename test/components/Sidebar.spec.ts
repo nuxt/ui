@@ -81,6 +81,31 @@ describe('Sidebar', () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 
+  it('closes the mobile menu when the route changes', async () => {
+    const mount = (autoClose?: boolean) => mountSuspended(Sidebar, {
+      props: { open: false, breakpoint: '2xl', menu: { portal: false }, autoClose },
+      slots: { default: () => 'Default slot' }
+    })
+
+    const wrapper = await mount()
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+
+    await wrapper.vm.$router.push('/?page=1')
+    await flushPromises()
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+
+    const kept = await mount(false)
+    await kept.setProps({ open: true })
+    await vi.dynamicImportSettled()
+
+    await kept.vm.$router.push('/?page=2')
+    await flushPromises()
+    expect(kept.find('[role="dialog"]').exists()).toBe(true)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {

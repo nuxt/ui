@@ -320,6 +320,16 @@ props:
 You can use the `menu` prop to customize the menu of the sidebar, it will adapt depending on the mode you choose.
 ::
 
+### Auto close :badge{label="Soon" class="align-text-top"}
+
+The sidebar menu closes on mobile when the route changes. Set the `auto-close` prop to `false` to keep it open.
+
+```vue
+<template>
+  <USidebar :auto-close="false" />
+</template>
+```
+
 ## Examples
 
 ### Control open state
