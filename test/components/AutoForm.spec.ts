@@ -105,6 +105,20 @@ describe('AutoForm', () => {
     ])
   })
 
+  it('drops safe integer bounds, reads nested literal unions and fills the email autocomplete', () => {
+    const fields = fieldsFromSchema(z.object({
+      count: z.number().int(),
+      size: z.union([z.literal('sm'), z.literal('lg')]).nullable(),
+      email: z.email()
+    }))
+
+    expect(fields?.map(field => [field.name, field.type, 'min' in field ? field.min : undefined, 'max' in field ? field.max : undefined, 'items' in field ? field.items : undefined, 'autocomplete' in field ? field.autocomplete : undefined])).toEqual([
+      ['count', 'number', undefined, undefined, undefined, undefined],
+      ['size', 'select', undefined, undefined, ['sm', 'lg'], undefined],
+      ['email', 'email', undefined, undefined, undefined, 'email']
+    ])
+  })
+
   it('returns no fields for a schema without JSON Schema support', () => {
     expect(fieldsFromSchema({ '~standard': { version: 1, vendor: 'custom', validate: () => ({ value: {} }) } })).toBeUndefined()
     expect(fieldsFromSchema(undefined)).toBeUndefined()
@@ -147,6 +161,29 @@ describe('AutoForm', () => {
     resolve()
     await flushPromises()
     expect(wrapper.find('input').attributes('disabled')).toBeUndefined()
+  })
+
+  it('disables the submit button while an async submit runs', async () => {
+    let resolve!: () => void
+    const wrapper = await mountSuspended(AutoForm, {
+      props: { fields: [{ name: 'a' }], onSubmit: () => new Promise<void>(r => (resolve = r)) }
+    })
+
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('button[type="submit"]').attributes('disabled')).toBeDefined()
+
+    resolve()
+    await flushPromises()
+    expect(wrapper.find('button[type="submit"]').attributes('disabled')).toBeUndefined()
+  })
+
+  it('marks a required checkbox as required', async () => {
+    const wrapper = await mountSuspended(AutoForm, {
+      props: { fields: [{ name: 'terms', type: 'checkbox', label: 'Accept', required: true }] }
+    })
+
+    expect(wrapper.find('[role="checkbox"]').attributes('aria-required')).toBe('true')
   })
 
   it('follows a replaced state', async () => {

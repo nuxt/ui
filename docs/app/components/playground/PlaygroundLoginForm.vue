@@ -13,7 +13,7 @@ type Schema = z.output<typeof schema>
 
 const fields: AutoFormField[] = [
   { name: 'email', placeholder: 'Enter your email' },
-  { name: 'password', type: 'password', placeholder: 'Enter your password' }
+  { name: 'password', type: 'password', placeholder: 'Enter your password', autocomplete: 'current-password' }
 ]
 
 const providers = [{
