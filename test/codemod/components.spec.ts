@@ -883,6 +883,11 @@ variants.tv({ extend: base })
       {{ slotProps.close }}
     </template>
   </UDashboardSidebar>
+  <UDashboardSidebar v-model:open="open" :mode="mobileMode">
+    <template #[slotName]="{ collapsed }">
+      {{ collapsed }}
+    </template>
+  </UDashboardSidebar>
 </template>
 `)
     expect(edge.code).toContain('<USidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">')
@@ -896,7 +901,10 @@ variants.tv({ extend: base })
       [2, '`mode="modal"` is'],
       [2, 'The slots'],
       [5, '`open` is'],
-      [6, 'The slots']
+      [6, 'The slots'],
+      [13, '`open` is'],
+      [13, '`mode="modal"` is'],
+      [14, 'The slots']
     ])
   })
 
@@ -1442,6 +1450,22 @@ import type { ContentNavigationLink } from '@nuxt/ui'
 </script>
 `)
     expect(quoted.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'page' }"`)
+
+    const literal = run(`<script setup lang="ts" generic="T extends ContentNavigationLink & { kind: 'ContentNavigationLink' }">
+import type { ContentNavigationLink } from '@nuxt/ui'
+const { t } = useLocale()
+const title = t('contentToc.title')
+const other = locale.t('contentToc')
+</script>
+`)
+    expect(literal.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'ContentNavigationLink' }"`)
+    expect(literal.code).toContain(`t('pageToc.title')`)
+    expect(literal.code).toContain(`locale.t('contentToc')`)
+
+    const jsxNamespace = run(`import * as C from '#components'
+export default () => <C.UContentToc />
+`, 'components/Toc.tsx')
+    expect(jsxNamespace.reports.map(report => report.message)).toContain('`UContentToc` is now `UPageToc`')
 
     const jsx = run(`import { UContentToc } from '#components'
 export default () => <UContentToc links={[]}></UContentToc>
