@@ -396,6 +396,16 @@ import NavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
     ])
   })
 
+  it('renames JSX tags with their import, and reports their props', () => {
+    const { code, reports } = migrate(`import { UModal, USelectMenu as Picker } from '#components'
+export default () => <div><UModal overlay={false} title="x"></UModal><Picker items={[]} /></div>
+`, 'app/components/Panel.tsx')
+    expect(code).toBe(`import { UDialog, USelect as Picker } from '#components'
+export default () => <div><UDialog overlay={false} title="x"></UDialog><Picker items={[]} /></div>
+`)
+    expect(reports.map(report => report.message.split(':')[0])).toEqual(['`<UModal>` in JSX', '`<Picker>` in JSX'])
+  })
+
   it('moves `required` to the control of a field, and keeps row fields as rows', () => {
     const { code, reports } = run(`<template>
   <UFormField label="Name" required class="flex justify-between gap-4">

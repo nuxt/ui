@@ -19,6 +19,11 @@ export interface ComponentRename {
 function references(script: Node, name: string): Node[] {
   const out: Node[] = []
   walk(script, (node, parent) => {
+    // `<UModal>` and `</UModal>` in JSX, `<UModal.x>` too
+    if (node.type === 'JSXIdentifier' && node.name === name) {
+      if (((parent?.type === 'JSXOpeningElement' || parent?.type === 'JSXClosingElement') && parent.name === node) || (parent?.type === 'JSXMemberExpression' && parent.object === node)) out.push(node)
+      return
+    }
     if (node.type !== 'Identifier' || node.name !== name) return
     if ((parent?.type === 'MemberExpression' || parent?.type === 'OptionalMemberExpression') && parent.property === node && !parent.computed) return
     if ((parent?.type === 'ObjectProperty' || parent?.type === 'ObjectMethod' || parent?.type === 'ClassProperty') && parent.key === node && !parent.computed && !parent.shorthand) return
@@ -139,6 +144,14 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
           ctx.s.overwrite(specifier.imported.start, specifier.imported.end, to)
           if (specifier.local.name === name && specifier.local.start === specifier.imported.start) renameReferences(ctx, name, to)
           record(ctx, section)
+          // The codemod reads props in templates only
+          for (const script of ctx.scripts) {
+            walk(script, (node) => {
+              if (node.type === 'JSXOpeningElement' && node.name.type === 'JSXIdentifier' && node.name.name === specifier.local.name) {
+                report(ctx, section, node.start, `\`<${specifier.local.name}>\` in JSX: ${prefix}${component} is now ${prefix}${rename.to}, check its props against its section`)
+              }
+            })
+          }
         }
         continue
       }
