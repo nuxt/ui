@@ -79,7 +79,7 @@ export type TimelineSlots<T extends LooseItem<TimelineItem> = TimelineItem> = {
 </script>
 
 <script setup lang="ts" generic="T extends LooseItem<TimelineItem>">
-import { computed } from 'vue'
+import { computed, mergeProps } from 'vue'
 import { timeline } from '@ui-sdk/core/timeline'
 import { createTimelineController, Timeline as Root, TimelineItem as Item, TimelineMarker, TimelineConnector, TimelineTime, TimelineTitle as Title, TimelineDescription } from '@ui-sdk/vue/timeline'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -116,6 +116,14 @@ const ui = computed(() => tv(theme, overrides.value)({
 // The parts take the classes of their theme slot from here
 useTimelineParts(ui, () => props.ui)
 
+// The marker's avatar: the item's, with the part's props merged in, so its `class` and `ui` add to ours
+function avatarProps(item: T, part: Record<string, any>) {
+  const avatar = item.avatar ?? {}
+  return mergeProps({ size: props.size, icon: item.icon }, avatar, part, {
+    ui: { ...avatar.ui, icon: ['text-inherit', avatar.ui?.icon], fallback: ['text-inherit', avatar.ui?.fallback] }
+  })
+}
+
 function slotName(item: T, name: 'marker' | 'wrapper' | 'time' | 'title' | 'description') {
   return (item.slot ? `${item.slot}-${name}` : name) as keyof TimelineSlots<T>
 }
@@ -139,12 +147,7 @@ defineExpose({
       <div data-slot="timeline-container" :class="ui.container({ class: [props.ui?.container, item.ui?.container] })">
         <TimelineMarker :class="item.ui?.marker">
           <template #render="{ props: partProps }">
-            <UAvatar
-              :size="props.size"
-              :icon="item.icon"
-              v-bind="{ ...item.avatar, ...partProps }"
-              :ui="{ icon: 'text-inherit', fallback: 'text-inherit' }"
-            >
+            <UAvatar v-bind="avatarProps(item, partProps)">
               <slot :name="slotName(item, 'marker')" :item="(item as Extract<T, { slot: string; }>)" :index="index" />
             </UAvatar>
           </template>

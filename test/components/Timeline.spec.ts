@@ -211,6 +211,16 @@ describe('Timeline', () => {
     })
   })
 
+  describe('avatar', () => {
+    it('keeps the `class` and `ui` of the item avatar on the marker', async () => {
+      const wrapper = await mountSuspended(Timeline, { props: { items: [{ title: 'A', icon: 'i-lucide-rocket', avatar: { class: 'custom-avatar', ui: { icon: 'custom-icon' } } }] } })
+      const marker = wrapper.find('[data-slot="timeline-marker"]')
+
+      expect(marker.classes()).toContain('custom-avatar')
+      expect(marker.find('[data-slot="avatar-icon"]').classes()).toEqual(expect.arrayContaining(['text-inherit', 'custom-icon']))
+    })
+  })
+
   describe('slots', () => {
     it('passes the item and its index to the slots', async () => {
       const wrapper = await mountSuspended(Timeline, {
