@@ -19,7 +19,7 @@ exports[`Navbar > renders with as object correctly 1`] = `
   <div data-slot="navbar-start" class="flex items-center gap-1.5 min-w-0">
     <!--v-if-->
     <!--v-if-->
-    <h2 data-slot="navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h2>
+    <h2 data-slot="navbar-title" class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h2>
   </div>
   <!--v-if-->
   <div data-slot="navbar-end" class="flex items-center shrink-0 gap-1.5">
@@ -160,7 +160,7 @@ exports[`Navbar > renders with title correctly 1`] = `
   <div data-slot="navbar-start" class="flex items-center gap-1.5 min-w-0">
     <!--v-if-->
     <!--v-if-->
-    <h1 data-slot="navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h1>
+    <h1 data-slot="navbar-title" class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Dashboard</h1>
   </div>
   <!--v-if-->
   <div data-slot="navbar-end" class="flex items-center shrink-0 gap-1.5">
@@ -174,7 +174,7 @@ exports[`Navbar > renders with title slot correctly 1`] = `
   <div data-slot="navbar-start" class="flex items-center gap-1.5 min-w-0">
     <!--v-if-->
     <!--v-if-->
-    <h1 data-slot="navbar-title" class="flex items-center gap-1.5 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Title slot</h1>
+    <h1 data-slot="navbar-title" class="font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate">Title slot</h1>
   </div>
   <!--v-if-->
   <div data-slot="navbar-end" class="flex items-center shrink-0 gap-1.5">
