@@ -59,7 +59,9 @@ const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'disabled', 'de
 const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
 
 // The caller's controller or our own, so a template ref can always open and close the panel
-const controller = props.controller ?? createCollapsibleController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createCollapsibleController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The parts whose element `as` can change, ready-made for their own element
 const { root: CollapsibleRoot, panel: CollapsiblePanel } = usePartsAs(collapsible, () => props.as, { root: ['div', Root], panel: ['div', Panel] })

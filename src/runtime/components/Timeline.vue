@@ -104,7 +104,9 @@ const rootProps = useForwardProps(props, ['orientation', 'loop', 'feed', 'busy',
 const { root: TimelineRoot, title: TimelineTitle } = usePartsAs(timeline, () => props.as, { root: ['div', Root], title: ['div', Title] })
 
 // The caller's controller or our own, exposed to focus an event from a template ref
-const controller = props.controller ?? createTimelineController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createTimelineController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({

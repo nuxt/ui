@@ -122,7 +122,9 @@ const rootProps = useForwardProps(props, ['open', 'disabled', 'debug'])
 const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
 
 // Opens and closes the panel while streaming, through the collapsible so the change reaches `@open-change` like any other, the caller's controller or our own
-const controller = props.controller ?? createCollapsibleController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createCollapsibleController()
+const controller = computed(() => props.controller ?? ownController)
 const rootRef = useTemplateRef('rootRef')
 
 const startTime = ref<number | null>(props.streaming ? Date.now() : null)
@@ -144,7 +146,7 @@ watch(() => props.streaming, (streaming) => {
     startTime.value = Date.now()
     // Before the first render, `default-open` opens it
     if (props.autoOpen && rootRef.value) {
-      controller.open()
+      controller.value.open()
     }
     return
   }
@@ -154,7 +156,7 @@ watch(() => props.streaming, (streaming) => {
     startTime.value = null
   }
   if (props.autoCloseDelay > 0 && !userToggled) {
-    autoCloseTimeout = setTimeout(() => controller.close(), props.autoCloseDelay)
+    autoCloseTimeout = setTimeout(() => controller.value.close(), props.autoCloseDelay)
   }
 })
 

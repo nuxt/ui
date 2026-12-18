@@ -138,7 +138,9 @@ const sidebar = useSidebar()
 const iconOnly = computed(() => !!sidebar?.iconOnly.value)
 
 // The caller's controller or our own, so a template ref can open and close the top-level sections
-const controller = props.controller ?? createAccordionController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createAccordionController()
+const controller = computed(() => props.controller ?? ownController)
 
 // A list of links, not of headed sections: `ul`, `li` and a `div` header
 const { root: AccordionRoot, item: AccordionItem, header: AccordionHeader } = usePartsAs(accordion, () => ({ root: 'ul', item: 'li', header: 'div' }), { root: ['div', Root], item: ['div', Item], header: ['h3', Header] })
@@ -231,11 +233,11 @@ function expandSidebar(event: Event, value: string) {
   // The trigger renders again without its tooltip once expanded, so keep focus on it
   const focused = event.currentTarget === document.activeElement
   sidebar?.setOpen(true)
-  if (!controller.isOpen(value)) {
-    controller.open(value)
+  if (!controller.value.isOpen(value)) {
+    controller.value.open(value)
   }
   if (focused) {
-    nextTick(() => controller.focus(value))
+    nextTick(() => controller.value.focus(value))
   }
 }
 

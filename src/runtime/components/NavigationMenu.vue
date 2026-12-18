@@ -224,7 +224,9 @@ const overrides = useComponentOverrides((ui: NavigationMenu['AppConfig']['ui']) 
 const rootProps = useForwardProps(props, ['modelValue', 'value', 'defaultValue', 'delay', 'closeDelay', 'openOnHover', 'closeOnSelect', 'orientation', 'container', 'debug'])
 
 // The caller's controller or our own, so the panels' slots and a template ref can close the menu
-const controller = props.controller ?? createNavigationMenuController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createNavigationMenuController()
+const controller = computed(() => props.controller ?? ownController)
 
 const root = useTemplateRef<{ $el: Element }>('root')
 
@@ -308,7 +310,7 @@ function onLinkClick(item: NavigationMenuLinkItem, event: Event) {
 }
 
 function close() {
-  controller.close()
+  controller.value.close()
 }
 
 defineExpose({

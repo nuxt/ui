@@ -112,7 +112,9 @@ const overrides = useComponentOverrides((ui: Resizable['AppConfig']['ui']) => ui
 const rootProps = useForwardProps(props, ['modelValue', 'layout', 'defaultLayout', 'orientation', 'disabled', 'step', 'largeStep', 'autoSaveId', 'storage', 'debug'])
 
 // The caller's controller or our own, so the panel slots and a template ref can always resize the group
-const controller = props.controller ?? createResizableController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createResizableController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The parts whose element `as` can change, ready-made for their own element
 const { root: ResizableRoot, panel: ResizablePanel } = usePartsAs(resizable, () => props.as, { root: ['div', Root], panel: ['div', Panel] })

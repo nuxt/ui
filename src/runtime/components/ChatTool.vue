@@ -149,7 +149,9 @@ const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
 const hasContent = () => !!slots.default
 
 // Opens the panel when actions appear, through the collapsible so the change reaches `@open-change` like any other, the caller's controller or our own
-const controller = props.controller ?? createCollapsibleController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createCollapsibleController()
+const controller = computed(() => props.controller ?? ownController)
 const rootRef = useTemplateRef('rootRef')
 
 // Auto-open when actions appear (e.g. a pending tool approval) so the content is visible while the user decides.
@@ -157,7 +159,7 @@ const rootRef = useTemplateRef('rootRef')
 // Actions there on the first render open it through `default-open`.
 watch(() => !!props.actions?.length, (hasActions) => {
   if (hasActions && hasContent() && rootRef.value && props.open === undefined && props.defaultOpen === undefined) {
-    controller.open()
+    controller.value.open()
   }
 })
 

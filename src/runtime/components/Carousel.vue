@@ -117,7 +117,9 @@ const overrides = useComponentOverrides((ui: Carousel['AppConfig']['ui']) => ui.
 const rootProps = useForwardProps(props, ['page', 'defaultPage', 'playing', 'defaultPlaying', 'interval', 'orientation', 'align', 'slidesPerPage', 'loop', 'skipSnaps', 'dragFree', 'drag', 'disabled', 'debug'], emits)
 
 // The caller's controller or our own, exposed to page it from a template ref
-const controller = props.controller ?? createCarouselController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createCarouselController()
+const controller = computed(() => props.controller ?? ownController)
 
 const steps = computed(() => ({
   previous: { part: CarouselPrevious, icon: props.prevIcon || appConfig.ui.icons.arrowLeft, label: t('carousel.prev'), button: props.prev },

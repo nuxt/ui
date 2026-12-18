@@ -122,7 +122,9 @@ const overrides = useComponentOverrides((ui: Accordion['AppConfig']['ui']) => ui
 const rootProps = useForwardProps(props, ['modelValue', 'value', 'defaultValue', 'multiple', 'collapsible', 'disabled', 'keepMounted', 'hiddenUntilFound', 'debug'])
 
 // The caller's controller or our own, so a template ref can always open and close items
-const controller = props.controller ?? createAccordionController()
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createAccordionController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The parts whose element `as` can change, ready-made for their own element
 const { root: AccordionRoot, item: AccordionItemPart, header: AccordionHeader, panel: AccordionPanel } = usePartsAs(accordion, () => props.as, { root: ['div', Root], item: ['div', Item], header: ['h3', Header], panel: ['div', Panel] })
