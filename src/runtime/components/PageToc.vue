@@ -123,8 +123,14 @@ const ui = computed(() => tv(theme, overrides.value)({
 }))
 
 function scrollToHeading(id: string) {
-  const encodedId = encodeURIComponent(id)
-  router.push(`#${encodedId}`)
+  const hash = `#${encodeURIComponent(id)}`
+  if (router) {
+    router.push(hash)
+  } else {
+    // Inertia has no router to scroll to the hash
+    document.getElementById(id)?.scrollIntoView()
+    history.replaceState(history.state, '', hash)
+  }
   emits('move', id)
 }
 

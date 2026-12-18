@@ -161,7 +161,8 @@ const defaultValue = computed(() => {
   }
   // When `defaultOpen` is `true`, open items based on the current route
   const indices = props.navigation?.reduce((acc, link, index) => {
-    if (isRouteInTree(link, route.path)) {
+    // Inertia's route only has `fullPath`
+    if (isRouteInTree(link, route.path ?? route.fullPath?.split(/[?#]/)[0])) {
       acc.push(String(index))
     }
     return acc
