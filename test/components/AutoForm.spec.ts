@@ -1,5 +1,7 @@
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
+import { ref } from 'vue'
+import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import * as z from 'zod'
 import AutoForm, { fieldsFromSchema } from '../../src/runtime/components/AutoForm.vue'
@@ -82,9 +84,9 @@ describe('AutoForm', () => {
   it('derives fields from a schema with JSON Schema support', () => {
     expect(fieldsFromSchema(schema)).toEqual([
       { name: 'name', label: 'Full name', description: undefined, required: true, defaultValue: undefined, type: 'text', minlength: 2, maxlength: undefined },
-      { name: 'website', label: 'Website', description: undefined, required: undefined, defaultValue: undefined, type: 'url', minlength: undefined, maxlength: undefined },
+      { name: 'website', label: 'Website', description: undefined, required: undefined, defaultValue: undefined, type: 'url', minlength: undefined, maxlength: undefined, modelModifiers: { optional: true } },
       { name: 'role', label: 'Role', description: 'Shown on your profile.', required: true, defaultValue: undefined, type: 'select', items: ['Developer', 'Designer'] },
-      { name: 'yearsOfExperience', label: 'Years of experience', description: undefined, required: undefined, defaultValue: 3, type: 'number', min: 0, max: 50 },
+      { name: 'yearsOfExperience', label: 'Years of experience', description: undefined, required: undefined, defaultValue: 3, type: 'number', min: 0, max: 50, stepSnapping: true },
       { name: 'newsletter', label: 'Newsletter', description: undefined, required: undefined, defaultValue: true, type: 'checkbox' }
     ])
   })
@@ -112,6 +114,39 @@ describe('AutoForm', () => {
     const wrapper = await mountSuspended(AutoForm, { props: { schema } })
 
     expect((wrapper.vm as any).state).toEqual({ yearsOfExperience: 3, newsletter: true })
+  })
+
+  it('derives nullable, optional, decimal and reactive schemas', () => {
+    const fields = fieldsFromSchema(ref(z.object({
+      age: z.number().nullable(),
+      price: z.number(),
+      note: z.string().nullable(),
+      website: z.url().optional(),
+      startsAt: z.iso.datetime()
+    })).value)
+
+    expect(fields?.map(field => [field.name, field.type, 'stepSnapping' in field ? field.stepSnapping : undefined, 'modelModifiers' in field ? field.modelModifiers : undefined])).toEqual([
+      ['age', 'number', false, undefined],
+      ['price', 'number', false, undefined],
+      ['note', 'text', undefined, { nullable: true }],
+      ['website', 'url', undefined, { optional: true }],
+      ['startsAt', 'text', undefined, undefined]
+    ])
+  })
+
+  it('waits for an async submit handler', async () => {
+    let resolve!: () => void
+    const wrapper = await mountSuspended(AutoForm, {
+      props: { fields: [{ name: 'a' }], loadingAuto: true, onSubmit: () => new Promise<void>(r => (resolve = r)) }
+    })
+
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('input').attributes('disabled')).toBeDefined()
+
+    resolve()
+    await flushPromises()
+    expect(wrapper.find('input').attributes('disabled')).toBeUndefined()
   })
 
   it('follows a replaced state', async () => {

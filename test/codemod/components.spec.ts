@@ -757,6 +757,7 @@ variants.tv({ extend: base })
     </template>
   </LazyUDashboardNavbar>
   <div class="[&_[data-slot=dashboard-navbar-title]]:text-lg" />
+  <UDashboardNavbar class="data-[slot=dashboard-navbar]:h-14" :toggle="false" />
 </template>
 `)
     expect(code).toBe(`<template>
@@ -772,6 +773,7 @@ variants.tv({ extend: base })
     </template>
   </LazyUNavbar>
   <div class="[&_[data-slot=navbar-title]]:text-lg" />
+  <UNavbar class="data-[slot=navbar]:h-14" :toggle="false" />
 </template>
 `)
     expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([

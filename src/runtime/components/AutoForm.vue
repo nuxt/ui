@@ -1,6 +1,7 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
 import type { VNode } from 'vue'
+import { toRaw, reactive, computed, watch, shallowReactive, useTemplateRef } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { StandardJSONSchemaV1 } from '@standard-schema/spec'
 import theme from '../theme/auto-form'
@@ -62,6 +63,7 @@ export interface AutoFormProps<T extends FormSchema = FormSchema<object>> extend
   validateOnInputDelay?: FormProps<T>['validateOnInputDelay']
   disabled?: FormProps<T>['disabled']
   loadingAuto?: FormProps<T>['loadingAuto']
+  onSubmit?: FormProps<T>['onSubmit']
   /**
    * Display a submit button after the fields. Set to `false` to hide it.
    * `{ label: 'Continue', block: true }`{lang="ts-type"}
@@ -106,11 +108,10 @@ type JsonSchema = {
 }
 
 const inputTypes: Record<string, string> = {
-  'email': 'email',
-  'uri': 'url',
-  'date': 'date',
-  'time': 'time',
-  'date-time': 'datetime-local'
+  email: 'email',
+  uri: 'url',
+  date: 'date',
+  time: 'time'
 }
 
 function humanize(name: string) {
@@ -123,6 +124,10 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
   // `.nullable()` gives `anyOf: [{ type: 'string' }, { type: 'null' }]`, a union of literals `anyOf: [{ const: 'a' }, { const: 'b' }]`
   const options = property.anyOf?.filter(item => item.type !== 'null')
   const node = options?.length === 1 ? options[0]! : property
+  // `.nullable()` on a primitive gives `type: ['number', 'null']`
+  const types = (Array.isArray(node.type) ? node.type : [node.type]).filter(type => type !== 'null')
+  const type = types.length === 1 ? types[0] : undefined
+  const nullable = options?.length !== property.anyOf?.length || types.length !== [node.type].flat().length
   const values = options && options.length > 1 && options.every(item => 'const' in item) ? options.map(item => item.const) : node.enum
   const field: AutoFormFieldBase = {
     name,
@@ -136,15 +141,23 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
     return { ...field, type: 'select', items: values } as AutoFormSelectField
   }
 
-  switch (node.type) {
+  switch (type) {
     case 'boolean':
       return { ...field, type: 'checkbox' } as AutoFormCheckboxField
     case 'number':
     case 'integer':
-      return { ...field, type: 'number', min: node.minimum, max: node.maximum } as AutoFormNumberField
+      // A `number` takes decimals, only an `integer` snaps to the step
+      return { ...field, type: 'number', min: node.minimum, max: node.maximum, stepSnapping: type === 'integer' } as AutoFormNumberField
     case 'string':
-      return { ...field, type: (node.format && inputTypes[node.format]) || 'text', minlength: node.minLength, maxlength: node.maxLength } as AutoFormInputField
-    // Objects and arrays need their own inputs, add them with a `#<name>-field` slot
+      return {
+        ...field,
+        type: (node.format && inputTypes[node.format]) || 'text',
+        minlength: node.minLength,
+        maxlength: node.maxLength,
+        // A cleared input goes back to what the schema accepts instead of `''`
+        ...(nullable ? { modelModifiers: { nullable: true } } : !required ? { modelModifiers: { optional: true } } : {})
+      } as AutoFormInputField
+    // Objects and arrays need their own inputs: an entry in `fields` and its `#<name>-field` slot
     case 'object':
     case 'array':
       return
@@ -157,7 +170,8 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
  * Builds the fields of a schema that implements Standard JSON Schema, `undefined` when it doesn't.
  */
 export function fieldsFromSchema(schema: unknown): AutoFormField[] | undefined {
-  const converter = (schema as Partial<StandardJSONSchemaV1> | undefined)?.['~standard']?.jsonSchema
+  // A schema kept in a `ref` is a proxy, which the conversion of Zod rejects
+  const converter = (toRaw(schema) as Partial<StandardJSONSchemaV1> | undefined)?.['~standard']?.jsonSchema
   if (!converter) {
     return
   }
@@ -184,7 +198,6 @@ export function fieldsFromSchema(schema: unknown): AutoFormField[] | undefined {
 </script>
 
 <script setup lang="ts" generic="T extends FormSchema">
-import { reactive, computed, watch, shallowReactive, useTemplateRef } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick } from '../utils'
@@ -236,7 +249,8 @@ const fields = computed<AutoFormField[]>(() => {
 
 const internalState = reactive<Record<string, any>>({})
 
-const state = computed(() => (_props.state ?? internalState) as Record<string, any>)
+// eslint-disable-next-line vue/no-dupe-keys
+const state = computed(() => (props.state ?? internalState) as Record<string, any>)
 
 watch([fields, state], ([fields, state]) => {
   for (const field of fields) {
@@ -296,7 +310,7 @@ defineExpose({
     novalidate
     v-bind="$attrs"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @submit="emits('submit', $event)"
+    @submit="props.onSubmit"
     @error="emits('error', $event)"
   >
     <UFormField
