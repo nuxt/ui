@@ -323,9 +323,9 @@ describe('scripts', () => {
   it('knows which one-word components no theme has as a slot', async () => {
     const { readdirSync } = await import('node:fs')
     const { kebabCase } = await import('scule')
-    const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
+    const { COMPONENT_ONLY, REMOVED_SLOTS } = await import('../../src/codemod/migrations/data-slot-attributes')
     const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
-    const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
+    const slots = new Set([...themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))), ...REMOVED_SLOTS])
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
   })
@@ -896,6 +896,13 @@ type Other = UI.FormFieldProps
 </script>
 `)
     expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
+
+    const selectors = run(`<style>
+.login [data-slot="input"] { width: 100%; }
+.login [data-slot="card"] { width: 100%; }
+</style>
+`)
+    expect(selectors.reports.filter(report => report.section === 'data-slot-attributes').map(report => report.line)).toEqual([2])
   })
 
   it('reports the removed page links and anchors', () => {
