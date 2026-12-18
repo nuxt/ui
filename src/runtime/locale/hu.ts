@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Bezárás'
     },
+    navbar: {
+      close: 'Oldalsáv bezárása',
+      open: 'Oldalsáv megnyitása'
+    },
     pagination: {
       first: 'Első oldal',
       label: 'lapozás',

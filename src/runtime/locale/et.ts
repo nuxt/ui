@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Sulge'
     },
+    navbar: {
+      close: 'Sulge külgriba',
+      open: 'Ava külgriba'
+    },
     pagination: {
       first: 'Esimene lehekülg',
       label: 'lehekülgede navigeerimine',

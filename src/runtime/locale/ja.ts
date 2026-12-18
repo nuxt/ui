@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '閉じる'
     },
+    navbar: {
+      close: 'サイドバーを閉じる',
+      open: 'サイドバーを開く'
+    },
     pagination: {
       first: '最初のページ',
       label: 'ページネーション',

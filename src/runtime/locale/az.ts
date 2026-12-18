@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Bağla'
     },
+    navbar: {
+      close: 'Yan paneli bağla',
+      open: 'Yan paneli aç'
+    },
     pagination: {
       first: 'İlk səhifə',
       label: 'səhifələmə',

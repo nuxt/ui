@@ -67,8 +67,10 @@ function run(ctx: Context) {
   for (const object of configObjects(ctx)) themeKeys(object)
 
   for (const messages of localeMessages(ctx)) {
+    // The labels of its open and close states are the Navbar toggle's
+    record(ctx, SECTION, renameKeys(ctx, messages, { dashboardSidebarToggle: 'navbar' }))
     for (const [key, property] of properties(messages)) {
-      if (key?.startsWith('dashboard')) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, the labels of the markup that replaces it are the app's own`)
+      if (key?.startsWith('dashboard') && key !== 'dashboardSidebarToggle') report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, the labels of the markup that replaces it are the app's own`)
     }
   }
 

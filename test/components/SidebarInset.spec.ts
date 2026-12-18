@@ -10,8 +10,8 @@ describe('SidebarInset', () => {
     ['with as', { props: { as: 'section' } }],
     ['with breakpoint', { props: { breakpoint: 'md' as const } }],
     ['without transition', { props: { transition: false } }],
-    ['with class', { props: { class: 'bg-elevated' } }],
-    ['with ui', { props: { ui: { root: 'bg-elevated' } } }],
+    ['with class', { props: { class: 'bg-soft' } }],
+    ['with ui', { props: { ui: { root: 'bg-soft' } } }],
     // Slots
     ['with default slot', { slots: { default: () => 'Default slot' } }]
   ])

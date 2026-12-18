@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрыть'
     },
+    navbar: {
+      close: 'Закрыть боковую панель',
+      open: 'Открыть боковую панель'
+    },
     pagination: {
       first: 'Первая страница',
       label: 'постраничная навигация',

@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Κλείσιμο'
     },
+    navbar: {
+      close: 'Κλείσιμο πλευρικής μπάρας',
+      open: 'Άνοιγμα πλευρικής μπάρας'
+    },
     pagination: {
       first: 'Πρώτη σελίδα',
       label: 'σελιδοποίηση',

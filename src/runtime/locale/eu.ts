@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Itxi'
     },
+    navbar: {
+      close: 'Alboko barra itxi',
+      open: 'Alboko barra zabaldu'
+    },
     pagination: {
       first: 'Lehen orria',
       label: 'orrikatzea',

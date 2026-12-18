@@ -154,6 +154,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Жабуу'
     },
+    navbar: {
+      close: 'Каптал тилкесин жабуу',
+      open: 'Каптал тилкесин ачуу'
+    },
     pagination: {
       first: 'Биринчи бет',
       label: 'беттөө',

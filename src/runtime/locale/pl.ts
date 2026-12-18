@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zamknij'
     },
+    navbar: {
+      close: 'Zamknij pasek boczny',
+      open: 'Otwórz pasek boczny'
+    },
     pagination: {
       first: 'Pierwsza strona',
       label: 'paginacja',

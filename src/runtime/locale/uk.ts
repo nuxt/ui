@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Закрити'
     },
+    navbar: {
+      close: 'Закрити бічну панель',
+      open: 'Відкрити бічну панель'
+    },
     pagination: {
       first: 'Перша сторінка',
       label: 'пагінація',

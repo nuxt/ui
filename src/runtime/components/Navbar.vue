@@ -96,7 +96,7 @@ const ui = computed(() => tv(theme, overrides.value)())
         :icon="open ? appConfig.ui.icons.panelClose : appConfig.ui.icons.panelOpen"
         color="neutral"
         variant="ghost"
-        :aria-label="t('sidebar.toggle')"
+        :aria-label="open ? t('navbar.close') : t('navbar.open')"
         :aria-expanded="open"
         v-bind="(typeof props.toggle === 'object' ? props.toggle : {})"
         data-slot="navbar-toggle"

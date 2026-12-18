@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'ປິດ'
     },
+    navbar: {
+      close: 'ປິດແຖບດ້ານຂ້າງ',
+      open: 'ເປີດແຖບດ້ານຂ້າງ'
+    },
     pagination: {
       first: 'ໜ້າທຳອິດ',
       label: 'ການແບ່ງໜ້າ',

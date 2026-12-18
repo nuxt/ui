@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Schließen'
     },
+    navbar: {
+      close: 'Seitenleiste schließen',
+      open: 'Seitenleiste öffnen'
+    },
     pagination: {
       first: 'Erste Seite',
       label: 'Seitennavigation',

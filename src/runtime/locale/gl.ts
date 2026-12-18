@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Pechar'
     },
+    navbar: {
+      close: 'Pechar barra lateral',
+      open: 'Abrir barra lateral'
+    },
     pagination: {
       first: 'Primeira páxina',
       label: 'paxinación',

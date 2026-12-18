@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Tancar'
     },
+    navbar: {
+      close: 'Tancar barra lateral',
+      open: 'Obrir barra lateral'
+    },
     pagination: {
       first: 'Primera pàgina',
       label: 'paginació',

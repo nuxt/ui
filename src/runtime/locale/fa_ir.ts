@@ -154,6 +154,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'بستن'
     },
+    navbar: {
+      close: 'بستن نوار کناری',
+      open: 'باز کردن نوار کناری'
+    },
     pagination: {
       first: 'صفحه‌ی اول',
       label: 'صفحه‌بندی',

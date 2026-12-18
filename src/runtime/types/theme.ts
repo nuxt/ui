@@ -139,9 +139,9 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
-  navbar?: Partial<ComponentTypes.NavbarProps>
   marquee?: Partial<ComponentTypes.MarqueeProps>
   modal?: Partial<ComponentTypes.ModalProps>
+  navbar?: Partial<ComponentTypes.NavbarProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
   pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>

@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zoumaachen'
     },
+    navbar: {
+      close: 'Sidebar zoumaachen',
+      open: 'Sidebar opmaachen'
+    },
     pagination: {
       first: 'Éischt Säit',
       label: 'Säitennavigatioun',

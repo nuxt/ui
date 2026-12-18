@@ -148,6 +148,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'ปิด'
     },
+    navbar: {
+      close: 'ปิดแถบด้านข้าง',
+      open: 'เปิดแถบด้านข้าง'
+    },
     pagination: {
       first: 'หน้าแรก',
       label: 'การแบ่งหน้า',

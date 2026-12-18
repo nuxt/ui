@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: '关闭'
     },
+    navbar: {
+      close: '关闭侧边栏',
+      open: '打开侧边栏'
+    },
     pagination: {
       first: '第一页',
       label: '分页',

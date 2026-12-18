@@ -52,6 +52,7 @@ const items: NavigationMenuItem[] = [{
     <USidebarInset>
       <UNavbar
         v-model:open="open"
+        :toggle="collapsible !== 'none' && (side === 'end' ? { icon: 'i-lucide-panel-right' } : true)"
         :toggle-side="side"
         :class="variant === 'floating' && 'border-b-0'"
       />

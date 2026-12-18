@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Mbyll'
     },
+    navbar: {
+      close: 'Mbyll panelin anësor',
+      open: 'Hap panelin anësor'
+    },
     pagination: {
       first: 'Faqja e parë',
       label: 'faqosja',

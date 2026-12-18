@@ -153,6 +153,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Luk'
     },
+    navbar: {
+      close: 'Luk sidemenu',
+      open: 'Åbn sidemenu'
+    },
     pagination: {
       first: 'Første side',
       label: 'sideinddeling',

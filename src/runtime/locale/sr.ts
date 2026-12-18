@@ -148,6 +148,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Затвори'
     },
+    navbar: {
+      close: 'Затвори бочну траку',
+      open: 'Отвори бочну траку'
+    },
     pagination: {
       first: 'Прва страница',
       label: 'страничење',

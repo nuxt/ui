@@ -766,6 +766,31 @@ variants.tv({ extend: base })
     ])
   })
 
+  it('moves the v4 sides of DashboardNavbar before renaming it', () => {
+    const { code } = run(`<template>
+  <UDashboardNavbar toggle-side="right" :ui="{ left: 'gap-2', right: 'gap-3' }">
+    <template #left>
+      Left
+    </template>
+    <template #right>
+      Right
+    </template>
+  </UDashboardNavbar>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UNavbar toggle-side="end" :ui="{ start: 'gap-2', end: 'gap-3' }">
+    <template #start>
+      Left
+    </template>
+    <template #end>
+      Right
+    </template>
+  </UNavbar>
+</template>
+`)
+  })
+
   it('reports the removed Dashboard components, their theme keys and hooks', () => {
     const { code, reports } = run(`<script setup lang="ts">
 const nuxtApp = useNuxtApp()
@@ -812,11 +837,13 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
   name: 'Custom',
   messages: {
     dashboardSidebarCollapse: { collapse: 'Fold' },
+    dashboardSidebarToggle: { open: 'Show menu', close: 'Hide menu' },
     sidebar: { close: 'Close' }
   }
 })
 `, 'locale.ts')
     expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
+    expect(locale.code).toContain(`navbar: { open: 'Show menu', close: 'Hide menu' }`)
 
     const config = run(`export default defineAppConfig({
   ui: {

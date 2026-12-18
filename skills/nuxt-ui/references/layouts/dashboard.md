@@ -130,7 +130,9 @@ const groups = [{ id: 'links', label: 'Go to', items }]
       </template>
     </USidebar>
 
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
 
     <UModal v-model:open="isSearchOpen" title="Search">
       <template #content>
@@ -148,36 +150,14 @@ const groups = [{ id: 'links', label: 'Go to', items }]
 
 ## Navbar
 
-Write the navbar once as an app component. Its button toggles the sidebar: collapse on desktop, the menu on mobile.
+`UNavbar` is the bar at the top of each page: the header height, a title and `start`/`end` slots. Bind `v-model:open` to the sidebar ref and it shows a toggle that collapses the sidebar on desktop and opens the menu on mobile.
 
-```vue [components/AppNavbar.vue]
-<script setup lang="ts">
-defineProps<{ title?: string }>()
-
-const { isSidebarOpen } = useDashboard()
-</script>
-
-<template>
-  <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-4 sm:px-6 border-b border-default">
-    <div class="flex items-center gap-1.5 min-w-0">
-      <UButton
-        :icon="isSidebarOpen ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
-        color="neutral"
-        variant="ghost"
-        aria-label="Toggle sidebar"
-        @click="isSidebarOpen = !isSidebarOpen"
-      />
-
-      <h1 v-if="title" class="font-semibold text-strong truncate">
-        {{ title }}
-      </h1>
-    </div>
-
-    <div class="flex items-center shrink-0 gap-1.5">
-      <slot name="end" />
-    </div>
-  </div>
-</template>
+```vue
+<UNavbar v-model:open="isSidebarOpen" title="Home">
+  <template #end>
+    <UButton icon="i-lucide-plus" label="New" />
+  </template>
+</UNavbar>
 ```
 
 ## Page
@@ -185,15 +165,17 @@ const { isSidebarOpen } = useDashboard()
 ```vue [pages/dashboard/index.vue]
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
+
+const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="relative flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Home">
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home">
       <template #end>
         <UButton icon="i-lucide-plus" label="New" />
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
       <!-- Page content -->
@@ -231,20 +213,24 @@ Always pass `:collapsed="state === 'collapsed'"` to `UNavigationMenu` inside a c
 ```vue [pages/dashboard/inbox.vue]
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
+
+const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
-    <AppNavbar title="Inbox" />
-    <div class="flex-1 overflow-y-auto">
-      <!-- Email list -->
+  <div class="flex flex-1 min-h-0">
+    <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+      <UNavbar v-model:open="isSidebarOpen" title="Inbox" />
+      <div class="flex-1 overflow-y-auto">
+        <!-- Email list -->
+      </div>
     </div>
-  </div>
 
-  <div class="hidden lg:flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Message" />
-    <div class="flex-1 overflow-y-auto p-4 sm:p-6">
-      <!-- Email content -->
+    <div class="hidden lg:flex flex-col flex-1 min-w-0">
+      <UNavbar title="Message" />
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- Email content -->
+      </div>
     </div>
   </div>
 </template>
@@ -253,8 +239,8 @@ definePageMeta({ layout: 'dashboard' })
 ## With toolbar
 
 ```vue
-<div class="flex flex-col flex-1 min-w-0">
-  <AppNavbar title="Users" />
+<div class="flex flex-col flex-1 min-h-0">
+  <UNavbar v-model:open="isSidebarOpen" title="Users" />
 
   <div class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
     <UInput icon="i-lucide-search" placeholder="Search..." />
@@ -275,7 +261,9 @@ definePageMeta({ layout: 'dashboard' })
     <!-- Left sidebar -->
   </USidebar>
 
-  <slot />
+  <USidebarInset>
+    <slot />
+  </USidebarInset>
 
   <USidebar side="end" collapsible="offcanvas">
     <!-- Right sidebar -->

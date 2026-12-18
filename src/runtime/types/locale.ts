@@ -146,6 +146,10 @@ export type Messages = {
   modal: {
     close: string
   }
+  navbar: {
+    close: string
+    open: string
+  }
   pagination: {
     first: string
     label: string
