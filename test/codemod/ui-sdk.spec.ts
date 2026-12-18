@@ -363,6 +363,39 @@ import button from '#build/ui/button'
     expect(reports.map(report => report.message.split(':')[0])).toEqual(['`v-model` on UPinInput', '`@complete` on UPinInput', '`v-model` on UPinInput'])
   })
 
+  it('migrates components imported from their file, and keeps their tags', () => {
+    const { code, reports } = run(`<template>
+  <Modal :overlay="false" @close:prevent="x" />
+  <select-menu v-model="v" :items="items" search-term="a" />
+  <UInputMenu v-model="v" :items="items" mode="autocomplete" />
+  <NavigationMenu orientation="vertical" :items="links" />
+</template>
+<script setup lang="ts">
+import Modal from '@nuxt/ui/components/Modal.vue'
+import SelectMenu from '@nuxt/ui/components/SelectMenu.vue'
+import UInputMenu from '@nuxt/ui/runtime/components/InputMenu.vue'
+import NavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
+</script>
+`)
+    expect(code).toBe(`<template>
+  <Modal :backdrop="false" @dismiss-attempt="x" />
+  <select-menu v-model="v" :items="items" query="a" input />
+  <UInputMenu v-model="v" :items="items" mode="autocomplete" />
+  <NavigationMenu orientation="vertical" :items="links" />
+</template>
+<script setup lang="ts">
+import Modal from '@nuxt/ui/components/Dialog.vue'
+import SelectMenu from '@nuxt/ui/components/Select.vue'
+import UInputMenu from '@nuxt/ui/runtime/components/Combobox.vue'
+import NavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
+</script>
+`)
+    expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
+      [4, 'UInputMenu with `mode="autocomplete"` is now UAutocomplete'],
+      [5, 'UNavigationMenu with `orientation="vertical"` is now UNavigationAccordion']
+    ])
+  })
+
   it('moves `required` to the control of a field, and keeps row fields as rows', () => {
     const { code, reports } = run(`<template>
   <UFormField label="Name" required class="flex justify-between gap-4">

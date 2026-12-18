@@ -130,11 +130,47 @@ export function valueSource(ctx: Context, attribute: Attribute): string | undefi
   if (attribute.expression) return ctx.code.slice(attribute.expression.start, attribute.expression.end)
 }
 
+/** A component file: `@nuxt/ui/components/Modal.vue`. */
+export const COMPONENT_FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)([A-Za-z]+)(\.vue)$/
+
+const fileImports = new WeakMap<Context, Map<string, string>>()
+
+/** The components a file imports from their file, by local name: `Modal` for `import Modal from '@nuxt/ui/components/Modal.vue'`. */
+export function fileComponents(ctx: Context): Map<string, string> {
+  let out = fileImports.get(ctx)
+  if (out) return out
+  out = new Map()
+  for (const script of ctx.scripts) {
+    for (const statement of script.body) {
+      if (statement.type !== 'ImportDeclaration' || statement.importKind === 'type' || typeof statement.source.value !== 'string') continue
+      const file = COMPONENT_FILE.exec(statement.source.value)
+      const specifier = statement.specifiers.find((specifier: Node) => specifier.type === 'ImportDefaultSpecifier')
+      if (file && specifier) out.set(specifier.local.name, file[2]!)
+    }
+  }
+  fileImports.set(ctx, out)
+  return out
+}
+
+/** The local name a tag reads when it's a component imported from its file: `Modal` for `<Modal>` and `<select-menu>` for `SelectMenu`. */
+function fileTag(ctx: Context, tag: string): string | undefined {
+  const imported = fileComponents(ctx)
+  if (imported.has(tag)) return tag
+  if (tag.includes('-') && imported.has(pascalCase(tag))) return pascalCase(tag)
+}
+
+/** The Nuxt UI component a tag or an identifier names, without the prefix: `<UModal>`, `<u-modal>`, or `<Modal>` imported from its file. */
+export function componentOf(ctx: Context, tag: string): string | undefined {
+  const local = fileTag(ctx, tag)
+  if (local) return fileComponents(ctx).get(local)
+  return componentName(tag, ctx.prefix)
+}
+
 /** Calls `enter` on every Nuxt UI component in the template, with its name without the prefix. */
 export function walkComponents(ctx: Context, enter: (element: ElementNode, component: string) => void) {
   if (!ctx.template) return
   walkElements(ctx.template, (element) => {
-    const component = componentName(element.tag, ctx.prefix)
+    const component = componentOf(ctx, element.tag)
     if (component) enter(element, component)
   })
 }
@@ -407,10 +443,15 @@ export function renamedTag(tag: string, from: string, to: string): string {
   return tag.slice(0, -kebabCase(from).length) + kebabCase(to)
 }
 
-/** Renames a component's tags. */
-export function renameTag(ctx: Context, element: ElementNode, from: string, to: string) {
+/**
+ * Renames a component's tags. A tag that reads a component imported from its file is left, and false returned:
+ * its import is renamed instead, `import Modal from '@nuxt/ui/components/Dialog.vue'`.
+ */
+export function renameTag(ctx: Context, element: ElementNode, from: string, to: string): boolean {
+  if (fileTag(ctx, element.tag)) return false
   const tag = renamedTag(element.tag, from, to)
   for (const [start, end] of tagRanges(element)) ctx.s.overwrite(start, end, tag)
+  return true
 }
 
 /**

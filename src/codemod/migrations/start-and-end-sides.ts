@@ -1,7 +1,8 @@
 import { camelCase, pascalCase } from 'scule'
 import type { Context, ElementNode, Node, TemplateChildNode, ValueMap } from '../ast'
-import { attributeValue, componentName, configObjects, expressionOf, isObject, mapValue, nameRange, opaqueMembers, parseExpression, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
+import { attributeValue, configObjects, expressionOf, isObject, mapValue, nameRange, opaqueMembers, parseExpression, properties, property, propName, record, renameKeys, report, stringsIn, walk, walkElements } from '../ast'
 import type { Migration } from '..'
+import { componentOf } from '../components'
 
 const SECTION = 'start-and-end-sides'
 
@@ -246,7 +247,7 @@ function byComponent(object: Node): [string, Node][] {
 }
 
 function migrateElement(ctx: Context, element: ElementNode) {
-  const component = componentName(element.tag, ctx.prefix)
+  const component = componentOf(ctx, element.tag)
 
   for (const prop of element.props) {
     // Tailwind classes on a side or a slot that moved, on any element
@@ -340,7 +341,7 @@ function migrateElement(ctx: Context, element: ElementNode) {
 
 /** `<USlideover side="left" />` in JSX and TSX. */
 function migrateJSX(ctx: Context, element: Node) {
-  const component = element.name.type === 'JSXIdentifier' ? componentName(element.name.name, ctx.prefix) : undefined
+  const component = element.name.type === 'JSXIdentifier' ? componentOf(ctx, element.name.name) : undefined
   if (!component || !isKnown(component)) return
   const label = `${ctx.prefix}${component}`
 
@@ -489,7 +490,7 @@ function expressionsIn(node: TemplateChildNode, out: Node[] = []): Node[] {
 
 /** `ui.toggle({ toggleSide: 'right' })` in the slot of a component whose `ui` it binds: `<UHeader><template #toggle="{ ui }">`. */
 function migrateSlotCalls(ctx: Context, element: ElementNode) {
-  const component = componentName(element.tag, ctx.prefix)
+  const component = componentOf(ctx, element.tag)
   if (!component || !PROPS[component]) return
   const variants = PROPS[component]!
   const slots = [element, ...element.children.filter((child): child is ElementNode => child.type === 1 && child.tag === 'template')]
@@ -545,7 +546,7 @@ function migrateScript(ctx: Context, script: Node) {
     }
 
     if (first?.type !== 'Identifier' || !isObject(second)) return
-    const component = componentName(first.name, ctx.prefix)
+    const component = componentOf(ctx, first.name)
     if (!component || !isKnown(component)) return
     const label = `${ctx.prefix}${component}`
     if (name === 'h') {
@@ -588,7 +589,7 @@ export default {
     let usesTheme = false
     if (ctx.template) {
       walkElements(ctx.template, (element) => {
-        usesTheme ||= componentName(element.tag, ctx.prefix) === 'Theme'
+        usesTheme ||= componentOf(ctx, element.tag) === 'Theme'
       })
     }
     for (const ui of configObjects(ctx)) {

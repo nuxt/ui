@@ -1,7 +1,7 @@
 import type { Context, ElementNode } from '../ast'
-import { componentName, record, report } from '../ast'
+import { record, report } from '../ast'
 import type { Migration } from '..'
-import { addAttributes, attributesOf, migrateComponents, removeAttribute, walkComponents } from '../components'
+import { addAttributes, attributesOf, componentOf, migrateComponents, removeAttribute, walkComponents } from '../components'
 import { importedName, importsFrom } from '../imports'
 
 const SECTION = 'field'
@@ -25,7 +25,7 @@ function run(ctx: Context) {
     if (!required) return
     const children = element.children.filter(child => child.type === 1)
     const control = children.length === 1 ? children[0] as ElementNode : undefined
-    const name = control && componentName(control.tag, ctx.prefix)
+    const name = control && componentOf(ctx, control.tag)
     if (!control || !name || !CONTROLS.includes(name) || attributesOf(control).some(attribute => attribute.name === 'required' && attribute.kind !== 'on')) return
     moved.add(element)
     addAttributes(ctx, control, [ctx.code.slice(required.prop.loc.start.offset, required.prop.loc.end.offset)])

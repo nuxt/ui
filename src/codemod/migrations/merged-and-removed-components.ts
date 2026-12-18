@@ -77,7 +77,10 @@ function run(ctx: Context) {
     } else if (component === 'InputMenu') {
       const mode = attributes.find(attribute => attribute.name === 'mode' && attribute.kind !== 'on')
       if (mode && isAutocomplete(element)) {
-        renameTag(ctx, element, component, 'Autocomplete')
+        if (!renameTag(ctx, element, component, 'Autocomplete')) {
+          report(ctx, SECTION, element.loc.start.offset, `${label} with \`mode="autocomplete"\` is now ${ctx.prefix}Autocomplete: import \`@nuxt/ui/components/Autocomplete.vue\` for this one`)
+          return
+        }
         removeAttribute(ctx, mode)
         record(ctx, SECTION)
       } else if (mode && mode.kind !== 'static') {

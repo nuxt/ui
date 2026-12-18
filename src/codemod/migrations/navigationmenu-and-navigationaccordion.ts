@@ -35,8 +35,11 @@ function run(ctx: Context) {
       report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}NavigationMenu with \`orientation="vertical"\` and \`${collapsing.name}\` stays a menu: its children open in a flyout now, not inline`)
       return
     }
+    if (!renameTag(ctx, element, component, 'NavigationAccordion')) {
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}NavigationMenu with \`orientation="vertical"\` is now ${ctx.prefix}NavigationAccordion: import \`@nuxt/ui/components/NavigationAccordion.vue\` for this one`)
+      return
+    }
     accordions.add(element)
-    renameTag(ctx, element, component, 'NavigationAccordion')
     for (const attribute of attributes) {
       if (attribute.name === 'orientation') removeAttribute(ctx, attribute)
     }

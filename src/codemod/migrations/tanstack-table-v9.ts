@@ -1,8 +1,8 @@
 import type { Context, DirectiveNode, ElementNode, Node } from '../ast'
-import { componentName, expressionOf, expressions, keyName, propName, record, report, walk, walkElements } from '../ast'
+import { expressionOf, expressions, keyName, propName, record, report, walk, walkElements } from '../ast'
 import { importedName, importsFrom } from '../imports'
 import type { Migration } from '..'
-import { inAttribute, migrateComponents } from '../components'
+import { componentOf, inAttribute, migrateComponents } from '../components'
 
 const SECTION = 'tanstack-table-v9'
 
@@ -233,7 +233,7 @@ function run(ctx: Context) {
   if (ctx.template) {
     const moved: string[] = []
     walkElements(ctx.template, (element) => {
-      if (componentName(element.tag, ctx.prefix) === 'Table') moved.push(...mergeOptions(ctx, element))
+      if (componentOf(ctx, element.tag) === 'Table') moved.push(...mergeOptions(ctx, element))
     })
     swapImports(ctx, moved, edits)
   }

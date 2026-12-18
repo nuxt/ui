@@ -1,7 +1,7 @@
 import { camelCase, kebabCase } from 'scule'
 import type { Context, ElementNode, Node } from './ast'
 import { componentName, configObjects, isObject, isString, properties, record, renameKeys, report, setString, walk } from './ast'
-import { attributesOf, localeMessages, renameTag, walkComponents } from './components'
+import { attributesOf, COMPONENT_FILE, localeMessages, renameTag, walkComponents } from './components'
 import { importedName } from './imports'
 import { texts } from './strings'
 
@@ -48,7 +48,6 @@ export function renameReferences(ctx: Context, from: string, to: string): number
 
 const SOURCE = /^@nuxt\/ui(?:\/|$)/
 const COMPONENTS_SOURCE = /^(?:#components|#imports)$/
-const FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)([A-Za-z]+)(\.vue)$/
 /** A theme the module writes: `#build/ui/modal`, `#build/ui/content/content-toc`. */
 export const THEME = /^#build\/ui\/((?:content\/)?[a-z-]+)(\.[cm]?[jt]s)?$/
 /** v5 themes written under `content/`. */
@@ -64,8 +63,8 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   walkComponents(ctx, (element, component) => {
     const rename = renames[component]
     if (!rename || skip?.(element, component)) return
-    renameTag(ctx, element, component, rename.to)
-    record(ctx, section)
+    // A tag that reads a file import follows its import, renamed below
+    if (renameTag(ctx, element, component, rename.to)) record(ctx, section)
   })
 
   // `<UTheme :ui="{ modal }" :props="{ modal }">`
@@ -109,7 +108,7 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       if (statement.type !== 'ImportDeclaration') continue
       const from = statement.source.value
       // `@nuxt/ui/components/Modal.vue`
-      const file = typeof from === 'string' ? FILE.exec(from) : null
+      const file = typeof from === 'string' ? COMPONENT_FILE.exec(from) : null
       if (file && renames[file[2]!]) {
         setString(ctx, statement.source, `${file[1]}${renames[file[2]!]!.to}${file[3]}`)
         record(ctx, section)
