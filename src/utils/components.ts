@@ -55,9 +55,10 @@ const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(
 /**
  * Pattern to match what renders prose components: the barrel passed to a
  * Markdown renderer (`@nuxt/ui/components/prose`), a `Prose*` tag, lazy or not,
- * or a `Prose*` name imported from `#components`.
+ * a `Prose*` name imported from `#components`, or a kebab-case name in a tag,
+ * a string (`resolveComponent('prose-callout')`) or a Pug line.
  */
-const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]|\b(?:Lazy)?Prose[A-Z]|<(?:lazy-)?prose-[a-z]/
+const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]|\b(?:Lazy)?Prose[A-Z]|(?:[<'"`]|^[ \t]*)(?:lazy-)?prose-[a-z]/m
 
 /**
  * Pattern to match a theme imported to style a component of the app's own:
