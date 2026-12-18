@@ -63,7 +63,7 @@ function run(ctx: Context) {
   }
 
   // Selectors that target the removed parts, in templates, scripts and styles
-  for (const match of ctx.code.matchAll(/(?:data-slot\s*=\s*\\?["']?|data-\[slot=)(content-search[\w-]*)/g)) {
+  for (const match of ctx.code.matchAll(/(?:data-slot\s*[~|^$*]?=\s*\\?["']?|data-\[slot[~|^$*]?=)(content-search[\w-]*)/g)) {
     report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the markup that replaces it`)
   }
 

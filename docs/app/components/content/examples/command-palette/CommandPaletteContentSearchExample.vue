@@ -10,10 +10,10 @@ const { search, status, init } = useSearchCollection('docs', {
   ignoredTags: ['style']
 })
 
-// Load the index on the first open
+// Load the index on the first open, and again on the next one if it failed
 watch(open, (value) => {
-  if (value && status.value === 'idle') {
-    init()
+  if (value && (status.value === 'idle' || status.value === 'error')) {
+    init().catch(() => {})
   }
 })
 
