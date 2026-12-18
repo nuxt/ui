@@ -187,7 +187,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `CodeTree` | File tree display |
 | `Script` | Script injection |
 
-## Content (Nuxt Content)
+## Content
 
 | Component | Purpose |
 |---|---|

@@ -1179,6 +1179,28 @@ new Registry().UContentToc()
     expect(edge.code).toContain('new Registry().UContentToc()')
     expect(edge.code).toContain(`import('@nuxt/ui/components/PageToc.vue')`)
 
+    const generic = run(`<script setup lang="ts" generic="T extends ContentNavigationLink">
+import type { ContentNavigationLink } from '@nuxt/ui'
+</script>
+`)
+    expect(generic.code).toContain('generic="T extends NavigationAccordionLink"')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Link = UI.ContentTocLink
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UContentToc" />
+</template>
+`)
+    expect(namespace.reports.map(report => [report.line, report.message])).toEqual([
+      [4, '`ContentTocLink` is now `PageTocLink`'],
+      [9, '`UContentToc` is now `UPageToc`']
+    ])
+
     const bound = run(`export default defineAppConfig({
   ui: { contentToc: tocTheme }
 })
