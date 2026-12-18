@@ -849,6 +849,15 @@ const Own = resolveComponent('PageLinks')
     expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([2, 3])
   })
 
+  it('reports kebab-case auth-form names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-auth-form')
+const Own = resolveComponent('AuthForm')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'auth-form').map(report => report.line)).toEqual([2])
+  })
+
   it('reports the removed AuthForm, its types and keys', () => {
     const { reports } = run(`<script setup lang="ts">
 import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
@@ -879,6 +888,14 @@ const Auth = resolveComponent('UAuthForm')
 })
 `, 'locale.ts')
     expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'auth-form']])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Field = UI.AuthFormField
+type Other = UI.FormFieldProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
   })
 
   it('reports the removed page links and anchors', () => {

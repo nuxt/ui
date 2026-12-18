@@ -1,8 +1,8 @@
 import type { Context, Node } from '../ast'
-import { configObjects, expressions, isString, properties, report, walk } from '../ast'
+import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
-import { importedName } from '../imports'
+import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'auth-form'
 
@@ -36,12 +36,23 @@ function run(ctx: Context) {
   }
 
   // The component from `#components` and its types from `@nuxt/ui`, imported or re-exported, aliases included
-  const exported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix}AuthForm|AuthForm(?:Props|Emits|Slots|Field|InputField|InputFieldType|SelectField|CheckboxField|OtpField))$`)
+  const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const exported = new RegExp(`^(?:(?:Lazy)?${prefix}AuthForm|AuthForm(?:Props|Emits|Slots|Field|InputField|InputFieldType|SelectField|CheckboxField|OtpField))$`)
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
       if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, build the form with ${ctx.prefix}Form`)
+    }
+  }
+  // `import type * as UI from '@nuxt/ui'` then `UI.AuthFormField`, or `:is="UI.UAuthForm"` in the template
+  const { namespaces } = localNames(ctx, /^(?:@nuxt\/ui|#components)$/, [])
+  if (namespaces.size) {
+    for (const expression of expressions(ctx)) {
+      walk(expression, (node: Node) => {
+        const name = namespaceMember(node, namespaces)
+        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, build the form with ${ctx.prefix}Form`)
+      })
     }
   }
 
@@ -51,10 +62,11 @@ function run(ctx: Context) {
   }
 
   // A name of the library, not one of the app's own components
-  const component = new RegExp(`^(?:Lazy)?${ctx.prefix}AuthForm$|@nuxt/ui/.*/AuthForm\\.vue$`)
+  const file = /@nuxt\/ui\/.*\/AuthForm\.vue$/
+  const isComponent = (value: string) => componentName(value, ctx.prefix) === 'AuthForm' || file.test(value)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
-      if (isString(node) && component.test(node.value)) {
+      if (isString(node) && isComponent(node.value)) {
         report(ctx, SECTION, node.start, `\`${node.value}\` is removed, build the form with ${ctx.prefix}Form`)
       }
     })
