@@ -8,16 +8,16 @@ const SECTION = 'page-links-and-anchors'
 
 const COMPONENTS = ['PageLinks', 'PageAnchors']
 const THEME_KEYS = ['pageLinks', 'pageAnchors']
-const TYPE_ADVICE = 'type the links with `LinkProps & { label: string, icon?: IconProps[\'name\'] }`'
+const TYPE_ADVICE = 'type the links with `NavigationMenuItem`'
 
 /**
- * `PageLinks` and `PageAnchors` are removed. The list that replaces them is the app's own
- * markup, or a vertical `NavigationMenu`, so each use is reported.
+ * `PageLinks` and `PageAnchors` are removed. A vertical `NavigationMenu` replaces them, and its
+ * items, title and classes differ, so each use is reported.
  */
 function run(ctx: Context) {
   const themeKeys = (object: Node | undefined) => {
     for (const [key, property] of properties(object)) {
-      if (key && THEME_KEYS.includes(key)) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, put these classes on the list that replaces it`)
+      if (key && THEME_KEYS.includes(key)) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, put these classes on the NavigationMenu that replaces it`)
     }
   }
 
@@ -27,7 +27,7 @@ function run(ctx: Context) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
     } else if (COMPONENTS.includes(component)) {
-      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, render a list of ${ctx.prefix}Link or a vertical ${ctx.prefix}NavigationMenu`)
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use a vertical ${ctx.prefix}NavigationMenu`)
     }
   })
 
@@ -56,7 +56,7 @@ function run(ctx: Context) {
 
   // Selectors that target the removed parts, in templates, scripts and styles
   for (const match of ctx.code.matchAll(/(?:data-slot\s*[$*^|~]?=\s*|data-\[slot[$*^|~]?=)\\?["']?(page-(?:links|anchors)(?:-[\w-]*)?)(?![\w-])/g)) {
-    report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the list that replaces it`)
+    report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the NavigationMenu that replaces it`)
   }
 
   // A name of the library, not one of the app's own components
@@ -65,7 +65,7 @@ function run(ctx: Context) {
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (isString(node) && isComponent(node.value)) {
-        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, render a list of ${ctx.prefix}Link or a vertical ${ctx.prefix}NavigationMenu`)
+        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, use a vertical ${ctx.prefix}NavigationMenu`)
       }
     })
   }
