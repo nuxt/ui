@@ -328,8 +328,6 @@ const overlay = useOverlay()
 const slideover = overlay.create(USlideover, { props: { side: 'left' } })
 const vnode = h(USlideover, { side: 'right' })
 const lazy = overlay.create(LazyUSlideover, { props: { side: 'left' } })
-const { size } = useResizable('panel', { side: 'left' })
-const { width } = useResizable('panel', { side: panelSide })
 `, 'composables/panel.ts')
     expect(code).toBe(`import { LazyUSlideover, USlideover } from '#components'
 
@@ -337,12 +335,8 @@ const overlay = useOverlay()
 const slideover = overlay.create(USlideover, { props: { side: 'start' } })
 const vnode = h(USlideover, { side: 'end' })
 const lazy = overlay.create(LazyUSlideover, { props: { side: 'start' } })
-const { size } = useResizable('panel', { side: 'start' })
-const { width } = useResizable('panel', { side: panelSide })
 `)
-    expect(reports.map(report => [report.line, report.message])).toEqual([
-      [8, expect.stringContaining('`side` on `useResizable`')]
-    ])
+    expect(reports).toEqual([])
   })
 
   it('reports physical classes on a renamed side', () => {
@@ -449,27 +443,18 @@ export default class Panel extends Vue {}
   })
 
   it('reports spreads and computed keys it can\'t read', () => {
-    const { code, reports } = run(`<script setup lang="ts">
-const panel = useResizable('panel', options)
-const other = useResizable('other', { ...options, side: 'left' })
-const plain = useResizable('plain')
-</script>
-
-<template>
+    const { code, reports } = run(`<template>
   <USlideover v-bind="{ ...options, side: 'left' }" />
   <UHeader :ui="{ ...ui, left: 'flex' }" />
   <UChatMessages :user="{ [key]: 'left' }" />
 </template>
 `, 'app.vue')
     expect(code).toContain(`{ ...options, side: 'start' }`)
-    expect(code).toContain(`useResizable('other', { ...options, side: 'start' })`)
     expect(code).toContain(`{ ...ui, start: 'flex' }`)
     expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
-      [2, '`useResizable` options'],
-      [3, '`useResizable` options'],
-      [8, 'Props of USlideover'],
-      [9, '`ui` on UHeader'],
-      [10, '`user` on UChatMessages']
+      [2, 'Props of USlideover'],
+      [3, '`ui` on UHeader'],
+      [4, '`user` on UChatMessages']
     ])
   })
 
@@ -515,66 +500,18 @@ const plain = useResizable('plain')
     expect(reports).toEqual([])
   })
 
-  it('reports `ui` objects that aren\'t a theme and `useResizable` it can\'t tell apart, without editing them', () => {
+  it('reports `ui` objects that aren\'t a theme, without editing them', () => {
     const source = `export const useUiStore = defineStore('ui', () => {
   const state = reactive({ ui: { header: { left: 'Menu', right: 'Account' }, page: { left: true } } })
-  const panel = useResizable(el, { side: 'left' })
-  const other = useResizable(el, { side: 'top' })
-  return { state, panel, other }
+  return { state }
 })
 `
     const { code, reports } = run(source, 'stores/ui.ts')
     expect(code).toBe(source)
     expect(reports.map(report => [report.line, report.message])).toEqual([
       [2, 'If this sets UHeader slots, `left` and `right` are now `start` and `end`.'],
-      [2, 'If this sets UPage slots, `left` and `right` are now `start` and `end`.'],
-      [3, 'If this is Nuxt UI\'s `useResizable`, a `side` of `left` or `right` is now `start` or `end`.']
+      [2, 'If this sets UPage slots, `left` and `right` are now `start` and `end`.']
     ])
-  })
-
-  it('leaves a project\'s own `useResizable` alone, and migrates Nuxt UI\'s with any key', () => {
-    const own = `import { useResizable } from '~/composables/resizable'
-const panel = useResizable(el, { side: 'left' })
-`
-    expect(run(own, 'a.ts')).toMatchObject({ code: own, reports: [] })
-    expect(run(`import { useResizable } from '@nuxt/ui/composables'
-const panel = useResizable(key, { side: 'left' })
-`, 'b.ts').code).toContain(`{ side: 'start' }`)
-  })
-
-  it('resolves `useResizable` at each call\'s scope', () => {
-    const { code } = run(`import { useResizable } from '@nuxt/ui/composables'
-const panel = useResizable('panel', { side: 'left' })
-function local() {
-  const useResizable = localResize
-  return useResizable(el, { side: 'left' })
-}
-function helper(useResizable) {
-  return useResizable(el, { side: 'right' })
-}
-`, 'c.ts')
-    expect(code).toBe(`import { useResizable } from '@nuxt/ui/composables'
-const panel = useResizable('panel', { side: 'start' })
-function local() {
-  const useResizable = localResize
-  return useResizable(el, { side: 'left' })
-}
-function helper(useResizable) {
-  return useResizable(el, { side: 'right' })
-}
-`)
-  })
-
-  it('resolves `useResizable` called on a namespace', () => {
-    const source = `import * as resize from '~/composables/resizable'
-import * as ui from '@nuxt/ui/composables'
-const a = resize.useResizable('panel', { side: 'left' })
-const b = ui.useResizable('panel', { side: 'left' })
-const c = store.useResizable('panel', { side: 'left' })
-`
-    const { code, reports } = run(source, 'd.ts')
-    expect(code).toBe(source.replace(`b = ui.useResizable('panel', { side: 'left' })`, `b = ui.useResizable('panel', { side: 'start' })`))
-    expect(reports.map(report => report.line)).toEqual([5])
   })
 
   it('renames slots of a script `ui` object bound to a `<UTheme>`', () => {

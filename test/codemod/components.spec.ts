@@ -364,6 +364,33 @@ document.querySelector('[data-slot="card"]')
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
   })
 
+  it('reports Nuxt UI\'s `useResizable` and leaves a project\'s own alone', () => {
+    const report = (code: string) => run(code, 'a.ts').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)
+
+    expect(report(`const panel = useResizable('panel', { side: 'left' })\n`)).toEqual([1])
+    expect(report(`import { useResizable as useResize } from '@nuxt/ui/composables'
+const panel = useResize('panel')
+`)).toEqual([2])
+    expect(report(`import { useResizable } from '~/composables/resizable'
+const panel = useResizable(el)
+`)).toEqual([])
+    expect(report(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable('panel')
+function local() {
+  const useResizable = localResize
+  return useResizable(el)
+}
+function helper(useResizable) {
+  return useResizable(el)
+}
+`)).toEqual([2])
+    expect(report(`import * as resize from '~/composables/resizable'
+import * as ui from '@nuxt/ui/composables'
+const a = resize.useResizable('panel')
+const b = ui.useResizable('panel')
+`)).toEqual([4])
+  })
+
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {
     const { reports } = run(`document.querySelector('[data-slot="leadingIcon"]')\n`, 'a.ts')
     expect(reports.map(report => report.message)).toEqual(['`data-slot="leadingIcon"` is now `<component>-leading-icon`, or the component name on its outermost element'])
