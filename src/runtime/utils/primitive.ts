@@ -86,6 +86,15 @@ export function hasElement(nodes: unknown[] | undefined): boolean {
   return flattenFragments(nodes).some(node => node.type !== Comment && node.type !== Text)
 }
 
+/**
+ * Joins `aria-describedby` id lists, without repeats: the element's own ids first, then the ones a part gives it,
+ * like UI SDK joins a control's with its field's. A trigger keeps its own description next to its tooltip's.
+ */
+export function joinDescribedBy(...lists: unknown[]): string | undefined {
+  const ids = new Set(lists.flatMap(list => typeof list === 'string' ? list.split(/\s+/).filter(Boolean) : []))
+  return ids.size ? [...ids].join(' ') : undefined
+}
+
 // Merges `attrs` into the first non-comment node of the default slot
 function renderSlotChild(attrs: Record<string, any>, slots: Record<string, any>) {
   if (!slots.default) {
@@ -100,6 +109,9 @@ function renderSlotChild(attrs: Record<string, any>, slots: Record<string, any>)
   const merged = child.props ? mergeProps(attrs, child.props) : attrs
   if (merged !== attrs) {
     delete merged.ref
+    if (attrs['aria-describedby'] && child.props!['aria-describedby']) {
+      merged['aria-describedby'] = joinDescribedBy(child.props!['aria-describedby'], attrs['aria-describedby'])
+    }
   }
   const cloned = cloneVNode({ ...child, props: {} }, merged)
   if (cloned.props!.disabled === false && isPlainTag(cloned.type)) {

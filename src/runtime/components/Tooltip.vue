@@ -54,12 +54,12 @@ export interface TooltipSlots<P = unknown> {
 </script>
 
 <script setup lang="ts" generic="P = unknown">
-import { computed, mergeProps, toRef } from 'vue'
+import { computed, mergeProps, toRef, useAttrs } from 'vue'
 import { defu } from 'defu'
 import { Tooltip as TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut, createTooltipController } from '@ui-sdk/vue/tooltip'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
-import { Slot, hasElement } from '../utils/primitive'
+import { Slot, hasElement, joinDescribedBy } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useTooltipParts } from '../parts/tooltip'
 import UKbd from './Kbd.vue'
@@ -71,6 +71,7 @@ const emits = defineEmits<TooltipEmits<P>>()
 const slots = defineSlots<TooltipSlots<P>>()
 
 const props = useComponentProps<TooltipProps<P>>('tooltip', _props, theme)
+const attrs = useAttrs()
 
 const overrides = useComponentOverrides((ui: Tooltip['AppConfig']['ui']) => ui.tooltip)
 
@@ -93,6 +94,11 @@ const kbdsShortcut = computed(() => {
   const keys = (props.kbds ?? []).map(kbd => typeof kbd === 'object' ? kbd.value : kbd)
   return keys.length && keys.every(key => typeof key === 'string') ? keys.map(key => key!.toLowerCase()).join('+') : undefined
 })
+
+// The trigger keeps an `aria-describedby` of its own next to the tooltip's, from the attributes or the element in the slot
+function triggerAttrs(triggerProps: Record<string, any>) {
+  return mergeProps(attrs, triggerProps, { 'aria-describedby': joinDescribedBy(attrs['aria-describedby'], triggerProps['aria-describedby']) })
+}
 
 // The content typed by the controller's payload, which its state hands to the slot
 const TooltipContentOf = TooltipContent<P>
@@ -133,10 +139,10 @@ defineExpose({
   >
     <TooltipTrigger v-if="!!slots.default">
       <template #render="{ props: triggerProps, state: triggerState }">
-        <Slot v-if="hasElement(slots.default({ open: triggerState.open }))" v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
+        <Slot v-if="hasElement(slots.default({ open: triggerState.open }))" v-bind="triggerAttrs(triggerProps)" :class="props.class">
           <slot :open="triggerState.open" />
         </Slot>
-        <span v-else v-bind="mergeProps($attrs, triggerProps)" :class="props.class">
+        <span v-else v-bind="triggerAttrs(triggerProps)" :class="props.class">
           <slot :open="triggerState.open" />
         </span>
       </template>

@@ -7,6 +7,7 @@ import { renderEach } from '../component-render'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import Switch from '../../src/runtime/components/Switch.vue'
+import Button from '../../src/runtime/components/Button.vue'
 
 describe('Tooltip', () => {
   const props = { text: 'Tooltip', open: true }
@@ -48,6 +49,18 @@ describe('Tooltip', () => {
 
     await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(true))
     wrapper.unmount()
+  })
+
+  it('keeps the trigger\'s own description next to the tooltip\'s', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Tooltip, { ...props, 'aria-describedby': 'caller' }, {
+        default: () => h(Button, { 'label': 'Save', 'aria-describedby': 'own' })
+      })
+    }))
+
+    const tooltip = wrapper.find('[role="tooltip"]').attributes('id')
+    expect(tooltip).toBeTruthy()
+    expect(wrapper.find('button').attributes('aria-describedby')).toBe(`own caller ${tooltip}`)
   })
 
   it('shows a shortcut string and gives it to the trigger', async () => {
