@@ -1459,7 +1459,8 @@ const other = locale.t('contentToc')
 </script>
 `)
     expect(literal.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'ContentNavigationLink' }"`)
-    expect(literal.code).toContain(`t('pageToc.title')`)
+    expect(literal.code).toContain(`t('contentToc.title')`)
+    expect(literal.reports.map(report => report.message)).toContain('If `contentToc.title` reads the Nuxt UI locale, it is now `pageToc.title`')
     expect(literal.code).toContain(`locale.t('contentToc')`)
 
     const jsxNamespace = run(`import * as C from '#components'
