@@ -131,6 +131,14 @@ describe('Sidebar', () => {
     await wait(10)
     expect(container().attributes('data-peek')).toBeUndefined()
 
+    // Escape during the hover delay cancels the peek
+    over(toggle)
+    await wait(50)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await wait(200)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    over(outside)
+
     // Touch doesn't peek
     toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
     await wait(200)

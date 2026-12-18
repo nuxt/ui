@@ -245,7 +245,8 @@ useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
 }, { passive: true })
 useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
 useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
-  if (event.key === 'Escape' && peeking.value) {
+  // A pending peek too, Escape during the hover delay cancels it
+  if (event.key === 'Escape' && (peeking.value || peekTimer)) {
     setPeeking(false, 0)
   }
 })
