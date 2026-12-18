@@ -365,11 +365,11 @@ function clearMessages() {
       >
         <template v-if="!chatMessages.length" #default>
           <div class="flex flex-col gap-6">
-            <DocsLinks
+            <UNavigationMenu
               v-for="category in suggestions"
               :key="category.category"
-              :title="category.category"
-              :links="category.items.map(item => ({ label: item, onClick: () => askQuestion(item) }))"
+              orientation="vertical"
+              :items="[{ label: category.category, type: 'label' }, ...category.items.map(item => ({ label: item, onSelect: () => askQuestion(item) }))]"
             />
           </div>
         </template>
