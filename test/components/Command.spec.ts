@@ -444,6 +444,18 @@ describe('Command', () => {
 
       expect(wrapper.findAll('[role="option"]').some(option => option.attributes('aria-posinset') === '501')).toBe(true)
     })
+
+    test('gives the rows of a page the height of a description', async () => {
+      const wrapper = await mountSuspended(Command, { props: { items: [{ label: 'Theme', items: [{ label: 'Light', description: 'A light theme' }] }, 'Other'], virtualize: true } })
+      const height = () => (wrapper.find('[role="option"]').element as HTMLElement).style.height
+
+      const short = height()
+      await wrapper.setProps({ pages: ['Theme'] })
+      await flushPromises()
+
+      expect(wrapper.find('[role="option"]').text()).toContain('Light')
+      expect(Number.parseFloat(height())).toBeGreaterThan(Number.parseFloat(short))
+    })
   })
 
   it('passes the item state to the item slots', async () => {

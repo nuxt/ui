@@ -1,11 +1,13 @@
-import { defineComponent, h, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { computed, defineComponent, h, onBeforeUnmount, shallowRef, watch } from 'vue'
 import type { CSSProperties, Directive, PropType, SlotsType, VNode } from 'vue'
 import { createVirtualizer } from '@ui-sdk/core'
 import type { Virtualizer, VirtualItem } from '@ui-sdk/core'
 
 export interface VirtualizerConfig {
   /** Size of a row along the list, in pixels, from its index. With `measure`, only a guess until the row renders. */
-  estimate: (index: number) => number
+  estimate?: (index: number) => number
+  /** Without `estimate`: the size every row takes, from the rows the list renders, like the taller one when a row has a description. */
+  size?: (rows: readonly any[]) => number
   /** Number of rows rendered past each edge. */
   overscan: number
   /** Whether the list scrolls sideways. */
@@ -34,9 +36,14 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
     slots: Object as SlotsType<{ default: { item: any, row: VirtualItem, style: CSSProperties } }>,
     setup(props, { slots }) {
       let padding = 0
+      // Read from the rows handed in, not the items of the component: an empty query or a page renders other rows
+      const shared = computed(() => {
+        const value = config()
+        return value?.estimate ? undefined : value?.size?.(props.rows)
+      })
       const virtual = createVirtualizer({
         count: () => props.rows.length,
-        estimate: index => config()?.estimate(index) ?? 0,
+        estimate: index => config()?.estimate?.(index) ?? shared.value ?? 0,
         get overscan() {
           return config()?.overscan
         },
@@ -74,7 +81,7 @@ export function useVirtualizer(config: () => VirtualizerConfig | undefined, scro
       watch(() => {
         const value = config()
         // Rows of one size only move when their count changes: templates hand a new array on each render
-        return [value?.measure ? props.rows : props.rows.length, value?.estimate, value?.overscan, value?.horizontal, value?.keep]
+        return [value?.measure ? props.rows : props.rows.length, value?.estimate, shared.value, value?.overscan, value?.horizontal, value?.keep]
       }, () => {
         virtual.refresh()
         sync()

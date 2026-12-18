@@ -1137,6 +1137,18 @@ describe('Combobox', () => {
       expect(options(wrapper)).toEqual(['Item 999'])
       wrapper.unmount()
     })
+
+    test('gives the empty query rows the height of a description', async () => {
+      const height = async (props: Record<string, any>) => {
+        const wrapper = mountOpen({ props: { items: ['a', 'b'], virtualize: true, ...props } })
+        await flushPromises()
+        const value = Number.parseFloat((wrapper.find('[data-slot="combobox-item"]').element as HTMLElement).style.height)
+        wrapper.unmount()
+        return value
+      }
+
+      expect(await height({ emptyItems: [{ value: 'r', label: 'Recent', description: 'Opened today' }] })).toBeGreaterThan(await height({}))
+    })
   })
 
   describe('controller', () => {

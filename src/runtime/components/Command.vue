@@ -414,12 +414,14 @@ const virtual = computed(() => {
     return
   }
   const options = optionsOf(props.virtualize)
-  const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
-  // Read here, not in `estimate`, so a new `size` lays the rows out again
-  const height = getEstimateSize([], props.size ?? 'md', undefined, described)(0)
+  // Read here, not in `size`, so a new `size` lays the rows out again
+  const short = getEstimateSize([], props.size ?? 'md', undefined, !!slots['item-description'])(0)
+  const tall = getEstimateSize([], props.size ?? 'md', undefined, true)(0)
   return {
     overscan: options.overscan ?? 4,
-    estimate: options.estimate ?? (() => height)
+    estimate: options.estimate,
+    // From the rows rendered, the empty query's or a page's too: a row with a description makes them all taller
+    size: (rows: readonly any[]) => rows.some(row => row?.description) ? tall : short
   }
 })
 
