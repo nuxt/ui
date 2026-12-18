@@ -52,13 +52,16 @@ function createMdcPattern(prefix: string): RegExp {
  */
 const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(?:[a-z-]+\/)*([A-Z]\w+)\.vue/g
 
+/** Pattern to match the prose barrel passed to a Markdown renderer: `@nuxt/ui/components/prose`. */
+const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]/
+
 /**
- * Pattern to match what renders prose components: the barrel passed to a
- * Markdown renderer (`@nuxt/ui/components/prose`), a `Prose*` tag, lazy or not,
- * a `Prose*` name imported from `#components`, or a kebab-case name in a tag,
- * a string (`resolveComponent('prose-callout')`) or a Pug line.
+ * Pattern to match a prose component by name: a `Prose*` tag or identifier, lazy or not,
+ * so an aliased `#components` import counts, or a kebab-case name in a tag, a string
+ * (`resolveComponent('prose-callout')`) or a Pug line. Names that aren't prose components,
+ * like `ProseMirror` or a `prose-sm` class, are dropped against the component files.
  */
-const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]|\b(?:Lazy)?Prose[A-Z]|(?:[<'"`]|^[ \t]*)(?:lazy-)?prose-[a-z]/m
+const PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:[<'"`]|^[ \t]*)(?:lazy-)?prose-([a-z][a-z0-9-]*)/gm
 
 /**
  * Pattern to match a theme imported to style a component of the app's own:
@@ -249,6 +252,9 @@ export async function detectUsedComponents(
     }
     if (!usesProse && PROSE_PATTERN.test(content)) {
       usesProse = true
+    }
+    for (const match of content.matchAll(PROSE_NAME_PATTERN)) {
+      detectedComponents.add(`Prose${match[1] ?? pascalCase(match[2]!)}`)
     }
     for (const match of content.matchAll(THEME_IMPORT_PATTERN)) {
       themeImports.add(`${match[1] ?? ''}${match[2]}`)

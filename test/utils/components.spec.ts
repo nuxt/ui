@@ -229,6 +229,13 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(await detectUsedComponents([dir], 'U', componentDir)).not.toContain('Tabs')
   })
 
+  it('ignores names that only look like prose', async () => {
+    const detected = await detectUsedComponents([fixtureUsing('<UButton class="prose-sm prose" /><style>.ProseMirror p { margin: 0 }</style>')], 'U', componentDir)
+
+    expect(detected).toContain('Button')
+    expect(detected).not.toContain('ProseCallout')
+  })
+
   it.each([
     ['the prose barrel', '<Markdown :components="proseComponents" /><script setup>import * as proseComponents from \'@nuxt/ui/components/prose\'</script>'],
     ['a prose component', '<ProseCallout>Heads up</ProseCallout>'],
