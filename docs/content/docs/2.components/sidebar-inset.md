@@ -1,4 +1,5 @@
 ---
+title: SidebarInset
 description: 'The main content beside a Sidebar that follows its variant and collapsed state.'
 category: layout
 links:
