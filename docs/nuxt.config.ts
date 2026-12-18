@@ -158,7 +158,7 @@ export default defineNuxtConfig({
     '/docs/components/page-list': { redirect: { to: '/docs/getting-started/migration#page-grids-and-lists', statusCode: 301 }, prerender: false },
     '/raw/docs/components/page-grid.md': { redirect: { to: '/raw/docs/components/page-card.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/page-columns.md': { redirect: { to: '/raw/docs/components/page-card.md', statusCode: 301 }, prerender: false },
-    '/raw/docs/components/page-list.md': { redirect: { to: '/raw/docs/components/page-card.md', statusCode: 301 }, prerender: false },
+    '/raw/docs/components/page-list.md': { redirect: { to: '/raw/docs/getting-started/migration.md', statusCode: 301 }, prerender: false },
     '/docs/components/dashboard-group': { redirect: { to: '/docs/components/sidebar', statusCode: 301 }, prerender: false },
     '/docs/components/dashboard-sidebar': { redirect: { to: '/docs/components/sidebar', statusCode: 301 }, prerender: false },
     '/docs/components/dashboard-sidebar-collapse': { redirect: { to: '/docs/components/navbar', statusCode: 301 }, prerender: false },
