@@ -41,6 +41,14 @@ describe('Navbar', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
+  it('points the toggle icon to its side', async () => {
+    const start = await mountSuspended(Navbar, { props: { open: false } })
+    expect(start.findComponent({ name: 'Button' }).props('icon')).toBe('i-lucide-panel-left-open')
+
+    const end = await mountSuspended(Navbar, { props: { open: true, toggleSide: 'end' } })
+    expect(end.findComponent({ name: 'Button' }).props('icon')).toBe('i-lucide-panel-right-close')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Navbar, {
       props: {
