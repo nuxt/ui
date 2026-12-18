@@ -84,6 +84,8 @@ function migrateItem(ctx: Context, item: Node, kind: Kind) {
     if (value) {
       ctx.s.overwrite(kbds.start, kbds.end, `shortcut: '${value}'`)
       record(ctx, SECTION)
+      // `kbds` only showed the keys
+      if (kind === 'menu') report(ctx, SECTION, kbds.start, '`kbds` is `shortcut` now, which also runs the item while the menu is closed: in a repeated menu, like one per table row, the last one rendered runs, set `:item-shortcuts="false"` there')
     } else {
       report(ctx, SECTION, kbds.start, '`kbds` is `shortcut` now, a string like `\'mod+k\'`, which also runs the item')
     }

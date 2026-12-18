@@ -233,6 +233,17 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     expect(reports.filter(report => report.section === 'items').map(report => report.line)).toEqual([4])
   })
 
+  it('renames menu `kbds` to `shortcut`, and reports that it runs the item now', () => {
+    const { code, reports } = run(`<template>
+  <UDropdownMenu :items="[{ label: 'Delete', kbds: ['delete'] }, { label: 'Copy', kbds: ['meta', 'c'] }]" />
+  <UCommandPalette :groups="[{ id: 'a', items: [{ label: 'Open', kbds: ['meta', 'o'] }] }]" />
+</template>
+`)
+    expect(code).toContain(`<UMenu :items="[{ label: 'Delete', shortcut: 'delete' }, { label: 'Copy', shortcut: 'mod+c' }]" />`)
+    expect(code).toContain(`{ label: 'Open', shortcut: 'mod+o' }`)
+    expect(reports.filter(report => report.message.startsWith('`kbds`')).map(report => [report.line, report.column])).toEqual([[2, 46], [2, 83]])
+  })
+
   it('keeps the `virtualize` options of Table that UI SDK takes, `estimateSize` as `estimate`', () => {
     const { code, reports } = migrate(`<template>
   <UTable :data="data" :virtualize="{ estimateSize: 65, overscan: 12, measureElement, getItemKey, onChange }" />

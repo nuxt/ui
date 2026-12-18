@@ -395,6 +395,10 @@ slots:
 The shortcuts are registered by the trigger of the menu, so they need the default slot. Letters and digits match physical keys.
 ::
 
+::warning
+A shortcut runs one item. When the same menu is repeated, like one per table row, the last one rendered runs it: set `:item-shortcuts="false"` on repeated menus.
+::
+
 Use the `trigger` prop with a `shortcut` to open the menu from anywhere on the page.
 
 ```vue
