@@ -889,7 +889,7 @@ variants.tv({ extend: base })
       [6, 'The slots'],
       [13, '`open` is'],
       [13, '`mode="modal"` is'],
-      [14, 'The slots']
+      [14, 'A dynamic']
     ])
   })
 
