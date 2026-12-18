@@ -226,13 +226,16 @@ describe('item attributes', () => {
   })
 
   // A tree item's label is inside its treeitem, which takes the focus: its `aria-*` go there, its `data-*` and `class` stay on the label
+  // `aria-label` stays on the label, which names the treeitem through its `aria-labelledby`
   it('UTree puts data-* on the label and aria-* on the treeitem', async () => {
-    await mount(() => h(UTree, { items: [plain, link] }), { body: true })
+    await mount(() => h(UTree, { items: [{ ...plain, 'aria-label': 'Plain item' }, link] }), { body: true })
     expect(slot('')).toEqual([['plain', 'tree-label'], ['link', 'tree-label']])
     const label = find('[data-track="plain"]')!
     expect(label.getAttribute('aria-keyshortcuts')).toBeNull()
+    expect(label.getAttribute('aria-label')).toBe('Plain item')
     const treeitem = label.closest('[role="treeitem"]')!
     expect(treeitem.getAttribute('aria-keyshortcuts')).toBe('P')
+    expect(treeitem.getAttribute('aria-labelledby')).toBe(label.id)
     expect(treeitem.getAttribute('data-track')).toBeNull()
   })
 

@@ -281,6 +281,17 @@ function slotName(item: { slot?: string }, part?: string) {
   return [item.slot || 'item', part].filter(Boolean).join('-')
 }
 
+// An item's `aria-*` go to its treeitem, which takes the focus, and its `data-*` to the label.
+// `aria-label` stays on the label too: the treeitem is named by it through `aria-labelledby`, which wins over its own `aria-label`
+function treeitemAttrs(item: Record<string, unknown>) {
+  const { 'aria-label': _, ...attrs } = getItemAttrs(item, 'aria')
+  return attrs
+}
+
+function labelAttrs(item: Record<string, unknown>) {
+  return { ...getItemAttrs(item, 'data'), 'aria-label': item['aria-label'] as string | undefined }
+}
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
@@ -348,7 +359,7 @@ defineExpose({
   <DefineItemTemplate v-slot="{ item, index, rowStyle }">
     <TreeItemPart
       v-slot="{ state }"
-      v-bind="getItemAttrs(item, 'aria')"
+      v-bind="treeitemAttrs(item)"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
@@ -358,7 +369,7 @@ defineExpose({
       @focusin="virtual && (focused = item.value)"
     >
       <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
-        <TreeItemLabel v-bind="getItemAttrs(item, 'data')" :class="[item.ui?.label, item.class]">
+        <TreeItemLabel v-bind="labelAttrs(item)" :class="[item.ui?.label, item.class]">
           <template #render="{ props: partProps, children }">
             <ULinkBase v-bind="mergeProps(partProps, linkProps)" :disabled="item.disabled">
               <component :is="children" />
@@ -369,7 +380,7 @@ defineExpose({
         </TreeItemLabel>
       </ULink>
 
-      <TreeItemLabel v-else v-bind="getItemAttrs(item, 'data')" :class="[item.ui?.label, item.class]">
+      <TreeItemLabel v-else v-bind="labelAttrs(item)" :class="[item.ui?.label, item.class]">
         <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
       </TreeItemLabel>
 

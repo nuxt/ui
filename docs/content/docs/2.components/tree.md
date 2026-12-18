@@ -89,7 +89,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, label?: ClassNameValue, checkbox?: ClassNameValue, itemIcon?: ClassNameValue, itemText?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, indicator?: ClassNameValue, group?: ClassNameValue }`{lang="ts-type"}
 
-The `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to, its label. Its `aria-*` attributes go to its `treeitem`, the element that takes the focus.
+The `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to, its label. Its other `aria-*` attributes go to its `treeitem`, the element that takes the focus. Its `aria-label` stays on the label, which names the `treeitem`.
 
 You can pass any property from the [Link](/docs/components/link#api) component such as `to`, `target`, etc. to [render an item as a link](#with-links).
 
