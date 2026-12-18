@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Няма съвпадения',
       results: 'Резултати'
     },
-    contentSearch: {
-      links: 'Връзки',
-      search: 'Резултати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Търсене…'
-    },
     contentToc: {
       title: 'Съдържание'
     },

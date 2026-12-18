@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       results: 'Натиҷаҳо'
     },
-    contentSearch: {
-      links: 'Пайвандҳо',
-      search: 'Натиҷаҳо',
-      theme: 'Мавзӯъ'
-    },
-    contentSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
     contentToc: {
       title: 'Мундариҷа'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nincs találat',
       results: 'Eredmények'
     },
-    contentSearch: {
-      links: 'Linkek',
-      search: 'Eredmények',
-      theme: 'Téma'
-    },
-    contentSearchButton: {
-      label: 'Keresés…'
-    },
     contentToc: {
       title: 'Ezen az oldalon'
     },

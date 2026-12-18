@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'შედეგები'
     },
-    contentSearch: {
-      links: 'ბმულები',
-      search: 'შედეგები',
-      theme: 'თემა'
-    },
-    contentSearchButton: {
-      label: 'ძიება…'
-    },
     contentToc: {
       title: 'ამ გვერდზე'
     },

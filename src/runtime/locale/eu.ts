@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ez da datu bat ere aurkitu',
       results: 'Emaitzak'
     },
-    contentSearch: {
-      links: 'Estekak',
-      search: 'Emaitzak',
-      theme: 'Gaia'
-    },
-    contentSearchButton: {
-      label: 'Bilatu…'
-    },
     contentToc: {
       title: 'Orri honetan'
     },

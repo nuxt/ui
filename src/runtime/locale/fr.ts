@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Aucune donnée correspondante',
       results: 'Résultats'
     },
-    contentSearch: {
-      links: 'Liens',
-      search: 'Résultats',
-      theme: 'Thème'
-    },
-    contentSearchButton: {
-      label: 'Rechercher…'
-    },
     contentToc: {
       title: 'Sur cette page'
     },

@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'Жыйынтыктар'
     },
-    contentSearch: {
-      links: 'Шилтемелер',
-      search: 'Жыйынтыктар',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Издөө…'
-    },
     contentToc: {
       title: 'Бул бетте'
     },

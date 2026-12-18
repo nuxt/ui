@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Geen overeenkomende gegevens',
       results: 'Resultaten'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultaten',
-      theme: 'Thema'
-    },
-    contentSearchButton: {
-      label: 'Zoeken…'
-    },
     contentToc: {
       title: 'Op deze pagina'
     },

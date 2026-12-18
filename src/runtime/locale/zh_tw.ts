@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '沒有相符的資料',
       results: '搜尋結果'
     },
-    contentSearch: {
-      links: '連結',
-      search: '搜尋結果',
-      theme: '主題'
-    },
-    contentSearchButton: {
-      label: '搜尋…'
-    },
     contentToc: {
       title: '本頁內容'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
       results: 'ຜົນໄດ້ຮັບ'
     },
-    contentSearch: {
-      links: 'ລິ້ງ',
-      search: 'ຜົນໄດ້ຮັບ',
-      theme: 'ທີມ'
-    },
-    contentSearchButton: {
-      label: 'ຄົ້ນຫາ…'
-    },
     contentToc: {
       title: 'ໃນໜ້ານີ້'
     },

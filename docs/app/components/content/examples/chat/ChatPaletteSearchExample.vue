@@ -55,9 +55,9 @@ function onClose(e: Event) {
 </script>
 
 <template>
-  <UContentSearch v-model:search-term="searchTerm" open :groups="groups">
-    <template v-if="ai" #content>
-      <UChatPalette>
+  <UModal open title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+    <template #content>
+      <UChatPalette v-if="ai">
         <UChatMessages
           :messages="messages"
           :status="status"
@@ -86,6 +86,8 @@ function onClose(e: Event) {
           />
         </template>
       </UChatPalette>
+
+      <UCommandPalette v-else v-model:search-term="searchTerm" :groups="groups" />
     </template>
-  </UContentSearch>
+  </UModal>
 </template>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { migrate, migrateFiles } from '../../src/codemod'
 
-const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
 describe('components', () => {
@@ -816,5 +816,69 @@ const Own = resolveComponent('DashboardPanel')
 </script>
 `)
     expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports kebab-case content-search names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-content-search')
+const A1 = resolveComponent('u-content-search-button')
+const Own = resolveComponent('ContentSearch')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports the removed ContentSearch components, their composable and theme keys', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const { open } = useContentSearch()
+const Search = resolveComponent('UContentSearch')
+import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
+</script>
+
+<template>
+  <UContentSearchButton />
+  <LazyUContentSearch :navigation="navigation" />
+  <UContentNavigation />
+  <UTheme :ui="{ contentSearch: { modal: 'h-96' } }" />
+  <div class="[&_[data-slot=content-search-modal]]:p-0 [&_[data-slot=modal]]:p-0" />
+</template>
+`)
+    expect(code).toContain('<LazyUContentSearch')
+    expect(reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`UContentSearch`'],
+      [4, '`ContentSearchLink`'],
+      [8, 'UContentSearchButton'],
+      [9, 'UContentSearch'],
+      [11, '`contentSearch`'],
+      [12, '`data-slot="content-search-modal"`'],
+      [12, '`data-slot="modal"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentSearchButton: { label: 'Find' },
+    contentToc: { title: 'On this page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'content-search']])
+
+    const edge = run(`<script setup lang="ts">
+import { useContentSearch as useSearch } from '@nuxt/ui/composables'
+import { XContentSearch as Search } from '#components'
+useSearch()
+</script>
+
+<template>
+  <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`XContentSearch`'],
+      [8, '`data-slot="content-search-modal"`']
+    ])
   })
 })

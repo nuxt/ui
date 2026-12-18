@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '没有匹配的数据',
       results: '搜索结果'
     },
-    contentSearch: {
-      links: '链接',
-      search: '搜索结果',
-      theme: '主题'
-    },
-    contentSearchButton: {
-      label: '搜索…'
-    },
     contentToc: {
       title: '本页内容'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Non hai datos coincidentes',
       results: 'Resultados'
     },
-    contentSearch: {
-      links: 'Ligazóns',
-      search: 'Resultados',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Buscar…'
-    },
     contentToc: {
       title: 'Nesta páxina'
     },

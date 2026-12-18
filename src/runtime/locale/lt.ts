@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nėra atitinkančių duomenų',
       results: 'Rezultatai'
     },
-    contentSearch: {
-      links: 'Nuorodos',
-      search: 'Rezultatai',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ieškoti…'
-    },
     contentToc: {
       title: 'Šiame puslapyje'
     },

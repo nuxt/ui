@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: 'Արդյունքներ'
     },
-    contentSearch: {
-      links: 'Հղումներ',
-      search: 'Արդյունքներ',
-      theme: 'Թեմա'
-    },
-    contentSearchButton: {
-      label: 'Որոնել…'
-    },
     contentToc: {
       title: 'Այս էջում'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '一致するデータがありません',
       results: '検索結果'
     },
-    contentSearch: {
-      links: 'リンク',
-      search: '検索結果',
-      theme: 'テーマ'
-    },
-    contentSearchButton: {
-      label: '検索…'
-    },
     contentToc: {
       title: 'このページ内'
     },

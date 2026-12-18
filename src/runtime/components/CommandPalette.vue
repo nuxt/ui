@@ -336,7 +336,7 @@ const items = computed(() => groups.value?.filter((group) => {
 })?.flatMap(group => group.items?.map(item => ({ ...item, group: group.id })) || []) || [])
 
 // Opt-in debounce for the value piped into Fuse. Default `0` short-circuits inside `refDebounced`
-// so generic uses (menus, pickers) stay effectively instant, while large consumers (e.g. ContentSearch)
+// so generic uses (menus, pickers) stay effectively instant, while large consumers
 // can opt in to avoid running fuzzy search on every keystroke.
 const fuseSearchTerm = refDebounced(searchTerm, () => props.searchDelay!)
 

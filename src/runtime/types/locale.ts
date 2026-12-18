@@ -64,16 +64,6 @@ export type Messages = {
     noMatch: string
     results: string
   }
-  contentSearch: {
-    description?: string
-    links: string
-    search: string
-    theme: string
-    title?: string
-  }
-  contentSearchButton: {
-    label: string
-  }
   contentToc: {
     title: string
   }

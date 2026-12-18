@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponentsDir, addImports, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
 import type { ModuleDependencies } from '@nuxt/schema'
@@ -320,9 +320,6 @@ export default defineNuxtPlugin({
         pathPrefix: false,
         prefix: options.prefix
       })
-    } else {
-      // Stub `useColorMode` composable used in the `ContentSearch` component
-      addImportsDir(resolve('./runtime/composables/color-mode'))
     }
 
     addComponentsDir({
