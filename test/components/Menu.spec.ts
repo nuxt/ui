@@ -5,6 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { MenuContent } from '@ui-sdk/vue/menu'
 import { createMenuController } from '../../src/runtime/composables/controllers'
 import type { AppConfig } from '@nuxt/schema'
+import type { Router } from 'vue-router'
 import { renderEach } from '../component-render'
 import Menu from '../../src/runtime/components/Menu.vue'
 import type { MenuItem } from '../../src/runtime/components/Menu.vue'
@@ -485,7 +486,8 @@ describe('Menu', () => {
         slots: { default: () => 'Open' },
         attachTo: document.body
       })
-      const push = vi.spyOn(wrapper.vm.$router, 'push')
+      const vm = wrapper.vm as unknown as { $router: Router }
+      const push = vi.spyOn(vm.$router, 'push')
 
       const click = vi.spyOn(HTMLAnchorElement.prototype, 'click')
 
@@ -493,9 +495,9 @@ describe('Menu', () => {
       expect(onSelect).toHaveBeenCalledTimes(1)
       expect((click.mock.contexts[0] as HTMLAnchorElement).getAttribute('href')).toBe('/?tab=settings')
       // A link clicked in the Nuxt test app doesn't reach its router, a mounted `ULink` neither
-      if (!('$nuxt' in wrapper.vm)) {
+      if (!('$nuxt' in vm)) {
         await vi.waitFor(() => expect(push).toHaveBeenCalledTimes(1))
-        expect(wrapper.vm.$router.resolve(push.mock.calls[0]![0]).fullPath).toBe('/?tab=settings')
+        expect(vm.$router.resolve(push.mock.calls[0]![0]).fullPath).toBe('/?tab=settings')
       }
       // The link it clicked is gone
       expect(document.body.querySelector('a[href="/?tab=settings"]')).toBeNull()

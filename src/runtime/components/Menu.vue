@@ -375,7 +375,7 @@ function onAction(value: string, details: MenuActionDetails) {
 // it goes through the router, opens its `target` and follows an external link like the item would
 const appContext = getCurrentInstance()?.appContext ?? null
 
-function followLink(item: MenuActionItem) {
+function followLink(item: Record<string, any>) {
   if (typeof document === 'undefined') {
     return
   }
