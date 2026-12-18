@@ -49,7 +49,7 @@ export type MenuActionItem<TMeta extends object = {}> = MenuRow & Omit<LinkProps
   disabled?: boolean
   /** Styles the item as dangerous, like Delete. Sets `data-destructive`. */
   destructive?: boolean
-  /** A keyboard shortcut like `'mod+n'`, where `mod` is Command on Apple platforms and Control elsewhere. Its keys are displayed in the item, and it runs the item while the menu is closed. */
+  /** A keyboard shortcut like `'mod+n'`, where `mod` is Command on Apple platforms and Control elsewhere. Its keys are displayed in the item, and it runs the item while the menu is closed, following its link. */
   shortcut?: string
   /**
    * Whether running the item closes the menu.
@@ -256,7 +256,7 @@ export type MenuSlots<T extends readonly MenuItem<any>[] = MenuItem<any>[], P = 
 </script>
 
 <script setup lang="ts" generic="T extends readonly MenuItem<any>[], P = unknown">
-import { computed, mergeProps, ref, toRef } from 'vue'
+import { computed, createVNode, getCurrentInstance, mergeProps, ref, render, toRef } from 'vue'
 import { Menu as MenuRoot, MenuTrigger, MenuContextTrigger, MenuContent, MenuItem as MenuItemPart, MenuItemIcon, MenuCheckboxItem as MenuCheckboxItemPart, MenuRadioGroup as MenuRadioGroupPart, MenuRadioItem as MenuRadioItemPart, MenuItemIndicator, MenuShortcut, MenuGroup as MenuGroupPart, MenuGroupLabel, MenuSeparator as MenuSeparatorPart, MenuSub, MenuSubTrigger, MenuSubContent, MenuArrow } from '@ui-sdk/vue/menu'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
@@ -361,8 +361,33 @@ function onSelect(item: MenuActionItem, event: Event, details: ActionDetails) {
 }
 
 function onAction(value: string, details: MenuActionDetails) {
-  const results = [selected ? undefined : find(entries.value, value)?.onSelect?.(details.event ?? new Event('select'), { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
+  const item = selected ? undefined : find(entries.value, value)
+  // Cancelable, so an `onSelect` that prevents the default keeps a link item where it is
+  const event = details.event ?? new Event('select', { cancelable: true })
+  const results = [item?.onSelect?.(event, { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
+  if (item && (item.to || item.href) && !event.defaultPrevented) {
+    followLink(item)
+  }
   return results.length ? Promise.all(results) : undefined
+}
+
+// A closed menu renders no item, so the shortcut of a link item clicks a link of its own, rendered for the moment:
+// it goes through the router, opens its `target` and follows an external link like the item would
+const appContext = getCurrentInstance()?.appContext ?? null
+
+function followLink(item: MenuActionItem) {
+  if (typeof document === 'undefined') {
+    return
+  }
+  const container = document.createElement('div')
+  container.hidden = true
+  document.body.appendChild(container)
+  const vnode = createVNode(ULink, pickLinkProps(item))
+  vnode.appContext = appContext
+  render(vnode, container)
+  container.querySelector('a')?.click()
+  render(null, container)
+  container.remove()
 }
 
 function onOpenChange(open: boolean, details: ChangeDetails<MenuOpenChangeReason>) {

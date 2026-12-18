@@ -355,7 +355,7 @@ slots:
 
 Use the `shortcut` property of an item to display its keys with [Kbd](/docs/components/kbd) components and set `aria-keyshortcuts`. `mod+s` reads as :kbd{value="⌘"} :kbd{value="S" class="ms-px"} on Apple platforms and :kbd{value="Ctrl"} :kbd{value="S" class="ms-px"} elsewhere.
 
-The Menu also registers the shortcuts of its items: pressing one runs the item while the menu is closed, with its `onSelect` and the menu's `@action`. Set the `item-shortcuts` prop to `false` to only display them.
+The Menu also registers the shortcuts of its items: pressing one runs the item while the menu is closed, with its `onSelect` and the menu's `@action`. A link item then follows its `to` like a click would, unless its `onSelect` prevents the default. Set the `item-shortcuts` prop to `false` to only display them.
 
 ::component-code
 ---

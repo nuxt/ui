@@ -470,6 +470,67 @@ describe('Menu', () => {
     })
   })
 
+  describe('shortcuts', () => {
+    // `mod` is Command on Apple platforms and Control elsewhere: one of the two runs it
+    function press(key: string) {
+      for (const modifier of ['ctrlKey', 'metaKey']) {
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key, code: `Key${key.toUpperCase()}`, [modifier]: true, bubbles: true }))
+      }
+    }
+
+    it('follows a link item through the router while the menu is closed', async () => {
+      const onSelect = vi.fn()
+      const wrapper = await mountSuspended(Menu, {
+        props: { items: [{ label: 'Settings', to: '/?tab=settings', shortcut: 'mod+j', onSelect }] },
+        slots: { default: () => 'Open' },
+        attachTo: document.body
+      })
+      const push = vi.spyOn(wrapper.vm.$router, 'push')
+
+      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click')
+
+      press('j')
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      expect((click.mock.contexts[0] as HTMLAnchorElement).getAttribute('href')).toBe('/?tab=settings')
+      // A link clicked in the Nuxt test app doesn't reach its router, a mounted `ULink` neither
+      if (!('$nuxt' in wrapper.vm)) {
+        await vi.waitFor(() => expect(push).toHaveBeenCalledTimes(1))
+        expect(wrapper.vm.$router.resolve(push.mock.calls[0]![0]).fullPath).toBe('/?tab=settings')
+      }
+      // The link it clicked is gone
+      expect(document.body.querySelector('a[href="/?tab=settings"]')).toBeNull()
+
+      click.mockRestore()
+      push.mockRestore()
+      wrapper.unmount()
+    })
+
+    it('clicks a link like the item would, with its target', async () => {
+      const clicked: { href: string | null, target: string | null }[] = []
+      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+        clicked.push({ href: this.getAttribute('href'), target: this.getAttribute('target') })
+      })
+      try {
+        const wrapper = await mountSuspended(Menu, {
+          props: { items: [
+            { label: 'Docs', to: 'https://ui.nuxt.com', target: '_blank', shortcut: 'mod+k' },
+            { label: 'Prevented', to: '/prevented', shortcut: 'mod+l', onSelect: (event: Event) => event.preventDefault() }
+          ] },
+          slots: { default: () => 'Open' },
+          attachTo: document.body
+        })
+
+        press('k')
+        press('l')
+        expect(clicked).toEqual([{ href: 'https://ui.nuxt.com', target: '_blank' }])
+
+        wrapper.unmount()
+      } finally {
+        click.mockRestore()
+      }
+    })
+  })
+
   it('keeps the closed content in the page with content.keepMounted', async () => {
     const wrapper = await mountSuspended(Menu, { props: { open: false, items, content: { keepMounted: true } } })
 
