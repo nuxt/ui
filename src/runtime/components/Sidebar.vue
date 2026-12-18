@@ -73,6 +73,11 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   transition?: boolean
   /**
+   * Close the mobile menu when the route changes.
+   * @defaultValue true
+   */
+  autoClose?: boolean
+  /**
    * The breakpoint below which the sidebar renders as a menu.
    * @defaultValue 'lg'
    */
@@ -108,7 +113,7 @@ import { computed, onMounted, ref, toRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
-import { useAppConfig } from '#imports'
+import { useAppConfig, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
@@ -126,6 +131,7 @@ const _props = withDefaults(defineProps<SidebarProps<T>>(), {
   close: false,
   transition: true,
   rail: false,
+  autoClose: true,
   breakpoint: 'lg',
   mode: 'slideover' as never
 })
@@ -188,6 +194,14 @@ watch(modelOpen, (value) => {
 watch(openMobile, (value) => {
   if (isMobile.value) {
     modelOpen.value = value
+  }
+})
+
+// The mobile menu covers the page, a new route closes it
+const route = useRoute()
+watch(() => route.fullPath, () => {
+  if (props.autoClose && isMobile.value) {
+    openMobile.value = false
   }
 })
 
