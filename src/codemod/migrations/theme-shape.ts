@@ -9,7 +9,7 @@ import { BOX } from './fields'
 const SECTION = 'theme-shape'
 
 /** Single-element components whose top-level `base` moves under `slots`. */
-const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PageColumns', 'PageGrid', 'PageList', 'PricingPlans', 'Skeleton']
+const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PricingPlans', 'Skeleton']
 /** Components whose v4 `base` is `root` now: a plain class still styles the box. */
 const BASE_TO_ROOT = ['InputTags', 'InputDate', 'InputTime', 'EditorToolbar']
 /** Fields whose v4 `base`, the box, is the native element now. */
