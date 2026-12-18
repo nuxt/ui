@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, expressions, isString, properties, report, walk } from '../ast'
+import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
 import { importedName, localNames, namespaceMember } from '../imports'
@@ -66,13 +66,14 @@ function run(ctx: Context) {
   }
 
   // A name of the library, not one of the app's own components
-  const component = new RegExp(`^(?:Lazy)?${prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const file = new RegExp(`@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const isComponent = (value: string) => COMPONENTS.includes(componentName(value, ctx.prefix) ?? '') || file.test(value)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (!isString(node)) return
       if (/^dashboard:(?:search|sidebar):/.test(node.value)) {
         report(ctx, SECTION, node.start, `The \`${node.value}\` hook is removed, toggle the state the app shares with its sidebar instead`)
-      } else if (component.test(node.value)) {
+      } else if (isComponent(node.value)) {
         report(ctx, SECTION, node.start, `\`${node.value}\` is removed, rebuild it on ${ctx.prefix}Sidebar and plain markup`)
       }
     })
