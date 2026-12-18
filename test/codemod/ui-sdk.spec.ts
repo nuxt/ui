@@ -333,6 +333,36 @@ import button from '#build/ui/button'
     expect(run(code).code).toBe(code)
   })
 
+  it('reads a plain `v-model` as `modelValue`', () => {
+    const { code, reports } = run(`<template>
+  <UCommandPalette v-model="selected" :groups="groups" />
+  <UTimeline v-model="active" :items="items" />
+  <UProgress v-model="value" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UCommand v-model="selected" :items="groups" />
+  <UTimeline v-model="active" :items="items" />
+  <UProgress :value="value" />
+</template>
+`)
+    expect(reports.filter(report => report.message.startsWith('`v-model`')).map(report => [report.section, report.line])).toEqual([['command', 2], ['timeline', 3]])
+  })
+
+  it('migrates PinInput events and its `type`', () => {
+    const { code, reports } = run(`<template>
+  <UPinInput v-model="code" :length="6" type="number" @complete="verify" />
+  <UPinInput v-model="code" type="text" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UOtpInput v-model="code" :max-length="6" @value-commit="verify" />
+  <UOtpInput v-model="code" pattern="alphanumeric" />
+</template>
+`)
+    expect(reports.map(report => report.message.split(':')[0])).toEqual(['`v-model` on UPinInput', '`@complete` on UPinInput', '`v-model` on UPinInput'])
+  })
+
   it('moves `required` to the control of a field, and keeps row fields as rows', () => {
     const { code, reports } = run(`<template>
   <UFormField label="Name" required class="flex justify-between gap-4">
