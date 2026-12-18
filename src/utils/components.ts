@@ -61,7 +61,8 @@ const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"/]/
  * (`resolveComponent('prose-callout')`) or a Pug line. Names that aren't prose components,
  * like `ProseMirror` or a `prose-sm` class, are dropped against the component files.
  */
-const PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:[<'"`]|^[ \t]*)(?:lazy-)?prose-([a-z][a-z0-9-]*)/gm
+// Kebab names start where a tag or a string does, Pug positions included. A `class` value and a `prose-code:` variant are not names.
+const PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:<|(?<!class\s*=\s*)['"`]|#\[|^[ \t]*|:[ \t]+)(?:lazy-)?prose-([a-z][a-z0-9-]*)(?=[\s/>'"`(.#\]]|:(?!\S)|$)/gm
 
 /**
  * Pattern to match a theme imported to style a component of the app's own:

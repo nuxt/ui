@@ -230,7 +230,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
   })
 
   it('ignores names that only look like prose', async () => {
-    const detected = await detectUsedComponents([fixtureUsing('<UButton class="prose-sm prose" /><style>.ProseMirror p { margin: 0 }</style>')], 'U', componentDir)
+    const detected = await detectUsedComponents([fixtureUsing('<UButton class="prose-sm prose" /><style>.ProseMirror p { margin: 0 }</style><div class="prose-code:text-sm" /><div class="prose-code" /><div class="prose\n  prose-a:underline" />')], 'U', componentDir)
 
     expect(detected).toContain('Button')
     expect(detected).not.toContain('ProseCallout')
@@ -241,6 +241,8 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     ['a prose component', '<ProseCallout>Heads up</ProseCallout>'],
     ['a lazy prose component', '<UButton /><LazyProseCallout>Heads up</LazyProseCallout>'],
     ['an aliased import', '<Callout /><script setup>import { ProseCallout as Callout } from \'#components\'</script>'],
+    ['a Pug block expansion', '<template lang="pug">\nu-card: prose-callout Heads up\n</template>'],
+    ['a Pug inline tag', '<template lang="pug">\np Press #[prose-callout K]\n</template>'],
     ['a kebab-case string', '<UButton /><component :is="callout" /><script setup>const callout = resolveComponent(\'prose-callout\')</script>']
   ])('turns prose on from %s', async (_, code) => {
     const detected = await detectUsedComponents([fixtureUsing(code)], 'U', componentDir)
