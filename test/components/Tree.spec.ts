@@ -1,4 +1,4 @@
-import { nextTick } from 'vue'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { describe, it, expect, expectTypeOf } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -250,6 +250,23 @@ describe('Tree', () => {
 
       await wrapper.setProps({ modelValue: null })
       expect(selected(wrapper)).toEqual([])
+    })
+
+    it.each([
+      ['modelValue', 'app.vue', (wrapper: any) => selected(wrapper)],
+      ['expanded', ['app'], (wrapper: any) => labels(wrapper).filter((label: string) => label === 'composables')],
+      ['checked', ['app.vue'], (wrapper: any) => wrapper.findAll('[role="treeitem"][aria-checked="true"]')]
+    ] as const)('empties %s once its model is set back to undefined', async (name, value, read) => {
+      const model = ref<any>(value)
+      const wrapper = await mountSuspended(defineComponent({
+        setup: () => () => h(Tree, { ...props, 'checkable': name === 'checked', [name]: model.value, [`onUpdate:${name}`]: (v: any) => { model.value = v } })
+      }))
+      expect(read(wrapper)).toHaveLength(1)
+
+      model.value = undefined
+      await flushPromises()
+
+      expect(read(wrapper)).toHaveLength(0)
     })
 
     it('never selects a disabled item', async () => {

@@ -169,6 +169,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { pickLinkProps } from '../utils/link'
 import { getItemAttrs } from '../utils/attributes'
+import { useModelValue } from '../utils/field'
 import { getEstimateSize } from '../utils/virtualizer'
 import { useVirtualizer } from '../composables/useVirtualizer'
 import { tv } from '../utils/tv'
@@ -191,7 +192,12 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Tree['AppConfig']
 const overrides = useComponentOverrides((ui: Tree['AppConfig']['ui']) => ui.tree)
 
-const rootProps = useForwardProps(props, ['mode', 'defaultValue', 'activation', 'expanded', 'defaultExpanded', 'expandOnPress', 'checkable', 'checked', 'defaultChecked', 'checkStrategy', 'onAction', 'loadChildren', 'current', 'disabled', 'focusableWhenDisabled', 'keepMounted', 'hiddenUntilFound', 'debug'])
+const rootProps = useForwardProps(props, ['mode', 'defaultValue', 'activation', 'defaultExpanded', 'expandOnPress', 'checkable', 'defaultChecked', 'checkStrategy', 'onAction', 'loadChildren', 'current', 'disabled', 'focusableWhenDisabled', 'keepMounted', 'hiddenUntilFound', 'debug'])
+
+// With `v-model`, `v-model:expanded` or `v-model:checked` bound, a model set back to `undefined` empties the tree
+const model = useModelValue(() => props.modelValue, () => props.mode === 'multiple' ? [] : null)
+const expandedModel = useModelValue(() => props.expanded, () => [], 'expanded')
+const checkedModel = useModelValue(() => props.checked, () => [], 'checked')
 
 // The caller's controller or our own, exposed to drive the tree from a template ref. Read through a computed,
 // like Command's, so a controller passed later or swapped takes over
@@ -226,7 +232,7 @@ const nested = computed(() => !virtual.value && props.nested)
 // uncontrolled, so they are mirrored here from `update:expanded`, and once mounted, with the ancestors of `current`.
 const uncontrolledExpanded = ref<string[]>(props.defaultExpanded ?? [])
 
-const expanded = computed(() => props.expanded ?? uncontrolledExpanded.value)
+const expanded = computed(() => expandedModel.value ?? uncontrolledExpanded.value)
 const rows = computed(() => nested.value ? [] : visibleTreeRows(treeItems.value as unknown as TreeItemData[], expanded.value) as unknown as { item: T, level: number, index: number }[])
 
 onMounted(() => {
@@ -342,6 +348,7 @@ defineExpose({
   <DefineItemTemplate v-slot="{ item, index, rowStyle }">
     <TreeItemPart
       v-slot="{ state }"
+      v-bind="getItemAttrs(item, 'aria')"
       :value="item.value"
       :label="item.label"
       :disabled="item.disabled"
@@ -351,7 +358,7 @@ defineExpose({
       @focusin="virtual && (focused = item.value)"
     >
       <ULink v-if="item.to || item.href" v-slot="linkProps" v-bind="pickLinkProps(item)" custom>
-        <TreeItemLabel v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
+        <TreeItemLabel v-bind="getItemAttrs(item, 'data')" :class="[item.ui?.label, item.class]">
           <template #render="{ props: partProps, children }">
             <ULinkBase v-bind="mergeProps(partProps, linkProps)" :disabled="item.disabled">
               <component :is="children" />
@@ -362,7 +369,7 @@ defineExpose({
         </TreeItemLabel>
       </ULink>
 
-      <TreeItemLabel v-else v-bind="getItemAttrs(item)" :class="[item.ui?.label, item.class]">
+      <TreeItemLabel v-else v-bind="getItemAttrs(item, 'data')" :class="[item.ui?.label, item.class]">
         <ReuseRowTemplate :item="item" :index="index" :state="stateProps(state)" />
       </TreeItemLabel>
 
@@ -376,7 +383,9 @@ defineExpose({
     ref="rootRef"
     v-bind="{ ...$attrs, ...rootProps }"
     :items="(treeItems as unknown as TreeItemData[])"
-    :value="props.modelValue"
+    :value="model"
+    :expanded="expandedModel"
+    :checked="checkedModel"
     :controller="treeController"
     :pending-announcement="props.pendingAnnouncement ?? t('tree.pending')"
     :announcement="announce"

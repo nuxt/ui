@@ -195,7 +195,6 @@ describe('item attributes', () => {
     ['UListbox', UListbox, { items: [plain] }, [['plain', 'listbox-item']]],
     ['UAutocomplete', UAutocomplete, { defaultOpen: true, defaultValue: '', items: [plain, link] }, [['plain', 'autocomplete-item'], ['link', 'autocomplete-item']]],
     ['UAccordion', UAccordion, { items: [plain] }, [['plain', 'accordion-item']]],
-    ['UTree', UTree, { items: [plain, link] }, [['plain', 'tree-label'], ['link', 'tree-label']]],
     ['UNavigationMenu', UNavigationMenu, { items: [plain, link, parent] }, [['plain', 'navigation-menu-link'], ['link', 'navigation-menu-link'], ['parent', 'navigation-menu-trigger']]],
     ['UNavigationAccordion', UNavigationAccordion, { items: [plain, link, parent] }, [['plain', 'navigation-accordion-link'], ['link', 'navigation-accordion-link'], ['parent', 'accordion-trigger']]],
     ['UBreadcrumb', UBreadcrumb, { items: [plain, link] }, [['plain', 'breadcrumb-link'], ['link', 'breadcrumb-link']]],
@@ -224,6 +223,17 @@ describe('item attributes', () => {
     expect(control.getAttribute('aria-keyshortcuts')).toBe('P')
     expect(control.getAttribute('aria-label')).toBe('Plain option')
     expect(control.getAttribute('data-track')).toBeNull()
+  })
+
+  // A tree item's label is inside its treeitem, which takes the focus: its `aria-*` go there, its `data-*` and `class` stay on the label
+  it('UTree puts data-* on the label and aria-* on the treeitem', async () => {
+    await mount(() => h(UTree, { items: [plain, link] }), { body: true })
+    expect(slot('')).toEqual([['plain', 'tree-label'], ['link', 'tree-label']])
+    const label = find('[data-track="plain"]')!
+    expect(label.getAttribute('aria-keyshortcuts')).toBeNull()
+    const treeitem = label.closest('[role="treeitem"]')!
+    expect(treeitem.getAttribute('aria-keyshortcuts')).toBe('P')
+    expect(treeitem.getAttribute('data-track')).toBeNull()
   })
 
   it('UToolbar', async () => {
