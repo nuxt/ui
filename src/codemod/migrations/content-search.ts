@@ -64,7 +64,7 @@ function run(ctx: Context) {
         report(ctx, SECTION, node.start, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
       }
       // `t('contentSearchButton.label')` reads a removed locale key
-      const text = node.type === 'StringLiteral' ? node.value : node.type === 'TemplateLiteral' && !node.expressions.length ? node.quasis[0].value.cooked : undefined
+      const text = node.type === 'StringLiteral' ? node.value : node.type === 'TemplateLiteral' ? node.quasis[0].value.cooked : undefined
       if (text && locale.test(text)) {
         report(ctx, SECTION, node.start, `\`${text}\` is removed with its component, the labels of the search that replaces it are the app's own`)
       }
