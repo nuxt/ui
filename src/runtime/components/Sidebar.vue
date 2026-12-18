@@ -272,6 +272,10 @@ function onRailPointerDown(event: PointerEvent) {
 
   function onUp(event: PointerEvent) {
     if (event.pointerId === dragPointer) {
+      // A cancelled drag gets no click to clear `resized`
+      if (event.type === 'pointercancel') {
+        resized = false
+      }
       stopDrag?.()
     }
   }
@@ -290,8 +294,8 @@ function onRailPointerDown(event: PointerEvent) {
   rail.addEventListener('pointercancel', onUp)
 }
 
-// The rail goes away with `resizable` or below the breakpoint, its drag with it
-watch(() => !!resizeRange.value && !isMobile.value, (value) => {
+// The rail goes away with `resizable`, `collapsible: 'none'` or below the breakpoint, its drag with it
+watch(() => !!resizeRange.value && !isMobile.value && props.collapsible !== 'none', (value) => {
   if (!value) {
     stopDrag?.()
   }

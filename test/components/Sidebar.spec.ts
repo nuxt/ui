@@ -143,6 +143,13 @@ describe('Sidebar', () => {
     await drag(400)
     expect(wrapper.props('width')).toBe(24)
 
+    // Same for `collapsible: 'none'`
+    await drag(300)
+    await wrapper.setProps({ collapsible: 'none' })
+    await wrapper.setProps({ collapsible: 'offcanvas', width: undefined })
+    await drag(400)
+    expect(wrapper.props('width')).toBe(24)
+
     // A plain press after a drag without a click toggles again
     await wrapper.setProps({ resizable: false, rail: true })
     const rail = wrapper.find('[data-slot="rail"]')
