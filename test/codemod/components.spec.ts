@@ -803,6 +803,57 @@ variants.tv({ extend: base })
 `)
   })
 
+  it('renames DashboardSidebar to Sidebar and reports the props it no longer has', () => {
+    const { code, reports } = run(`<template>
+  <UDashboardSidebar v-model:open="open" collapsible resizable :min-size="12" side="right" mode="drawer" :menu="{ side: 'left' }">
+    <template #header="{ collapsed }">
+      <AppLogo v-if="!collapsed" />
+    </template>
+
+    <template #default>
+      <UNavigationMenu :items="links" orientation="vertical" />
+    </template>
+
+    <template #toggle>
+      <UButton />
+    </template>
+  </UDashboardSidebar>
+  <u-dashboard-sidebar :collapsible="false" :toggle="false" />
+  <LazyUDashboardSidebar v-model:collapsed="collapsed" :collapsible="canCollapse" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USidebar v-model:open="open" collapsible="icon" resizable :min-size="12" side="end" mode="drawer" :menu="{ side: 'start' }">
+    <template #header="{ collapsed }">
+      <AppLogo v-if="!collapsed" />
+    </template>
+
+    <template #default>
+      <UNavigationMenu :items="links" orientation="vertical" />
+    </template>
+
+    <template #toggle>
+      <UButton />
+    </template>
+  </USidebar>
+  <u-sidebar :toggle="false" />
+  <LazyUSidebar v-model:collapsed="collapsed" :collapsible="canCollapse" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [2, '`open` is'],
+      [2, '`resizable` is'],
+      [2, '`minSize` is'],
+      [3, 'The slots'],
+      [11, 'The `#toggle`'],
+      [15, 'Bind `v-model:open`'],
+      [15, '`toggle` is'],
+      [16, 'Bind `v-model:open`'],
+      [16, '`collapsed` is'],
+      [16, '`collapsible` takes']
+    ])
+  })
+
   it('reports the removed Dashboard components, their theme keys and hooks', () => {
     const { code, reports } = run(`<script setup lang="ts">
 const nuxtApp = useNuxtApp()
@@ -830,6 +881,7 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
 </style>
 `)
     expect(code).toContain('<UDashboardGroup>')
+    expect(code).toContain('<USidebar collapsible="icon" />')
     expect(code).toContain(`<UTheme :ui="{ navbar: { root: 'h-12' } }"`)
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
       [3, 'The'],
@@ -838,7 +890,7 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
       [8, '`UDashboardNavbar`'],
       [9, '`DashboardSidebarSlots`'],
       [13, 'UDashboardGroup'],
-      [14, 'UDashboardSidebar'],
+      [14, 'Bind'],
       [15, 'UDashboardPanel'],
       [18, '`dashboardSidebar`'],
       [19, '`data-slot="dashboard-panel"`'],
