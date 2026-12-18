@@ -102,6 +102,7 @@ type JsonSchema = {
   properties?: Record<string, JsonSchema>
   required?: string[]
   anyOf?: JsonSchema[]
+  const?: unknown
 }
 
 const inputTypes: Record<string, string> = {
@@ -118,9 +119,11 @@ function humanize(name: string) {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-function fieldFromJsonSchema(name: string, property: JsonSchema, required: boolean): AutoFormField {
-  // `.nullable()` gives `anyOf: [{ type: 'string' }, { type: 'null' }]`
-  const node = property.anyOf?.find(item => item.type !== 'null') ?? property
+function fieldFromJsonSchema(name: string, property: JsonSchema, required: boolean): AutoFormField | undefined {
+  // `.nullable()` gives `anyOf: [{ type: 'string' }, { type: 'null' }]`, a union of literals `anyOf: [{ const: 'a' }, { const: 'b' }]`
+  const options = property.anyOf?.filter(item => item.type !== 'null')
+  const node = options?.length === 1 ? options[0]! : property
+  const values = options && options.length > 1 && options.every(item => 'const' in item) ? options.map(item => item.const) : node.enum
   const field: AutoFormFieldBase = {
     name,
     label: property.title ?? node.title ?? humanize(name),
@@ -129,8 +132,8 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
     defaultValue: property.default ?? node.default
   }
 
-  if (Array.isArray(node.enum)) {
-    return { ...field, type: 'select', items: node.enum } as AutoFormSelectField
+  if (Array.isArray(values)) {
+    return { ...field, type: 'select', items: values } as AutoFormSelectField
   }
 
   switch (node.type) {
@@ -141,6 +144,10 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
       return { ...field, type: 'number', min: node.minimum, max: node.maximum } as AutoFormNumberField
     case 'string':
       return { ...field, type: (node.format && inputTypes[node.format]) || 'text', minlength: node.minLength, maxlength: node.maxLength } as AutoFormInputField
+    // Objects and arrays need their own inputs, add them with a `#<name>-field` slot
+    case 'object':
+    case 'array':
+      return
     default:
       return field as AutoFormInputField
   }
@@ -157,7 +164,8 @@ export function fieldsFromSchema(schema: unknown): AutoFormField[] | undefined {
 
   let json: JsonSchema
   try {
-    json = converter.input({ target: 'draft-2020-12' }) as JsonSchema
+    // A Zod type JSON Schema can't express, like `z.date()`, becomes `{}` instead of throwing
+    json = converter.input({ target: 'draft-2020-12', libraryOptions: { unrepresentable: 'any' } }) as JsonSchema
   } catch {
     return
   }
@@ -168,7 +176,9 @@ export function fieldsFromSchema(schema: unknown): AutoFormField[] | undefined {
 
   const required = new Set(json.required)
 
-  return Object.entries(json.properties).map(([name, property]) => fieldFromJsonSchema(name, property, required.has(name)))
+  return Object.entries(json.properties)
+    .map(([name, property]) => fieldFromJsonSchema(name, property, required.has(name)))
+    .filter((field): field is AutoFormField => !!field)
 }
 
 </script>
@@ -224,9 +234,11 @@ const fields = computed<AutoFormField[]>(() => {
   return [...derived.map(field => ({ ...field, ...overrides.get(field.name) }) as AutoFormField), ...extra]
 })
 
-const state = (_props.state ?? reactive({})) as Record<string, any>
+const internalState = reactive<Record<string, any>>({})
 
-watch(fields, (fields) => {
+const state = computed(() => (_props.state ?? internalState) as Record<string, any>)
+
+watch([fields, state], ([fields, state]) => {
   for (const field of fields) {
     if (state[field.name] === undefined && field.defaultValue !== undefined) {
       state[field.name] = field.defaultValue
@@ -281,6 +293,7 @@ defineExpose({
     :disabled="props.disabled"
     :loading-auto="props.loadingAuto"
     data-slot="auto-form"
+    novalidate
     v-bind="$attrs"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
     @submit="emits('submit', $event)"

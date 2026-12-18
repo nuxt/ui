@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`AutoForm > renders with class correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5 max-w-sm">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5 max-w-sm" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -183,7 +183,7 @@ exports[`AutoForm > renders with class correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with default slot correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -365,7 +365,7 @@ exports[`AutoForm > renders with default slot correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with disabled correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -547,7 +547,7 @@ exports[`AutoForm > renders with disabled correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with field hint slot correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -727,7 +727,7 @@ exports[`AutoForm > renders with field hint slot correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with field slot correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -904,7 +904,7 @@ exports[`AutoForm > renders with field slot correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with fields correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -1086,7 +1086,7 @@ exports[`AutoForm > renders with fields correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with loading correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -1267,7 +1267,7 @@ exports[`AutoForm > renders with loading correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with schema and fields correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default after:content-['*'] after:ms-0.5 after:text-error">Full name</label>
@@ -1376,7 +1376,7 @@ exports[`AutoForm > renders with schema and fields correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with schema correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default after:content-['*'] after:ms-0.5 after:text-error">Full name</label>
@@ -1472,7 +1472,7 @@ exports[`AutoForm > renders with schema correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with submit correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -1654,7 +1654,7 @@ exports[`AutoForm > renders with submit correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with submit slot correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -1833,7 +1833,7 @@ exports[`AutoForm > renders with submit slot correctly 1`] = `
 `;
 
 exports[`AutoForm > renders with ui correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>
@@ -2015,7 +2015,7 @@ exports[`AutoForm > renders with ui correctly 1`] = `
 `;
 
 exports[`AutoForm > renders without submit correctly 1`] = `
-"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5">
+"<form id="v-0" method="post" data-slot="auto-form" class="flex flex-col gap-5" novalidate="">
   <div data-orientation="vertical" data-slot="form-field" class="text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
     <div data-slot="form-field-wrapper" class="">
       <div data-slot="form-field-label-wrapper" class="flex content-center items-center justify-between gap-1"><label for="v-1" id="v-1-label" data-slot="form-field-label" class="block font-medium text-default">Email</label>

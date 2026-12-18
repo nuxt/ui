@@ -89,6 +89,20 @@ describe('AutoForm', () => {
     ])
   })
 
+  it('derives what JSON Schema can describe and skips objects and arrays', () => {
+    const fields = fieldsFromSchema(z.object({
+      birthday: z.date(),
+      size: z.union([z.literal('sm'), z.literal('lg')]),
+      address: z.object({ city: z.string() }),
+      tags: z.array(z.string())
+    }))
+
+    expect(fields?.map(field => [field.name, field.type, 'items' in field ? field.items : undefined])).toEqual([
+      ['birthday', undefined, undefined],
+      ['size', 'select', ['sm', 'lg']]
+    ])
+  })
+
   it('returns no fields for a schema without JSON Schema support', () => {
     expect(fieldsFromSchema({ '~standard': { version: 1, vendor: 'custom', validate: () => ({ value: {} }) } })).toBeUndefined()
     expect(fieldsFromSchema(undefined)).toBeUndefined()
@@ -98,6 +112,20 @@ describe('AutoForm', () => {
     const wrapper = await mountSuspended(AutoForm, { props: { schema } })
 
     expect((wrapper.vm as any).state).toEqual({ yearsOfExperience: 3, newsletter: true })
+  })
+
+  it('follows a replaced state', async () => {
+    const wrapper = await mountSuspended(AutoForm, { props: { fields: [{ name: 'a' }], state: { a: 'one' } } })
+    expect(wrapper.find('input').element.value).toBe('one')
+
+    await wrapper.setProps({ state: { a: 'two' } })
+    expect(wrapper.find('input').element.value).toBe('two')
+  })
+
+  it('leaves validation to the schema', async () => {
+    const wrapper = await mountSuspended(AutoForm, { props: { schema } })
+
+    expect(wrapper.find('form').attributes('novalidate')).toBeDefined()
   })
 
   it('toggles password fields visibility independently', async () => {
