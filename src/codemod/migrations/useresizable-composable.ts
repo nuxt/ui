@@ -7,60 +7,81 @@ const SECTION = 'useresizable-composable'
 
 const MESSAGE = '`useResizable` is removed: resize a Sidebar with its `resizable` prop and `v-model:width`, or panels with a Splitter'
 
-type ResizableSource = 'nuxt-ui' | 'own' | undefined
+type Source = 'nuxt-ui' | 'own'
+interface Binding { name: string, start: number, end: number, source: Source }
+
+const SOURCE = /^(?:@nuxt\/ui(?:\/|$)|#imports$)/
+const SKIP = ['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments']
+
+/** The names a declaration or parameter pattern binds: `a`, `{ a, b: c }`, `[a, ...b]`, `a = 1`. */
+function patternNames(node: Node): string[] {
+  if (!node) return []
+  if (node.type === 'Identifier') return [node.name]
+  if (node.type === 'AssignmentPattern') return patternNames(node.left)
+  if (node.type === 'RestElement') return patternNames(node.argument)
+  if (node.type === 'ArrayPattern') return node.elements.flatMap(patternNames)
+  if (node.type === 'ObjectPattern') return node.properties.flatMap((property: Node) => patternNames(property.type === 'RestElement' ? property : property.value))
+  if (node.type === 'TSParameterProperty') return patternNames(node.parameter)
+  return []
+}
 
 /**
- * Where each `useResizable` binding comes from, with the range it's visible in:
- * imported from Nuxt UI, the project's own (imported from elsewhere, declared
- * or a parameter), or none for an auto-import.
+ * Every binding of the scripts with the range it's visible in: imported from
+ * Nuxt UI, or the project's own (imported from elsewhere, declared or a parameter).
  */
-function resizableBindings(ctx: Context): { start: number, end: number, source: ResizableSource }[] {
-  const bindings: { start: number, end: number, source: ResizableSource }[] = []
+function bindingsOf(ctx: Context): Binding[] {
+  const bindings: Binding[] = []
   const visit = (node: Node, scope: Node) => {
     if (!node || typeof node !== 'object') return
     if (Array.isArray(node)) return node.forEach(child => visit(child, scope))
     if (typeof node.type !== 'string') return
-    const named = (id: Node) => id?.type === 'Identifier' && id.name === 'useResizable'
-    if (node.type === 'ImportDeclaration' && node.specifiers.some((specifier: Node) => specifier.local.name === 'useResizable')) {
-      bindings.push({ start: scope.start, end: scope.end, source: /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(node.source.value) ? 'nuxt-ui' : 'own' })
-    } else if ((node.type === 'FunctionDeclaration' && named(node.id)) || (node.type === 'VariableDeclarator' && named(node.id))) {
-      bindings.push({ start: scope.start, end: scope.end, source: 'own' })
+    const isFunction = /Function|ObjectMethod|ClassMethod/.test(node.type)
+    // `for (const x of xs)` and `catch (x)` bind inside the statement only
+    const inner = ['BlockStatement', 'Program', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'CatchClause'].includes(node.type) || isFunction ? node : scope
+    if (node.type === 'ImportDeclaration') {
+      for (const specifier of node.specifiers) bindings.push({ name: specifier.local.name, start: scope.start, end: scope.end, source: SOURCE.test(node.source.value) ? 'nuxt-ui' : 'own' })
+    } else if (node.type === 'VariableDeclarator') {
+      for (const name of patternNames(node.id)) bindings.push({ name, start: scope.start, end: scope.end, source: 'own' })
+    } else if (node.type === 'FunctionDeclaration' && node.id) {
+      bindings.push({ name: node.id.name, start: scope.start, end: scope.end, source: 'own' })
+    } else if (node.type === 'CatchClause') {
+      for (const name of patternNames(node.param)) bindings.push({ name, start: node.start, end: node.end, source: 'own' })
     }
-    const isFunction = /Function|ArrowFunction|ObjectMethod|ClassMethod/.test(node.type)
-    if (isFunction && node.params?.some((param: Node) => named(param) || named(param.left))) {
-      bindings.push({ start: node.start, end: node.end, source: 'own' })
+    if (isFunction) {
+      for (const name of (node.params ?? []).flatMap(patternNames)) bindings.push({ name, start: node.start, end: node.end, source: 'own' })
     }
-    const inner = node.type === 'BlockStatement' || node.type === 'Program' || isFunction ? node : scope
     for (const key of Object.keys(node)) {
-      if (!['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments'].includes(key)) visit(node[key], inner)
+      if (!SKIP.includes(key)) visit(node[key], node.type === 'VariableDeclaration' ? scope : inner)
     }
   }
   for (const script of ctx.scripts) visit(script, script)
   return bindings
 }
 
-/** The binding a call at `offset` reads: the innermost one around it. */
-function resizableSource(bindings: { start: number, end: number, source: ResizableSource }[], offset: number): ResizableSource {
-  let best: { start: number, end: number, source: ResizableSource } | undefined
+/** Where `name` read at `offset` comes from: the innermost binding around it, none for an auto-import. */
+function sourceAt(bindings: Binding[], name: string, offset: number): Source | undefined {
+  let best: Binding | undefined
   for (const binding of bindings) {
-    if (binding.start <= offset && offset < binding.end && (!best || binding.end - binding.start < best.end - best.start)) best = binding
+    if (binding.name === name && binding.start <= offset && offset < binding.end && (!best || binding.end - binding.start < best.end - best.start)) best = binding
   }
   return best?.source
 }
 
 /** `useResizable` is removed. Nuxt UI's calls are reported, a project's own `useResizable` is left alone. */
 function run(ctx: Context) {
-  const source = /^(?:@nuxt\/ui(?:\/|$)|#imports$)/
-  const { named, namespaces } = localNames(ctx, source, ['useResizable'])
-  let bindings: ReturnType<typeof resizableBindings> | undefined
+  const { named, namespaces } = localNames(ctx, SOURCE, ['useResizable'])
+  let bindings: Binding[] | undefined
   for (const script of ctx.scripts) {
     walk(script, (node) => {
       if (node.type !== 'CallExpression' && node.type !== 'OptionalCallExpression') return
       const callee = node.callee
-      const ours = callee.type === 'Identifier'
-        ? callee.name === 'useResizable' ? resizableSource(bindings ??= resizableBindings(ctx), node.start) !== 'own' : named.has(callee.name)
-        : namespaceMember(callee, namespaces) === 'useResizable'
-      if (ours) report(ctx, SECTION, node.start, MESSAGE)
+      // The local name and whether an unbound one is the auto-import
+      const local = callee.type === 'Identifier'
+        ? (callee.name === 'useResizable' || named.has(callee.name)) && callee.name
+        : namespaceMember(callee, namespaces) === 'useResizable' && callee.object.name
+      if (!local) return
+      const source = sourceAt(bindings ??= bindingsOf(ctx), local, node.start)
+      if (source === 'nuxt-ui' || (!source && local === 'useResizable')) report(ctx, SECTION, node.start, MESSAGE)
     })
   }
 }

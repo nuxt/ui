@@ -389,6 +389,20 @@ import * as ui from '@nuxt/ui/composables'
 const a = resize.useResizable('panel')
 const b = ui.useResizable('panel')
 `)).toEqual([4])
+    expect(report(`import { useResizable as resize } from '@nuxt/ui/composables'
+import * as ui from '@nuxt/ui/composables'
+function helper(resize, ui) {
+  return [resize(el), ui.useResizable(el)]
+}
+function destructured({ useResizable }) {
+  const { useResizable: other } = custom
+  return useResizable(el)
+}
+for (const useResizable of callbacks) {
+  useResizable(el)
+}
+const panel = useResizable('panel')
+`)).toEqual([13])
   })
 
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {
