@@ -17,6 +17,11 @@ export interface ComponentRename {
 function references(script: Node, name: string): { node: Node, shorthand: boolean }[] {
   const out: { node: Node, shorthand: boolean }[] = []
   walk(script, (node, parent) => {
+    // `<UContentToc />` in TSX
+    if (node.type === 'JSXIdentifier' && node.name === name && (parent?.type === 'JSXOpeningElement' || parent?.type === 'JSXClosingElement') && parent.name === node) {
+      out.push({ node, shorthand: false })
+      return
+    }
     if (node.type !== 'Identifier' || node.name !== name) return
     if ((parent?.type === 'MemberExpression' || parent?.type === 'OptionalMemberExpression') && parent.property === node && !parent.computed) return
     if ((parent?.type === 'ObjectProperty' || parent?.type === 'ObjectMethod' || parent?.type === 'ClassProperty' || parent?.type === 'ClassMethod') && parent.key === node && !parent.computed && !parent.shorthand) return
@@ -43,9 +48,10 @@ export function renameReferences(ctx: Context, from: string, to: string): number
     }
   }
   // `<script setup generic="T extends ContentNavigationLink">`
-  for (const match of ctx.code.matchAll(/<script\s[^>]*?\bgeneric\s*=\s*(["'])([^"']*)\1/g)) {
-    const start = match.index + match[0].length - match[2]!.length - 1
-    for (const name of match[2]!.matchAll(new RegExp(`\\b${from}\\b`, 'g'))) {
+  for (const match of ctx.code.matchAll(/<script\s[^>]*?\bgeneric\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+    const value = match[1] ?? match[2]!
+    const start = match.index + match[0].length - value.length - 1
+    for (const name of value.matchAll(new RegExp(`\\b${from}\\b`, 'g'))) {
       ctx.s.overwrite(start + name.index, start + name.index + from.length, to)
       count++
     }
@@ -86,13 +92,13 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
     record(ctx, section)
   })
 
-  // `<UTheme :ui="{ contentToc }" :props="{ contentToc }">`
+  // `<UTheme :ui="{ contentToc }" :props="{ contentToc }" :variants="{ contentToc }">`
   const keyed = Object.fromEntries(Object.entries(renames).map(([from, rename]) => [camelCase(from), camelCase(rename.to)]))
   const collide = (where: string) => (property: Node, key: string, to: string) => report(ctx, section, property.start, `\`${key}\` in ${where}: \`${to}\` is already set, merge \`${key}\` into it`)
   walkComponents(ctx, (element, component) => {
     if (component !== 'Theme') return
     for (const attribute of attributesOf(element)) {
-      if (attribute.kind !== 'bind' || !['ui', 'props'].includes(attribute.name) || !isObject(attribute.expression)) continue
+      if (attribute.kind !== 'bind' || !['ui', 'props', 'variants'].includes(attribute.name) || !isObject(attribute.expression)) continue
       record(ctx, section, renameKeys(ctx, attribute.expression, keyed, collide(`\`${attribute.name}\` on ${prefix}Theme`)))
     }
   })
@@ -200,7 +206,23 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   // `export type { ContentTocLink } from '@nuxt/ui'` or from `#ui/…/ContentToc.vue` keeps its public name
   for (const script of ctx.scripts) {
     for (const statement of script.body) {
-      if (statement.type === 'ExportNamedDeclaration' && typeof statement.source?.value === 'string' && (SOURCE.test(statement.source.value) || FILE.test(statement.source.value))) renameTypes(statement)
+      if (statement.type !== 'ExportNamedDeclaration' || typeof statement.source?.value !== 'string') continue
+      if (SOURCE.test(statement.source.value) || FILE.test(statement.source.value)) {
+        renameTypes(statement)
+        continue
+      }
+      // `export { UContentToc as Toc } from '#components'` keeps its public name
+      if (!COMPONENTS_SOURCE.test(statement.source.value)) continue
+      for (const specifier of statement.specifiers) {
+        if (specifier.type !== 'ExportSpecifier') continue
+        const name = specifier.local.name ?? specifier.local.value
+        const component = name && componentName(name, prefix)
+        const rename = component && renames[component]
+        if (!rename) continue
+        const to = name.slice(0, -component.length) + rename.to
+        ctx.s.overwrite(specifier.local.start, specifier.local.end, specifier.exported.start === specifier.local.start ? `${to} as ${name}` : to)
+        record(ctx, section)
+      }
     }
   }
 
