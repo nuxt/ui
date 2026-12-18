@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+import { StorageSerializers } from '@vueuse/core'
 
 const open = useLocalStorage('sidebar-open', true)
-const width = useLocalStorage<number | undefined>('sidebar-width', undefined)
+// No default to guess from, so read the saved width back as a number
+const width = useLocalStorage<number | undefined>('sidebar-width', undefined, { serializer: StorageSerializers.number })
 
 const items: NavigationMenuItem[] = [{
   label: 'Home',
