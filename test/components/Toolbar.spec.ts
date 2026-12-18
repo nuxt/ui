@@ -149,6 +149,26 @@ describe('Toolbar', () => {
     expect(wrapper.findAll('[data-slot="toggle"]').map(toggle => toggle.attributes('tabindex'))).toEqual(['-1', '-1'])
   })
 
+  it('keeps one tab stop with `as`', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Toolbar, {
+        'as': 'nav',
+        'aria-label': 'Formatting',
+        'items': [{ 'aria-label': 'Undo' }, { 'type': 'toggle', 'aria-label': 'Bold' }, { type: 'group', label: 'Marks', items: [{ 'type': 'toggle', 'aria-label': 'Italic' }] }]
+      }, () => h(UToggleGroup, { 'items': [{ 'value': 'left', 'aria-label': 'Left' }], 'aria-label': 'Alignment' }))
+    }), { attachTo: document.body })
+    const buttons = wrapper.findAll('button')
+
+    expect(wrapper.find('nav[data-slot="toolbar"]').exists()).toBe(true)
+    expect(buttons.filter(button => button.attributes('tabindex') !== '-1').map(button => button.attributes('aria-label'))).toEqual(['Undo'])
+
+    ;(buttons[0]!.element as HTMLElement).focus()
+    await buttons[0]!.trigger('keydown', { key: 'ArrowRight' })
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Bold')
+
+    wrapper.unmount()
+  })
+
   it('passes the item to a slot and binds what it renders to a toolbar button', async () => {
     const wrapper = await mountSuspended(Toolbar, {
       props: { items: [{ label: 'Undo' }, { label: 'Custom', slot: 'custom' as const }] },

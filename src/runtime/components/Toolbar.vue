@@ -142,7 +142,6 @@ export type ToolbarSlots<T extends readonly ToolbarItem<any>[] = ToolbarItem<any
 
 <script setup lang="ts" generic="T extends readonly ToolbarItem<any>[]">
 import { computed, mergeProps } from 'vue'
-import { toolbar } from '@ui-sdk/core/toolbar'
 import { Toolbar as Root, ToolbarButton, ToolbarLink, ToolbarGroup as ToolbarGroupPart, ToolbarSeparator as ToolbarSeparatorPart, createToolbarController } from '@ui-sdk/vue/toolbar'
 import { Toggle } from '@ui-sdk/vue/toggle'
 import { createReusableTemplate } from '@vueuse/core'
@@ -150,7 +149,6 @@ import { useComponentProps, useComponentOverrides } from '../composables/useComp
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { getItemAttrs } from '../utils/attributes'
-import { usePartsAs } from '../utils/parts'
 import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 import { useToolbarParts } from '../parts/toolbar'
@@ -178,8 +176,6 @@ const rootProps = useForwardProps(props, ['orientation', 'loop', 'disabled', 'de
 // Read through a computed, like Tree's, so a controller passed later or swapped takes over
 const ownController = createToolbarController()
 const controller = computed(() => props.controller ?? ownController)
-
-const { root: ToolbarRoot } = usePartsAs(toolbar, () => props.as, { root: ['div', Root] })
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -287,7 +283,14 @@ defineExpose({
     </component>
   </DefineControlTemplate>
 
-  <ToolbarRoot v-bind="{ ...rootProps, ...$attrs }" :controller="controller" :class="props.class">
+  <Root v-bind="{ ...rootProps, ...$attrs }" :controller="controller" :class="props.class">
+    <!-- The real root with another element: it provides the toolbar to the toggles inside, a part rebuilt with `createParts` doesn't -->
+    <template v-if="props.as" #render="{ props: part, children }">
+      <component :is="props.as" v-bind="part">
+        <component :is="children" />
+      </component>
+    </template>
+
     <template v-for="(entry, index) in (props.items as unknown as Record<string, any>[] | undefined)" :key="index">
       <ToolbarSeparatorPart v-if="entry.type === 'separator'" v-bind="getItemAttrs(entry)" :class="entry.class" />
 
@@ -299,5 +302,5 @@ defineExpose({
     </template>
 
     <slot />
-  </ToolbarRoot>
+  </Root>
 </template>
