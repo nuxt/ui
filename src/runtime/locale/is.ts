@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Opna valmynd'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Hreinsa dagsetningu',
+      trigger: 'Velja dagsetningu',
+      triggerRange: 'Velja dagsetningar'
     },
     combobox: {
       clear: 'Hreinsa',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Hleður',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Fjarlægja {label}',
+      removed: '{label} fjarlægt',
       results: 'Niðurstöður: {count}',
       selectAll: 'Velja allt',
       trigger: 'Sýna valkosti'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Hreinsa',
       filterPlaceholder: 'Leita…',
       loading: 'Hleður',
-      more: '{count} more',
+      more: '{count} í viðbót',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
       results: 'Niðurstöður: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Tilkynningar ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Fellt saman',
+      expanded: 'Stækkað',
+      loadFailed: 'Ekki tókst að hlaða {label}.',
       loading: 'Hleður',
       pending: 'Hleður'
     },

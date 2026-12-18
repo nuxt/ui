@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menü megnyitása'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Dátum törlése',
+      trigger: 'Dátum kiválasztása',
+      triggerRange: 'Dátumok kiválasztása'
     },
     combobox: {
       clear: 'Törlés',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Betöltés',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} eltávolítása',
+      removed: '{label} eltávolítva',
       results: '{count} találat',
       selectAll: 'Összes kijelölése',
       trigger: 'Lehetőségek megjelenítése'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Törlés',
       filterPlaceholder: 'Keresés…',
       loading: 'Betöltés',
-      more: '{count} more',
+      more: '{count} további',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
       results: '{count} találat',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Értesítések ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Összecsukva',
+      expanded: 'Kibontva',
+      loadFailed: 'Nem sikerült betölteni: {label}.',
       loading: 'Betöltés',
       pending: 'Betöltés'
     },

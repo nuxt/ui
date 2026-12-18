@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Otevřít menu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Vymazat datum',
+      trigger: 'Vybrat datum',
+      triggerRange: 'Vybrat data'
     },
     combobox: {
       clear: 'Vymazat',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Načítání',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Odebrat {label}',
+      removed: 'Odebráno: {label}',
       results: 'Výsledky: {count}',
       selectAll: 'Vybrat vše',
       trigger: 'Zobrazit možnosti'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Vymazat',
       filterPlaceholder: 'Hledat…',
       loading: 'Načítání',
-      more: '{count} more',
+      more: 'Další: {count}',
       noData: 'Žádná data',
       noMatch: 'Žádná shoda',
       results: 'Výsledky: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Oznámení ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Sbaleno',
+      expanded: 'Rozbaleno',
+      loadFailed: '{label} se nepodařilo načíst.',
       loading: 'Načítání',
       pending: 'Načítání'
     },

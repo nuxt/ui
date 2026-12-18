@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'مینو کھولیں'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'تاریخ صاف کریں',
+      trigger: 'تاریخ منتخب کریں',
+      triggerRange: 'تاریخیں منتخب کریں'
     },
     combobox: {
       clear: 'صاف کریں',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'لوڈ ہو رہا ہے',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} ہٹائیں',
+      removed: '{label} ہٹا دیا گیا',
       results: '{count} نتائج',
       selectAll: 'سب منتخب کریں',
       trigger: 'اختیارات دکھائیں'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'صاف کریں',
       filterPlaceholder: 'تلاش کریں…',
       loading: 'لوڈ ہو رہا ہے',
-      more: '{count} more',
+      more: '{count} مزید',
       noData: 'کوئی ڈیٹا نہیں',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       results: '{count} نتائج',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'اطلاعات ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'سکڑا ہوا',
+      expanded: 'پھیلا ہوا',
+      loadFailed: '{label} لوڈ نہیں ہو سکا۔',
       loading: 'لوڈ ہو رہا ہے',
       pending: 'لوڈ ہو رہا ہے'
     },

@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Менюну ачуу'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Күндү тазалоо',
+      trigger: 'Күндү тандоо',
+      triggerRange: 'Күндөрдү тандоо'
     },
     combobox: {
       clear: 'Тазалоо',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Жүктөлүүдө',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} өчүрүү',
+      removed: '{label} өчүрүлдү',
       results: '{count} жыйынтык',
       selectAll: 'Баарын тандоо',
       trigger: 'Варианттарды көрсөтүү'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Тазалоо',
       filterPlaceholder: 'Издөө…',
       loading: 'Жүктөлүүдө',
-      more: '{count} more',
+      more: 'дагы {count}',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
       results: '{count} жыйынтык',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Билдирмелер ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Жыйналган',
+      expanded: 'Кеңейтилген',
+      loadFailed: '{label} жүктөлгөн жок.',
       loading: 'Жүктөлүүдө',
       pending: 'Жүктөлүүдө'
     },

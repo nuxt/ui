@@ -179,9 +179,9 @@ export default defineLocale<Messages>({
       open: 'მენიუს გახსნა'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'თარიღის გასუფთავება',
+      trigger: 'თარიღის არჩევა',
+      triggerRange: 'თარიღების არჩევა'
     },
     combobox: {
       clear: 'გასუფთავება',
@@ -190,8 +190,8 @@ export default defineLocale<Messages>({
       loading: 'Იტვირთება',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label}-ის წაშლა',
+      removed: '{label} წაიშალა',
       results: '{count} შედეგი',
       selectAll: 'ყველას მონიშვნა',
       trigger: 'ვარიანტების ჩვენება'
@@ -279,7 +279,7 @@ export default defineLocale<Messages>({
       clear: 'გასუფთავება',
       filterPlaceholder: 'ძიება…',
       loading: 'Იტვირთება',
-      more: '{count} more',
+      more: 'კიდევ {count}',
       noData: 'მონაცემები არ არის',
       noMatch: 'შესატყვისი მონაცემები არ არის',
       results: '{count} შედეგი',
@@ -309,9 +309,9 @@ export default defineLocale<Messages>({
       viewport: 'შეტყობინებები ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'ჩაკეცილი',
+      expanded: 'გაშლილი',
+      loadFailed: '{label}-ის ჩატვირთვა ვერ მოხერხდა.',
       loading: 'Იტვირთება',
       pending: 'Იტვირთება'
     },

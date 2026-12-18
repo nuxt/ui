@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Åpne meny'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Tøm dato',
+      trigger: 'Velg dato',
+      triggerRange: 'Velg datoer'
     },
     combobox: {
       clear: 'Tøm',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Laster inn',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Fjern {label}',
+      removed: '{label} fjernet',
       results: '{count} resultater',
       selectAll: 'Velg alle',
       trigger: 'Vis alternativer'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Tøm',
       filterPlaceholder: 'Søk…',
       loading: 'Laster inn',
-      more: '{count} more',
+      more: '{count} til',
       noData: 'Ingen data',
       noMatch: 'Ingen samsvarende data',
       results: '{count} resultater',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Varsler ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Skjult',
+      expanded: 'Utvidet',
+      loadFailed: 'Kunne ikke laste inn {label}.',
       loading: 'Laster inn',
       pending: 'Laster inn'
     },

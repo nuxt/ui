@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menyuni ochish'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Sanani tozalash',
+      trigger: 'Sanani tanlash',
+      triggerRange: 'Sanalarni tanlash'
     },
     combobox: {
       clear: 'Tozalash',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Yuklanmoqda',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label}ni oʻchirish',
+      removed: '{label} oʻchirildi',
       results: '{count} ta natija',
       selectAll: 'Hammasini tanlash',
       trigger: 'Variantlarni koʻrsatish'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Tozalash',
       filterPlaceholder: 'Qidirish…',
       loading: 'Yuklanmoqda',
-      more: '{count} more',
+      more: 'yana {count}',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
       results: '{count} ta natija',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Bildirishnomalar ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Yigʻilgan',
+      expanded: 'Kengaytirilgan',
+      loadFailed: '{label} yuklanmadi.',
       loading: 'Yuklanmoqda',
       pending: 'Yuklanmoqda'
     },

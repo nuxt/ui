@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: '메뉴 열기'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: '날짜 지우기',
+      trigger: '날짜 선택',
+      triggerRange: '기간 선택'
     },
     combobox: {
       clear: '지우기',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: '로딩 중',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} 제거',
+      removed: '{label} 제거됨',
       results: '결과 {count}개',
       selectAll: '모두 선택',
       trigger: '옵션 표시'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: '지우기',
       filterPlaceholder: '검색…',
       loading: '로딩 중',
-      more: '{count} more',
+      more: '{count}개 더',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
       results: '결과 {count}개',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: '알림 ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: '접힘',
+      expanded: '펼쳐짐',
+      loadFailed: '{label}을(를) 불러오지 못했습니다.',
       loading: '로딩 중',
       pending: '로딩 중'
     },

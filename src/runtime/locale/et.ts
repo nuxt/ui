@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Ava menüü'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Tühjenda kuupäev',
+      trigger: 'Vali kuupäev',
+      triggerRange: 'Vali kuupäevad'
     },
     combobox: {
       clear: 'Tühjenda',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Laadimine',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Eemalda {label}',
+      removed: '{label} eemaldatud',
       results: '{count} tulemust',
       selectAll: 'Vali kõik',
       trigger: 'Kuva valikud'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Tühjenda',
       filterPlaceholder: 'Otsi…',
       loading: 'Laadimine',
-      more: '{count} more',
+      more: '{count} veel',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
       results: '{count} tulemust',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Teavitused ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Ahendatud',
+      expanded: 'Laiendatud',
+      loadFailed: '{label} laadimine ebaõnnestus.',
       loading: 'Laadimine',
       pending: 'Laadimine'
     },

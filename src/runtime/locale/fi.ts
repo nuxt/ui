@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Avaa valikko'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Tyhjennä päivämäärä',
+      trigger: 'Valitse päivämäärä',
+      triggerRange: 'Valitse päivämäärät'
     },
     combobox: {
       clear: 'Tyhjennä',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Ladataan',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Poista {label}',
+      removed: '{label} poistettu',
       results: '{count} tulosta',
       selectAll: 'Valitse kaikki',
       trigger: 'Näytä vaihtoehdot'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Tyhjennä',
       filterPlaceholder: 'Hae…',
       loading: 'Ladataan',
-      more: '{count} more',
+      more: '{count} lisää',
       noData: 'Ei tietoja',
       noMatch: 'Ei vastaavia tietoja',
       results: '{count} tulosta',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Ilmoitukset ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Supistettu',
+      expanded: 'Laajennettu',
+      loadFailed: 'Kohteen {label} lataus epäonnistui.',
       loading: 'Ladataan',
       pending: 'Ladataan'
     },

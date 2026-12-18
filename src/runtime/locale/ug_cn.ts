@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'ئېچىش'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'چېسلانى تازىلاش',
+      trigger: 'چېسلا تاللاش',
+      triggerRange: 'چېسلالارنى تاللاش'
     },
     combobox: {
       clear: 'تازىلاش',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'يۈكلىنىۋاتىدۇ',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} نى چىقىرىۋېتىش',
+      removed: '{label} چىقىرىۋېتىلدى',
       results: '{count} نەتىجە',
       selectAll: 'ھەممىنى تاللاش',
       trigger: 'تاللانمىلارنى كۆرسىتىش'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'تازىلاش',
       filterPlaceholder: 'ئىزدەش…',
       loading: 'يۈكلىنىۋاتىدۇ',
-      more: '{count} more',
+      more: 'يەنە {count}',
       noData: 'سانلىق مەلۇمات يوق',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       results: '{count} نەتىجە',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'ئۇقتۇرۇشلار ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'تارايتىلدى',
+      expanded: 'كېڭەيتىلدى',
+      loadFailed: '{label} نى يۈكلىگىلى بولمىدى.',
       loading: 'يۈكلىنىۋاتىدۇ',
       pending: 'يۈكلىنىۋاتىدۇ'
     },

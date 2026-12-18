@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'মেনু খুলুন'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'তারিখ মুছুন',
+      trigger: 'তারিখ বেছে নিন',
+      triggerRange: 'তারিখগুলি বেছে নিন'
     },
     combobox: {
       clear: 'মুছুন',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} সরান',
+      removed: '{label} সরানো হয়েছে',
       results: '{count}টি ফলাফল',
       selectAll: 'সব নির্বাচন করুন',
       trigger: 'বিকল্পগুলি দেখান'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'মুছুন',
       filterPlaceholder: 'অনুসন্ধান করুন…',
       loading: 'লোড হচ্ছে',
-      more: '{count} more',
+      more: 'আরও {count}টি',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
       results: '{count}টি ফলাফল',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'বিজ্ঞপ্তিসমূহ ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'সংকুচিত',
+      expanded: 'প্রসারিত',
+      loadFailed: '{label} লোড করা যায়নি।',
       loading: 'লোড হচ্ছে',
       pending: 'লোড হচ্ছে'
     },

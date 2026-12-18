@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: '打开菜单'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: '清除日期',
+      trigger: '选择日期',
+      triggerRange: '选择日期范围'
     },
     combobox: {
       clear: '清除',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: '加载中',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '移除 {label}',
+      removed: '已移除 {label}',
       results: '{count} 个结果',
       selectAll: '全选',
       trigger: '显示选项'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: '清除',
       filterPlaceholder: '搜索…',
       loading: '加载中',
-      more: '{count} more',
+      more: '另外 {count} 项',
       noData: '没有数据',
       noMatch: '没有匹配的数据',
       results: '{count} 个结果',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: '通知（{hotkey}）'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: '已收起',
+      expanded: '已展开',
+      loadFailed: '无法加载 {label}。',
       loading: '加载中',
       pending: '加载中'
     },

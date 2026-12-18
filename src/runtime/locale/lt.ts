@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Atidaryti meniu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Išvalyti datą',
+      trigger: 'Pasirinkti datą',
+      triggerRange: 'Pasirinkti datas'
     },
     combobox: {
       clear: 'Išvalyti',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Įkeliama',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Pašalinti {label}',
+      removed: 'Pašalinta: {label}',
       results: 'Rezultatai: {count}',
       selectAll: 'Pasirinkti viską',
       trigger: 'Rodyti parinktis'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Išvalyti',
       filterPlaceholder: 'Ieškoti…',
       loading: 'Įkeliama',
-      more: '{count} more',
+      more: 'Dar {count}',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
       results: 'Rezultatai: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Pranešimai ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Suskleista',
+      expanded: 'Išskleista',
+      loadFailed: 'Nepavyko įkelti: {label}.',
       loading: 'Įkeliama',
       pending: 'Įkeliama'
     },

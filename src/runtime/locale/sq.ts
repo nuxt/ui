@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Hap menunë'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Pastro datën',
+      trigger: 'Zgjidh datën',
+      triggerRange: 'Zgjidh datat'
     },
     combobox: {
       clear: 'Pastro',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Hiq {label}',
+      removed: '{label} u hoq',
       results: '{count} rezultate',
       selectAll: 'Zgjidh të gjitha',
       trigger: 'Shfaq opsionet'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Pastro',
       filterPlaceholder: 'Kërko…',
       loading: 'Po ngarkohet',
-      more: '{count} more',
+      more: 'edhe {count}',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
       results: '{count} rezultate',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Njoftime ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'I palosur',
+      expanded: 'I zgjeruar',
+      loadFailed: '{label} nuk u ngarkua dot.',
       loading: 'Po ngarkohet',
       pending: 'Po ngarkohet'
     },

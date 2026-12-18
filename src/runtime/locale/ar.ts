@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'فتح القائمة'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'مسح التاريخ',
+      trigger: 'اختر تاريخًا',
+      triggerRange: 'اختر التواريخ'
     },
     combobox: {
       clear: 'مسح',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'جارٍ التحميل',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'إزالة {label}',
+      removed: 'تمت إزالة {label}',
       results: '{count} نتيجة',
       selectAll: 'تحديد الكل',
       trigger: 'إظهار الخيارات'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'مسح',
       filterPlaceholder: 'بحث…',
       loading: 'جارٍ التحميل',
-      more: '{count} more',
+      more: '{count} أخرى',
       noData: 'لا توجد بيانات',
       noMatch: 'لا توجد نتائج مطابقة',
       results: '{count} نتيجة',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'الإشعارات ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'مطوي',
+      expanded: 'موسّع',
+      loadFailed: 'تعذّر تحميل {label}.',
       loading: 'جارٍ التحميل',
       pending: 'جارٍ التحميل'
     },

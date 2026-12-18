@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Deschide meniul'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Șterge data',
+      trigger: 'Alege data',
+      triggerRange: 'Alege datele'
     },
     combobox: {
       clear: 'Șterge',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Se încarcă',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Elimină {label}',
+      removed: 'Eliminat: {label}',
       results: 'Rezultate: {count}',
       selectAll: 'Selectează tot',
       trigger: 'Afișează opțiunile'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Șterge',
       filterPlaceholder: 'Caută…',
       loading: 'Se încarcă',
-      more: '{count} more',
+      more: 'încă {count}',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
       results: 'Rezultate: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Notificări ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Restrâns',
+      expanded: 'Extins',
+      loadFailed: 'Nu s-a putut încărca {label}.',
       loading: 'Se încarcă',
       pending: 'Se încarcă'
     },

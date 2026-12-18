@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Obrir menú'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Esborra la data',
+      trigger: 'Tria una data',
+      triggerRange: 'Tria les dates'
     },
     combobox: {
       clear: 'Esborra',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Carregant',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Eliminar {label}',
+      removed: 'S\'ha eliminat {label}',
       results: '{count} resultats',
       selectAll: 'Selecciona-ho tot',
       trigger: 'Mostrar les opcions'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Esborra',
       filterPlaceholder: 'Cercar…',
       loading: 'Carregant',
-      more: '{count} more',
+      more: '{count} més',
       noData: 'Sense dades',
       noMatch: 'No hi ha dades coincidents',
       results: '{count} resultats',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Notificacions ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Replegat',
+      expanded: 'Desplegat',
+      loadFailed: 'No s\'ha pogut carregar {label}.',
       loading: 'Carregant',
       pending: 'Carregant'
     },

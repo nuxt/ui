@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'मेनू खोलें'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'तारीख़ साफ़ करें',
+      trigger: 'तारीख़ चुनें',
+      triggerRange: 'तारीख़ें चुनें'
     },
     combobox: {
       clear: 'साफ़ करें',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} हटाएँ',
+      removed: '{label} हटाया गया',
       results: '{count} परिणाम',
       selectAll: 'सभी चुनें',
       trigger: 'विकल्प दिखाएं'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'साफ़ करें',
       filterPlaceholder: 'खोजें…',
       loading: 'लोड हो रहा है',
-      more: '{count} more',
+      more: '{count} और',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
       results: '{count} परिणाम',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'सूचनाएं ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'संकुचित',
+      expanded: 'विस्तृत',
+      loadFailed: '{label} लोड नहीं हो सका।',
       loading: 'लोड हो रहा है',
       pending: 'लोड हो रहा है'
     },

@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menua zabaldu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Garbitu data',
+      trigger: 'Aukeratu data',
+      triggerRange: 'Aukeratu datak'
     },
     combobox: {
       clear: 'Garbitu',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Kargatzen',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Kendu {label}',
+      removed: '{label} kendu da',
       results: '{count} emaitza',
       selectAll: 'Hautatu dena',
       trigger: 'Erakutsi aukerak'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Garbitu',
       filterPlaceholder: 'Bilatu…',
       loading: 'Kargatzen',
-      more: '{count} more',
+      more: 'Beste {count}',
       noData: 'Daturik gabe',
       noMatch: 'Ez da datu bat ere aurkitu',
       results: '{count} emaitza',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Jakinarazpenak ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Tolestuta',
+      expanded: 'Zabalduta',
+      loadFailed: 'Ezin izan da {label} kargatu.',
       loading: 'Kargatzen',
       pending: 'Kargatzen'
     },

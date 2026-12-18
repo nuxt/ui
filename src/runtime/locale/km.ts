@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'បើកម៉ឺនុយ'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'សម្អាតកាលបរិច្ឆេទ',
+      trigger: 'ជ្រើសរើសកាលបរិច្ឆេទ',
+      triggerRange: 'ជ្រើសរើសចន្លោះកាលបរិច្ឆេទ'
     },
     combobox: {
       clear: 'សម្អាត',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'កំពុងផ្ទុក',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'ដកចេញ {label}',
+      removed: 'បានដកចេញ {label}',
       results: 'លទ្ធផល {count}',
       selectAll: 'ជ្រើសរើសទាំងអស់',
       trigger: 'បង្ហាញជម្រើស'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'សម្អាត',
       filterPlaceholder: 'ស្វែងរក…',
       loading: 'កំពុងផ្ទុក',
-      more: '{count} more',
+      more: '{count} ទៀត',
       noData: 'មិនមានទិន្នន័យ',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       results: 'លទ្ធផល {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'ការជូនដំណឹង ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'បានបង្រួម',
+      expanded: 'បានពង្រីក',
+      loadFailed: 'មិនអាចផ្ទុក {label} បានទេ។',
       loading: 'កំពុងផ្ទុក',
       pending: 'កំពុងផ្ទុក'
     },

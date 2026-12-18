@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Apri menu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Cancella data',
+      trigger: 'Scegli data',
+      triggerRange: 'Scegli date'
     },
     combobox: {
       clear: 'Cancella',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Caricamento',
       noData: 'Nessun dato',
       noMatch: 'Nessun dato corrispondente',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Rimuovi {label}',
+      removed: 'Rimosso: {label}',
       results: '{count} risultati',
       selectAll: 'Seleziona tutto',
       trigger: 'Mostra opzioni'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Cancella',
       filterPlaceholder: 'Cerca…',
       loading: 'Caricamento',
-      more: '{count} more',
+      more: 'altri {count}',
       noData: 'Nessun dato',
       noMatch: 'Nessun dato corrispondente',
       results: '{count} risultati',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Notifiche ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Compresso',
+      expanded: 'Espanso',
+      loadFailed: 'Impossibile caricare {label}.',
       loading: 'Caricamento',
       pending: 'Caricamento'
     },

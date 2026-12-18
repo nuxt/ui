@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Åbn menu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Ryd dato',
+      trigger: 'Vælg dato',
+      triggerRange: 'Vælg datoer'
     },
     combobox: {
       clear: 'Ryd',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Indlæser',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Fjern {label}',
+      removed: '{label} fjernet',
       results: '{count} resultater',
       selectAll: 'Vælg alle',
       trigger: 'Vis muligheder'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Ryd',
       filterPlaceholder: 'Søg…',
       loading: 'Indlæser',
-      more: '{count} more',
+      more: '{count} mere',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
       results: '{count} resultater',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Notifikationer ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Sammenfoldet',
+      expanded: 'Udvidet',
+      loadFailed: 'Kunne ikke indlæse {label}.',
       loading: 'Indlæser',
       pending: 'Indlæser'
     },

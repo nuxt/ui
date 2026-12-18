@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Ашу'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Күнді тазалау',
+      trigger: 'Күнді таңдау',
+      triggerRange: 'Күндерді таңдау'
     },
     combobox: {
       clear: 'Тазалау',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Жүктелуде',
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} жою',
+      removed: '{label} жойылды',
       results: '{count} нәтиже',
       selectAll: 'Барлығын таңдау',
       trigger: 'Нұсқаларды көрсету'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Тазалау',
       filterPlaceholder: 'Іздеу…',
       loading: 'Жүктелуде',
-      more: '{count} more',
+      more: 'тағы {count}',
       noData: 'Деректер жоқ',
       noMatch: 'Сәйкес келетін деректер жоқ',
       results: '{count} нәтиже',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Хабарландырулар ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Жиылған',
+      expanded: 'Кеңейтілген',
+      loadFailed: '{label} жүктелмеді.',
       loading: 'Жүктелуде',
       pending: 'Жүктелуде'
     },

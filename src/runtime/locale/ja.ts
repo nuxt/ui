@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'メニューを開く'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: '日付をクリア',
+      trigger: '日付を選択',
+      triggerRange: '期間を選択'
     },
     combobox: {
       clear: 'クリア',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: '読み込み中',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} を削除',
+      removed: '{label} を削除しました',
       results: '{count} 件の結果',
       selectAll: 'すべて選択',
       trigger: 'オプションを表示'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'クリア',
       filterPlaceholder: '検索…',
       loading: '読み込み中',
-      more: '{count} more',
+      more: '他 {count} 件',
       noData: 'データがありません',
       noMatch: '一致するデータがありません',
       results: '{count} 件の結果',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: '通知 ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: '折りたたみ済み',
+      expanded: '展開済み',
+      loadFailed: '{label} を読み込めませんでした。',
       loading: '読み込み中',
       pending: '読み込み中'
     },

@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menü opmaachen'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Datum läschen',
+      trigger: 'Datum auswielen',
+      triggerRange: 'Zäitraum auswielen'
     },
     combobox: {
       clear: 'Läschen',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Lueden',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} ewechhuelen',
+      removed: '{label} ewechgeholl',
       results: '{count} Resultater',
       selectAll: 'Alles auswielen',
       trigger: 'Optiounen uweisen'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Läschen',
       filterPlaceholder: 'Sichen…',
       loading: 'Lueden',
-      more: '{count} more',
+      more: '{count} weider',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
       results: '{count} Resultater',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Notifikatiounen ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Zougeklappt',
+      expanded: 'Opgeklappt',
+      loadFailed: '{label} konnt net geluede ginn.',
       loading: 'Lueden',
       pending: 'Lueden'
     },

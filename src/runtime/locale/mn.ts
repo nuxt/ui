@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Цэсийг нээх'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Огноо цэвэрлэх',
+      trigger: 'Огноо сонгох',
+      triggerRange: 'Огноонууд сонгох'
     },
     combobox: {
       clear: 'Цэвэрлэх',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Ачаалж байна',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} устгах',
+      removed: '{label} устгагдлаа',
       results: '{count} үр дүн',
       selectAll: 'Бүгдийг сонгох',
       trigger: 'Сонголтуудыг харуулах'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Цэвэрлэх',
       filterPlaceholder: 'Хайх…',
       loading: 'Ачаалж байна',
-      more: '{count} more',
+      more: 'бусад {count}',
       noData: 'Мэдээлэл байхгүй',
       noMatch: 'Тохирох мэдээлэл олдсонгүй',
       results: '{count} үр дүн',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Мэдэгдлүүд ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Хураагдсан',
+      expanded: 'Дэлгэгдсэн',
+      loadFailed: '{label}-г ачаалж чадсангүй.',
       loading: 'Ачаалж байна',
       pending: 'Ачаалж байна'
     },

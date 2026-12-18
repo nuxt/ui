@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Кушодан'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Тоза кардани сана',
+      trigger: 'Интихоби сана',
+      triggerRange: 'Интихоби санаҳо'
     },
     combobox: {
       clear: 'Тоза кардан',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Боргирӣ',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Хориҷ кардани {label}',
+      removed: '{label} хориҷ карда шуд',
       results: '{count} натиҷа',
       selectAll: 'Интихоби ҳама',
       trigger: 'Нишон додани имконот'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Тоза кардан',
       filterPlaceholder: 'Ҷустуҷӯ…',
       loading: 'Боргирӣ',
-      more: '{count} more',
+      more: 'боз {count}',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       results: '{count} натиҷа',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Огоҳиномаҳо ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Камшуда',
+      expanded: 'Васеъшуда',
+      loadFailed: '{label} бор карда нашуд.',
       loading: 'Боргирӣ',
       pending: 'Боргирӣ'
     },

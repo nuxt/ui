@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'باز کردن منو'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'پاک کردن تاریخ',
+      trigger: 'انتخاب تاریخ',
+      triggerRange: 'انتخاب تاریخ‌ها'
     },
     combobox: {
       clear: 'پاک کردن',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'حذف {label}',
+      removed: '{label} حذف شد',
       results: '{count} نتیجه',
       selectAll: 'انتخاب همه',
       trigger: 'نمایش گزینه‌ها'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'پاک کردن',
       filterPlaceholder: 'جستجو…',
       loading: 'در حال بارگذاری',
-      more: '{count} more',
+      more: '{count} مورد دیگر',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
       results: '{count} نتیجه',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'اعلان‌ها ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'جمع‌شده',
+      expanded: 'گسترش‌یافته',
+      loadFailed: 'بارگذاری {label} ناموفق بود.',
       loading: 'در حال بارگذاری',
       pending: 'در حال بارگذاری'
     },

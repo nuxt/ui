@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Адкрыць меню'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Ачысціць дату',
+      trigger: 'Выбраць дату',
+      triggerRange: 'Выбраць даты'
     },
     combobox: {
       clear: 'Ачысціць',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Загрузка',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Выдаліць {label}',
+      removed: 'Выдалена: {label}',
       results: 'Вынікаў: {count}',
       selectAll: 'Выбраць усё',
       trigger: 'Паказаць варыянты'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Ачысціць',
       filterPlaceholder: 'Пошук…',
       loading: 'Загрузка',
-      more: '{count} more',
+      more: 'Яшчэ {count}',
       noData: 'Няма даных',
       noMatch: 'Супадзенняў не знойдзена',
       results: 'Вынікаў: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Апавяшчэнні ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Згорнута',
+      expanded: 'Разгорнута',
+      loadFailed: 'Не ўдалося загрузіць {label}.',
       loading: 'Загрузка',
       pending: 'Загрузка'
     },

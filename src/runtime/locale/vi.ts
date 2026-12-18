@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Mở menu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Xóa ngày',
+      trigger: 'Chọn ngày',
+      triggerRange: 'Chọn khoảng ngày'
     },
     combobox: {
       clear: 'Xóa',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Đang tải',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Xóa {label}',
+      removed: 'Đã xóa {label}',
       results: '{count} kết quả',
       selectAll: 'Chọn tất cả',
       trigger: 'Hiển thị tùy chọn'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Xóa',
       filterPlaceholder: 'Tìm kiếm…',
       loading: 'Đang tải',
-      more: '{count} more',
+      more: '{count} khác',
       noData: 'Không có dữ liệu',
       noMatch: 'Không có kết quả phù hợp',
       results: '{count} kết quả',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Thông báo ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Đã thu gọn',
+      expanded: 'Đã mở rộng',
+      loadFailed: 'Không thể tải {label}.',
       loading: 'Đang tải',
       pending: 'Đang tải'
     },

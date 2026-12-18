@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menüyü aç'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Tarihi temizle',
+      trigger: 'Tarih seç',
+      triggerRange: 'Tarihleri seç'
     },
     combobox: {
       clear: 'Temizle',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Yükleniyor',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} kaldır',
+      removed: '{label} kaldırıldı',
       results: '{count} sonuç',
       selectAll: 'Tümünü seç',
       trigger: 'Seçenekleri göster'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Temizle',
       filterPlaceholder: 'Ara…',
       loading: 'Yükleniyor',
-      more: '{count} more',
+      more: '{count} daha',
       noData: 'Veri yok',
       noMatch: 'Eşleşen veri yok',
       results: '{count} sonuç',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Bildirimler ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Daraltıldı',
+      expanded: 'Genişletildi',
+      loadFailed: '{label} yüklenemedi.',
       loading: 'Yükleniyor',
       pending: 'Yükleniyor'
     },

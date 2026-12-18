@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'ເປີດເມນູ'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'ລ້າງວັນທີ',
+      trigger: 'ເລືອກວັນທີ',
+      triggerRange: 'ເລືອກຊ່ວງວັນທີ'
     },
     combobox: {
       clear: 'ລ້າງ',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'ລຶບ {label} ອອກ',
+      removed: 'ລຶບ {label} ອອກແລ້ວ',
       results: 'ຜົນໄດ້ຮັບ {count}',
       selectAll: 'ເລືອກທັງໝົດ',
       trigger: 'ສະແດງຕົວເລືອກ'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'ລ້າງ',
       filterPlaceholder: 'ຄົ້ນຫາ…',
       loading: 'ກຳລັງໂຫຼດ',
-      more: '{count} more',
+      more: 'ອີກ {count}',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
       results: 'ຜົນໄດ້ຮັບ {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'ການແຈ້ງເຕືອນ ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'ຫຍໍ້ແລ້ວ',
+      expanded: 'ຂະຫຍາຍແລ້ວ',
+      loadFailed: 'ບໍ່ສາມາດໂຫຼດ {label} ໄດ້.',
       loading: 'ກຳລັງໂຫຼດ',
       pending: 'ກຳລັງໂຫຼດ'
     },

@@ -172,9 +172,9 @@ export default defineLocale<Messages>({
       open: 'Atvērt izvēlni'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Notīrīt datumu',
+      trigger: 'Izvēlēties datumu',
+      triggerRange: 'Izvēlēties datumus'
     },
     combobox: {
       clear: 'Notīrīt',
@@ -183,8 +183,8 @@ export default defineLocale<Messages>({
       loading: 'Ielādē',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Noņemt {label}',
+      removed: 'Noņemts: {label}',
       results: 'Rezultāti: {count}',
       selectAll: 'Atlasīt visu',
       trigger: 'Rādīt opcijas'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Notīrīt',
       filterPlaceholder: 'Meklēt…',
       loading: 'Ielādē',
-      more: '{count} more',
+      more: 'Vēl {count}',
       noData: 'Nav datu',
       noMatch: 'Nav atbilstošu datu',
       results: 'Rezultāti: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Paziņojumi ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Sakļauts',
+      expanded: 'Izvērsts',
+      loadFailed: 'Neizdevās ielādēt: {label}.',
       loading: 'Ielādē',
       pending: 'Ielādē'
     },

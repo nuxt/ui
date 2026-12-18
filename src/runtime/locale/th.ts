@@ -172,9 +172,9 @@ export default defineLocale<Messages>({
       open: 'เปิดเมนู'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'ล้างวันที่',
+      trigger: 'เลือกวันที่',
+      triggerRange: 'เลือกช่วงวันที่'
     },
     combobox: {
       clear: 'ล้าง',
@@ -183,8 +183,8 @@ export default defineLocale<Messages>({
       loading: 'กำลังโหลด',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'ลบ {label}',
+      removed: 'ลบ {label} แล้ว',
       results: '{count} ผลลัพธ์',
       selectAll: 'เลือกทั้งหมด',
       trigger: 'แสดงตัวเลือก'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'ล้าง',
       filterPlaceholder: 'ค้นหา…',
       loading: 'กำลังโหลด',
-      more: '{count} more',
+      more: 'อีก {count} รายการ',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       results: '{count} ผลลัพธ์',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'การแจ้งเตือน ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'ย่อแล้ว',
+      expanded: 'ขยายแล้ว',
+      loadFailed: 'ไม่สามารถโหลด {label} ได้',
       loading: 'กำลังโหลด',
       pending: 'กำลังโหลด'
     },

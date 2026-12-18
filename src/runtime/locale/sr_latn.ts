@@ -172,9 +172,9 @@ export default defineLocale<Messages>({
       open: 'Otvori meni'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Obriši datum',
+      trigger: 'Izaberi datum',
+      triggerRange: 'Izaberi datume'
     },
     combobox: {
       clear: 'Obriši',
@@ -183,8 +183,8 @@ export default defineLocale<Messages>({
       loading: 'Učitavanje',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Ukloni {label}',
+      removed: 'Uklonjeno: {label}',
       results: 'Rezultati: {count}',
       selectAll: 'Izaberi sve',
       trigger: 'Prikaži opcije'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Obriši',
       filterPlaceholder: 'Pretraži…',
       loading: 'Učitavanje',
-      more: '{count} more',
+      more: 'Još {count}',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
       results: 'Rezultati: {count}',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Obaveštenja ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Skupljeno',
+      expanded: 'Prošireno',
+      loadFailed: 'Nije moguće učitati {label}.',
       loading: 'Učitavanje',
       pending: 'Učitavanje'
     },

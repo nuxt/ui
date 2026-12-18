@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'פתח תפריט'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'ניקוי תאריך',
+      trigger: 'בחירת תאריך',
+      triggerRange: 'בחירת תאריכים'
     },
     combobox: {
       clear: 'ניקוי',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'טוען',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'הסרת {label}',
+      removed: '{label} הוסר',
       results: '{count} תוצאות',
       selectAll: 'בחר הכול',
       trigger: 'הצגת אפשרויות'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'ניקוי',
       filterPlaceholder: 'חפש…',
       loading: 'טוען',
-      more: '{count} more',
+      more: 'עוד {count}',
       noData: 'אין נתונים',
       noMatch: 'לא נמצאה התאמה',
       results: '{count} תוצאות',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'התראות ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'מכווץ',
+      expanded: 'מורחב',
+      loadFailed: 'לא ניתן לטעון את {label}.',
       loading: 'טוען',
       pending: 'טוען'
     },

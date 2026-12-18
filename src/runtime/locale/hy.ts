@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Բացել ընտրացանկը'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Մաքրել ամսաթիվը',
+      trigger: 'Ընտրել ամսաթիվ',
+      triggerRange: 'Ընտրել ամսաթվեր'
     },
     combobox: {
       clear: 'Մաքրել',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Բեռնում',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Հեռացնել {label}',
+      removed: 'Հեռացված է՝ {label}',
       results: '{count} արդյունք',
       selectAll: 'Ընտրել բոլորը',
       trigger: 'Ցույց տալ տարբերակները'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Մաքրել',
       filterPlaceholder: 'Որոնում…',
       loading: 'Բեռնում',
-      more: '{count} more',
+      more: 'ևս {count}',
       noData: 'Տվյալներ չկան',
       noMatch: 'Համընկնումներ չեն գտնվել',
       results: '{count} արդյունք',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Ծանուցումներ ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Ծալված',
+      expanded: 'Ընդլայնված',
+      loadFailed: 'Չհաջողվեց բեռնել՝ {label}։',
       loading: 'Բեռնում',
       pending: 'Բեռնում'
     },

@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Öppna menyn'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Rensa datum',
+      trigger: 'Välj datum',
+      triggerRange: 'Välj datumintervall'
     },
     combobox: {
       clear: 'Rensa',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Laddar',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Ta bort {label}',
+      removed: '{label} borttagen',
       results: '{count} resultat',
       selectAll: 'Markera alla',
       trigger: 'Visa alternativ'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Rensa',
       filterPlaceholder: 'Sök…',
       loading: 'Laddar',
-      more: '{count} more',
+      more: '{count} till',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
       results: '{count} resultat',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Aviseringar ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Minimerad',
+      expanded: 'Expanderad',
+      loadFailed: 'Det gick inte att läsa in {label}.',
       loading: 'Laddar',
       pending: 'Laddar'
     },

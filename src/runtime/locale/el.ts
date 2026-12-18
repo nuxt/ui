@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Άνοιγμα μενού'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Εκκαθάριση ημερομηνίας',
+      trigger: 'Επιλογή ημερομηνίας',
+      triggerRange: 'Επιλογή ημερομηνιών'
     },
     combobox: {
       clear: 'Εκκαθάριση',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Φόρτωση',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Αφαίρεση {label}',
+      removed: 'Αφαιρέθηκε: {label}',
       results: '{count} αποτελέσματα',
       selectAll: 'Επιλογή όλων',
       trigger: 'Εμφάνιση επιλογών'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Εκκαθάριση',
       filterPlaceholder: 'Αναζήτηση…',
       loading: 'Φόρτωση',
-      more: '{count} more',
+      more: '{count} ακόμη',
       noData: 'Δεν υπάρχουν δεδομένα',
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       results: '{count} αποτελέσματα',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Ειδοποιήσεις ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Συμπτυγμένο',
+      expanded: 'Αναπτυγμένο',
+      loadFailed: 'Δεν ήταν δυνατή η φόρτωση: {label}.',
       loading: 'Φόρτωση',
       pending: 'Φόρτωση'
     },

@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Buka menu'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Kosongkan tarikh',
+      trigger: 'Pilih tarikh',
+      triggerRange: 'Pilih julat tarikh'
     },
     combobox: {
       clear: 'Kosongkan',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Memuatkan',
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'Alih keluar {label}',
+      removed: '{label} dialih keluar',
       results: '{count} keputusan',
       selectAll: 'Pilih semua',
       trigger: 'Tunjukkan pilihan'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Kosongkan',
       filterPlaceholder: 'Cari…',
       loading: 'Memuatkan',
-      more: '{count} more',
+      more: '{count} lagi',
       noData: 'Tiada data',
       noMatch: 'Tiada data yang sepadan',
       results: '{count} keputusan',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Pemberitahuan ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Diruntuhkan',
+      expanded: 'Dikembangkan',
+      loadFailed: 'Tidak dapat memuatkan {label}.',
       loading: 'Memuatkan',
       pending: 'Memuatkan'
     },

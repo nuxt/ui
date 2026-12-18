@@ -177,9 +177,9 @@ export default defineLocale<Messages>({
       open: 'Menu openen'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'Datum wissen',
+      trigger: 'Datum kiezen',
+      triggerRange: 'Datums kiezen'
     },
     combobox: {
       clear: 'Wissen',
@@ -188,8 +188,8 @@ export default defineLocale<Messages>({
       loading: 'Laden',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: '{label} verwijderen',
+      removed: '{label} verwijderd',
       results: '{count} resultaten',
       selectAll: 'Alles selecteren',
       trigger: 'Opties tonen'
@@ -277,7 +277,7 @@ export default defineLocale<Messages>({
       clear: 'Wissen',
       filterPlaceholder: 'Zoeken…',
       loading: 'Laden',
-      more: '{count} more',
+      more: 'nog {count}',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
       results: '{count} resultaten',
@@ -307,9 +307,9 @@ export default defineLocale<Messages>({
       viewport: 'Meldingen ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'Ingevouwen',
+      expanded: 'Uitgevouwen',
+      loadFailed: '{label} kon niet worden geladen.',
       loading: 'Laden',
       pending: 'Laden'
     },

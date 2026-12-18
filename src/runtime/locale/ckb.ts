@@ -178,9 +178,9 @@ export default defineLocale<Messages>({
       open: 'کردنەوەی پێڕست'
     },
     datePicker: {
-      clear: 'Clear date',
-      trigger: 'Choose date',
-      triggerRange: 'Choose dates'
+      clear: 'سڕینەوەی بەروار',
+      trigger: 'هەڵبژاردنی بەروار',
+      triggerRange: 'هەڵبژاردنی بەروارەکان'
     },
     combobox: {
       clear: 'سڕینەوە',
@@ -189,8 +189,8 @@ export default defineLocale<Messages>({
       loading: 'بارکردن',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
-      remove: 'Remove {label}',
-      removed: '{label} removed',
+      remove: 'لابردنی {label}',
+      removed: '{label} لابرا',
       results: '{count} ئەنجام',
       selectAll: 'هەمووی دیاری بکە',
       trigger: 'پیشاندانی هەڵبژاردەکان'
@@ -278,7 +278,7 @@ export default defineLocale<Messages>({
       clear: 'سڕینەوە',
       filterPlaceholder: 'گەڕان…',
       loading: 'بارکردن',
-      more: '{count} more',
+      more: '{count} زیاتر',
       noData: 'هیچ داتایەک نییە',
       noMatch: 'هیچ ئەنجامێک نەدۆزرایەوە',
       results: '{count} ئەنجام',
@@ -308,9 +308,9 @@ export default defineLocale<Messages>({
       viewport: 'ئاگادارکردنەوەکان ({hotkey})'
     },
     tree: {
-      collapsed: 'Collapsed',
-      expanded: 'Expanded',
-      loadFailed: 'Couldn\'t load {label}.',
+      collapsed: 'داخراوە',
+      expanded: 'فراوانکراوە',
+      loadFailed: 'نەتوانرا {label} باربکرێت.',
       loading: 'بارکردن',
       pending: 'بارکردن'
     },
