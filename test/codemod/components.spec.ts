@@ -969,5 +969,12 @@ function useContentSearch() {}
       [4, '`ContentSearchLink`'],
       [5, '`ContentSearchLink`']
     ])
+
+    const alias = run(`<script setup lang="ts">
+import SearchButton from '#ui/components/content/ContentSearchButton.vue'
+import { useContentSearch } from '#ui/composables/useContentSearch'
+</script>
+`)
+    expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
   })
 })
