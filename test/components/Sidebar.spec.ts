@@ -210,6 +210,16 @@ describe('Sidebar', () => {
     await wrapper.setProps({ open: true })
     expect(container().attributes('data-peek')).toBeUndefined()
 
+    // A pointer hold from before collapsing doesn't keep a keyboard peek
+    over(container().element)
+    await wrapper.setProps({ open: false })
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBe('true')
+    toggle.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
     wrapper.unmount()
     toggle.remove()
     outside.remove()

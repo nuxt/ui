@@ -250,6 +250,8 @@ function controlsSelector() {
 
 function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean, start = true) {
   if (!props.peek || !attrs.id || isMobile.value || open.value) {
+    // Nothing to hold while no peek can start
+    pointerHolds = false
     // Without an `id` nothing controls the sidebar anymore: end a peek left over
     if (peeking.value || peekTimer) {
       setPeeking(false, 0)
@@ -305,11 +307,14 @@ useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
   }
 })
 
-watch([open, isMobile, () => props.peek], () => {
+function resetPeek() {
   clearTimeout(peekTimer)
   peekTimer = undefined
   peeking.value = false
-})
+  pointerHolds = false
+}
+
+watch([open, isMobile, () => props.peek], resetPeek)
 
 // A new `id` is a new controller: drop what the old one started. `attrs` isn't reactive
 let controlledId = attrs.id
@@ -318,9 +323,7 @@ onUpdated(() => {
     return
   }
   controlledId = attrs.id
-  clearTimeout(peekTimer)
-  peekTimer = undefined
-  peeking.value = false
+  resetPeek()
 })
 
 onBeforeUnmount(() => clearTimeout(peekTimer))
