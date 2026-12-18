@@ -88,4 +88,26 @@ describe('PageToc', () => {
     wrapper.unmount()
     heading.remove()
   })
+
+  it('follows headings that land or change after mount', async () => {
+    const wrapper = await mountSuspended(PageToc, { props: { links: [{ id: 'late', depth: 2, text: 'Late' }] } })
+    updateHeadings.mockClear()
+
+    // A lazy page renders its headings later
+    const heading = document.createElement('h2')
+    heading.id = 'late'
+    document.body.appendChild(heading)
+    await new Promise(resolve => setTimeout(resolve))
+    expect(updateHeadings).toHaveBeenLastCalledWith([heading])
+
+    // A page transition swaps it for the next page's heading with the same id
+    const next = document.createElement('h2')
+    next.id = 'late'
+    heading.replaceWith(next)
+    await new Promise(resolve => setTimeout(resolve))
+    expect(updateHeadings).toHaveBeenLastCalledWith([next])
+
+    wrapper.unmount()
+    next.remove()
+  })
 })

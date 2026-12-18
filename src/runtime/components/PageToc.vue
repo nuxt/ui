@@ -75,7 +75,7 @@ export interface PageTocSlots<T extends PageTocLink = PageTocLink> {
 import { computed, onMounted, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRouter, useNuxtApp } from '#imports'
+import { useRouter } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useScrollspy } from '../composables/useScrollspy'
@@ -242,36 +242,29 @@ const circuitMaskStyle = computed(() => {
   }
 })
 
-const nuxtApp = useNuxtApp()
+let headings: Element[] = []
 
 function refreshHeadings() {
-  const flatLinks = flattenLinks(props.links || [])
-  if (!flatLinks.length) {
-    updateHeadings([])
+  const next = flattenLinks(props.links || []).map(link => document.getElementById(link.id)).filter(heading => !!heading)
+  if (next.length === headings.length && next.every((heading, index) => heading === headings[index])) {
     return
   }
-  const selector = flatLinks.map(l => `#${CSS.escape(l.id)}`).join(', ')
-  const headings = Array.from(document.querySelectorAll(selector))
-  updateHeadings(headings)
+
+  headings = next
+  updateHeadings(next)
 }
 
-// The page hooks only fire in Nuxt
-let mounted = false
+// Headings land after the TOC with lazy content or a page transition, and leave with their page
+let observer: MutationObserver | undefined
 onMounted(() => {
-  mounted = true
-  nextTick(() => mounted && refreshHeadings())
+  refreshHeadings()
+  observer = new MutationObserver(refreshHeadings)
+  observer.observe(document.body, { childList: true, subtree: true })
 })
 // Deep, so a link pushed in place is observed too
 watch(() => props.links, refreshHeadings, { deep: true, flush: 'post' })
 
-const offLoadingEnd = nuxtApp.hooks.hook('page:loading:end', refreshHeadings)
-const offTransitionFinish = nuxtApp.hooks.hook('page:transition:finish', refreshHeadings)
-
-onUnmounted(() => {
-  mounted = false
-  offLoadingEnd()
-  offTransitionFinish()
-})
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>

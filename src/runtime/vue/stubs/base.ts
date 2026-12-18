@@ -1,6 +1,5 @@
 import { ref } from 'vue'
 import type { Ref, Plugin as VuePlugin } from 'vue'
-import { createHooks } from 'hookable'
 import { useColorMode as useColorModeVueUse } from '@vueuse/core'
 import appConfig from '#build/app.config'
 import type { NuxtApp } from '#app'
@@ -60,14 +59,10 @@ export const useState = <T>(key: string, init: () => T): Ref<T> => {
   return value as Ref<T>
 }
 
-const hooks = createHooks()
-
 export function useNuxtApp() {
   return {
     isHydrating: true,
-    payload: { serverRendered: import.meta.env.SSR || false },
-    hooks,
-    hook: hooks.hook
+    payload: { serverRendered: import.meta.env.SSR || false }
   }
 }
 
