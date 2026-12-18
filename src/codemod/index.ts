@@ -27,6 +27,7 @@ import contentSearch from './migrations/content-search'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
+import proseRegistration from './migrations/prose-registration'
 import accentColor from './migrations/accent-color'
 import motionVDependency from './migrations/motion-v-dependency'
 import containerWidth from './migrations/container-width'
@@ -34,7 +35,7 @@ import eslintOption from './migrations/eslint-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
 import headingFont from './migrations/heading-font'
 import inertiaOption from './migrations/inertia-option'
-import mdcOption from './migrations/mdc-option'
+import mdcAndProseOptions from './migrations/mdc-and-prose-options'
 import semanticTokens from './migrations/semantic-tokens'
 import startAndEndSides from './migrations/start-and-end-sides'
 import stylesheetPaths from './migrations/stylesheet-paths'
@@ -78,7 +79,7 @@ export const migrations: Migration[] = [
   themePrefixOption,
   inertiaOption,
   experimentalComponentDetectionOption,
-  mdcOption,
+  mdcAndProseOptions,
   eslintOption,
   accentColor,
   semanticTokens,
@@ -106,7 +107,8 @@ export const migrations: Migration[] = [
   contentSearch,
   pageGridsAndLists,
   proseAttributes,
-  proseCalloutsAndCodeBlocks
+  proseCalloutsAndCodeBlocks,
+  proseRegistration
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'

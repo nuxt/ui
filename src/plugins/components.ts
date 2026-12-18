@@ -125,9 +125,7 @@ export default function ComponentImportPlugin(options: NuxtUIOptions & { prefix:
     [...colorModeIgnore, 'content/*.vue', 'prose/**/*.vue']
   )
 
-  const proseComponents = options.prose
-    ? createComponentSource(join(runtimeDir, 'components/prose'), 'Prose')
-    : undefined
+  const proseComponents = createComponentSource(join(runtimeDir, 'components/prose'), 'Prose')
 
   const allSources: (ComponentSource | undefined)[] = [routerOverrides[routerMode], unpluginComponents, defaultComponents, proseComponents]
   const filteredSources = allSources.filter((s): s is ComponentSource => !!s)
