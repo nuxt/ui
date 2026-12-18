@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, expressions, isString, properties, report, walk } from '../ast'
+import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
 import { importedName, importsFrom } from '../imports'
@@ -39,7 +39,8 @@ function run(ctx: Context) {
   }
 
   // The components from `#components`, their types from `@nuxt/ui` and the composable, aliases included
-  const imported = new RegExp(`^(?:(?:Lazy)?${ctx.prefix})?ContentSearch|^useContentSearch$`)
+  const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const imported = new RegExp(`^(?:(?:Lazy)?${prefix})?ContentSearch|^useContentSearch$`)
   for (const statement of importsFrom(ctx, /^(?:@nuxt\/ui(?:\/composables(?:\/useContentSearch(?:\.js)?)?|\/runtime\/composables\/useContentSearch(?:\.js)?)?|#components|#imports)$/)) {
     for (const specifier of statement.specifiers) {
       const name = importedName(specifier)
@@ -63,10 +64,11 @@ function run(ctx: Context) {
   }
 
   // A name of the library, not one of the app's own components
-  const component = new RegExp(`^(?:Lazy)?${ctx.prefix}(?:${COMPONENTS.join('|')})$|@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const file = new RegExp(`@nuxt/ui/.*/(?:${COMPONENTS.join('|')})\\.vue$`)
+  const isComponent = (value: string) => COMPONENTS.includes(componentName(value, ctx.prefix) ?? '') || file.test(value)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
-      if (isString(node) && component.test(node.value)) {
+      if (isString(node) && isComponent(node.value)) {
         report(ctx, SECTION, node.start, `\`${node.value}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
       }
     })
