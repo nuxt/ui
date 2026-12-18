@@ -1,12 +1,12 @@
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import * as z from 'zod'
 import AutoForm, { fieldsFromSchema } from '../../src/runtime/components/AutoForm.vue'
 import type { FormSubmitEvent } from '../../src/runtime/types/form'
-import type { AutoFormProps } from '../../src/runtime/components/AutoForm.vue'
+import type { AutoFormProps, AutoFormField } from '../../src/runtime/components/AutoForm.vue'
 import { renderEach } from '../component-render'
 import { expectEmitPayloadType } from '../utils/types'
 
@@ -192,6 +192,15 @@ describe('AutoForm', () => {
     })
 
     expect(wrapper.find('[role="checkbox"]').attributes('aria-required')).toBe('true')
+  })
+
+  it('fills the default value of a field pushed in place', async () => {
+    const fields = reactive([{ name: 'name' }]) as AutoFormField[]
+    const wrapper = await mountSuspended(AutoForm, { props: { fields } })
+
+    fields.push({ name: 'city', defaultValue: 'London' })
+    await flushPromises()
+    expect((wrapper.vm as any).state).toEqual({ city: 'London' })
   })
 
   it('follows a replaced state', async () => {
