@@ -131,16 +131,17 @@ const { isSidebarOpen } = useDashboard()
 <script setup lang="ts">
 definePageMeta({ layout: 'editor' })
 
+const { isSidebarOpen } = useDashboard()
 const content = ref({ type: 'doc', content: [] })
 </script>
 
 <template>
   <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Editor">
+    <UNavbar v-model:open="isSidebarOpen" title="Editor">
       <template #end>
         <UButton label="Save" icon="i-lucide-save" />
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <UContainer class="flex-1 overflow-y-auto py-8">
       <UEditor v-slot="{ editor }" v-model="content">
