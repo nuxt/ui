@@ -149,7 +149,7 @@ The Editor includes the following extensions by default:
 Each built-in extension can be configured using its corresponding prop (`starter-kit`, `placeholder`, `image`, `mention`, `markdown`) to customize its behavior with TipTap options.
 ::
 
-Use the `extensions` prop to add additional TipTap extensions to enhance the Editor's capabilities:
+Use the `extensions` prop to add TipTap extensions:
 
 ```vue
 <script setup lang="ts">

@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PricingTable component provides a responsive and customizable way to display pricing plans in a table format, automatically switching between a horizontal table layout on desktop for easy comparison and a vertical card layout on mobile for better readability.
+The PricingTable component displays pricing plans in a table on desktop and as stacked cards on mobile.
 
 ::code-preview
 
@@ -239,7 +239,7 @@ collapse: true
 ---
 ::
 
-The component supports various slot types for maximum customization flexibility:
+The component has four kinds of slots:
 
 | Slot Type | Pattern | Description | Example |
 |-----------|---------|-------------|---------|

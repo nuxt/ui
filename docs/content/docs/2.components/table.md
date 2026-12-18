@@ -394,7 +394,7 @@ You can group rows based on a given column value and show or hide sub rows with 
 * Add `features` prop with `columnGroupingFeature`, `rowAggregationFeature`, and `groupedRowModel: createGroupedRowModel()`, all imported from `@tanstack/vue-table`.
 * Add `options` prop for the grouping options like `groupedColumnMode`. Set `autoResetExpanded: false` there to keep groups open when the data changes.
 * Optionally add `initial-state` prop like `{ expanded: true }` to show the groups expanded.
-* Expand rows with the `row.toggleExpanded()` method on any cell of the row. Keep in mind, it also toggles `#expanded` slot.
+* Expand rows with the `row.toggleExpanded()` method on any cell of the row. It also toggles the `#expanded` slot.
 * Use `aggregationFn` on column definition to define how to aggregate the rows.
 * Use `aggregatedCell` on column definition to render the aggregated value on grouped rows. Without it, TanStack Table renders the formatted value.
 

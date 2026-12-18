@@ -422,7 +422,7 @@ The `size` prop will not be proxied to the Button, you need to set it yourself.
 ::
 
 ::note
-When using the same size, the DropdownMenu items will be perfectly aligned with the Button.
+When using the same size, the DropdownMenu items line up with the Button.
 ::
 
 ### Modal

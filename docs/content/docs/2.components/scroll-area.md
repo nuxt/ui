@@ -141,7 +141,7 @@ options:
 ::
 
 ::tip
-For optimal performance, set `estimateSize` close to your average item height. Increasing `overscan` improves scrolling smoothness but renders more off-screen items.
+Set `estimateSize` close to your average item height. Increasing `overscan` improves scrolling smoothness but renders more off-screen items.
 ::
 
 ### With responsive lanes

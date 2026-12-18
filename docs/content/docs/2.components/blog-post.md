@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The BlogPost component provides a flexible way to display an `<article>` element with content like a title, a description and an image.
+The BlogPost component displays an `<article>` element with content like a title, a description and an image.
 
 ::code-preview
 

@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PageLogos component provides a flexible way to display a list of logos or images in your pages.
+The PageLogos component displays a list of logos or images in your pages.
 
 ::component-code
 ---

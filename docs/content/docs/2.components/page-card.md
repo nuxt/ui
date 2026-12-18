@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PageCard component provides a flexible way to display content in a card with an illustration in the default slot.
+The PageCard component displays content in a card with an illustration in the default slot.
 
 ::code-preview
 
