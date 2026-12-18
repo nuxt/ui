@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Cari…',
       noMatch: 'Tiada data yang sepadan'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cari…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Runtuhkan bar sisi',
-      expand: 'Kembangkan bar sisi'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tutup bar sisi',
-      open: 'Buka bar sisi'
-    },
     drawer: {
       close: 'Tutup'
     },

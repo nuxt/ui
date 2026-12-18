@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Keresés…',
       noMatch: 'Nincs találat'
     },
-    dashboardSearch: {
-      theme: 'Téma'
-    },
-    dashboardSearchButton: {
-      label: 'Keresés…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Oldalsáv összecsukása',
-      expand: 'Oldalsáv kinyitása'
-    },
-    dashboardSidebarToggle: {
-      close: 'Oldalsáv bezárása',
-      open: 'Oldalsáv megnyitása'
-    },
     drawer: {
       close: 'Bezárás'
     },

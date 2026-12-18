@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Ara…',
       noMatch: 'Eşleşen veri yok'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ara…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Kenar çubuğunu daralt',
-      expand: 'Kenar çubuğunu genişlet'
-    },
-    dashboardSidebarToggle: {
-      close: 'Kenar çubuğunu kapat',
-      open: 'Kenar çubuğunu aç'
-    },
     drawer: {
       close: 'Kapat'
     },

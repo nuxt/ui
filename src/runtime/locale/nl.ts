@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Zoeken…',
       noMatch: 'Geen overeenkomende gegevens'
     },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Zoeken…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zijbalk invouwen',
-      expand: 'Zijbalk uitvouwen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zijbalk sluiten',
-      open: 'Zijbalk openen'
-    },
     drawer: {
       close: 'Sluiten'
     },

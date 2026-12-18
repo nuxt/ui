@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Хайх…',
       noMatch: 'Тохирох мэдээлэл олдсонгүй'
     },
-    dashboardSearch: {
-      theme: 'Загвар'
-    },
-    dashboardSearchButton: {
-      label: 'Хайх…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Хажуугийн самбарыг хураах',
-      expand: 'Хажуугийн самбарыг дэлгэх'
-    },
-    dashboardSidebarToggle: {
-      close: 'Хажуугийн самбарыг хаах',
-      open: 'Хажуугийн самбарыг нээх'
-    },
     drawer: {
       close: 'Хаах'
     },

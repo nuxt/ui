@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: '검색…',
       noMatch: '일치하는 데이터가 없습니다.'
     },
-    dashboardSearch: {
-      theme: '테마'
-    },
-    dashboardSearchButton: {
-      label: '검색…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '사이드바 축소',
-      expand: '사이드바 확장'
-    },
-    dashboardSidebarToggle: {
-      close: '사이드바 닫기',
-      open: '사이드바 열기'
-    },
     drawer: {
       close: '닫기'
     },

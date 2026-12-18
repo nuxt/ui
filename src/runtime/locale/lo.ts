@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'ຄົ້ນຫາ…',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
     },
-    dashboardSearch: {
-      theme: 'ທີມ'
-    },
-    dashboardSearchButton: {
-      label: 'ຄົ້ນຫາ…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'ຫຍໍ້ແຖບດ້ານຂ້າງ',
-      expand: 'ຂະຫຍາຍແຖບດ້ານຂ້າງ'
-    },
-    dashboardSidebarToggle: {
-      close: 'ປິດແຖບດ້ານຂ້າງ',
-      open: 'ເປີດແຖບດ້ານຂ້າງ'
-    },
     drawer: {
       close: 'ປິດ'
     },

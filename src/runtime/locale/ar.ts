@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'بحث…',
       noMatch: 'لا توجد نتائج مطابقة'
     },
-    dashboardSearch: {
-      theme: 'السمة'
-    },
-    dashboardSearchButton: {
-      label: 'بحث…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'طي الشريط الجانبي',
-      expand: 'توسيع الشريط الجانبي'
-    },
-    dashboardSidebarToggle: {
-      close: 'إغلاق الشريط الجانبي',
-      open: 'فتح الشريط الجانبي'
-    },
     drawer: {
       close: 'إغلاق'
     },

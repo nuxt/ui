@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'تلاش کریں…',
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا'
     },
-    dashboardSearch: {
-      theme: 'تھیم'
-    },
-    dashboardSearchButton: {
-      label: 'تلاش کریں…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'سائیڈ بار کو سکیڑیں',
-      expand: 'سائیڈ بار کو پھیلائیں'
-    },
-    dashboardSidebarToggle: {
-      close: 'سائیڈ بار بند کریں',
-      open: 'سائیڈ بار کھولیں'
-    },
     drawer: {
       close: 'بند کریں'
     },

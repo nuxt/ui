@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Αναζήτηση…',
       noMatch: 'Δεν βρέθηκαν δεδομένα'
     },
-    dashboardSearch: {
-      theme: 'Θέμα'
-    },
-    dashboardSearchButton: {
-      label: 'Αναζήτηση…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Σύμπτυξη πλευρικής μπάρας',
-      expand: 'Επέκταση πλευρικής μπάρας'
-    },
-    dashboardSidebarToggle: {
-      close: 'Κλείσιμο πλευρικής μπάρας',
-      open: 'Άνοιγμα πλευρικής μπάρας'
-    },
     drawer: {
       close: 'Κλείσιμο'
     },

@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Hae…',
       noMatch: 'Ei vastaavia tietoja'
     },
-    dashboardSearch: {
-      theme: 'Teema'
-    },
-    dashboardSearchButton: {
-      label: 'Hae…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Supista sivupalkki',
-      expand: 'Laajenna sivupalkki'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sulje sivupalkki',
-      open: 'Avaa sivupalkki'
-    },
     drawer: {
       close: 'Sulje'
     },

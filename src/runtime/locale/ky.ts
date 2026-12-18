@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Издөө…',
       noMatch: 'Эч нерсе табылган жок'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Издөө…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Каптал тилкесин жыйноо',
-      expand: 'Каптал тилкесин кеңейтүү'
-    },
-    dashboardSidebarToggle: {
-      close: 'Каптал тилкесин жабуу',
-      open: 'Каптал тилкесин ачуу'
-    },
     drawer: {
       close: 'Жабуу'
     },

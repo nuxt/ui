@@ -106,21 +106,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UTable` | Data table (TanStack Table) with sorting, selection, pinning |
 | `UTree` | Hierarchical tree view |
 
-## Dashboard
-
-| Component | Purpose |
-|---|---|
-| `UDashboardGroup` | Root dashboard wrapper |
-| `UDashboardSidebar` | Resizable, collapsible sidebar |
-| `UDashboardPanel` | Content panel with header/body/footer |
-| `UDashboardNavbar` | Panel header bar |
-| `UDashboardToolbar` | Filter/action bar below navbar |
-| `UDashboardResizeHandle` | Resize handle between panels |
-| `UDashboardSidebarToggle` | Mobile sidebar toggle button |
-| `UDashboardSearchButton` | Search button for sidebar |
-| `UDashboardSearch` | Dashboard-level search overlay |
-| `UDashboardSidebarCollapse` | Collapse button for sidebar |
-
 ## Page (marketing)
 
 | Component | Purpose |

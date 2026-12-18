@@ -10,7 +10,6 @@ describe('components', () => {
   <USelectMenu :search-input="false" :ui="{ input: 'border-b-0' }" />
   <UCommandPalette placeholder="Search..." icon="i-lucide-box" :autofocus="false" />
   <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
-  <UDashboardSearch :input="false" />
   <UListbox filter autofocus />
   <UListbox :items="items" autofocus :autofocus-delay="100" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
@@ -20,7 +19,6 @@ describe('components', () => {
   <USelectMenu :filter="false" :ui="{ filter: 'border-b-0' }" />
   <UCommandPalette :filter="{ placeholder: 'Search...', icon: 'i-lucide-box', autofocus: false }" />
   <UCommandPalette :filter="{ variant: 'none', placeholder: 'Go' }" />
-  <UDashboardSearch :filter="false" />
   <UListbox :filter="{ autofocus: true }" />
   <UListbox :items="items" />
   <UTheme :ui="{ dropdownMenu: { filter: 'h-8' } }" />
@@ -728,5 +726,95 @@ variants.tv({ extend: base })
 </template>
 `)
     expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
+  })
+
+  it('reports the removed Dashboard components, their theme keys and hooks', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const nuxtApp = useNuxtApp()
+nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
+const Search = resolveComponent('UDashboardSearch')
+const page = 'DashboardSearch'
+import DashboardPanel from '~/components/DashboardPanel.vue'
+import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
+import { DashboardCard, UDashboardNavbar } from '#components'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI from '@nuxt/ui'
+</script>
+
+<template>
+  <UDashboardGroup>
+    <UDashboardSidebar collapsible />
+    <LazyUDashboardPanel />
+  </UDashboardGroup>
+  <USidebar />
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' } }" :props="{ dashboardSidebar: { collapsible: true } }" />
+  <div class="[&_[data-slot=dashboard-panel]]:p-0" />
+</template>
+
+<style>
+[data-slot = "dashboard-sidebar"] { width: 20rem; }
+</style>
+`)
+    expect(code).toContain('<UDashboardGroup>')
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [3, 'The'],
+      [4, '`UDashboardSearch`'],
+      [7, '`DashboardPanelProps`'],
+      [8, '`UDashboardNavbar`'],
+      [9, '`DashboardSidebarSlots`'],
+      [13, 'UDashboardGroup'],
+      [14, 'UDashboardSidebar'],
+      [15, 'UDashboardPanel'],
+      [18, '`dashboardNavbar`'],
+      [18, '`dashboardSidebar`'],
+      [19, '`data-slot="dashboard-panel"`'],
+      [23, '`data-slot="dashboard-sidebar"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    dashboardSidebarCollapse: { collapse: 'Fold' },
+    sidebar: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    dashboardSidebar: { root: 'w-64' },
+    sidebar: { root: 'w-64' }
+  }
+})
+`, 'app.config.ts')
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as Components from '#components'
+type Panel = UI.DashboardPanelProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="Components.UDashboardPanel" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[4, '`DashboardPanelProps`'], [9, '`UDashboardPanel`']])
+
+    const prefixed = migrate(`<script setup lang="ts">
+const Panel = resolveComponent('U$DashboardPanel')
+const Kebab = resolveComponent('u$-dashboard-panel')
+</script>
+`, 'app.vue', { prefix: 'U$' })
+    expect(prefixed.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
+
+    const kebab = run(`<script setup lang="ts">
+const Panel = resolveComponent('u-dashboard-panel')
+const Lazy = resolveComponent('LazyUDashboardPanel')
+const Own = resolveComponent('DashboardPanel')
+</script>
+`)
+    expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
   })
 })
