@@ -259,8 +259,8 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
     })
   }
 
-  // `resolveComponent('UContentToc')`
-  for (const script of ctx.scripts) {
+  // `resolveComponent('UContentToc')`, in a script or the template
+  for (const script of expressions(ctx)) {
     walk(script, (node) => {
       if (node.type !== 'CallExpression' || node.callee.type !== 'Identifier' || node.callee.name !== 'resolveComponent' || !isString(node.arguments[0])) return
       const name = node.arguments[0].value
