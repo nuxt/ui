@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'বন্ধ করুন'
     },
+    navbar: {
+      close: 'সাইডবার বন্ধ করুন',
+      open: 'সাইডবার খুলুন'
+    },
     pagination: {
       first: 'প্রথম পৃষ্ঠা',
       label: 'পৃষ্ঠাঙ্কন',

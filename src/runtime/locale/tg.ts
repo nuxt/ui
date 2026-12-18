@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Бастан'
     },
+    navbar: {
+      close: 'Пӯшидан',
+      open: 'Кушодан'
+    },
     pagination: {
       first: 'Саҳифаи аввал',
       label: 'саҳифабандӣ',

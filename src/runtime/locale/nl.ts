@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Sluiten'
     },
+    navbar: {
+      close: 'Zijbalk sluiten',
+      open: 'Zijbalk openen'
+    },
     pagination: {
       first: 'Eerste pagina',
       label: 'paginering',

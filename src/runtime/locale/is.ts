@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Loka'
     },
+    navbar: {
+      close: 'Loka hliðarstiku',
+      open: 'Opna hliðarstiku'
+    },
     pagination: {
       first: 'Fyrsta síða',
       label: 'síðuskipting',

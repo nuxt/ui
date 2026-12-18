@@ -148,6 +148,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'დახურვა'
     },
+    navbar: {
+      close: 'გვერდითი ზოლის დახურვა',
+      open: 'გვერდითი ზოლის გახსნა'
+    },
     pagination: {
       first: 'პირველი გვერდი',
       label: 'გვერდების ნავიგაცია',
