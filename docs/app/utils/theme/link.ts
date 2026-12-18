@@ -68,7 +68,7 @@ export async function encodeThemeDoc(doc: ThemeLink): Promise<string> {
 
 export async function decodeThemeDoc(value: string): Promise<ThemeLink | undefined> {
   // base64 takes 4 chars for 3 bytes
-  if (value.length > MAX_DOC_BYTES * 4 / 3) return undefined
+  if (value.length > 4 * Math.ceil(MAX_DOC_BYTES / 3)) return undefined
 
   let bytes: Uint8Array<ArrayBuffer>
   try {
