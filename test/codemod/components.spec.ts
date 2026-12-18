@@ -1254,6 +1254,27 @@ import type { ContentNavigationLink } from '@nuxt/ui'
 `)
     expect(generic.code).toContain('generic="T extends NavigationAccordionLink"')
 
+    const quoted = run(`<script setup lang="ts" generic="T extends ContentNavigationLink & { kind: 'page' }">
+import type { ContentNavigationLink } from '@nuxt/ui'
+</script>
+`)
+    expect(quoted.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'page' }"`)
+
+    const jsx = run(`import { UContentToc } from '#components'
+export default () => <UContentToc links={[]}></UContentToc>
+`, 'components/Toc.tsx')
+    expect(jsx.code).toContain('<UPageToc links={[]}></UPageToc>')
+
+    const reexport = run(`export { UContentToc as Toc, UContentSurround } from '#components'
+`, 'components/index.ts')
+    expect(reexport.code).toContain(`export { UPageToc as Toc, UPageSurround as UContentSurround } from '#components'`)
+
+    const variants = run(`<template>
+  <UTheme :variants="{ contentToc: { color: 'neutral' } }" />
+</template>
+`)
+    expect(variants.code).toContain(`:variants="{ pageToc: { color: 'neutral' } }"`)
+
     const namespace = run(`<script setup lang="ts">
 import type * as UI from '@nuxt/ui'
 import * as C from '#components'
