@@ -18,7 +18,7 @@ function types(from: string, to: string, suffixes: string[], extra: Record<strin
 
 const PES = ['Props', 'Emits', 'Slots']
 
-/** The v4 components renamed in v5, with the types that keep their shape under the new name. */
+/** The v4 components renamed in v5, with the types that keep their shape under the new name. DateInput, TimeInput and OtpInput have no locale messages. */
 export const RENAMED: Record<string, ComponentRename> = {
   CommandPalette: { to: 'Command', types: types('CommandPalette', 'Command', [...PES, 'Item', 'Group']) },
   ContentNavigation: { to: 'NavigationAccordion', types: types('ContentNavigation', 'NavigationAccordion', PES) },
@@ -27,13 +27,13 @@ export const RENAMED: Record<string, ComponentRename> = {
   FieldGroup: { to: 'ButtonGroup', types: types('FieldGroup', 'ButtonGroup', ['Props', 'Slots']) },
   FileUpload: { to: 'FileInput', types: types('FileUpload', 'FileInput', PES) },
   FormField: { to: 'Field', types: types('FormField', 'Field', ['Props', 'Slots']) },
-  InputDate: { to: 'DateInput', types: types('InputDate', 'DateInput', PES) },
+  InputDate: { to: 'DateInput', types: types('InputDate', 'DateInput', PES), locale: false },
   InputMenu: { to: 'Combobox', types: types('InputMenu', 'Combobox', [...PES, 'Item']) },
   InputNumber: { to: 'NumberInput', types: types('InputNumber', 'NumberInput', PES) },
   InputRating: { to: 'Rating', types: types('InputRating', 'Rating', PES) },
-  InputTime: { to: 'TimeInput', types: types('InputTime', 'TimeInput', PES) },
+  InputTime: { to: 'TimeInput', types: types('InputTime', 'TimeInput', PES), locale: false },
   Modal: { to: 'Dialog', types: types('Modal', 'Dialog', PES) },
-  PinInput: { to: 'OtpInput', types: types('PinInput', 'OtpInput', PES) },
+  PinInput: { to: 'OtpInput', types: types('PinInput', 'OtpInput', PES), locale: false },
   ProgressGroup: { to: 'MeterGroup', types: types('ProgressGroup', 'MeterGroup', ['Props', 'Slots', 'Item']) },
   Splitter: { to: 'Resizable', types: types('Splitter', 'Resizable', [...PES, 'Item']) }
 }

@@ -296,6 +296,36 @@ const groups = computed<SelectItem[][]>(() => props.groups)
 `)
   })
 
+  it('renames the locale namespaces v5 has, and reports the removed ones', () => {
+    const { code, reports } = migrate(`export default defineLocale({
+  name: 'Mine',
+  code: 'mi',
+  messages: {
+    modal: { close: 'Close' },
+    inputDate: { day: 'day' },
+    inputTime: { hour: 'hour' },
+    pinInput: { input: 'pin {index}' }
+  }
+})
+`, 'app/locales/mine.ts')
+    expect(code).toBe(`export default defineLocale({
+  name: 'Mine',
+  code: 'mi',
+  messages: {
+    dialog: { close: 'Close' },
+    inputDate: { day: 'day' },
+    inputTime: { hour: 'hour' },
+    pinInput: { input: 'pin {index}' }
+  }
+})
+`)
+    expect(reports.map(report => [report.line, report.message])).toEqual([
+      [6, '`inputDate` is removed from the locale messages'],
+      [7, '`inputTime` is removed from the locale messages'],
+      [8, '`pinInput` is removed from the locale messages']
+    ])
+  })
+
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {
     const { code, reports } = migrate(`import modal from '#build/ui/modal'
 import toc from '#build/ui/content/content-toc'

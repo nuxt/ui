@@ -13,6 +13,8 @@ export interface ComponentRename {
   types?: Record<string, string>
   /** Its `app.config.ts` key, `<UTheme>` key and locale namespace move to the new name: false when they merge into another. */
   keys?: boolean
+  /** Its locale namespace moves with `keys`: false when the new component has none, the migration of its section reports it. */
+  locale?: boolean
 }
 
 /** The identifiers of a script that read `name`: references, not object keys or member names. */
@@ -100,8 +102,9 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   }
 
   // Locale namespaces
+  const namespaces = Object.fromEntries(Object.entries(renames).filter(([, rename]) => rename.keys !== false && rename.locale !== false).map(([from, rename]) => [camelCase(from), camelCase(rename.to)]))
   for (const messages of localeMessages(ctx)) {
-    record(ctx, section, renameKeys(ctx, messages, keyed, collide('the locale messages')))
+    record(ctx, section, renameKeys(ctx, messages, namespaces, collide('the locale messages')))
     for (const [key, property] of properties(messages)) {
       const from = merged.find(([name]) => camelCase(name) === key)
       if (from) report(ctx, section, property.start, `\`${key}\` locale messages: ${prefix}${from[0]} is now ${prefix}${from[1].to}, move the keys it still reads to \`${camelCase(from[1].to)}\``)

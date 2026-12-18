@@ -1,6 +1,8 @@
 import type { Context } from '../ast'
+import { report } from '../ast'
 import type { Migration } from '..'
-import { migrateComponents, migrateExposed } from '../components'
+import { localeMessages, migrateComponents, migrateExposed } from '../components'
+import { propertyNode } from '../config'
 
 const SECTION = 'otpinput-and-passwordinput'
 
@@ -21,6 +23,10 @@ function run(ctx: Context) {
     }
   })
   migrateExposed(ctx, SECTION, { inputsRef: { report: 'OtpInput has one native input: it exposes `inputRef`' } })
+  for (const messages of localeMessages(ctx)) {
+    const property = propertyNode(messages, 'pinInput')
+    if (property) report(ctx, SECTION, property.start, '`pinInput` is removed from the locale messages')
+  }
 }
 
 export default {
