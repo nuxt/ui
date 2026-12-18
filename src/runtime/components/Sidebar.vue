@@ -115,7 +115,7 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
@@ -226,6 +226,7 @@ const isResizing = ref(false)
 let resized = false
 // Only the pointer that started the drag resizes
 let dragPointer: number | undefined
+let stopDrag: (() => void) | undefined
 
 function onRailPointerDown(event: PointerEvent) {
   const range = resizeRange.value
@@ -266,9 +267,13 @@ function onRailPointerDown(event: PointerEvent) {
   }
 
   function onUp(event: PointerEvent) {
-    if (event.pointerId !== dragPointer) {
-      return
+    if (event.pointerId === dragPointer) {
+      stopDrag?.()
     }
+  }
+
+  stopDrag = () => {
+    stopDrag = undefined
     dragPointer = undefined
     isResizing.value = false
     rail.removeEventListener('pointermove', onMove)
@@ -280,6 +285,14 @@ function onRailPointerDown(event: PointerEvent) {
   rail.addEventListener('pointerup', onUp)
   rail.addEventListener('pointercancel', onUp)
 }
+
+// The rail goes away with `resizable` or below the breakpoint, its drag with it
+watch(() => !!resizeRange.value && !isMobile.value, (value) => {
+  if (!value) {
+    stopDrag?.()
+  }
+})
+onBeforeUnmount(() => stopDrag?.())
 
 // A drag ends with a click on the rail: only a click without a drag toggles
 function onRailClick() {

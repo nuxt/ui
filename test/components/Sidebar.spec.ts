@@ -121,6 +121,29 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(true)
   })
 
+  it('drops a drag when the rail goes away', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'resizable': true,
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const drag = async (to: number) => {
+      const rail = wrapper.find('[data-slot="rail"]')
+      vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      await flushPromises()
+    }
+
+    // Turning `resizable` off mid drag, the next drag still starts
+    await drag(300)
+    await wrapper.setProps({ resizable: false })
+    await wrapper.setProps({ resizable: true })
+    await drag(400)
+    expect(wrapper.props('width')).toBe(24)
+  })
+
   it('keeps the default limits for undefined ones and applies a zero width', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
