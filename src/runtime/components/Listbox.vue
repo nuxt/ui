@@ -106,7 +106,7 @@ export interface ListboxProps<T extends readonly ListboxItem<any>[] = ListboxIte
      */
     overscan?: number
     /**
-     * Size of a row, in pixels, from its index: its height, or its width when `orientation` is `horizontal`.
+     * Size of a row, in pixels, from its index among the rows with groups flattened: its height, or its width when `orientation` is `horizontal`.
      * Defaults to the item height of the `size`. A horizontal list without it measures each row.
      * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */

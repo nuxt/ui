@@ -172,7 +172,7 @@ export interface SelectProps<T extends readonly SelectItem<any>[] = SelectItem<a
      */
     overscan?: number
     /**
-     * Size of a row, in pixels, from its index. Rows aren't measured, they take this height.
+     * Size of a row, in pixels, from its index among the rows shown, filtered and with groups flattened. Rows aren't measured, they take this height.
      * Defaults to the item height of the `size`.
      * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */

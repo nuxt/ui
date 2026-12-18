@@ -618,7 +618,7 @@ Use the `loading` property of a command to show the loading icon yourself.
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the commands in view, for large lists. Rows aren't measured and groups are flattened. Pass an object to set the `overscan` and an `estimate` function that gives the height of a row in pixels from its index, the item height of the `size` by default. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
+Use the `virtualize` prop to render only the commands in view, for large lists. Rows aren't measured and groups are flattened. Pass an object to set the `overscan` and an `estimate` function that gives the height of a row in pixels from its index, the item height of the `size` by default. The index is the position of the row among the commands shown, filtered and with groups flattened, not in `items`. The list is laid out again when the number of rows or the `estimate` function changes. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which follows the scroll position and the size of the list.
 
 ::component-example
 ---

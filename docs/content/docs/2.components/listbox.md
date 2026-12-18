@@ -680,7 +680,7 @@ Set the `keep-in-view` prop to `false` when something else scrolls the list.
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the keyboard and typing know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
+Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the keyboard and typing know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which follows the scroll position and the size of the list.
 
 ::component-example
 ---
@@ -689,7 +689,7 @@ name: 'listbox-virtualize-example'
 ::
 
 ::warning
-Groups are flattened, and in a vertical list rows aren't measured. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. With `orientation` set to `horizontal`, each row takes the width of its label, unless `estimate` sets one.
+Groups are flattened, and in a vertical list rows aren't measured. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. With `orientation` set to `horizontal`, each row takes the width of its label, unless `estimate` sets one. The index is the position of the row in the list with groups flattened, not in `items`. The list is laid out again when the number of rows or the `estimate` function changes.
 ::
 
 ### With a controller

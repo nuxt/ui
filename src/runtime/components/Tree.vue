@@ -79,7 +79,7 @@ export interface TreeProps<T extends LooseItem<TreeItem> = TreeItem, M extends T
      */
     overscan?: number
     /**
-     * Size of a row, in pixels, from its index. Rows aren't measured, they take this height.
+     * Size of a row, in pixels, from its index among the visible rows. Rows aren't measured, they take this height.
      * Defaults to the row height of the `size`.
      * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */

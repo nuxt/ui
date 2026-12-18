@@ -129,7 +129,7 @@ export interface TableProps<T extends TableData = TableData> extends TableOption
      */
     overscan?: number
     /**
-     * Estimated height of a row, in pixels, from its index, until the row is measured.
+     * Estimated height of a row, in pixels, from its index among the rows shown, until the row is measured.
      * @defaultValue () => 65
      */
     estimate?: (index: number) => number

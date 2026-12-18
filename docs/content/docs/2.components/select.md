@@ -1129,7 +1129,7 @@ Without the slot, the matches are wrapped in a `<mark>` you can style from the `
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the search and the keyboard know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
+Use the `virtualize` prop to render only the rows in view, for large lists. Every item stays in `items`, so the search and the keyboard know them all. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which follows the scroll position and the size of the list.
 
 ::component-example
 ---
@@ -1138,7 +1138,7 @@ name: 'select-virtualize-example'
 ::
 
 ::warning
-Rows aren't measured and groups are flattened. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge.
+Rows aren't measured and groups are flattened. You can pass an object with an `estimate` function that gives the height of a row in pixels from its index, which defaults to the item height of the `size`, and `overscan` for the number of rows rendered past each edge. The index is the position of the row in the filtered list, with groups flattened, not in `items`. The list is laid out again when the number of rows or the `estimate` function changes.
 ::
 
 ### Control open state

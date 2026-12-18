@@ -867,7 +867,7 @@ A height constraint is required on the table for virtualization to work properly
 ::
 
 ::tip
-Rows are measured as they render, so `estimate` only needs to be a close guess. Rows can have variable heights, and an expanded row is measured as a row of its own.
+Rows are measured as they render, so `estimate` only needs to be a close guess. Its index is the position of the row among the rows shown, sorted and filtered and without the pinned ones, not in `data`. An expanded row gets the index of its row. Rows can have variable heights, and an expanded row is measured as a row of its own.
 ::
 
 ### With external scroll element :badge{label="4.10+" class="align-text-top"}

@@ -926,7 +926,7 @@ Screen readers hear when a branch expands, collapses, loads or fails to load. Us
 
 ### With virtualization
 
-Use the `virtualize` prop to render only the rows in view, for large trees. It takes a boolean or an object with options like `{ overscan: 4, estimate: () => 32 }`. Rows aren't measured: `estimate` gives the height of a row from its index, the one of the `size` by default. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which measures the list as it renders, scrolls and resizes.
+Use the `virtualize` prop to render only the rows in view, for large trees. It takes a boolean or an object with options like `{ overscan: 4, estimate: () => 32 }`. Rows aren't measured: `estimate` gives the height of a row from its index, the one of the `size` by default. The index is the position of the row among the visible rows, the ones of the expanded branches, not in `items`. The list is laid out again when the number of rows or the `estimate` function changes. Rows are windowed by UI SDK's [`createVirtualizer`](https://ui-sdk.dev/docs/core/behaviors/create-virtualizer), which follows the scroll position and the size of the list.
 
 ::warning
 When virtualization is enabled, the rows are flat, as with the `nested` prop set to `false`.
