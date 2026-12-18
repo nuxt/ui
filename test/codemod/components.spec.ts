@@ -1042,6 +1042,7 @@ useSearch()
   <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
   <div class="data-[slot^=content-search-]:p-0" />
   <div class="data-[slot^='content-search-']:p-0 data-[slot='content-search-input']:p-0" />
+  <div class="data-[slot='content-searching']:p-0" data-slot="content-searchable" />
 </template>
 `, 'app.vue', { prefix: 'X' })
     expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
