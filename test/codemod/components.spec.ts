@@ -443,6 +443,19 @@ const useResizable = () => 'local'
   {{ useResizable() }}
 </template>
 `, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
+    expect(run(`<script>
+import { useResizable } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const useResizable = () => 'local'
+useResizable()
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
   })
 
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {

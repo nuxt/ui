@@ -42,7 +42,7 @@ function bindingsOf(ctx: Context): Binding[] {
     // `for (const x of xs)`, `catch (x)` and a `case` bind inside the statement only
     const inner = ['BlockStatement', 'Program', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'CatchClause', 'SwitchStatement'].includes(node.type) || isFunction ? node : scope
     if (node.type === 'ImportDeclaration') {
-      // Imports are seen by every script block and the template
+      // Imports are seen by every script block and the template, a `<script setup>` declaration shadows them
       for (const specifier of node.specifiers) {
         const ours = SOURCE.test(node.source.value) && (specifier.type === 'ImportNamespaceSpecifier' || importedName(specifier) === 'useResizable')
         bindings.push({ name: specifier.local.name, start: 0, end: Infinity, source: ours ? 'nuxt-ui' : 'own' })
@@ -73,7 +73,11 @@ function bindingsOf(ctx: Context): Binding[] {
 function sourceAt(bindings: Binding[], name: string, offset: number): Source | undefined {
   let best: Binding | undefined
   for (const binding of bindings) {
-    if (binding.name === name && binding.start <= offset && offset < binding.end && (!best || binding.end - binding.start < best.end - best.start)) best = binding
+    if (binding.name !== name || offset < binding.start || offset >= binding.end) continue
+    const size = binding.end - binding.start
+    const bestSize = best && best.end - best.start
+    // Same range: a top-level declaration shadows an import
+    if (!best || size < bestSize! || (size === bestSize && binding.source === 'own')) best = binding
   }
   return best?.source
 }
