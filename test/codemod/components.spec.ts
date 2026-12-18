@@ -818,6 +818,16 @@ const Own = resolveComponent('DashboardPanel')
     expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
   })
 
+  it('reports kebab-case content-search names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-content-search')
+const A1 = resolveComponent('u-content-search-button')
+const Own = resolveComponent('ContentSearch')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
     const { code, reports } = run(`<script setup lang="ts">
 const { open } = useContentSearch()
