@@ -1,0 +1,154 @@
+import { describe, it, expect, test } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import * as z from 'zod'
+import AutoForm, { fieldsFromSchema } from '../../src/runtime/components/AutoForm.vue'
+import type { FormSubmitEvent } from '../../src/runtime/types/form'
+import type { AutoFormProps } from '../../src/runtime/components/AutoForm.vue'
+import { renderEach } from '../component-render'
+import { expectEmitPayloadType } from '../utils/types'
+
+describe('AutoForm', () => {
+  const fields = [{
+    name: 'email',
+    label: 'Email',
+    type: 'email',
+    error: 'Invalid email format'
+  }, {
+    name: 'password',
+    label: 'Password',
+    type: 'password'
+  }, {
+    name: 'bio',
+    label: 'Bio',
+    type: 'textarea'
+  }, {
+    name: 'age',
+    label: 'Age',
+    type: 'number'
+  }, {
+    name: 'role',
+    label: 'Role',
+    type: 'select',
+    items: ['Admin', 'Member']
+  }, {
+    name: 'plan',
+    label: 'Plan',
+    type: 'radio',
+    items: ['Free', 'Pro']
+  }, {
+    name: 'code',
+    label: 'Code',
+    type: 'otp',
+    length: 4
+  }, {
+    name: 'notifications',
+    label: 'Notifications',
+    type: 'switch'
+  }, {
+    name: 'remember',
+    label: 'Remember me',
+    type: 'checkbox'
+  }] satisfies AutoFormProps['fields']
+
+  const props = { fields }
+
+  const schema = z.object({
+    name: z.string().min(2).meta({ title: 'Full name' }),
+    website: z.url().optional(),
+    role: z.enum(['Developer', 'Designer']).meta({ description: 'Shown on your profile.' }),
+    yearsOfExperience: z.number().int().min(0).max(50).default(3),
+    newsletter: z.boolean().default(true)
+  })
+
+  renderEach(AutoForm, [
+    // Props
+    ['with fields', { props }],
+    ['with schema', { props: { schema } }],
+    ['with schema and fields', { props: { schema, fields: [{ name: 'name', placeholder: 'Jane Doe' }, { name: 'bio', type: 'textarea' as const }] } }],
+    ['with disabled', { props: { ...props, disabled: true } }],
+    ['with loading', { props: { ...props, loading: true } }],
+    ['with submit', { props: { ...props, submit: { label: 'Submit' } } }],
+    ['without submit', { props: { ...props, submit: false as const } }],
+    ['with class', { props: { ...props, class: 'max-w-sm' } }],
+    ['with ui', { props: { ...props, ui: { control: 'w-auto' } } }],
+    // Slots
+    ['with default slot', { props, slots: { default: () => 'Default' } }],
+    ['with submit slot', { props, slots: { submit: () => 'Submit' } }],
+    ['with field slot', { props, slots: { 'email-field': () => 'Email field' } }],
+    ['with field hint slot', { props, slots: { 'password-hint': () => 'Forgot password?' } }]
+  ])
+
+  it('derives fields from a schema with JSON Schema support', () => {
+    expect(fieldsFromSchema(schema)).toEqual([
+      { name: 'name', label: 'Full name', description: undefined, required: true, defaultValue: undefined, type: 'text', minlength: 2, maxlength: undefined },
+      { name: 'website', label: 'Website', description: undefined, required: undefined, defaultValue: undefined, type: 'url', minlength: undefined, maxlength: undefined },
+      { name: 'role', label: 'Role', description: 'Shown on your profile.', required: true, defaultValue: undefined, type: 'select', items: ['Developer', 'Designer'] },
+      { name: 'yearsOfExperience', label: 'Years of experience', description: undefined, required: undefined, defaultValue: 3, type: 'number', min: 0, max: 50 },
+      { name: 'newsletter', label: 'Newsletter', description: undefined, required: undefined, defaultValue: true, type: 'checkbox' }
+    ])
+  })
+
+  it('returns no fields for a schema without JSON Schema support', () => {
+    expect(fieldsFromSchema({ '~standard': { version: 1, vendor: 'custom', validate: () => ({ value: {} }) } })).toBeUndefined()
+    expect(fieldsFromSchema(undefined)).toBeUndefined()
+  })
+
+  it('fills the state from default values', async () => {
+    const wrapper = await mountSuspended(AutoForm, { props: { schema } })
+
+    expect((wrapper.vm as any).state).toEqual({ yearsOfExperience: 3, newsletter: true })
+  })
+
+  it('toggles password fields visibility independently', async () => {
+    const wrapper = await mountSuspended(AutoForm, {
+      props: {
+        fields: [{
+          name: 'password',
+          label: 'Password',
+          type: 'password'
+        }, {
+          name: 'password_confirmation',
+          label: 'Password confirmation',
+          type: 'password'
+        }]
+      }
+    })
+
+    const inputs = () => wrapper.findAll('input')
+    const toggles = wrapper.findAll('button[aria-label="Show password"]')
+    expect(toggles).toHaveLength(2)
+
+    // `aria-controls` points to its own input, not a shared one
+    expect(toggles[0]!.attributes('aria-controls')).toBe(inputs()[0]!.attributes('id'))
+    expect(toggles[1]!.attributes('aria-controls')).toBe(inputs()[1]!.attributes('id'))
+
+    // Revealing the first field does not reveal the second
+    await toggles[0]!.trigger('click')
+    expect(inputs()[0]!.attributes('type')).toBe('text')
+    expect(inputs()[1]!.attributes('type')).toBe('password')
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(AutoForm, {
+      props: {
+        fields: fields.filter(field => field.type !== 'otp'),
+        submit: { label: 'Submit' }
+      }
+    })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  test('should have the correct types', () => {
+    const schema = z.object({
+      email: z.string(),
+      rememberMe: z.boolean().default(false)
+    })
+
+    expectEmitPayloadType('submit', () => AutoForm({
+      schema,
+      fields: [{ name: 'email', type: 'email' }]
+    })).toEqualTypeOf<[FormSubmitEvent<{ email: string, rememberMe: boolean }>]>()
+  })
+})

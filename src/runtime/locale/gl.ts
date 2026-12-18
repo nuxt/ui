@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Pechar'
     },
+    autoForm: {
+      hidePassword: 'Ocultar contrasinal',
+      showPassword: 'Amosar contrasinal',
+      submit: 'Continuar'
+    },
     banner: {
       close: 'Pechar'
     },

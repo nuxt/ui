@@ -72,6 +72,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UFileUpload` | File upload (button or drop area) |
 | `UForm` | Validation wrapper with Standard Schema |
 | `UFormField` | Field wrapper with label, hint, errors |
+| `UAutoForm` | Form rendered from a `fields` list or its schema (Zod 4.2+) |
 
 ## Overlay
 

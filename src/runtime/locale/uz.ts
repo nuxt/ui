@@ -8,6 +8,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Yopish'
     },
+    autoForm: {
+      hidePassword: 'Parolni yashirish',
+      showPassword: 'Parolni koʻrsatish',
+      submit: 'Davom etish'
+    },
     banner: {
       close: 'Yopish'
     },

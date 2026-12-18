@@ -2,6 +2,11 @@ export type Messages = {
   alert: {
     close: string
   }
+  autoForm: {
+    hidePassword: string
+    showPassword: string
+    submit: string
+  }
   banner: {
     close: string
   }

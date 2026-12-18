@@ -9,6 +9,11 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بند کریں'
     },
+    autoForm: {
+      hidePassword: 'پاس ورڈ چھپائیں',
+      showPassword: 'پاس ورڈ دکھائیں',
+      submit: 'جاری رکھیں'
+    },
     banner: {
       close: 'بند کریں'
     },
