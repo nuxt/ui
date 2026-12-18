@@ -221,6 +221,9 @@ const attrs = useAttrs()
 const container = useTemplateRef<HTMLElement>('container')
 const peeking = ref(false)
 let peekTimer: ReturnType<typeof setTimeout> | undefined
+// The last pointer type and whether it's over the sidebar or a button that controls it
+let lastPointer = ''
+let pointerHolds = false
 
 function setPeeking(value: boolean, delay: number) {
   clearTimeout(peekTimer)
@@ -237,7 +240,12 @@ function focusHolds() {
   if (!focused?.matches?.(':focus-visible')) {
     return false
   }
-  return !!container.value?.contains(focused) || !!focused.closest(`[aria-controls="${CSS.escape(String(attrs.id))}"]`)
+  return !!container.value?.contains(focused) || !!focused.closest(controlsSelector())
+}
+
+// `aria-controls` holds a list of ids
+function controlsSelector() {
+  return `[aria-controls~="${CSS.escape(String(attrs.id))}"]`
 }
 
 function onPeekTarget(event: Event, delay: { show: number, hide: number }, pointer: boolean) {
@@ -250,8 +258,11 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }, point
   }
   const target = event.target as Element | null
   // The sidebar itself only keeps a peek open, hovering the collapsed sidebar doesn't start one
-  const controls = !!target?.closest?.(`[aria-controls="${CSS.escape(String(attrs.id))}"]`)
+  const controls = !!target?.closest?.(controlsSelector())
   const inside = !!container.value?.contains(target)
+  if (pointer) {
+    pointerHolds = controls || inside
+  }
   if (peeking.value && (controls || inside)) {
     clearTimeout(peekTimer)
     peekTimer = undefined
@@ -272,8 +283,19 @@ useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
     setPeeking(false, peeking.value ? 250 : 0)
   }
 }, { passive: true })
-useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }, false))
+useEventListener(peekTarget, 'pointerdown', (event: PointerEvent) => {
+  lastPointer = event.pointerType
+}, { passive: true })
+// A tap focuses the button too, touch doesn't peek
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => lastPointer !== 'touch' && onPeekTarget(event, { show: 0, hide: 0 }, false))
+// Focus that leaves without landing anywhere ends a peek the pointer doesn't hold
+useEventListener(peekTarget, 'focusout', (event: FocusEvent) => {
+  if (!event.relatedTarget && (peeking.value || peekTimer) && !pointerHolds) {
+    setPeeking(false, 0)
+  }
+})
 useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
+  lastPointer = ''
   // A pending peek too, Escape during the hover delay cancels it
   if (event.key === 'Escape' && (peeking.value || peekTimer)) {
     setPeeking(false, 0)

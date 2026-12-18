@@ -161,6 +161,23 @@ describe('Sidebar', () => {
     toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
     await wait(200)
     expect(container().attributes('data-peek')).toBeUndefined()
+    // Nor does the focus a tap leaves
+    toggle.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
+
+    // An id list in `aria-controls` peeks, and focus lost to nowhere ends it
+    over(outside)
+    toggle.setAttribute('aria-controls', 'sidebar details')
+    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBe('true')
+    toggle.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
+    await wait(10)
+    expect(container().attributes('data-peek')).toBeUndefined()
+    toggle.setAttribute('aria-controls', 'sidebar')
 
     // The close button ends a peek
     over(toggle)
