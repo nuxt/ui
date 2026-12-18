@@ -57,6 +57,16 @@ export function sanitizeCSSVariables(input: { light?: Record<string, any>, dark?
 
 const UNSAFE_OVERRIDE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 
+// Components read `defaultVariants` as the default of any prop, so a link or the AI
+// only sets the props a theme is about, to a variant name.
+const DEFAULT_VARIANT_PROPS = new Set(['color', 'size', 'variant'])
+const VARIANT_NAME = /^[\w-]{1,30}$/
+
+function cleanDefaultVariants(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(Object.entries(value).filter(([key, item]) => DEFAULT_VARIANT_PROPS.has(key) && typeof item === 'string' && VARIANT_NAME.test(item)))
+}
+
 function cleanOverride(value: unknown, depth: number): unknown {
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return value
   if (depth > 6 || !value || typeof value !== 'object') return undefined
@@ -65,7 +75,8 @@ function cleanOverride(value: unknown, depth: number): unknown {
   const result: Record<string, unknown> = {}
   for (const [key, item] of Object.entries(value)) {
     if (UNSAFE_OVERRIDE_KEYS.has(key)) continue
-    const cleaned = cleanOverride(item, depth + 1)
+    // Nested too, like `prose.img`
+    const cleaned = key === 'defaultVariants' ? cleanDefaultVariants(item) : cleanOverride(item, depth + 1)
     if (cleaned !== undefined) result[key] = cleaned
   }
   return result
@@ -73,16 +84,9 @@ function cleanOverride(value: unknown, depth: number): unknown {
 
 /**
  * A component override from a link or the AI is theme data: class strings in `slots`,
- * `variants` and `compoundVariants`, and plain values in `defaultVariants`, which
- * components read as prop defaults.
+ * `variants` and `compoundVariants`, and the `color`, `size` and `variant` it defaults to.
  */
 export function sanitizeComponentOverride(input: unknown): Record<string, any> {
   const result = cleanOverride(input, 0)
-  if (!result || typeof result !== 'object' || Array.isArray(result)) return {}
-
-  const override = result as Record<string, any>
-  if (override.defaultVariants && typeof override.defaultVariants === 'object') {
-    override.defaultVariants = Object.fromEntries(Object.entries(override.defaultVariants).filter(([, value]) => typeof value !== 'object'))
-  }
-  return override
+  return result && typeof result === 'object' && !Array.isArray(result) ? result as Record<string, any> : {}
 }

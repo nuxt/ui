@@ -1,5 +1,9 @@
 import type { ThemeDoc } from './engine/types'
 
+// A link is read on the server, so a document is capped before it's inflated
+// or parsed. The largest theme the studio writes is a few kB.
+const MAX_DOC_BYTES = 64 * 1024
+
 // deflate-raw, not gzip: no header or trailer, which is the difference between
 // shrinking and growing a short theme. A custom palette is 11 near-identical
 // oklch strings, so a link with one goes ~750 chars to ~300, and a pair of
@@ -12,8 +16,18 @@ async function squeeze(bytes: Uint8Array<ArrayBuffer>, direction: 'compress' | '
     // piped rather than written through a writer: a stream that rejects mid
     // write (anything not deflate reaching decompress) would leave the
     // writer's own promise unhandled
-    const piped = new Response(bytes).body!.pipeThrough(new Stream('deflate-raw'))
-    return new Uint8Array(await new Response(piped).arrayBuffer())
+    const reader = new Response(bytes).body!.pipeThrough(new Stream('deflate-raw')).getReader()
+    const chunks: Uint8Array<ArrayBuffer>[] = []
+    let size = 0
+    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+      size += chunk.value.byteLength
+      if (direction === 'decompress' && size > MAX_DOC_BYTES) {
+        await reader.cancel()
+        return undefined
+      }
+      chunks.push(chunk.value)
+    }
+    return new Uint8Array(await new Blob(chunks).arrayBuffer())
   } catch {
     return undefined
   }
@@ -27,7 +41,7 @@ function toBase64url(bytes: Uint8Array) {
 }
 
 function parseDoc(bytes: Uint8Array<ArrayBuffer> | undefined): ThemeLink | undefined {
-  if (!bytes) return undefined
+  if (!bytes || bytes.byteLength > MAX_DOC_BYTES) return undefined
 
   try {
     const doc = JSON.parse(new TextDecoder().decode(bytes))
@@ -53,6 +67,9 @@ export async function encodeThemeDoc(doc: ThemeLink): Promise<string> {
 }
 
 export async function decodeThemeDoc(value: string): Promise<ThemeLink | undefined> {
+  // base64 takes 4 chars for 3 bytes
+  if (value.length > 4 * Math.ceil(MAX_DOC_BYTES / 3)) return undefined
+
   let bytes: Uint8Array<ArrayBuffer>
   try {
     bytes = Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))
