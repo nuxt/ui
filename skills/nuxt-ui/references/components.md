@@ -122,8 +122,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageFeature` | Feature item |
 | `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
-| `UPageAnchors` | Simple anchor links |
-| `UPageLinks` | Related resource links |
 
 ## Blog & Changelog
 
@@ -191,9 +189,9 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 
 | Component | Purpose |
 |---|---|
-| `UContentNavigation` | Sidebar navigation from content |
-| `UContentToc` | Table of contents |
-| `UContentSurround` | Prev/next navigation |
+| `UNavigationAccordion` | Sidebar navigation from content |
+| `UPageToc` | Table of contents |
+| `UPageSurround` | Prev/next navigation |
 
 ## Chat (AI)
 

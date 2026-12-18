@@ -1,6 +1,3 @@
 export default defineNuxtConfig({
-  modules: ['../../src/module'],
-  ui: {
-    content: true
-  }
+  modules: ['../../src/module']
 })

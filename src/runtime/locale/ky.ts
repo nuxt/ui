@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'Жыйынтыктар'
     },
-    contentToc: {
-      title: 'Бул бетте'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Издөө…',
       noMatch: 'Эч нерсе табылган жок'
@@ -149,6 +146,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Каптал тилкесин жабуу',
       open: 'Каптал тилкесин ачуу'
+    },
+    pageToc: {
+      title: 'Бул бетте'
     },
     pagination: {
       first: 'Биринчи бет',

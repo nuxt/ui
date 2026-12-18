@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Keng entspriechend Donnéeën',
       results: 'Resultater'
     },
-    contentToc: {
-      title: 'Op dëser Säit'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Sichen…',
       noMatch: 'Keng entspriechend Donnéeën'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Sidebar zoumaachen',
       open: 'Sidebar opmaachen'
+    },
+    pageToc: {
+      title: 'Op dëser Säit'
     },
     pagination: {
       first: 'Éischt Säit',

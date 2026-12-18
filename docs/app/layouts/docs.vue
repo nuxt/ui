@@ -60,7 +60,7 @@ defineShortcuts({
               </UInput>
             </template>
 
-            <UContentNavigation
+            <UNavigationAccordion
               :key="navigationKey"
               :collapsible="false"
               :navigation="filteredNavigation"

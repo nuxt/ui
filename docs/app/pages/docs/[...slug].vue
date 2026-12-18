@@ -129,12 +129,12 @@ const links = computed(() => [{
   label: 'Open as Markdown',
   to: `/raw${path.value}.md`,
   target: '_blank',
-  onClick: () => track('Page Action', { action: 'Open as Markdown', page: route.path })
+  onSelect: () => track('Page Action', { action: 'Open as Markdown', page: route.path })
 }, {
   // Nuxi, the same mark every Ask trigger wears, so it doesn't skin with the pack
   icon: 'i-custom-nuxi',
   label: 'Explain this page',
-  onClick: () => ask('Read this documentation page and summarize it. I want to ask questions about it.')
+  onSelect: () => ask('Read this documentation page and summarize it. I want to ask questions about it.')
 }])
 </script>
 
@@ -185,15 +185,15 @@ const links = computed(() => [{
 
       <USeparator v-if="surround?.filter(Boolean).length" />
 
-      <UContentSurround :surround="(surround as any)" />
+      <UPageSurround :surround="(surround as any)" />
     </UPageBody>
 
     <template v-if="page?.body?.toc?.links?.length" #end>
-      <UContentToc :links="page.body.toc.links" class="z-2" highlight highlight-variant="circuit">
+      <UPageToc :links="page.body.toc.links" class="z-2" highlight highlight-variant="circuit">
         <template #bottom>
           <USeparator v-if="page.body?.toc?.links?.length" type="dashed" />
 
-          <UPageLinks :links="links" />
+          <UNavigationMenu orientation="vertical" variant="link" :items="links" />
 
           <template v-if="!isDev">
             <USeparator type="dashed" />
@@ -201,7 +201,7 @@ const links = computed(() => [{
             <AdsCarbon />
           </template>
         </template>
-      </UContentToc>
+      </UPageToc>
     </template>
   </UPage>
 </template>

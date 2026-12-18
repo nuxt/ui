@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Ni ujemanj',
       results: 'Rezultati'
     },
-    contentToc: {
-      title: 'Na tej strani'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Išči…',
       noMatch: 'Ni ujemanj'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zapri stransko vrstico',
       open: 'Odpri stransko vrstico'
+    },
+    pageToc: {
+      title: 'Na tej strani'
     },
     pagination: {
       first: 'Prva stran',

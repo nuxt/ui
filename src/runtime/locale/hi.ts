@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'कोई मेल खाता डेटा नहीं',
       results: 'परिणाम'
     },
-    contentToc: {
-      title: 'इस पृष्ठ पर'
-    },
     dropdownMenu: {
       filterPlaceholder: 'खोजें…',
       noMatch: 'कोई मेल खाता डेटा नहीं'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'साइडबार बंद करें',
       open: 'साइडबार खोलें'
+    },
+    pageToc: {
+      title: 'इस पृष्ठ पर'
     },
     pagination: {
       first: 'पहला पृष्ठ',

@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: '没有匹配的数据',
       results: '搜索结果'
     },
-    contentToc: {
-      title: '本页内容'
-    },
     dropdownMenu: {
       filterPlaceholder: '搜索…',
       noMatch: '没有匹配的数据'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: '关闭侧边栏',
       open: '打开侧边栏'
+    },
+    pageToc: {
+      title: '本页内容'
     },
     pagination: {
       first: '第一页',

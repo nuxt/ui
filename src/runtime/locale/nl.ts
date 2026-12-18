@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Geen overeenkomende gegevens',
       results: 'Resultaten'
     },
-    contentToc: {
-      title: 'Op deze pagina'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Zoeken…',
       noMatch: 'Geen overeenkomende gegevens'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zijbalk sluiten',
       open: 'Zijbalk openen'
+    },
+    pageToc: {
+      title: 'Op deze pagina'
     },
     pagination: {
       first: 'Eerste pagina',
