@@ -868,6 +868,11 @@ variants.tv({ extend: base })
       {{ slotProps.close }}
     </template>
   </UDashboardSidebar>
+  <UDashboardSidebar v-model:open="open" :mode="mobileMode">
+    <template #[slotName]="{ collapsed }">
+      {{ collapsed }}
+    </template>
+  </UDashboardSidebar>
 </template>
 `)
     expect(edge.code).toContain('<USidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">')
@@ -881,7 +886,10 @@ variants.tv({ extend: base })
       [2, '`mode="modal"` is'],
       [2, 'The slots'],
       [5, '`open` is'],
-      [6, 'The slots']
+      [6, 'The slots'],
+      [13, '`open` is'],
+      [13, '`mode="modal"` is'],
+      [14, 'The slots']
     ])
   })
 
