@@ -1185,6 +1185,15 @@ useSearch()
       [10, '`data-slot="content-search-input"`']
     ])
 
+    const own = run(`<script setup lang="ts">
+function useContentSearch() {}
+useContentSearch()
+const { t } = useLocale()
+const label = t('contentSearchButton.label')
+</script>
+`)
+    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5])
+
     const exact = run(`<script setup lang="ts">
 import { ContentSearchExample, UContentSearchPanel } from '#components'
 import type * as UI from '@nuxt/ui'
