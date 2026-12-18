@@ -489,17 +489,60 @@ export function moveIntoObject(ctx: Context, element: ElementNode, target: strin
   return true
 }
 
-/** Renames members a component exposes, `carousel.value?.viewportRef`, or reports them. */
-export function migrateExposed(ctx: Context, section: string, members: Record<string, { to?: string, report?: string }>) {
+/** The name of the template ref an expression reads: `select` in `select.value`, `$refs.select` and `this.$refs.select`. */
+function refOf(node: Node, declared: Map<string, string>): string | undefined {
+  if ((node?.type !== 'MemberExpression' && node?.type !== 'OptionalMemberExpression') || node.computed || node.property.type !== 'Identifier') return
+  const object = node.object
+  if (node.property.name === 'value' && object.type === 'Identifier') return declared.get(object.name) ?? object.name
+  const refs = object.type === 'Identifier' ? object : (object.type === 'MemberExpression' || object.type === 'OptionalMemberExpression') && object.object.type === 'ThisExpression' && !object.computed ? object.property : undefined
+  if (refs?.type === 'Identifier' && refs.name === '$refs') return node.property.name
+}
+
+/**
+ * Renames members a component exposes, `carousel.value?.viewportRef`, or reports them.
+ * Only where they read a template ref of one of `components`: a ref on another element is left,
+ * and a member the codemod can't trace to a ref is reported, not renamed.
+ */
+export function migrateExposed(ctx: Context, section: string, components: string[], members: Record<string, { to?: string, report?: string }>) {
+  // Template refs, by name: whether they're on one of `components`
+  const refs = new Map<string, boolean>()
+  if (ctx.template) {
+    walkElements(ctx.template, (element) => {
+      for (const prop of element.props) {
+        const name = prop.type === 6 && prop.name === 'ref' ? prop.value?.content : prop.type === 7 && prop.name === 'bind' && prop.arg?.type === 4 && prop.arg.content === 'ref' && prop.exp?.type === 4 && /^[\w$]+$/.test(prop.exp.content.trim()) ? prop.exp.content.trim() : undefined
+        if (!name) continue
+        const component = componentOf(ctx, element.tag)
+        refs.set(name, refs.get(name) || (!!component && components.includes(component)))
+      }
+    })
+  }
+  // `const select = useTemplateRef('menu')` reads the ref `menu`
+  const declared = new Map<string, string>()
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type !== 'VariableDeclarator' || node.id.type !== 'Identifier' || node.init?.type !== 'CallExpression') return
+      const { callee, arguments: args } = node.init
+      if (callee.type === 'Identifier' && callee.name === 'useTemplateRef' && args[0]?.type === 'StringLiteral') declared.set(node.id.name, args[0].value)
+    })
+  }
+  const labels = components.map(component => `${ctx.prefix}${component}`)
+  const owners = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} or ${labels.at(-1)}` : labels[0]
   for (const script of ctx.scripts) {
     walk(script, (node) => {
       if ((node.type !== 'MemberExpression' && node.type !== 'OptionalMemberExpression') || node.computed || node.property.type !== 'Identifier') return
       const member = members[node.property.name]
       if (!member) return
-      if (member.to) {
+      const ref = refOf(node.object, declared)
+      const owned = ref === undefined ? undefined : refs.get(ref)
+      // A ref on another element
+      if (owned === false) return
+      const change = member.to ? `it is \`${member.to}\` now` : member.report
+      if (owned === undefined) {
+        report(ctx, section, node.property.start, `\`${node.property.name}\`: where it reads a ${owners}, ${change}`)
+      } else if (member.to) {
         ctx.s.overwrite(node.property.start, node.property.end, member.to)
         record(ctx, section)
-      } else if (member.report) {
+      } else {
         report(ctx, section, node.property.start, `\`${node.property.name}\`: ${member.report}`)
       }
     })

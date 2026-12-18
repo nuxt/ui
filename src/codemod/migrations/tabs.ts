@@ -17,7 +17,7 @@ function run(ctx: Context) {
       slots: { content: 'panel', trigger: 'tab', leadingIcon: 'tabIcon' }
     }
   })
-  migrateExposed(ctx, SECTION, { triggersRef: { report: 'Tabs no longer exposes its triggers' } })
+  migrateExposed(ctx, SECTION, ['Tabs'], { triggersRef: { report: 'Tabs no longer exposes its triggers' } })
 }
 
 export default {

@@ -326,6 +326,30 @@ const groups = computed<SelectItem[][]>(() => props.groups)
     ])
   })
 
+  it('renames exposed members on the refs of their component only, and reports the ones it can\'t trace', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const menu = useTemplateRef('picker')
+const scroll = ref()
+const panels = ref()
+menu.value?.viewportRef
+scroll.value?.viewportRef
+panels.value.panelsRef
+other.viewportRef
+</script>
+
+<template>
+  <USelectMenu ref="picker" :items="items" />
+  <UScrollArea ref="scroll" />
+  <USplitter ref="panels" />
+</template>
+`)
+    expect(code).toContain(`menu.value?.listRef
+scroll.value?.viewportRef
+panels.value.controller
+other.viewportRef`)
+    expect(reports.map(report => [report.section, report.line])).toEqual([['combobox', 8], ['select', 8]])
+  })
+
   it('renames theme imports of renamed components, and reports merged and removed ones', () => {
     const { code, reports } = migrate(`import modal from '#build/ui/modal'
 import toc from '#build/ui/content/content-toc'

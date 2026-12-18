@@ -55,7 +55,7 @@ const RULES: Record<string, ComponentRule> = {
 /** Calendar, DateInput and TimeInput props and slots. ISO strings replace `@internationalized/date` values: each import is reported. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, RULES)
-  migrateExposed(ctx, SECTION, { inputsRef: { report: 'DateInput and TimeInput expose `controller` now' } })
+  migrateExposed(ctx, SECTION, ['InputDate', 'InputTime'], { inputsRef: { report: 'DateInput and TimeInput expose `controller` now' } })
 
   for (const statement of importsFrom(ctx, '@internationalized/date')) {
     report(ctx, SECTION, statement.start, 'Calendar, DateInput and TimeInput values are ISO strings now, like `\'2022-01-10\'`, `\'14:30\'` and `null` when empty')

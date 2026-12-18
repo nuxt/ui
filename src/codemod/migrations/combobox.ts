@@ -30,7 +30,7 @@ function run(ctx: Context) {
       slots: { base: 'root', item: 'chip', itemText: 'chipText', itemDelete: 'chipRemove', itemDeleteIcon: 'chipRemoveIcon' }
     }
   }, undefined, { only: (element, component) => !(component === 'InputMenu' && isAutocomplete(element)) })
-  migrateExposed(ctx, SECTION, { viewportRef: { to: 'listRef' } })
+  migrateExposed(ctx, SECTION, ['InputMenu'], { viewportRef: { to: 'listRef' } })
 }
 
 export default {

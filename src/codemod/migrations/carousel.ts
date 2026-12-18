@@ -124,7 +124,7 @@ function run(ctx: Context) {
     }
   }, skip)
 
-  migrateExposed(ctx, SECTION, {
+  migrateExposed(ctx, SECTION, ['Carousel'], {
     emblaApi: { report: 'Embla is removed: page the carousel with the exposed `controller`, like `controller.setPage(3)`' },
     emblaRef: { report: 'Embla is removed: page the carousel with the exposed `controller`' }
   })

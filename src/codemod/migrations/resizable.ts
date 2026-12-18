@@ -18,7 +18,7 @@ function run(ctx: Context) {
       events: { layout: { to: 'layoutChange' }, collapse: { report: EVENT }, expand: { report: EVENT }, resize: { report: EVENT }, dragging: { report: EVENT } }
     }
   })
-  migrateExposed(ctx, SECTION, { panelsRef: { to: 'controller' } })
+  migrateExposed(ctx, SECTION, ['Splitter'], { panelsRef: { to: 'controller' } })
 }
 
 export default {

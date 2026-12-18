@@ -34,7 +34,7 @@ function run(ctx: Context) {
       templateSlotReports: { 'create-item-label': 'removed with `create-item`' }
     }
   })
-  migrateExposed(ctx, SECTION, { viewportRef: { to: 'listRef' } })
+  migrateExposed(ctx, SECTION, ['Select', 'SelectMenu'], { viewportRef: { to: 'listRef' } })
 }
 
 export default {

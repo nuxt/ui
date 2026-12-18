@@ -13,7 +13,7 @@ function run(ctx: Context) {
       slotReports: { base: 'it is `dropzone` now, and the button that opens the picker is `trigger`' }
     }
   })
-  migrateExposed(ctx, SECTION, { dropzoneRef: { report: 'FileInput no longer exposes its dropzone' } })
+  migrateExposed(ctx, SECTION, ['FileUpload'], { dropzoneRef: { report: 'FileInput no longer exposes its dropzone' } })
 }
 
 export default {

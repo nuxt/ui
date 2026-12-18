@@ -22,7 +22,7 @@ function run(ctx: Context) {
       slots: { base: 'slot' }
     }
   })
-  migrateExposed(ctx, SECTION, { inputsRef: { report: 'OtpInput has one native input: it exposes `inputRef`' } })
+  migrateExposed(ctx, SECTION, ['PinInput'], { inputsRef: { report: 'OtpInput has one native input: it exposes `inputRef`' } })
   for (const messages of localeMessages(ctx)) {
     const property = propertyNode(messages, 'pinInput')
     if (property) report(ctx, SECTION, property.start, '`pinInput` is removed from the locale messages')

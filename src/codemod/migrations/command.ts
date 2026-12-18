@@ -33,7 +33,7 @@ const RULES: Record<string, ComponentRule> = {
 /** CommandPalette is Command: `groups` is `items`, `search-term` is `query`, the selection and Fuse props go. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, RULES)
-  migrateExposed(ctx, SECTION, { commandPaletteRef: { to: 'commandRef' } })
+  migrateExposed(ctx, SECTION, ['DashboardSearch', 'ContentSearch'], { commandPaletteRef: { to: 'commandRef' } })
 }
 
 export default {
