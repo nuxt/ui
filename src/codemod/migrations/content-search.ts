@@ -52,10 +52,20 @@ function run(ctx: Context) {
 
   // The composable, auto-imported, and `UI.ContentSearchLink` or `:is="UI.UContentSearch"` through a namespace
   const { namespaces } = localNames(ctx, source, [])
+  // An app's own `useContentSearch`, declared or imported from elsewhere at the top of a script
+  const own = ctx.scripts.some(script => script.body.some((statement: Node) =>
+    (statement.type === 'FunctionDeclaration' && statement.id?.name === 'useContentSearch')
+    || (statement.type === 'VariableDeclaration' && statement.declarations.some((declarator: Node) => declarator.id.type === 'Identifier' && declarator.id.name === 'useContentSearch'))
+    || (statement.type === 'ImportDeclaration' && !source.test(statement.source.value) && statement.specifiers.some((specifier: Node) => specifier.local.name === 'useContentSearch'))))
+  const locale = new RegExp(`^(?:${THEME_KEYS.join('|')})\\.`)
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
-      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'useContentSearch') {
+      if (!own && node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'useContentSearch') {
         report(ctx, SECTION, node.start, '`useContentSearch` is removed, share the open state of the search with a ref of the app')
+      }
+      // `t('contentSearchButton.label')` reads a removed locale key
+      if (node.type === 'StringLiteral' && locale.test(node.value)) {
+        report(ctx, SECTION, node.start, `\`${node.value}\` is removed with its component, the labels of the search that replaces it are the app's own`)
       }
       const name = namespaces.size ? namespaceMember(node, namespaces) : undefined
       if (name && imported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
