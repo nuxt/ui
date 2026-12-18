@@ -28,8 +28,11 @@ function run(ctx: Context) {
     ? `\`${name}\` is now \`${name.replace('DashboardNavbar', 'Navbar').replace('dashboard-navbar', 'navbar')}\``
     : `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`
 
+  // A `navbar` key already set: the old one stays where it is
+  const collide = (property: Node, key: string, to: string) => report(ctx, SECTION, property.start, `\`${key}\` is now \`${to}\`, which is already set: merge them`)
+
   const themeKeys = (object: Node | undefined) => {
-    record(ctx, SECTION, renameKeys(ctx, object, { dashboardNavbar: 'navbar' }))
+    record(ctx, SECTION, renameKeys(ctx, object, { dashboardNavbar: 'navbar' }, collide))
     for (const [key, property] of properties(object)) {
       if (key && key !== 'dashboardNavbar' && THEME_KEYS.includes(key)) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, move these classes to the markup that replaces it`)
     }
@@ -68,7 +71,7 @@ function run(ctx: Context) {
 
   for (const messages of localeMessages(ctx)) {
     // The labels of its open and close states are the Navbar toggle's
-    record(ctx, SECTION, renameKeys(ctx, messages, { dashboardSidebarToggle: 'navbar' }))
+    record(ctx, SECTION, renameKeys(ctx, messages, { dashboardSidebarToggle: 'navbar' }, collide))
     for (const [key, property] of properties(messages)) {
       if (key?.startsWith('dashboard') && key !== 'dashboardSidebarToggle') report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, the labels of the markup that replaces it are the app's own`)
     }

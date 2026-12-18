@@ -845,6 +845,13 @@ export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI f
     expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
     expect(locale.code).toContain(`navbar: { open: 'Show menu', close: 'Hide menu' }`)
 
+    const collision = run(`<template>
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' }, navbar: { root: 'h-14' } }" />
+</template>
+`)
+    expect(collision.code).toContain('dashboardNavbar: { root')
+    expect(collision.reports.map(report => report.message.split(' ').slice(0, 4).join(' '))).toEqual(['`dashboardNavbar` is now `navbar`,'])
+
     const config = run(`export default defineAppConfig({
   ui: {
     dashboardSidebar: { root: 'w-64' },
