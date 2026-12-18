@@ -126,6 +126,10 @@ function scrollToHeading(id: string) {
   const hash = `#${encodeURIComponent(id)}`
   if (router?.options?.history) {
     router.push(hash)
+    // Without a `scrollBehavior` the router doesn't scroll, and the click is prevented
+    if (!router.options.scrollBehavior) {
+      document.getElementById(id)?.scrollIntoView()
+    }
   } else {
     // Inertia and the routerless stub have no history to push the hash to
     document.getElementById(id)?.scrollIntoView()
@@ -243,14 +247,18 @@ const circuitMaskStyle = computed(() => {
 })
 
 let headings: Element[] = []
+let ids = ''
 
 function refreshHeadings() {
   const next = flattenLinks(props.links || []).map(link => document.getElementById(link.id)).filter(heading => !!heading)
-  if (next.length === headings.length && next.every((heading, index) => heading === headings[index])) {
+  // The ids too: a heading whose id changes can stay the same element
+  const nextIds = next.map(heading => heading.id).join(' ')
+  if (nextIds === ids && next.length === headings.length && next.every((heading, index) => heading === headings[index])) {
     return
   }
 
   headings = next
+  ids = nextIds
   updateHeadings(next)
 }
 
