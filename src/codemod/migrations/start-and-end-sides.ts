@@ -22,8 +22,9 @@ const PROPS: Record<string, Record<string, ValueMap>> = {
   Sidebar: { side: SIDE },
   ChatMessage: { side: SIDE },
   Header: { toggleSide: SIDE },
-  // Renamed to Navbar by the Dashboard migration, after this one
-  DashboardNavbar: { toggleSide: SIDE }
+  // Renamed to Navbar and Sidebar by the Dashboard migration, after this one
+  DashboardNavbar: { toggleSide: SIDE },
+  DashboardSidebar: { side: SIDE }
 }
 
 /** Props and variants renamed before their values are mapped. */
@@ -39,7 +40,8 @@ const NESTED: Record<string, Record<string, Record<string, ValueMap>>> = {
   User: { chip: { position: POSITION } },
   // The props of the Slideover or Drawer the menu opens in
   Header: { menu: { side: SIDE } },
-  Sidebar: { menu: { side: SIDE } }
+  Sidebar: { menu: { side: SIDE } },
+  DashboardSidebar: { menu: { side: SIDE } }
 }
 
 /** Keys renamed inside a nested prop: Drawer's `direction` in a `menu`. */
