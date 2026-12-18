@@ -15,7 +15,7 @@ const SELECTOR = /(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?([a-zA-Z]+)\\?["'
 export const REMOVED_SLOTS = ['checkbox', 'form', 'input', 'select']
 
 /** One-word component names that no theme has as a slot: `[data-slot="card"]` is already v5. */
-export const COMPONENT_ONLY = new Set(['accordion', 'alert', 'app', 'banner', 'breadcrumb', 'calendar', 'card', 'carousel', 'chart', 'chip', 'collapsible', 'drawer', 'editor', 'kbd', 'listbox', 'main', 'marquee', 'modal', 'page', 'pagination', 'popover', 'sidebar', 'skeleton', 'slideover', 'slider', 'splitter', 'stepper', 'switch', 'tabs', 'textarea', 'theme', 'timeline', 'toast', 'toaster', 'tree', 'user'])
+export const COMPONENT_ONLY = new Set(['accordion', 'alert', 'app', 'banner', 'breadcrumb', 'calendar', 'card', 'carousel', 'chart', 'chip', 'collapsible', 'drawer', 'editor', 'kbd', 'listbox', 'main', 'marquee', 'modal', 'navbar', 'page', 'pagination', 'popover', 'sidebar', 'skeleton', 'slideover', 'slider', 'splitter', 'stepper', 'switch', 'tabs', 'textarea', 'theme', 'timeline', 'toast', 'toaster', 'tree', 'user'])
 
 /** `data-slot` values carry the component name. Selectors on a bare slot name are reported. */
 function run(ctx: Context) {

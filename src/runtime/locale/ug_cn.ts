@@ -146,6 +146,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'تاقاش'
     },
+    navbar: {
+      close: 'تاقاش',
+      open: 'ئېچىش'
+    },
     pagination: {
       first: 'بىرىنچى بەت',
       label: 'بەتلەش',

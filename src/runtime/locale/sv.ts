@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Stäng'
     },
+    navbar: {
+      close: 'Stäng sidofältet',
+      open: 'Öppna sidofältet'
+    },
     pagination: {
       first: 'Första sidan',
       label: 'sidnavigering',

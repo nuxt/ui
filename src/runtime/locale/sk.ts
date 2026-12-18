@@ -145,6 +145,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'Zatvoriť'
     },
+    navbar: {
+      close: 'Zatvoriť bočný panel',
+      open: 'Otvoriť bočný panel'
+    },
     pagination: {
       first: 'Prvá stránka',
       label: 'stránkovanie',

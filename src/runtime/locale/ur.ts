@@ -146,6 +146,10 @@ export default defineLocale<Messages>({
     modal: {
       close: 'بند کریں'
     },
+    navbar: {
+      close: 'سائیڈ بار بند کریں',
+      open: 'سائیڈ بار کھولیں'
+    },
     pagination: {
       first: 'پہلا صفحہ',
       label: 'صفحہ بندی',
