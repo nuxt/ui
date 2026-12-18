@@ -898,6 +898,30 @@ type Other = UI.FormFieldProps
     expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
   })
 
+  it('reports the removed PageLogos, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { PageLogosProps, AvatarProps } from '@nuxt/ui'
+const Logos = resolveComponent('UPageLogos')
+</script>
+
+<template>
+  <UPageLogos :items="logos" marquee />
+  <UMarquee />
+  <UTheme :ui="{ pageLogos: { logo: 'size-8' } }" />
+  <div class="[&_[data-slot=page-logos-logo]]:size-8 [&_[data-slot=page-logosx]]:size-8" />
+  <u-page-logos title="Logos" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'page-logos').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageLogosProps`'],
+      [3, '`UPageLogos`'],
+      [7, 'UPageLogos'],
+      [9, '`pageLogos`'],
+      [10, '`data-slot="page-logos-logo"`'],
+      [11, 'UPageLogos']
+    ])
+  })
+
   it('reports the removed page links and anchors', () => {
     const { reports } = run(`<script setup lang="ts">
 import type { PageLink, LinkProps } from '@nuxt/ui'

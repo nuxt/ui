@@ -124,7 +124,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 - `UPageCTA` — call to action block.
 - `UPageCard` — cards for features, testimonials, etc., in a `grid` element
 - `UPageFeature` — individual feature item.
-- `UPageLogos` — logo wall for social proof.
+- Logo wall for social proof: `UIcon`s in a `flex flex-wrap items-center justify-around gap-16` row, or in a `UMarquee`.
 - `UPricingPlans` / `UPricingTable` — pricing cards and comparison tables.
 - `UFooterColumns` — multi-column footer with link groups (used inside `UFooter`).
 

@@ -27,6 +27,7 @@ import contentSearch from './migrations/content-search'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
 import pageLinksAndAnchors from './migrations/page-links-and-anchors'
 import authForm from './migrations/auth-form'
+import pageLogos from './migrations/page-logos'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import accentColor from './migrations/accent-color'
@@ -109,6 +110,7 @@ export const migrations: Migration[] = [
   pageGridsAndLists,
   pageLinksAndAnchors,
   authForm,
+  pageLogos,
   proseAttributes,
   proseCalloutsAndCodeBlocks
 ]
