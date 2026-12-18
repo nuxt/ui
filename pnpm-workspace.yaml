@@ -95,7 +95,6 @@ catalog:
   fflate: ^0.8.3
   fuse.js: ^7.5.0
   happy-dom: ^20.14.6
-  hookable: ^6.1.2
   jiti: ^2.7.0
   joi: ^18.3.2
   json5: ^2.2.3
