@@ -17,6 +17,7 @@ type InputNumberValue = number | null
 type ApplyModifiers<T extends InputNumberValue, Mod extends Pick<ModelModifiers, 'optional' | 'nullable'>>
   = | T
     | (Mod extends { optional: true } ? undefined : never)
+    | (Mod extends { nullable: true } ? null : never)
 
 export interface InputNumberProps<T extends InputNumberValue = InputNumberValue, Mod extends Pick<ModelModifiers, 'optional' | 'nullable'> = Pick<ModelModifiers, 'optional' | 'nullable'>> extends Pick<NumberFieldRootProps, | 'min' | 'max' | 'step' | 'stepSnapping' | 'startingValue' | 'allowInvalid' | 'disabled' | 'required' | 'id' | 'name' | 'formatOptions' | 'disableWheelChange' | 'invertWheelChange' | 'readonly' | 'focusOnChange' | 'locale'>, /** @vue-ignore */ Omit<InputHTMLAttributes, 'disabled' | 'min' | 'max' | 'readonly' | 'required' | 'step' | 'name' | 'placeholder' | 'type' | 'autofocus' | 'maxlength' | 'minlength' | 'pattern' | 'size'> {
   /**
