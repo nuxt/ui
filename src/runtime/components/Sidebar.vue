@@ -237,6 +237,12 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }) {
 // Listen on the document only while `peek` is on
 const peekTarget = () => props.peek && typeof document !== 'undefined' ? document : undefined
 useEventListener(peekTarget, 'pointerover', (event: PointerEvent) => event.pointerType !== 'touch' && onPeekTarget(event, { show: 150, hide: 250 }), { passive: true })
+// Leaving the window fires no `pointerover`, close from the `pointerout` with nowhere to go
+useEventListener(peekTarget, 'pointerout', (event: PointerEvent) => {
+  if (!event.relatedTarget && (peeking.value || peekTimer)) {
+    setPeeking(false, peeking.value ? 250 : 0)
+  }
+}, { passive: true })
 useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }))
 useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
   if (event.key === 'Escape' && peeking.value) {

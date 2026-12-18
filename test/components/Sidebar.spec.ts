@@ -116,6 +116,13 @@ describe('Sidebar', () => {
     expect(container().attributes('data-peek')).toBeUndefined()
     expect(container().attributes('data-state')).toBe('collapsed')
 
+    // Leaving the window closes it
+    over(toggle)
+    await wait(200)
+    toggle.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget: null }))
+    await wait(300)
+    expect(container().attributes('data-peek')).toBeUndefined()
+
     // Focus peeks at once, Escape closes it
     toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
     await wait(10)
