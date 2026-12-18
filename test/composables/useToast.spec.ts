@@ -224,5 +224,55 @@ describe('useToast', () => {
       expect(await result).toBe('report.pdf')
       expect(find(loading!.id)?.title).toBe('Uploaded report.pdf')
     })
+
+    it('settles without what only the loading state set', async () => {
+      const pending = Promise.resolve('ok')
+      toast.promise(pending, {
+        loading: { title: 'Uploading', description: 'Please wait', actions: [{ label: 'Cancel' }], color: 'neutral', ui: { title: 'font-bold' } },
+        success: { title: 'Uploaded', icon: 'i-lucide-check' }
+      })
+      const { id } = queue().find(item => item.title === 'Uploading')!
+
+      await pending
+      const item = find(id)!
+      expect(item.title).toBe('Uploaded')
+      expect(item.description).toBeUndefined()
+      expect(item.data).toMatchObject({ icon: 'i-lucide-check', ui: { title: 'font-bold' } })
+      expect((item.data as Record<string, unknown>).actions).toBeUndefined()
+      expect((item.data as Record<string, unknown>).color).toBeUndefined()
+    })
+
+    it('closes the loading toast and throws when a formatter throws', () => {
+      const failure = new Error('Formatter failed')
+      let thrown: unknown
+      // A promise that settles at once and keeps what its handler throws, which would otherwise surface unhandled
+      const settled = { then: (onFulfilled: (value: string) => void) => {
+        try {
+          onFulfilled('ok')
+        } catch (error) {
+          thrown = error
+        }
+      } } as unknown as Promise<string>
+
+      const before = queue().length
+      toast.promise(settled, { loading: 'Loading', success: () => {
+        throw failure
+      } })
+
+      expect(thrown).toBe(failure)
+      expect(queue()).toHaveLength(before)
+    })
+  })
+
+  it('keeps a render function as the title, for `UToast` to call when it renders', () => {
+    const title = () => h('span', 'Retrying')
+    const { id } = toast.add({ title, description: title })
+
+    expect(find(id)?.title).toBe(title)
+    expect(find(id)?.description).toBe(title)
+
+    toast.update(id, { title: 'Retried', description: undefined })
+    expect(find(id)?.title).toBe('Retried')
+    expect(find(id)?.description).toBeUndefined()
   })
 })
