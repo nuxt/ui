@@ -216,7 +216,7 @@ const vReveal = {
       </div>
 
       <div class="landing-enter max-w-lg mx-auto w-full" style="animation-delay: 950ms">
-        <p class="text-center font-mono uppercase text-xs tracking-[0.12em] text-faint">
+        <p class="text-center font-semibold font-mono uppercase text-xs tracking-[0.12em] text-faint">
           Trusted by engineering teams at
         </p>
 
