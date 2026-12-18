@@ -15,13 +15,13 @@ Build AI chat interfaces with message streams, reasoning, tool calling, and Verc
 **Nuxt:**
 
 ```bash
-pnpm add ai @ai-sdk/vue @comark/vue
+pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 **Vue (Vite):**
 
 ```bash
-pnpm add ai @ai-sdk/vue @comark/vue
+pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ### Register Comark module
@@ -43,7 +43,7 @@ export default defineNuxtConfig({
 
 ### Dark mode for syntax highlighting
 
-When using the `highlight` plugin, add the following CSS to your stylesheet:
+When using the `shiki` plugin, add the following CSS to your stylesheet:
 
 ```css [main.css]
 html.dark .shiki span {
@@ -117,7 +117,7 @@ div.flex.flex-col.flex-1.min-h-0
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
-import highlight from '@comark/vue/plugins/highlight'
+import shiki from '@comark/plugin-shiki'
 import * as proseComponents from '@nuxt/ui/components/prose'
 
 definePageMeta({ layout: 'dashboard' })
@@ -154,7 +154,7 @@ function onSubmit() {
               <Markdown
                 :value="part.text"
                 :streaming="isPartStreaming(part, streaming)"
-                :plugins="[highlight()]"
+                :plugins="[shiki()]"
                 :components="proseComponents"
                 class="*:first:mt-0 *:last:mb-0"
               />
@@ -171,7 +171,7 @@ function onSubmit() {
               v-else-if="isTextUIPart(part) && message.role === 'assistant'"
               :value="part.text"
               :streaming="isPartStreaming(part, streaming)"
-              :plugins="[highlight()]"
+              :plugins="[shiki()]"
               :components="proseComponents"
               class="*:first:mt-0 *:last:mb-0"
             />
