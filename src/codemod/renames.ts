@@ -114,7 +114,7 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
   for (const messages of localeMessages(ctx)) {
     record(ctx, section, renameKeys(ctx, messages, keyed, collide('the locale messages')))
   }
-  // `t('contentToc.title')` from `useLocale()`
+  // `t('contentToc.title')`, Nuxt UI's `useLocale()` or an app's own vue-i18n
   for (const script of expressions(ctx)) {
     walk(script, (node: Node) => {
       if (node.type !== 'CallExpression' || !isString(node.arguments[0])) return
@@ -122,8 +122,7 @@ export function renameComponents(ctx: Context, section: string, renames: Record<
       if (!['t', '$t'].includes(callee.type === 'Identifier' ? callee.name : callee.type === 'MemberExpression' && !callee.computed ? callee.property.name : '')) return
       const [key, ...path] = node.arguments[0].value.split('.')
       if (!path.length || !keyed[key!]) return
-      setString(ctx, node.arguments[0], [keyed[key!], ...path].join('.'))
-      record(ctx, section)
+      report(ctx, section, node.arguments[0].start, `If \`${node.arguments[0].value}\` reads the Nuxt UI locale, it is now \`${[keyed[key!], ...path].join('.')}\``)
     })
   }
 
