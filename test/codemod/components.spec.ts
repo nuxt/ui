@@ -828,6 +828,17 @@ const Own = resolveComponent('ContentSearch')
     expect(reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
   })
 
+  it('reports kebab-case page-grids-and-lists names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-page-grid')
+const A1 = resolveComponent('u-page-columns')
+const A2 = resolveComponent('u-page-list')
+const Own = resolveComponent('PageGrid')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => report.line)).toEqual([2, 3, 4])
+  })
+
   it('reports the removed page grids and lists', () => {
     const { code, reports } = run(`<script setup lang="ts">
 import type { PageGridProps } from '@nuxt/ui'
