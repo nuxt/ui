@@ -95,12 +95,13 @@ When the `schema` can describe itself as JSON Schema through [Standard JSON Sche
 
 - `title` is the label, the property name otherwise, and `description` the description.
 - A property without a default and not optional is `required`, a `default` fills the state.
-- An `enum` is a `select`, a `boolean` a `checkbox`, a `number` or an `integer` a `number` with its `minimum` and `maximum`.
-- A string `format` picks the input type: `email`, `uri`, `date`, `time` or `date-time`.
+- An `enum` or a union of literals is a `select`, a `boolean` a `checkbox`, a `number` or an `integer` a `number` with its `minimum` and `maximum`. Only an `integer` snaps to the `step`.
+- A string `format` picks the input type: `email`, `uri`, `date` or `time`. A cleared optional input sets `undefined`, a nullable one `null`.
+- An object or an array renders nothing. Add an entry of the same `name` to `fields` and render it in its `#<name>-field` slot.
 
 [Zod](https://zod.dev) 4.2+ and [ArkType](https://arktype.io) 2.1.28+ support it, so does [Valibot](https://valibot.dev) through `toStandardJsonSchema()` from `@valibot/to-json-schema`. With Zod, set the `title` and `description` with `.meta()`. Other schemas still validate the form, with `fields` to render it.
 
-Pass `fields` with a schema to change what JSON Schema can't say. Each entry is merged onto the field of the same `name`, and a `name` the schema doesn't have is added at the end:
+Pass `fields` with a schema to change what JSON Schema can't say. Each entry is merged onto the field of the same `name`, so only the fields you change need one. The schema order stays, and a `name` the schema doesn't have is added at the end:
 
 ::component-example
 ---
