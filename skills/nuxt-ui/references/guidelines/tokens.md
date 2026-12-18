@@ -77,7 +77,7 @@ A grid of linked cards, for posts or features. The link covers the card and the 
 
 ### Highlighted pricing plan
 
-The accent scope colors the ring and the icons. Switch the plan to another color by changing the wrapper class only.
+The accent scope colors the ring and the icons. The Badge and Button keep their own `color`, so to switch the plan to another color, change the wrapper class and give them the same `color`.
 
 ```vue
 <template>
