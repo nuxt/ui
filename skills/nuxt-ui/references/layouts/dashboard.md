@@ -14,7 +14,7 @@ Build admin interfaces with a collapsible sidebar next to scrolling pages.
 ```
 UApp
 └── NuxtLayout (dashboard)
-    └── div.fixed.inset-0.flex.overflow-hidden
+    └── div.flex.h-svh.overflow-hidden
         ├── USidebar (v-model:open, collapsible="icon")
         │   ├── #header (logo, team menu) receives { state, open, close }
         │   ├── #default (search button, navigation) receives { state, open, close }
@@ -98,7 +98,7 @@ const groups = [{ id: 'links', label: 'Go to', items }]
 </script>
 
 <template>
-  <div class="fixed inset-0 flex overflow-hidden">
+  <div class="flex h-svh overflow-hidden">
     <USidebar v-model:open="isSidebarOpen" collapsible="icon">
       <template #default="{ state }">
         <UButton
@@ -256,7 +256,7 @@ const { isSidebarOpen } = useDashboard()
 ## Right sidebar
 
 ```vue
-<div class="fixed inset-0 flex overflow-hidden">
+<div class="flex h-svh overflow-hidden">
   <USidebar v-model:open="isSidebarOpen" collapsible="icon">
     <!-- Left sidebar -->
   </USidebar>

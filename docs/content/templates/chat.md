@@ -103,7 +103,7 @@ Nuxt UI requires wrapping your app with `UApp` for modals, toasts, and overlays 
 ```vue [app/app.vue] {2,6}
 <template>
   <UApp>
-    <div class="fixed inset-0 flex overflow-hidden">
+    <div class="flex h-svh overflow-hidden">
       <NuxtPage />
     </div>
   </UApp>
