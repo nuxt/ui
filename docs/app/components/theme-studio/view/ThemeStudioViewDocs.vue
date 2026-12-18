@@ -283,7 +283,7 @@ export default defineAppConfig({
 
               <USeparator type="dashed" />
 
-              <UNavigationMenu orientation="vertical" :items="communityLinks" />
+              <UNavigationMenu orientation="vertical" variant="link" :items="communityLinks" />
             </div>
           </template>
         </UPage>
