@@ -1008,8 +1008,7 @@ const Grid = resolveComponent('XPageGrid')
   <UPageList divide />
 </template>
 `)
-    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('`role="list"`')
-    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('the element `as` picked')
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('each child in an `li`')
 
     const namespace = run(`<script setup lang="ts">
 import type * as UI from '@nuxt/ui'
