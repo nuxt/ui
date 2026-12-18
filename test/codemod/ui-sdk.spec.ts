@@ -306,6 +306,33 @@ import button from '#build/ui/button'
 `)
     expect(reports.map(report => report.line)).toEqual([5])
   })
+  it('keeps the attributes it adds when a later migration removes or rewrites the last attribute', () => {
+    const { code, reports } = run(`<template>
+  <USelectMenu v-model:search-term="query" :items="results" ignore-filter />
+  <USelectMenu v-model="v" :items="items" :portal="false" />
+  <USlideover title="A" :unmount-on-hide="false" />
+  <USlideover title="B" :portal="false" />
+  <UFormField label="C" required><USelectMenu v-model="v" :items="i" :reset-search-term-on-blur="false" /></UFormField>
+  <UFormField label="D" required><UInputNumber v-model="n" :step-snapping="false" /></UFormField>
+  <UFormField label="E" required><UTextarea v-model="t" autoresize /></UFormField>
+  <UFormField label="F" required><UInput v-model="x" readonly /></UFormField>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USelect v-model:query="query" :items="results" :filter="false" input />
+  <USelect v-model="v" :items="items" input />
+  <UDrawer title="A" :content="{ keepMounted: true }" side="end" :inset="false" size="sm" close />
+  <UDrawer title="B" side="end" :inset="false" size="sm" close />
+  <UField label="C"><USelect v-model="v" :items="i" input required /></UField>
+  <UField label="D"><UNumberInput v-model="n" required /></UField>
+  <UField label="E"><UTextarea v-model="t" auto-resize required /></UField>
+  <UField label="F"><UInput v-model="x" read-only required /></UField>
+</template>
+`)
+    expect(reports).toEqual([])
+    expect(run(code).code).toBe(code)
+  })
+
   it('moves `required` to the control of a field, and keeps row fields as rows', () => {
     const { code, reports } = run(`<template>
   <UFormField label="Name" required class="flex justify-between gap-4">

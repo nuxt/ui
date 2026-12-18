@@ -87,19 +87,22 @@ export function dedented(ctx: Context, offset: number, indent: string): string {
   return indent.slice(Math.min(step, indent.length))
 }
 
-/** Adds attributes after the last one of an element, each on its own line when the element has one attribute per line. */
+/**
+ * Adds attributes after the last one of an element, each on its own line when the element has one attribute per line.
+ * Written with `appendRight`, so they stay when a later migration removes or rewrites the attribute before them.
+ */
 export function addAttributes(ctx: Context, element: ElementNode, attributes: string[]) {
   if (!attributes.length) return
   const last = element.props[element.props.length - 1]
   if (!last) {
-    ctx.s.appendLeft(element.loc.start.offset + 1 + element.tag.length, ` ${attributes.join(' ')}`)
+    ctx.s.appendRight(element.loc.start.offset + 1 + element.tag.length, ` ${attributes.join(' ')}`)
     return
   }
   const start = last.loc.start.offset
   const lineStart = ctx.code.lastIndexOf('\n', start - 1) + 1
   const indent = ctx.code.slice(lineStart, start)
   const own = lineStart > element.loc.start.offset && /^[ \t]+$/.test(indent)
-  ctx.s.appendLeft(last.loc.end.offset, own ? attributes.map(attribute => `\n${dedented(ctx, start, indent)}${attribute}`).join('') : ` ${attributes.join(' ')}`)
+  ctx.s.appendRight(last.loc.end.offset, own ? attributes.map(attribute => `\n${dedented(ctx, start, indent)}${attribute}`).join('') : ` ${attributes.join(' ')}`)
 }
 
 /** Removes an attribute and the space before it. Text written at `attributeStart` with `appendLeft` stays. */
