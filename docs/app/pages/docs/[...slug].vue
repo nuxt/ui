@@ -193,7 +193,7 @@ const links = computed(() => [{
         <template #bottom>
           <USeparator v-if="page.body?.toc?.links?.length" type="dashed" />
 
-          <UNavigationMenu orientation="vertical" variant="link" :items="links" />
+          <UNavigationMenu orientation="vertical" variant="link" :items="links" :ui="{ link: 'px-0' }" />
 
           <template v-if="!isDev">
             <USeparator type="dashed" />
