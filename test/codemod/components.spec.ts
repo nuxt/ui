@@ -1385,6 +1385,12 @@ const other = locale.t('contentToc')
     expect(literal.reports.map(report => report.message)).toContain('If `contentToc.title` reads the Nuxt UI locale, it is now `pageToc.title`')
     expect(literal.code).toContain(`locale.t('contentToc')`)
 
+    const resolved = run(`<template>
+  <component :is="resolveComponent('UContentToc')" />
+</template>
+`)
+    expect(resolved.code).toContain(`resolveComponent('UPageToc')`)
+
     const jsxNamespace = run(`import * as C from '#components'
 export default () => <C.UContentToc />
 `, 'components/Toc.tsx')
