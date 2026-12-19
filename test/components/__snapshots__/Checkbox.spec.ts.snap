@@ -44,14 +44,14 @@ exports[`Checkbox > renders with defaultValue correctly 1`] = `
 
 exports[`Checkbox > renders with description correctly 1`] = `
 "<div data-slot="root" class="relative flex items-start flex-row">
-  <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+  <div data-slot="container" class="flex items-center h-5"><button aria-describedby="v-0-0-checkbox-description" data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
       <!---->
     </button>
     <!--v-if-->
   </div>
   <div data-slot="wrapper" class="w-full ms-2 text-sm">
     <!--v-if--><label for="v-0-0" data-slot="label" class="block font-medium text-default">Label</label>
-    <p data-slot="description" class="text-muted">Description</p>
+    <p id="v-0-0-checkbox-description" data-slot="description" class="text-muted">Description</p>
   </div>
 </div>"
 `;

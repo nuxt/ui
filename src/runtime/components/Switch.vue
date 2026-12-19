@@ -84,6 +84,8 @@ const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', '
 
 const { id: _id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<SwitchProps<T>>(_props)
 const id = _id.value ?? useId()
+// Not `${id}-description`, FormField already uses that id for its own description.
+const descriptionId = `${id}-switch-description`
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -93,6 +95,10 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const size = computed(() => formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
+
+// Links the description to the control, next to the FormField ids (if any) rather than replacing them.
+const hasDescription = computed(() => !!(props.description || slots.description))
+const describedby = computed(() => [ariaAttrs.value?.['aria-describedby'], hasDescription.value ? descriptionId : undefined].filter(Boolean).join(' ') || undefined)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.switch || {}) })({
@@ -118,7 +124,7 @@ function onUpdate(value: any) {
     <div data-slot="container" :class="ui.container({ class: props.ui?.container })">
       <SwitchRoot
         :id="id"
-        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs, 'aria-describedby': describedby }"
         :name="name"
         :disabled="disabled || props.loading"
         data-slot="base"
@@ -140,7 +146,7 @@ function onUpdate(value: any) {
           {{ props.label }}
         </slot>
       </Label>
-      <p v-if="props.description || !!slots.description" data-slot="description" :class="ui.description({ class: props.ui?.description })">
+      <p v-if="props.description || !!slots.description" :id="descriptionId" data-slot="description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>
