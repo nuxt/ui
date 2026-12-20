@@ -38,7 +38,9 @@ export interface TabsItem {
   [key: string]: any
 }
 
-type TabsValue<T extends TabsItem, VK extends GetItemKeys<T>> = Extract<GetItemValue<T, VK>, string | number> | (undefined extends GetItemValue<T, VK> ? string : never)
+type TabsItemValue<V> = [V] extends [never] ? string : Extract<V, string | number> | (undefined extends V ? string : never)
+
+type TabsValue<T extends TabsItem, VK extends GetItemKeys<T>> = T extends TabsItem ? TabsItemValue<GetItemValue<T, VK & GetItemKeys<T>>> : never
 
 export interface TabsProps<T extends TabsItem = TabsItem, VK extends GetItemKeys<T> = 'value'> extends Pick<TabsRootProps<string | number>, 'defaultValue' | 'activationMode' | 'unmountOnHide'> {
   /**
