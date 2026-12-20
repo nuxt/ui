@@ -120,9 +120,10 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
   ui?: FileUpload['slots']
 }
 
-export interface FileUploadEmits {
-  change: [event: Event]
-  reject: [files: File[]]
+export interface FileUploadEmits<M extends boolean = false, T extends FileUploadItem = File> {
+  'update:modelValue': [value: FileUploadFiles<T | File, M>]
+  'change': [event: Event]
+  'reject': [files: File[]]
 }
 
 type FileUploadFiles<T, M> = (M extends true ? T[] : T) | null
@@ -149,7 +150,7 @@ export interface FileUploadSlots<M extends boolean = false, T extends FileUpload
 </script>
 
 <script setup lang="ts" generic="M extends boolean = false, T extends FileUploadItem = File">
-import { computed, toRef, toRefs, watch } from 'vue'
+import { computed, toRef, toRefs, useModel, watch } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
@@ -165,7 +166,7 @@ import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<FileUploadProps<M, T>>(), {
+const _props = withDefaults(defineProps<FileUploadProps<M, T> & { modelModifiers?: Record<string, true | undefined> }>(), {
   accept: '*',
   multiple: false as never,
   reset: false,
@@ -177,11 +178,12 @@ const _props = withDefaults(defineProps<FileUploadProps<M, T>>(), {
   preview: true,
   fileImage: true
 })
-const emits = defineEmits<FileUploadEmits>()
+const emits = defineEmits<FileUploadEmits<M, T>>()
 const slots = defineSlots<FileUploadSlots<M, T>>()
 
-// eslint-disable-next-line vue/no-dupe-keys
-const modelValue = defineModel<FileUploadFiles<T | File, M>>()
+// The prop may be omitted, but every update carries a selection or an explicit clear.
+const modelProps: { modelValue?: FileUploadFiles<T | File, M> } = _props
+const filesModel = useModel(modelProps, 'modelValue')
 
 const props = useComponentProps<FileUploadProps<M, T>>('fileUpload', _props)
 
@@ -254,7 +256,7 @@ function getFilePreview(file: FileUploadItem): string | undefined {
 }
 
 function setModelValue(value: T | File | (T | File)[] | null) {
-  modelValue.value = value as FileUploadFiles<T | File, M>
+  filesModel.value = value as FileUploadFiles<T | File, M>
 }
 
 function onUpdate(files: (T | File)[], reset = false) {
@@ -265,14 +267,14 @@ function onUpdate(files: (T | File)[], reset = false) {
   }
 
   if (props.multiple) {
-    const existingFiles = reset ? [] : (modelValue.value as (T | File)[]) || []
+    const existingFiles = reset ? [] : (filesModel.value as (T | File)[]) || []
     setModelValue([...existingFiles, ...files])
   } else {
     setModelValue(files[0] ?? null)
   }
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value: modelValue.value } })
+  const event = new Event('change', { target: { value: filesModel.value } })
   emits('change', event)
   emitFormChange()
   emitFormInput()
@@ -287,7 +289,7 @@ function onReject(files: File[]) {
 }
 
 function removeFile(index?: number) {
-  if (!modelValue.value) {
+  if (!filesModel.value) {
     return
   }
 
@@ -298,7 +300,7 @@ function removeFile(index?: number) {
     return
   }
 
-  const files = [...modelValue.value as (T | File)[]]
+  const files = [...filesModel.value as (T | File)[]]
   files.splice(index, 1)
 
   onUpdate(files, true)
@@ -306,7 +308,7 @@ function removeFile(index?: number) {
   dropzoneRef.value?.focus()
 }
 
-watch(modelValue, (newValue) => {
+watch(filesModel, (newValue) => {
   const hasModelReset = props.multiple ? !(newValue as (T | File)[])?.length : !newValue
 
   if (hasModelReset && inputRef.value?.$el) {
@@ -322,12 +324,12 @@ defineExpose({
 
 <template>
   <DefineFilesTemplate>
-    <template v-if="props.preview && modelValue && (Array.isArray(modelValue) ? modelValue.length : true)">
-      <slot name="files-top" :files="modelValue" :open="open" :remove-file="removeFile" />
+    <template v-if="props.preview && filesModel && (Array.isArray(filesModel) ? filesModel.length : true)">
+      <slot name="files-top" :files="filesModel" :open="open" :remove-file="removeFile" />
 
       <div data-slot="files" :class="ui.files({ class: props.ui?.files })">
-        <slot name="files" :files="modelValue" :remove-file="removeFile">
-          <div v-for="(file, index) in Array.isArray(modelValue) ? modelValue : [modelValue]" :key="file.name" data-slot="file" :class="ui.file({ class: props.ui?.file })">
+        <slot name="files" :files="filesModel" :remove-file="removeFile">
+          <div v-for="(file, index) in Array.isArray(filesModel) ? filesModel : [filesModel]" :key="file.name" data-slot="file" :class="ui.file({ class: props.ui?.file })">
             <slot name="file" :file="file" :index="index" :remove-file="removeFile">
               <slot name="file-leading" :file="file" :index="index" :ui="ui">
                 <UAvatar
@@ -382,7 +384,7 @@ defineExpose({
         </slot>
       </div>
 
-      <slot name="files-bottom" :files="modelValue" :open="open" :remove-file="removeFile" />
+      <slot name="files-bottom" :files="filesModel" :open="open" :remove-file="removeFile" />
     </template>
   </DefineFilesTemplate>
 
@@ -405,7 +407,7 @@ defineExpose({
       >
         <ReuseFilesTemplate v-if="position === 'inside'" />
 
-        <div v-if="position === 'inside' ? (!props.preview || (multiple ? !(modelValue as (T | File)[])?.length : !modelValue)) : true" data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
+        <div v-if="position === 'inside' ? (!props.preview || (multiple ? !(filesModel as (T | File)[])?.length : !filesModel)) : true" data-slot="wrapper" :class="ui.wrapper({ class: props.ui?.wrapper })">
           <slot name="leading" :ui="ui">
             <template v-if="props.icon !== false">
               <UIcon v-if="variant === 'button'" :name="props.icon ?? appConfig.ui.icons.upload" data-slot="icon" :class="ui.icon({ class: props.ui?.icon })" />
@@ -426,7 +428,7 @@ defineExpose({
             </div>
 
             <div v-if="!!slots.actions" data-slot="actions" :class="ui.actions({ class: props.ui?.actions })">
-              <slot name="actions" :files="modelValue" :open="open" :remove-file="removeFile" />
+              <slot name="actions" :files="filesModel" :open="open" :remove-file="removeFile" />
             </div>
           </template>
         </div>

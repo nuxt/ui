@@ -51,7 +51,8 @@ describe('FileUpload', () => {
     await inputs[0]!.setValue('first file')
     await inputs[1]!.setValue('second file')
 
-    await wrapper.setProps({ modelValue: [{ ...second, progress: 50 }, { ...first, progress: 50 }] })
+    const reordered = [{ ...second, progress: 50 }, { ...first, progress: 50 }]
+    await wrapper.setProps({ modelValue: reordered })
 
     const updatedInputs = wrapper.findAll<HTMLInputElement>('[data-test="file-state"]')
     expect(updatedInputs.map(input => input.element.value)).toEqual(['second file', 'first file'])
@@ -60,8 +61,8 @@ describe('FileUpload', () => {
   })
 
   test('preserves native file types by default', () => {
-    expectEmitPayloadType('update:modelValue', () => FileUpload({})).toEqualTypeOf<[File | null | undefined]>()
-    expectEmitPayloadType('update:modelValue', () => FileUpload({ multiple: true })).toEqualTypeOf<[File[] | null | undefined]>()
+    expectEmitPayloadType('update:modelValue', () => FileUpload({})).toEqualTypeOf<[File | null]>()
+    expectEmitPayloadType('update:modelValue', () => FileUpload({ multiple: true })).toEqualTypeOf<[File[] | null]>()
     expectSlotProps('file', () => FileUpload({})).toEqualTypeOf<{
       file: File
       index: number
@@ -72,8 +73,8 @@ describe('FileUpload', () => {
   test('infers custom item types alongside native files', () => {
     const item: CustomFileUploadItem = { name: 'existing.png', id: 'file-1' }
 
-    expectEmitPayloadType('update:modelValue', () => FileUpload({ modelValue: item })).toEqualTypeOf<[CustomFileUploadItem | File | null | undefined]>()
-    expectEmitPayloadType('update:modelValue', () => FileUpload({ modelValue: [item], multiple: true })).toEqualTypeOf<[(CustomFileUploadItem | File)[] | null | undefined]>()
+    expectEmitPayloadType('update:modelValue', () => FileUpload({ modelValue: item })).toEqualTypeOf<[CustomFileUploadItem | File | null]>()
+    expectEmitPayloadType('update:modelValue', () => FileUpload({ modelValue: [item], multiple: true })).toEqualTypeOf<[(CustomFileUploadItem | File)[] | null]>()
     expectSlotProps('file', () => FileUpload({ modelValue: item })).toEqualTypeOf<{
       file: CustomFileUploadItem | File
       index: number
@@ -323,7 +324,12 @@ describe('FileUpload', () => {
       const file1 = new File(['foo'], 'file1.txt', { type: 'text/plain' })
       const file2 = new File(['bar'], 'file2.txt', { type: 'text/plain' })
       await setFilesOnInput(input, [file1, file2])
-      expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+      expect(wrapper.emitted('update:modelValue')).toEqual([[file1]])
+      expect(wrapper.text()).toContain('file1.txt')
+
+      await wrapper.find('button').trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toEqual([[file1], [null]])
+      expect(wrapper.text()).not.toContain('file1.txt')
     })
 
     test('update:modelValue emits null when removing a single file', async () => {
