@@ -858,11 +858,26 @@ variants.tv({ extend: base })
       [3, 'The slots'],
       [11, 'The `#toggle`'],
       [15, 'Bind `v-model:open`'],
+      [15, 'DashboardSidebar didn\'t'],
       [15, '`toggle` is'],
       [16, 'Bind `v-model:open`'],
       [16, '`collapsed` is'],
       [16, '`collapsible` takes']
     ])
+
+    const bound = run(`<template>
+  <UDashboardSidebar :open="open" collapsible collapsed @update:open="open = $event" />
+</template>
+<script setup lang="ts">
+import type { DashboardSidebarProps } from '@nuxt/ui'
+</script>
+`)
+    expect(bound.reports.filter(report => report.section === 'dashboard-components').map(report => report.message.split(' ').slice(0, 2).join(' '))).toEqual([
+      '`open` is',
+      '`collapsed` is',
+      '`DashboardSidebarProps` is'
+    ])
+    expect(bound.reports.find(report => report.message.startsWith('`DashboardSidebarProps`'))?.message).toContain('`SidebarProps`')
 
     const edge = run(`<template>
   <UDashboardSidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">
@@ -888,7 +903,7 @@ variants.tv({ extend: base })
   <DashboardSidebarUDashboardSidebar v-model:open="open" />
 </template>
 `, 'app.vue', { prefix: 'DashboardSidebarU' }).code).toContain('<DashboardSidebarUSidebar v-model:open="open" />')
-    expect(edge.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+    expect(edge.reports.filter(report => report.section === 'dashboard-components' && !report.message.startsWith('DashboardSidebar didn')).map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [2, '`open` is'],
       [2, '`v-bind` is'],
       [2, '`mode="modal"` is'],
