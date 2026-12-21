@@ -1,6 +1,6 @@
 ---
 title: ProseCodeGroup
-description: 'Group multiple code examples in tabbed interfaces for easy comparison.'
+description: 'Group code blocks in tabs.'
 category: components
 navigation.title: CodeGroup
 links:
@@ -11,7 +11,7 @@ links:
 
 ## Usage
 
-Wrap your code blocks around a `code-group` component to group them together in tabs.
+Wrap your code blocks with a `code-group` component to group them together in tabs.
 
 ::code-preview{class="[&>div]:*:my-0 [&>div]:*:w-full"}
 

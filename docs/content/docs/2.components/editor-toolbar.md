@@ -53,7 +53,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `items?: EditorToolbarItem[] | EditorToolbarItem[][]`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 
-You can pass any property from the [Button](/docs/components/button#props) component such as `color`, `variant`, `size`, etc.
+You can pass any property from the [Button](/docs/components/button#props) component, like `color`, `variant` or `size`.
 
 ::component-example
 ---

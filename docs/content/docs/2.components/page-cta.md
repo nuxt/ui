@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PageCTA component provides a flexible way to display a call to action in your pages with an illustration in the default slot.
+The PageCTA component displays a call to action in your pages with an illustration in the default slot.
 
 ::code-preview
 

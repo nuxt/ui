@@ -16,7 +16,7 @@ The EditorDragHandle component provides drag-and-drop functionality for reorderi
 It must be used inside an [Editor](/docs/components/editor) component's default slot to have access to the editor instance.
 ::
 
-It extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+It extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::component-example
 ---
@@ -94,7 +94,7 @@ class: 'p-8'
 ::
 
 ::note
-This example uses the `mapEditorItems` utility from `@nuxt/ui/utils/editor` to automatically map handler kinds (like `duplicate`, `delete`, `moveUp`, etc.) to their corresponding editor commands with proper state management.
+This example uses the `mapEditorItems` utility from `@nuxt/ui/utils/editor` to automatically map handler kinds (like `duplicate`, `delete`, `moveUp`, etc.) to their editor commands.
 ::
 
 ### With suggestion menu

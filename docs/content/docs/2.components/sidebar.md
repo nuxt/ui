@@ -313,7 +313,7 @@ props:
 ::
 
 ::tip{to="#props"}
-You can use the `menu` prop to customize the menu of the sidebar, it will adapt depending on the mode you choose.
+Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode you choose.
 ::
 
 ## Examples

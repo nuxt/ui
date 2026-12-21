@@ -11,7 +11,7 @@ links:
 
 ## Usage
 
-Use markdown in the default slot of the `callout` component to add eye-catching context to your content.
+Use markdown in the default slot of the `callout` component to add context to your content.
 
 ::component-code{slug="callout" prose}
 ---
@@ -67,7 +67,7 @@ This is a `callout` with a custom color.
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to` and `target` to make the callout a link.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to` or `target`, to make the callout a link.
 
 ::component-code{slug="callout" prose}
 ---

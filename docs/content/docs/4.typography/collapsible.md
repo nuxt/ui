@@ -1,6 +1,6 @@
 ---
 title: ProseCollapsible
-description: 'Toggle content visibility with smooth expand and collapse animations.'
+description: 'Show and hide content in a collapsible section.'
 category: components
 navigation.title: Collapsible
 links:
