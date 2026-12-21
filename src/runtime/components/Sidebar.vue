@@ -224,6 +224,8 @@ let peekTimer: ReturnType<typeof setTimeout> | undefined
 // The last pointer type and whether it's over the sidebar or a button that controls it
 let lastPointer = ''
 let pointerHolds = false
+// Set while Escape hands focus back to the button, so its `focusin` doesn't peek again
+let returningFocus = false
 
 function setPeeking(value: boolean, delay: number) {
   clearTimeout(peekTimer)
@@ -292,7 +294,7 @@ useEventListener(peekTarget, 'pointerdown', (event: PointerEvent) => {
   lastPointer = event.pointerType
 }, { passive: true })
 // A tap focuses the button too, touch doesn't peek
-useEventListener(peekTarget, 'focusin', (event: FocusEvent) => onPeekTarget(event, { show: 0, hide: 0 }, false, lastPointer !== 'touch'))
+useEventListener(peekTarget, 'focusin', (event: FocusEvent) => !returningFocus && onPeekTarget(event, { show: 0, hide: 0 }, false, lastPointer !== 'touch'))
 // Focus that leaves without landing anywhere ends a peek the pointer doesn't hold
 useEventListener(peekTarget, 'focusout', (event: FocusEvent) => {
   if (!event.relatedTarget && (peeking.value || peekTimer) && !pointerHolds) {
@@ -303,6 +305,12 @@ useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
   lastPointer = ''
   // A pending peek too, Escape during the hover delay cancels it
   if (event.key === 'Escape' && (peeking.value || peekTimer)) {
+    // Focus in the sidebar goes back to the button, the collapsed sidebar can't keep it
+    if (container.value?.contains(document.activeElement)) {
+      returningFocus = true
+      document.querySelector<HTMLElement>(controlsSelector())?.focus()
+      returningFocus = false
+    }
     setPeeking(false, 0)
   }
 })

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { h } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
@@ -89,6 +90,7 @@ describe('Sidebar', () => {
 
     const wrapper = await mountSuspended(Sidebar, {
       props: { peek: true, id: 'sidebar', open: false, collapsible: 'offcanvas', breakpoint: 'sm' },
+      slots: { default: () => h('button', { id: 'inside' }, 'Inside') },
       attachTo: document.body
     })
     const inner = () => wrapper.find('[data-slot="inner"]')
@@ -98,6 +100,14 @@ describe('Sidebar', () => {
     await new Promise(resolve => setTimeout(resolve, 10))
     expect(wrapper.find('[data-slot="container"]').attributes('data-peek')).toBe('true')
     expect(inner().attributes('inert')).toBeUndefined()
+
+    // Escape from inside hands focus back to the button and ends the peek
+    document.querySelector<HTMLElement>('#inside')!.focus()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await new Promise(resolve => setTimeout(resolve, 10))
+    expect(document.activeElement).toBe(toggle)
+    expect(wrapper.find('[data-slot="container"]').attributes('data-peek')).toBeUndefined()
+    expect(inner().attributes('inert')).toBeDefined()
 
     wrapper.unmount()
     toggle.remove()
