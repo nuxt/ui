@@ -173,6 +173,22 @@ describe('useLocale', () => {
       expect(warnings()).toEqual([])
     })
 
+    it('leaves the lang and dir of <html> to the top-level call', async () => {
+      const html = () => `${document.documentElement.getAttribute('lang')} ${document.documentElement.getAttribute('dir')}`
+      const top = shallowRef<typeof de>(fr)
+      const Top = defineComponent({
+        setup() {
+          provideLocale(() => top.value)
+          return () => h(Provider(ar))
+        }
+      })
+      await mountUnderAppLocale(() => h(Top))
+
+      await vi.waitFor(() => expect(html()).toBe('fr ltr'))
+      top.value = de
+      await vi.waitFor(() => expect(html()).toBe('de ltr'))
+    })
+
     it('keeps the components of a nested call to its subtree once another subtree reads the locale', async () => {
       const codes: Record<string, string> = {}
       const Probe = (name: string) => defineComponent({

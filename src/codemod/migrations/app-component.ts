@@ -14,10 +14,13 @@ const PAUSE: Record<string, string> = { disableHoverPause: 'pause-on-hover', dis
 
 const POSITION: Record<string, string> = { 'top-left': 'top-start', 'top-right': 'top-end', 'bottom-left': 'bottom-start', 'bottom-right': 'bottom-end' }
 
+/** Only a `provideLocale` with no other one above writes `lang` and `dir` on `<html>`. */
+const NESTED = 'Under another `provideLocale` (a nested `UApp` before), it only sets the locale of this subtree: put `dir` on an element around it if its direction differs from the page'
+
 /** What becomes of the other `<UApp>` props. */
 const MESSAGES: Record<string, (value: string) => string> = {
-  locale: value => `call \`provideLocale(${value})\` in the script of this file`,
-  dir: value => `call \`provideLocale(undefined, { dir: ${value} })\` in the script of this file`,
+  locale: value => `call \`provideLocale(${value})\` in the script of this file. ${NESTED}`,
+  dir: value => `call \`provideLocale(undefined, { dir: ${value} })\` in the script of this file. ${NESTED}`,
   tooltip: () => 'tooltips need no provider, set their defaults with `<UTheme :props="{ tooltip: { … } }">`',
   nonce: () => 'pass the nonce in a `<meta property="csp-nonce">` tag, see the guide'
 }

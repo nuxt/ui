@@ -66,9 +66,10 @@ function useAppLocale(app: App): AppLocale {
 }
 
 /**
- * Sets the locale of every component below, and writes its `lang` and `dir` on `<html>`, where UI SDK reads them.
- * Call it once in `app.vue`. Without it, components speak English.
- * The top-level call also sets the locale of what renders outside the component tree, like the overlays of `useOverlay`.
+ * Sets the locale of every component below. Call it once in `app.vue`. Without it, components speak English.
+ * The top-level call also writes its `lang` and `dir` on `<html>`, which gives the page and UI SDK their direction, and sets the locale
+ * of what renders outside the component tree, like the overlays of `useOverlay`.
+ * A nested call only sets the locale of its subtree: give the element around it a `dir` for another direction.
  */
 export function provideLocale<T extends Messages>(locale?: MaybeRefOrGetter<Locale<T> | undefined>, options: ProvideLocaleOptions = {}) {
   const app = getCurrentInstance()?.appContext.app
@@ -85,15 +86,18 @@ export function provideLocale<T extends Messages>(locale?: MaybeRefOrGetter<Loca
   })
 
   provide(localeContextInjectionKey, value)
-  if (isTop) {
-    appLocale.top.value = value
-    onScopeDispose(() => {
-      if (appLocale.top.value === value) {
-        appLocale.top.value = undefined
-      }
-    })
+  if (!isTop) {
+    return value
   }
 
+  appLocale.top.value = value
+  onScopeDispose(() => {
+    if (appLocale.top.value === value) {
+      appLocale.top.value = undefined
+    }
+  })
+
+  // A nested call leaves `<html>` alone, the page keeps the direction of the app
   useHead({
     htmlAttrs: {
       lang: () => value.value.code,

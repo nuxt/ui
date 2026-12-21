@@ -45,6 +45,19 @@ import type { DialogProps } from '@nuxt/ui'
     expect(reports.map(report => report.section)).toEqual(['app-component'])
   })
 
+  it('reports that a nested UApp locale needs a dir of its own', () => {
+    const { reports } = run(`<template>
+  <UApp :locale="ar" dir="rtl">
+    <slot />
+  </UApp>
+</template>
+`)
+    expect(reports.map(report => report.message)).toEqual([
+      expect.stringContaining('only sets the locale of this subtree: put `dir` on an element around it'),
+      expect.stringContaining('only sets the locale of this subtree: put `dir` on an element around it')
+    ])
+  })
+
   it('turns the Toaster pause props into `pause-on-*` with the opposite value', () => {
     const { code, reports } = run(`<template>
   <UToaster disable-hover-pause :disable-window-blur-pause="false" disable-swipe />
