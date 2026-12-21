@@ -119,15 +119,17 @@ describe('Sidebar', () => {
   })
 
   it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {
-    const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas' } })
-    expect(offcanvas.find('[data-slot="container"]').attributes('inert')).toBeDefined()
+    const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas', rail: true } })
+    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeDefined()
+    // The rail reopens it
+    expect(offcanvas.find('[data-slot="rail"]').element.closest('[inert]')).toBeNull()
 
     await offcanvas.setProps({ open: true })
-    expect(offcanvas.find('[data-slot="container"]').attributes('inert')).toBeUndefined()
+    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
 
     // The icons of a collapsed icon sidebar stay reachable
     const icon = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'icon' } })
-    expect(icon.find('[data-slot="container"]').attributes('inert')).toBeUndefined()
+    expect(icon.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
   })
 
   it('passes accessibility tests', async () => {

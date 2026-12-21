@@ -299,7 +299,8 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
   </DefineContentTemplate>
 
   <DefineInnerTemplate>
-    <div data-slot="inner" :class="ui.inner({ class: props.ui?.inner })">
+    <!-- A collapsed offcanvas sidebar is out of view, its rail stays usable to reopen it -->
+    <div data-slot="inner" :inert="state === 'collapsed' && props.collapsible === 'offcanvas'" :class="ui.inner({ class: props.ui?.inner })">
       <ReuseContentTemplate />
     </div>
   </DefineInnerTemplate>
@@ -339,7 +340,6 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       <div
         data-slot="container"
         :data-state="state"
-        :inert="state === 'collapsed' && props.collapsible === 'offcanvas'"
         :class="ui.container({ class: props.ui?.container })"
       >
         <ReuseInnerTemplate />
