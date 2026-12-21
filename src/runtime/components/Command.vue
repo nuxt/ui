@@ -346,8 +346,15 @@ function onSelect(item: Entry, event: Event, details: ActionDetails) {
 
 function onAction(value: string, details: CommandActionDetails) {
   const item = selected ? undefined : (find(entries.value, value) ?? find(emptyEntries.value, value))
-  const results = [item?.onSelect?.(details.event ?? new Event('select'), { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
-  return results.length ? Promise.all(results) : undefined
+  // The shortcut already prevented its keydown: like UI SDK, `onSelect` gets a cancelable event of its own then,
+  // so preventing the default skips `@action` like for a pressed command
+  const event = details.event && !details.event.defaultPrevented ? details.event : new Event('select', { cancelable: true })
+  const results = [item?.onSelect?.(event, { source: details.source })]
+  if (!item || !event.defaultPrevented) {
+    results.push(props.onAction?.(value, details))
+  }
+  const pending = results.filter(result => result instanceof Promise)
+  return pending.length ? Promise.all(pending) : undefined
 }
 
 // The placeholder of the open page: the one of the command that opened it

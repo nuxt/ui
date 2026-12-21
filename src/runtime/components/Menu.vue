@@ -363,7 +363,7 @@ function onSelect(item: MenuActionItem, event: Event, details: ActionDetails) {
 function onAction(value: string, details: MenuActionDetails) {
   const item = selected ? undefined : find(entries.value, value)
   // Cancelable, so an `onSelect` that prevents the default skips `@action` and keeps a link item where it is, like a pressed item
-  const event = details.event ?? new Event('select', { cancelable: true })
+  const event = details.event && !details.event.defaultPrevented ? details.event : new Event('select', { cancelable: true })
   const results = [item?.onSelect?.(event, { source: details.source })]
   if (!item || !event.defaultPrevented) {
     results.push(props.onAction?.(value, details))

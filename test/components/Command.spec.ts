@@ -349,6 +349,24 @@ describe('Command', () => {
       expect(onAction.mock.calls[0]![0]).toBe('New file')
       wrapper.unmount()
     })
+
+    it('skips the action when the onSelect of a command the search hides prevents the default', async () => {
+      const onSelect = vi.fn((event: Event) => event.preventDefault())
+      const onAction = vi.fn()
+      const wrapper = await mountSuspended(Command, {
+        props: { items: [{ label: 'New file', shortcut: 'mod+k', onSelect }, 'Open'], query: 'open', onAction },
+        attachTo: document.body
+      })
+
+      const mod = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent) ? { metaKey: true } : { ctrlKey: true }
+      // Cancelable like a real keydown, which the shortcut prevents
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ...mod, bubbles: true, cancelable: true }))
+      await flushPromises()
+
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      expect(onAction).not.toHaveBeenCalled()
+      wrapper.unmount()
+    })
   })
 
   describe('highlight', () => {
