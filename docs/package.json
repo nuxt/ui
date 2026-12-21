@@ -12,6 +12,7 @@
     "@ai-sdk/anthropic": "catalog:",
     "@ai-sdk/gateway": "catalog:",
     "@ai-sdk/vue": "catalog:",
+    "@comark/plugin-shiki": "catalog:",
     "@comark/vue": "catalog:",
     "@iconify-json/logos": "catalog:",
     "@iconify-json/lucide": "catalog:",

@@ -4,7 +4,7 @@ import type { UIMessage } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
 import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 

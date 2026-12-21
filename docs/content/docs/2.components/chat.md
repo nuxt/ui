@@ -46,19 +46,19 @@ Install the required dependencies:
 ::::code-group{sync="pm"}
 
 ```bash [pnpm]
-pnpm add ai @ai-sdk/vue @comark/nuxt
+pnpm add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
 ```
 
 ```bash [yarn]
-yarn add ai @ai-sdk/vue @comark/nuxt
+yarn add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
 ```
 
 ```bash [npm]
-npm install ai @ai-sdk/vue @comark/nuxt
+npm install ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
 ```
 
 ```bash [bun]
-bun add ai @ai-sdk/vue @comark/nuxt
+bun add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
 ```
 
 ::::
@@ -86,19 +86,19 @@ export default defineNuxtConfig({
 ::::code-group{sync="pm"}
 
 ```bash [pnpm]
-pnpm add ai @ai-sdk/vue @comark/vue
+pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [yarn]
-yarn add ai @ai-sdk/vue @comark/vue
+yarn add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [npm]
-npm install ai @ai-sdk/vue @comark/vue
+npm install ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [bun]
-bun add ai @ai-sdk/vue @comark/vue
+bun add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ::::
@@ -163,7 +163,7 @@ Use the `useChat` composable from `@ai-sdk/vue` to manage chat state and connect
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
-import shiki from '@comark/nuxt/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 const plugins = [shiki()]
 
@@ -240,7 +240,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 const plugins = [shiki()]
 
@@ -322,7 +322,7 @@ For reusable Comark configuration (plugins, class, etc.), use [`defineMarkdownCo
 #nuxt
 :::div{class="*:my-0"}
 ```ts [components/chat/Markdown.ts]
-import shiki from '@comark/nuxt/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',
@@ -336,7 +336,7 @@ export default defineMarkdownComponent({
 :::div{class="*:my-0"}
 ```ts [components/chat/Markdown.ts]
 import { defineMarkdownComponent } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',

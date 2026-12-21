@@ -31,7 +31,7 @@ exports[`Sidebar > renders with breakpoint 2xl correctly 1`] = `
   <!-- Gap spacer: reserves layout space for the fixed sidebar -->
   <div data-slot="gap" data-state="collapsed" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-0"></div><!-- Fixed container: the actual visible sidebar -->
   <div data-slot="container" data-state="collapsed" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 data-peek:top-(--ui-header-height) data-peek:bottom-2 data-peek:h-auto data-peek:border-y data-peek:bg-default data-peek:shadow-lg transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none 2xl:flex start-0 border-e border-default data-peek:rounded-e-lg data-[state=collapsed]:-start-(--sidebar-width)">
-    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
+    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default" inert="">
       <div data-slot="header" class="flex items-center gap-1.5 overflow-hidden px-4 min-h-(--ui-header-height)">
         <!--v-if-->
         <div data-slot="actions" class="flex items-center gap-1.5 shrink-0"><button type="button" data-slot="close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-default hover:bg-elevated active:bg-elevated outline-inverted/25 focus-visible:outline-3 hover:disabled:bg-transparent hover:aria-disabled:bg-transparent p-1.5"><span class="iconify i-lucide:x shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -113,7 +113,7 @@ exports[`Sidebar > renders with breakpoint xl correctly 1`] = `
   <!-- Gap spacer: reserves layout space for the fixed sidebar -->
   <div data-slot="gap" data-state="collapsed" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-0"></div><!-- Fixed container: the actual visible sidebar -->
   <div data-slot="container" data-state="collapsed" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 data-peek:top-(--ui-header-height) data-peek:bottom-2 data-peek:h-auto data-peek:border-y data-peek:bg-default data-peek:shadow-lg transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none xl:flex start-0 border-e border-default data-peek:rounded-e-lg data-[state=collapsed]:-start-(--sidebar-width)">
-    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
+    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default" inert="">
       <div data-slot="header" class="flex items-center gap-1.5 overflow-hidden px-4 min-h-(--ui-header-height)">
         <!--v-if-->
         <div data-slot="actions" class="flex items-center gap-1.5 shrink-0"><button type="button" data-slot="close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-default hover:bg-elevated active:bg-elevated outline-inverted/25 focus-visible:outline-3 hover:disabled:bg-transparent hover:aria-disabled:bg-transparent p-1.5"><span class="iconify i-lucide:x shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
@@ -204,7 +204,7 @@ exports[`Sidebar > renders with collapsed offcanvas correctly 1`] = `
   <!-- Gap spacer: reserves layout space for the fixed sidebar -->
   <div data-slot="gap" data-state="collapsed" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-0"></div><!-- Fixed container: the actual visible sidebar -->
   <div data-slot="container" data-state="collapsed" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 data-peek:top-(--ui-header-height) data-peek:bottom-2 data-peek:h-auto data-peek:border-y data-peek:bg-default data-peek:shadow-lg transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none lg:flex start-0 border-e border-default data-peek:rounded-e-lg data-[state=collapsed]:-start-(--sidebar-width)">
-    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
+    <div data-slot="inner" inert="" class="flex size-full flex-col overflow-hidden divide-y divide-default">
       <!--v-if-->
       <div data-slot="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4"></div>
       <!--v-if-->

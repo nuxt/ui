@@ -258,7 +258,7 @@ export default defineNuxtConfig({
         '@comark/vue/parse',
         '@comark/vue/plugins/emoji',
         '@comark/vue/plugins/security',
-        '@comark/vue/plugins/shiki',
+        '@comark/plugin-shiki',
         '@comark/vue/plugins/toc',
         'shiki/core',
         'shiki/dist/langs/bash.mjs',
