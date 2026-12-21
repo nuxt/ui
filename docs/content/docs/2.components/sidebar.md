@@ -1,5 +1,5 @@
 ---
-description: 'A collapsible sidebar with multiple visual variants.'
+description: 'A collapsible sidebar with multiple visual variants to build a dashboard layout.'
 category: layout
 links:
   - label: GitHub
@@ -178,7 +178,8 @@ props:
   rail: true
   collapsible: icon
   title: Navigation
-  ui.container: h-full
+  ui:
+    container: h-full
 slots:
   default: |
 
@@ -321,6 +322,62 @@ Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode 
 ::
 
 ## Examples
+
+### Within a dashboard layout
+
+Use the Sidebar with a [SidebarInset](/docs/components/sidebar-inset) and a [Navbar](/docs/components/navbar) at the top of each panel to build a dashboard. The list and the mail sit side by side from the `lg` breakpoint, and the mail opens in a [Slideover](/docs/components/slideover) below it.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-dashboard-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Below its breakpoint, the Sidebar uses `open` for its menu. In this example, only the desktop state is saved in a cookie, so a visit on mobile doesn't reset it.
+::
+
+In an app, keep the Sidebar in a layout and share its open state with the Navbar of each page with `useState`. Each page renders a single root, which fills the SidebarInset:
+
+```vue [layouts/dashboard.vue]
+<script setup lang="ts">
+const open = useState('sidebar-open', () => true)
+</script>
+
+<template>
+  <div class="flex h-svh overflow-hidden">
+    <USidebar v-model:open="open" collapsible="icon" />
+
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
+  </div>
+</template>
+```
+
+```vue [pages/index.vue]
+<script setup lang="ts">
+definePageMeta({
+  layout: 'dashboard'
+})
+
+const open = useState<boolean>('sidebar-open')
+</script>
+
+<template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="open" title="Home" />
+
+    <div class="flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)">
+      <HomeStats />
+    </div>
+  </div>
+</template>
+```
 
 ### Control open state
 

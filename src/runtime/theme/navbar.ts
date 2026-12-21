@@ -8,15 +8,19 @@ export default defineTheme({
     title: 'font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-strong truncate',
     center: 'hidden lg:flex',
     end: 'flex items-center shrink-0 gap-1.5',
-    toggle: ''
+    toggle: '',
+    toggleIcon: ''
   },
   variants: {
     toggleSide: {
+      // The panel icons point to the start, mirror them to point to the side of the sidebar
       start: {
-        toggle: '-ms-(--ui-control-py)'
+        toggle: '-ms-(--ui-control-py)',
+        toggleIcon: 'rtl:-scale-x-100'
       },
       end: {
-        toggle: '-me-(--ui-control-py)'
+        toggle: '-me-(--ui-control-py)',
+        toggleIcon: '-scale-x-100 rtl:scale-x-100'
       }
     }
   }
