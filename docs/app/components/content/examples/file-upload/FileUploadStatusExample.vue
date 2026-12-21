@@ -86,7 +86,8 @@ onScopeDispose(() => {
         />
         <UButton
           color="neutral"
-          variant="link"
+          variant="ghost"
+          size="xs"
           icon="i-lucide-x"
           :aria-label="`Remove ${file.name}`"
           @click.stop.prevent="removeFile(index)"
