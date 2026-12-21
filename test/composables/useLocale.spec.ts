@@ -192,7 +192,7 @@ describe('useLocale', () => {
         }
       })
       const show = ref(true)
-      await mountUnderAppLocale(() => h(Provider(fr, undefined, () => [h(Probe('app')), show.value ? h(Nested) : null])))
+      await mountUnderAppLocale(() => h(Provider(fr, undefined, () => h('div', [h(Probe('app')), show.value ? h(Nested) : null]))))
 
       expect(codes).toEqual({ app: `fr ltr ${fr.messages.pagination.next}`, nested: `ar rtl ${ar.messages.pagination.next}` })
 
