@@ -1455,7 +1455,7 @@ The range is a `shallowRef` since the date range picker always replaces it with 
 
 ## Building the customers page
 
-The customers page lists the customers in a [`UTable`](/docs/components/table) with sorting, filtering, pagination and row selection, all handled by [TanStack Table](https://tanstack.com/table/v8).
+The customers page lists the customers in a [`UTable`](/docs/components/table) with sorting, filtering, pagination and row selection, all handled by [TanStack Table](https://tanstack.com/table/v9).
 
 ### Installing the table dependencies
 
@@ -3653,6 +3653,6 @@ You've built an admin dashboard with:
 - [Nuxt UI Sidebar Component](/docs/components/sidebar)
 - [Nuxt UI Table Component](/docs/components/table)
 - [Nuxt UI Chart Component](/docs/components/chart)
-- [TanStack Table Documentation](https://tanstack.com/table/v8/docs)
+- [TanStack Table Documentation](https://tanstack.com/table/v9/docs)
 - [Nuxt Dashboard Template](https://github.com/nuxt-ui-templates/dashboard)
 - [Vue Dashboard Template](https://github.com/nuxt-ui-templates/dashboard-vue)
