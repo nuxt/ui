@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [
     vue(),
     ui({
+      // The typography page renders markdown, whose tags resolve to the globally registered prose components
+      prose: true,
       autoImport: {
         dirs: ['../nuxt/app/composables'],
         imports: ['vue']
