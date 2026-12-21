@@ -42,11 +42,11 @@ const controlSelectors: Record<string, string> = {
   Select: '[role="combobox"]',
   SelectMenu: 'button[data-slot="base"]',
   InputMenu: 'input[role="combobox"]',
-  InputNumber: 'input[role="spinbutton"]',
+  InputNumber: 'input[role="spinbutton"], button',
   Switch: '[role="switch"]',
   Slider: '[role="slider"]',
   PinInput: 'input[data-slot="base"]',
-  FileUpload: 'input[type="file"]'
+  FileUpload: 'input[type="file"], [role="button"]'
 }
 
 // Props some controls need to render their interactive elements.
