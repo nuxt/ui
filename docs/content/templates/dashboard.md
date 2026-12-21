@@ -217,7 +217,7 @@ const links = [[{
     <USidebar
       v-model:open="isSidebarOpen"
       collapsible="icon"
-      :ui="{ container: 'bg-elevated/25' }"
+      :ui="{ container: 'bg-soft/25' }"
     >
       <template #default="{ state }">
         <UNavigationMenu
@@ -366,10 +366,10 @@ const items = computed<DropdownMenuItem[][]>(() => {
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-[state=open]:bg-soft"
       :class="[!collapsed && 'py-2']"
       :ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-faint'
       }"
     />
   </UDropdownMenu>
@@ -471,9 +471,9 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-[state=open]:bg-soft"
       :ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-faint'
       }"
     />
   </UDropdownMenu>
@@ -665,7 +665,7 @@ const groups = [{
     <USidebar
       v-model:open="isSidebarOpen"
       collapsible="icon"
-      :ui="{ container: 'bg-elevated/25' }"
+      :ui="{ container: 'bg-soft/25' }"
     >
       <template #header="{ state, close }">
         <UButton
@@ -945,7 +945,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       color="neutral"
       variant="ghost"
       icon="i-lucide-calendar"
-      class="data-[state=open]:bg-elevated group"
+      class="data-[state=open]:bg-soft group"
     >
       <span class="truncate">
         <template v-if="selected.start">
@@ -962,7 +962,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       </span>
 
       <template #trailing>
-        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-faint size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
       </template>
     </UButton>
 
@@ -976,7 +976,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
             color="neutral"
             variant="ghost"
             class="rounded-none px-4"
-            :class="[isRangeSelected(range) ? 'bg-elevated' : 'hover:bg-elevated/50']"
+            :class="[isRangeSelected(range) ? 'bg-soft' : 'hover:bg-tint']"
             truncate
             @click="selectRange(range)"
           />
@@ -1050,8 +1050,8 @@ watch(periods, () => {
     v-model="model"
     :items="periods"
     variant="ghost"
-    class="data-[state=open]:bg-elevated"
-    :ui="{ value: 'capitalize', itemLabel: 'capitalize', trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+    class="data-[state=open]:bg-soft"
+    :ui="{ value: 'capitalize', itemLabel: 'capitalize' }"
   />
 </template>
 ```
@@ -1150,7 +1150,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
       class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
     >
       <div class="flex items-center gap-2">
-        <span class="text-2xl font-semibold text-highlighted">
+        <span class="text-2xl font-semibold text-strong">
           {{ stat.value }}
         </span>
 
@@ -1231,7 +1231,7 @@ const total = computed(() => data.value.reduce((acc: number, { amount }) => acc 
         <p class="text-xs text-muted uppercase mb-1.5">
           Revenue
         </p>
-        <p class="text-3xl text-highlighted font-semibold">
+        <p class="text-3xl text-strong font-semibold">
           {{ formatNumber(total) }}
         </p>
       </div>
@@ -1377,7 +1377,7 @@ const columns: TableColumn<Sale>[] = [
     class="shrink-0"
     :ui="{
       base: 'table-fixed border-separate border-spacing-0',
-      thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
+      thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
       tbody: '[&>tr]:last:[&>td]:border-b-0',
       th: 'first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
       td: 'border-b border-default'
@@ -1461,23 +1461,23 @@ The customers page lists the customers in a [`UTable`](/docs/components/table) w
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @tanstack/table-core scule zod
+pnpm add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [yarn]
-yarn add @tanstack/table-core scule zod
+yarn add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [npm]
-npm install @tanstack/table-core scule zod
+npm install @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [bun]
-bun add @tanstack/table-core scule zod
+bun add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 ::
 
-`@tanstack/table-core` provides the pagination row model and the `Row` type, `scule` formats the column names and `zod` validates the form to add a customer.
+`@tanstack/vue-table` powers the [`UTable`](/docs/components/table) component and provides the pagination feature, `scule` formats the column names and `zod` validates the form to add a customer.
 
 ### Creating the customers API route
 
@@ -1746,10 +1746,9 @@ Fetch the customers, define the columns of the table and add the filters, the pa
 
 ```vue [app/pages/customers.vue]
 <script setup lang="ts">
-import type { TableColumn } from '@nuxt/ui'
+import type { TableColumn, TableRow } from '@nuxt/ui'
 import { upperFirst } from 'scule'
-import { getPaginationRowModel } from '@tanstack/table-core'
-import type { Row } from '@tanstack/table-core'
+import { createPaginatedRowModel, rowPaginationFeature } from '@tanstack/vue-table'
 import type { User } from '~/types'
 
 const UAvatar = resolveComponent('UAvatar')
@@ -1761,6 +1760,7 @@ const UCheckbox = resolveComponent('UCheckbox')
 const { isSidebarOpen } = useDashboard()
 const toast = useToast()
 const table = useTemplateRef('table')
+const features = { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }
 
 const columnFilters = ref([{
   id: 'email',
@@ -1773,7 +1773,7 @@ const { data, status } = await useFetch<User[]>('/api/customers', {
   lazy: true
 })
 
-function getRowItems(row: Row<User>) {
+function getRowItems(row: TableRow<User>) {
   return [
     {
       type: 'label',
@@ -1823,9 +1823,9 @@ const columns: TableColumn<User>[] = [
     id: 'select',
     header: ({ table }) =>
       h(UCheckbox, {
-        'modelValue': table.getIsSomePageRowsSelected()
-          ? 'indeterminate'
-          : table.getIsAllPageRowsSelected(),
+        'modelValue': table.getIsAllPageRowsSelected()
+          ? true
+          : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
         'onUpdate:modelValue': (value: boolean | 'indeterminate') =>
           table.toggleAllPageRowsSelected(!!value),
         'ariaLabel': 'Select all'
@@ -1851,7 +1851,7 @@ const columns: TableColumn<User>[] = [
           size: 'lg'
         }),
         h('div', undefined, [
-          h('p', { class: 'font-medium text-highlighted' }, row.original.name),
+          h('p', { class: 'font-medium text-strong' }, row.original.name),
           h('p', undefined, `@${row.original.name}`)
         ])
       ])
@@ -1996,7 +1996,6 @@ const pagination = ref({
               { label: 'Unsubscribed', value: 'unsubscribed' },
               { label: 'Bounced', value: 'bounced' }
             ]"
-            :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
             placeholder="Filter status"
             class="min-w-28"
           />
@@ -2035,16 +2034,14 @@ const pagination = ref({
         v-model:column-visibility="columnVisibility"
         v-model:row-selection="rowSelection"
         v-model:pagination="pagination"
-        :pagination-options="{
-          getPaginationRowModel: getPaginationRowModel()
-        }"
+        :features="features"
         class="shrink-0"
         :data="data"
         :columns="columns"
         :loading="status === 'pending'"
         :ui="{
           base: 'table-fixed border-separate border-spacing-0',
-          thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
+          thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
           tbody: '[&>tr]:last:[&>td]:border-b-0',
           th: 'py-2 first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
           td: 'border-b border-default',
@@ -2060,8 +2057,8 @@ const pagination = ref({
 
         <div class="flex items-center gap-1.5">
           <UPagination
-            :default-page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
-            :items-per-page="table?.tableApi?.getState().pagination.pageSize"
+            :default-page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1"
+            :items-per-page="table?.tableApi?.atoms.pagination.get().pageSize"
             :total="table?.tableApi?.getFilteredRowModel().rows.length"
             @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
           />
@@ -2105,7 +2102,7 @@ The `Display` dropdown menu lists the columns that can be hidden as checkboxes. 
 
 **The pagination**
 
-Client side pagination needs the `getPaginationRowModel()` function in `pagination-options`. The [`UPagination`](/docs/components/pagination) component below the table changes the page through `tableApi`, which also gives the number of selected and filtered rows.
+Client side pagination needs the `rowPaginationFeature` and its row model in the `features` prop. The [`UPagination`](/docs/components/pagination) component below the table changes the page through `tableApi`, which also gives the number of selected and filtered rows.
 
 **The modals**
 
@@ -2354,7 +2351,7 @@ defineShortcuts({
       <div
         class="p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
         :class="[
-          mail.unread ? 'text-highlighted' : 'text-toned',
+          mail.unread ? 'text-strong' : 'text-default',
           selectedMail && selectedMail.id === mail.id
             ? 'border-primary bg-primary/10'
             : 'border-bg hover:border-primary hover:bg-primary/5'
@@ -2373,7 +2370,7 @@ defineShortcuts({
         <p class="truncate" :class="[mail.unread && 'font-semibold']">
           {{ mail.subject }}
         </p>
-        <p class="text-dimmed line-clamp-1">
+        <p class="text-faint line-clamp-1">
           {{ mail.body }}
         </p>
       </div>
@@ -2487,7 +2484,7 @@ function onSubmit() {
         />
 
         <div class="min-w-0">
-          <p class="font-semibold text-highlighted">
+          <p class="font-semibold text-strong">
             {{ mail.from.name }}
           </p>
           <p class="text-muted">
@@ -2508,7 +2505,7 @@ function onSubmit() {
     </div>
 
     <div class="pb-4 px-4 sm:px-6 shrink-0">
-      <UCard variant="subtle" class="mt-auto" :ui="{ header: 'flex items-center gap-1.5 text-dimmed' }">
+      <UCard variant="subtle" class="mt-auto" :ui="{ header: 'flex items-center gap-1.5 text-faint' }">
         <template #header>
           <UIcon name="i-lucide-reply" class="size-5" />
 
@@ -2647,7 +2644,7 @@ const isMobile = breakpoints.smaller('lg')
 
     <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
     <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-      <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
+      <UIcon name="i-lucide-inbox" class="size-32 text-faint" />
     </div>
 
     <ClientOnly>
@@ -2885,7 +2882,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
         v-for="notification in notifications"
         :key="notification.id"
         to="/inbox"
-        class="px-3 py-2.5 rounded-md hover:bg-elevated/50 flex items-center gap-3 relative -mx-3 first:-mt-3 last:-mb-3"
+        class="px-3 py-2.5 rounded-md hover:bg-tint flex items-center gap-3 relative -mx-3 first:-mt-3 last:-mb-3"
         @click="isNotificationsSlideoverOpen = false"
       >
         <UChip
@@ -2902,7 +2899,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
 
         <div class="text-sm flex-1">
           <p class="flex items-center justify-between">
-            <span class="text-highlighted font-medium">{{ notification.sender.name }}</span>
+            <span class="text-strong font-medium">{{ notification.sender.name }}</span>
 
             <time
               :datetime="notification.date"
@@ -2911,7 +2908,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
             />
           </p>
 
-          <p class="text-dimmed">
+          <p class="text-faint">
             {{ notification.body }}
           </p>
         </div>
@@ -2927,7 +2924,9 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
 Add it at the end of the layout in `app/layouts/default.vue`, so it's available on every page:
 
 ```vue
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
 
     <AppSearch :groups="groups" />
 
@@ -3355,7 +3354,7 @@ const items = [{
         />
 
         <div class="text-sm min-w-0">
-          <p class="text-highlighted font-medium truncate">
+          <p class="text-strong font-medium truncate">
             {{ member.name }}
           </p>
           <p class="text-muted truncate">
