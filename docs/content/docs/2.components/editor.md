@@ -12,7 +12,7 @@ links:
 
 ## Usage
 
-The Editor component provides a powerful rich text editing experience built on [TipTap](https://tiptap.dev/). It supports multiple content formats (JSON, HTML, Markdown), customizable toolbars, drag-and-drop block reordering, slash commands, mentions, emoji picker, and extensible architecture for adding custom functionality.
+The Editor component provides a rich text editing experience built on [TipTap](https://tiptap.dev/). It supports multiple content formats (JSON, HTML, Markdown), customizable toolbars, drag-and-drop block reordering, slash commands, mentions, emoji picker, and extensible architecture for adding custom functionality.
 
 TipTap is an optional peer dependency, install it first:
 
@@ -149,7 +149,7 @@ The Editor includes the following extensions by default:
 Each built-in extension can be configured using its corresponding prop (`starter-kit`, `placeholder`, `image`, `mention`, `markdown`) to customize its behavior with TipTap options.
 ::
 
-You can use the `extensions` prop to add additional TipTap extensions to enhance the Editor's capabilities:
+Use the `extensions` prop to add TipTap extensions:
 
 ```vue
 <script setup lang="ts">
@@ -678,7 +678,7 @@ Learn more about the Vercel AI SDK and available providers.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
