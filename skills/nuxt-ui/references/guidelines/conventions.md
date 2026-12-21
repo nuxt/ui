@@ -138,8 +138,8 @@ Most components follow consistent slot naming:
 | `#header` | Card, Modal, Slideover, Sidebar | Top section |
 | `#body` | Modal, Slideover | Scrollable content area |
 | `#footer` | Card, Modal, Slideover, Sidebar | Bottom section |
-| `#start` | Page, Header | Sidebar or content at the start |
-| `#end` | Page, Header | Sidebar or content at the end |
+| `#start` | Page, Header, Navbar | Sidebar or content at the start |
+| `#end` | Page, Header, Navbar | Sidebar or content at the end |
 | `#leading` | Input, Button, Alert | Before main content (icon area) |
 | `#trailing` | Input, Button | After main content (icon area) |
 | `#content` | Modal, Slideover, Popover, Tooltip | Full content override |
