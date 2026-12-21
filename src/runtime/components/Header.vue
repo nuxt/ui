@@ -122,7 +122,7 @@ const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
 // The drawer comes from the end of the screen, against the edge
-const menuDefaults = { dialog: { fullscreen: true, transition: false }, drawer: { side: 'end', inset: false, size: 'sm' } }
+const menuDefaults = { dialog: { fullscreen: true, transition: false }, drawer: { side: 'end', size: 'sm' } }
 
 const menuProps = toRef(() => defu(props.menu, {}, menuDefaults[props.mode as HeaderMode]) as HeaderMenu<T>)
 

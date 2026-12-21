@@ -16,7 +16,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 
 ### Rules
 - Use `UAlertDialog` for destructive confirmations, with `:confirm="{ label: 'Delete', color: 'error', onClick }"`
-- Use `UDrawer side="end" :inset="false" size="sm" close` for detail views in dashboards (email preview, user profile)
+- Use `UDrawer side="end" size="sm" close` for detail views in dashboards (email preview, user profile)
 - Use `UDrawer` for mobile navigation or action sheets
 - `UDashboardSidebar` and `USidebar` open a drawer on mobile by default (`mode="drawer"`), `mode="dialog"` opens a dialog
 - For programmatic overlays, use `useOverlay()` instead of `v-model:open`, or the `controller` of the overlay to open it from anywhere

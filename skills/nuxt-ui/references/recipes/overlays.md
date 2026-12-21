@@ -97,7 +97,6 @@ function onSave() {
     title="Add user"
     description="Fill in the details below."
     side="end"
-    :inset="false"
     size="sm"
     close
   >

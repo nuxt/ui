@@ -9,7 +9,6 @@ const emit = defineEmits(['close'])
 <template>
   <UDrawer
     side="end"
-    :inset="false"
     close
     title="Programmatic drawer"
     :description="`This drawer was opened programmatically ${count} times`"

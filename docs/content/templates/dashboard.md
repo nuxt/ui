@@ -2422,7 +2422,7 @@ const isMobile = breakpoints.smaller('lg')
   </div>
 
   <ClientOnly>
-    <UDrawer v-if="isMobile" v-model:open="isMailPanelOpen" side="end" :inset="false" size="sm">
+    <UDrawer v-if="isMobile" v-model:open="isMailPanelOpen" side="end" size="sm">
       <template #content>
         <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
       </template>
@@ -2615,7 +2615,6 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
     v-model:open="isNotificationsDrawerOpen"
     title="Notifications"
     side="end"
-    :inset="false"
     size="sm"
     close
   >

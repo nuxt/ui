@@ -135,7 +135,7 @@ const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
 const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
-const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'dialog' ? { fullscreen: true, transition: false } : { side: props.side, inset: false, size: 'sm' }) as DashboardSidebarMenu<T>)
+const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'dialog' ? { fullscreen: true, transition: false } : { side: props.side, size: 'sm' }) as DashboardSidebarMenu<T>)
 
 // A bottom or top sheet has no room for the header row
 const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
