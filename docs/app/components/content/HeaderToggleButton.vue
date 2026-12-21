@@ -17,7 +17,6 @@ const line = 'origin-center [transform-box:fill-box] transition-[translate,rotat
 
 <template>
   <UButton
-    size="sm"
     variant="ghost"
     color="neutral"
     square
