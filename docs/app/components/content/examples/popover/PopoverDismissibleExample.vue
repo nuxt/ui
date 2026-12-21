@@ -8,7 +8,14 @@
           Popover non-dismissible
         </h2>
 
-        <UButton color="neutral" variant="ghost" size="sm" icon="i-lucide-x" aria-label="Close" @click="close" />
+        <UButton
+          color="neutral"
+          variant="ghost"
+          size="sm"
+          icon="i-lucide-x"
+          aria-label="Close"
+          @click="close"
+        />
       </div>
 
       <Placeholder class="size-full min-h-48" />
