@@ -8,11 +8,16 @@ const SECTION = 'toast'
 
 const PRIORITY: Record<string, string> = { foreground: 'assertive', background: 'polite' }
 
-/** Toaster slots follow the parts, `type: 'background'` is `priority: 'polite'`, a `progress` object is reported. */
+/** Toaster slots follow the parts, its `disable-*-pause` props turn into `pause-on-*`, `type: 'background'` is `priority: 'polite'`, a `progress` object is reported. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, {
     Toaster: {
-      props: { disableSwipe: { remove: true }, swipeThreshold: { remove: true } },
+      props: {
+        disableSwipe: { remove: true },
+        swipeThreshold: { remove: true },
+        disableHoverPause: { replace: { '': ':pause-on-hover="false"', ':true': ':pause-on-hover="false"', ':false': '' }, otherwise: 'it is `pause-on-hover` now, with the opposite value' },
+        disableWindowBlurPause: { replace: { '': ':pause-on-window-blur="false"', ':true': ':pause-on-window-blur="false"', ':false': '' }, otherwise: 'it is `pause-on-window-blur` now, with the opposite value' }
+      },
       slots: { viewport: 'region', base: 'toast' }
     },
     Toast: {

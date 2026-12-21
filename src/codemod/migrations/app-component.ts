@@ -6,6 +6,12 @@ import { attributesOf, markDedent, valueSource, walkComponents } from '../compon
 
 const SECTION = 'app-component'
 
+/** Toaster options UI SDK has no counterpart for. */
+const REMOVED_TOASTER_KEYS = ['disableSwipe', 'swipeThreshold']
+
+/** Toaster options that pause the timers, now on by default and turned off with `false`. */
+const PAUSE: Record<string, string> = { disableHoverPause: 'pause-on-hover', disableWindowBlurPause: 'pause-on-window-blur' }
+
 const POSITION: Record<string, string> = { 'top-left': 'top-start', 'top-right': 'top-end', 'bottom-left': 'bottom-start', 'bottom-right': 'bottom-end' }
 
 /** What becomes of the other `<UApp>` props. */
@@ -26,14 +32,21 @@ function toaster(ctx: Context, element: ElementNode): string {
     const value = attribute.kind === 'bind' ? valueSource(ctx, attribute) : undefined
     return value ? `<${ctx.prefix}Toaster v-bind="${value}" />` : `<${ctx.prefix}Toaster />`
   }
-  const props = properties(expression).map(([key, property]) => {
+  const props = properties(expression).filter(([key]) => !REMOVED_TOASTER_KEYS.includes(key)).map(([key, property]) => {
     const value = property.value
+    // `disableHoverPause: true` is `:pause-on-hover="false"`
+    const pause = PAUSE[key]
+    if (pause) {
+      if (value.type === 'BooleanLiteral') return value.value ? `:${pause}="false"` : ''
+      const source = ctx.code.slice(value.start, value.end)
+      return `:${pause}="${/^[\w$.?]+$/.test(source) ? `!${source}` : `!(${source})`}"`
+    }
     const name = kebabCase(key)
     if (value.type === 'StringLiteral') return `${name}="${POSITION[value.value] ?? value.value}"`
     if (value.type === 'BooleanLiteral' && value.value) return name
     return `:${name}="${ctx.code.slice(value.start, value.end)}"`
   })
-  return `<${ctx.prefix}Toaster${props.map(prop => ` ${prop}`).join('')} />`
+  return `<${ctx.prefix}Toaster${props.filter(Boolean).map(prop => ` ${prop}`).join('')} />`
 }
 
 /** Removes a wrapper, keeping its children one level up, and writes `after` in place of its closing tag. */

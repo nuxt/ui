@@ -45,6 +45,31 @@ import type { DialogProps } from '@nuxt/ui'
     expect(reports.map(report => report.section)).toEqual(['app-component'])
   })
 
+  it('turns the Toaster pause props into `pause-on-*` with the opposite value', () => {
+    const { code, reports } = run(`<template>
+  <UToaster disable-hover-pause :disable-window-blur-pause="false" disable-swipe />
+  <UToaster :disable-hover-pause="paused" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UToaster :pause-on-hover="false" />
+  <UToaster :disable-hover-pause="paused" />
+</template>
+`)
+    expect(reports.map(report => report.message)).toEqual([expect.stringContaining('`pause-on-hover`')])
+
+    expect(run(`<template>
+  <UApp :toaster="{ disableHoverPause: true, disableWindowBlurPause: away, disableSwipe: true, position: 'top-right' }">
+    <NuxtPage />
+  </UApp>
+</template>
+`).code).toBe(`<template>
+  <NuxtPage />
+  <UToaster :pause-on-hover="false" :pause-on-window-blur="!away" position="top-end" />
+</template>
+`)
+  })
+
   it('migrates component props and slots', () => {
     const { code } = run(`<template>
   <UAccordion type="multiple" :unmount-on-hide="false" :items="items">

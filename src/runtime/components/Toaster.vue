@@ -39,6 +39,16 @@ export interface ToasterProps {
    */
   shortcut?: string | null
   /**
+   * Pause the timers while the pointer rests on the toasts. Focus in them always does.
+   * @defaultValue true
+   */
+  pauseOnHover?: boolean
+  /**
+   * Pause the timers while the window is inactive, like when another app has focus. A hidden page always does.
+   * @defaultValue true
+   */
+  pauseOnWindowBlur?: boolean
+  /**
    * The label of the region for screen readers. It names the `shortcut`, if any.
    * @defaultValue t('toaster.viewport', { hotkey: 'F6' })
    */
@@ -70,7 +80,9 @@ const _props = withDefaults(defineProps<ToasterProps>(), {
   position: 'bottom-end',
   expand: false,
   max: 3,
-  progress: true
+  progress: true,
+  pauseOnHover: true,
+  pauseOnWindowBlur: true
 })
 defineSlots<ToasterSlots>()
 
@@ -116,6 +128,8 @@ const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
     :expanded="props.expand"
     :pending-announcement="t('button.pending')"
     :shortcut="props.shortcut"
+    :pause-on-hover="props.pauseOnHover"
+    :pause-on-window-blur="props.pauseOnWindowBlur"
     :aria-label="regionLabel"
     v-bind="$attrs"
     :class="styles.region({ class: [props.ui?.region, props.class] })"

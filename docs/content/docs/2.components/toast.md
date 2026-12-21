@@ -366,6 +366,18 @@ name: 'toast-example'
 :toaster-expand-example
 ::
 
+### Pause timers
+
+Timers pause while the pointer rests on the toasts and while the window is inactive. Set the `pause-on-hover` or `pause-on-window-blur` prop to `false` on `UToaster` to let them run. Focus in the toasts and a hidden page always pause them.
+
+```vue [app.vue]
+<template>
+  <NuxtPage />
+
+  <UToaster :pause-on-hover="false" :pause-on-window-blur="false" />
+</template>
+```
+
 
 ### Update a toast
 

@@ -16,7 +16,7 @@ name: 'use-toast-example'
 - Toasts live in [UI SDK](https://ui-sdk.dev/docs/vue/components/toast) toast queues of their own, one per position, and `<UToaster />` renders them. Add it once in your `app.vue`.
 - `useToast` works anywhere in your app, inside or outside of components. On the server, each request keeps its own toasts.
 - Three toasts show at a time by default, the others wait with their timers stopped. Change it with the `max` prop of `UToaster`.
-- Timers pause while the pointer or focus is in the toasts, and while the page is hidden or its window inactive. F6 moves focus to the newest toast and back.
+- Timers pause while the pointer or focus is in the toasts, and while the page is hidden or its window inactive. The `pause-on-hover` and `pause-on-window-blur` props of `UToaster` let them run under the pointer or while the window is inactive. F6 moves focus to the newest toast and back.
 - Pass a `position` to `useToast({ position })` for every toast it adds, or to a single toast.
 
 ::tip{to="/docs/components/toast"}
