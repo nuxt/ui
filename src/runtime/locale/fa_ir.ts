@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'جستجو…',
       noMatch: 'داده‌ای یافت نشد'
     },
-    dashboardSearch: {
-      theme: 'تم'
-    },
-    dashboardSearchButton: {
-      label: 'جستجو…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'جمع کردن نوار کناری',
-      expand: 'گسترش نوار کناری'
-    },
-    dashboardSidebarToggle: {
-      close: 'بستن نوار کناری',
-      open: 'باز کردن نوار کناری'
-    },
     drawer: {
       close: 'بستن'
     },
@@ -167,6 +153,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'بستن'
+    },
+    navbar: {
+      close: 'بستن نوار کناری',
+      open: 'باز کردن نوار کناری'
     },
     pagination: {
       first: 'صفحه‌ی اول',

@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Qidirish…',
       noMatch: 'Mos keluvchi natija topilmadi'
     },
-    dashboardSearch: {
-      theme: 'Mavzu'
-    },
-    dashboardSearchButton: {
-      label: 'Qidirish…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Yon panelni yigʻish',
-      expand: 'Yon panelni kengaytirish'
-    },
-    dashboardSidebarToggle: {
-      close: 'Yon panelni yopish',
-      open: 'Yon panelni ochish'
-    },
     drawer: {
       close: 'Yopish'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Yopish'
+    },
+    navbar: {
+      close: 'Yon panelni yopish',
+      open: 'Yon panelni ochish'
     },
     pagination: {
       first: 'Birinchi sahifa',

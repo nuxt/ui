@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Sichen…',
       noMatch: 'Keng entspriechend Donnéeën'
     },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Sichen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sidebar zouklappen',
-      expand: 'Sidebar opklappen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sidebar zoumaachen',
-      open: 'Sidebar opmaachen'
-    },
     drawer: {
       close: 'Zoumaachen'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Zoumaachen'
+    },
+    navbar: {
+      close: 'Sidebar zoumaachen',
+      open: 'Sidebar opmaachen'
     },
     pagination: {
       first: 'Éischt Säit',

@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Buscar…',
       noMatch: 'Non hai datos coincidentes'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Buscar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Contraer barra lateral',
-      expand: 'Despregar barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Pechar barra lateral',
-      open: 'Abrir barra lateral'
-    },
     drawer: {
       close: 'Pechar'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Pechar'
+    },
+    navbar: {
+      close: 'Pechar barra lateral',
+      open: 'Abrir barra lateral'
     },
     pagination: {
       first: 'Primeira páxina',

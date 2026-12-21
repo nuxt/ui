@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'חפש…',
       noMatch: 'לא נמצאה התאמה'
     },
-    dashboardSearch: {
-      theme: 'ערכת נושא'
-    },
-    dashboardSearchButton: {
-      label: 'חיפוש…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'כווץ סרגל צד',
-      expand: 'הרחב סרגל צד'
-    },
-    dashboardSidebarToggle: {
-      close: 'סגור סרגל צד',
-      open: 'פתח סרגל צד'
-    },
     drawer: {
       close: 'סגור'
     },
@@ -167,6 +153,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'סגור'
+    },
+    navbar: {
+      close: 'סגור סרגל צד',
+      open: 'פתח סרגל צד'
     },
     pagination: {
       first: 'עמוד ראשון',

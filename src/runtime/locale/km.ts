@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'ស្វែងរក…',
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ'
     },
-    dashboardSearch: {
-      theme: 'រូបរាង'
-    },
-    dashboardSearchButton: {
-      label: 'ស្វែងរក…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'បង្រួមបារចំហៀង',
-      expand: 'ពង្រីកបារចំហៀង'
-    },
-    dashboardSidebarToggle: {
-      close: 'បិទបារចំហៀង',
-      open: 'បើកបារចំហៀង'
-    },
     drawer: {
       close: 'បិទ'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'បិទ'
+    },
+    navbar: {
+      close: 'បិទបារចំហៀង',
+      open: 'បើកបារចំហៀង'
     },
     pagination: {
       first: 'ទំព័រដំបូង',

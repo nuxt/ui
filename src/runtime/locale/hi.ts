@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'खोजें…',
       noMatch: 'कोई मेल खाता डेटा नहीं'
     },
-    dashboardSearch: {
-      theme: 'थीम'
-    },
-    dashboardSearchButton: {
-      label: 'खोजें…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'साइडबार संकुचित करें',
-      expand: 'साइडबार विस्तारित करें'
-    },
-    dashboardSidebarToggle: {
-      close: 'साइडबार बंद करें',
-      open: 'साइडबार खोलें'
-    },
     drawer: {
       close: 'बंद करें'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'बंद करें'
+    },
+    navbar: {
+      close: 'साइडबार बंद करें',
+      open: 'साइडबार खोलें'
     },
     pagination: {
       first: 'पहला पृष्ठ',

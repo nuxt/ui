@@ -60,7 +60,7 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <UDashboardNavbar title="Tokens" class="absolute top-0 inset-x-0 z-5 bg-default" />
+  <PlaygroundNavbar title="Tokens" class="absolute top-0 inset-x-0 z-5 bg-default" />
 
   <div class="flex flex-col gap-10 min-h-0 w-full max-w-full py-6">
     <p class="max-w-lg text-muted">

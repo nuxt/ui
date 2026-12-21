@@ -37,7 +37,6 @@ const skip: Record<string, string> = {
   DropdownMenu: 'closed overlay, renders nothing by default',
   Toast: 'requires ToastProvider context',
   Toaster: 'teleported toast provider',
-  DashboardSearch: 'closed modal, renders nothing by default',
   EditorEmojiMenu: 'renderless, requires editor context',
   EditorMentionMenu: 'renderless, requires editor context',
   EditorSuggestionMenu: 'renderless, requires editor context'

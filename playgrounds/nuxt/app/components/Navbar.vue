@@ -27,7 +27,7 @@ defineShortcuts({
 </script>
 
 <template>
-  <UDashboardNavbar
+  <PlaygroundNavbar
     :title="title"
     :ui="{
       start: 'shrink-0',
@@ -35,11 +35,6 @@ defineShortcuts({
     }"
     class="absolute top-0 inset-x-0 z-5 bg-default"
   >
-    <template #toggle>
-      <UDashboardSidebarToggle size="sm" variant="outline" class="ring-default" />
-      <UDashboardSidebarCollapse size="sm" variant="outline" class="ring-default" />
-    </template>
-
     <template #leading>
       <UFieldGroup size="sm">
         <UButton
@@ -79,5 +74,5 @@ defineShortcuts({
     <template #end>
       <slot />
     </template>
-  </UDashboardNavbar>
+  </PlaygroundNavbar>
 </template>

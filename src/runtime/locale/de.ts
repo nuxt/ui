@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Suchen…',
       noMatch: 'Nichts gefunden'
     },
-    dashboardSearch: {
-      theme: 'Design'
-    },
-    dashboardSearchButton: {
-      label: 'Suchen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Seitenleiste einklappen',
-      expand: 'Seitenleiste erweitern'
-    },
-    dashboardSidebarToggle: {
-      close: 'Seitenleiste schließen',
-      open: 'Seitenleiste öffnen'
-    },
     drawer: {
       close: 'Schließen'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Schließen'
+    },
+    navbar: {
+      close: 'Seitenleiste schließen',
+      open: 'Seitenleiste öffnen'
     },
     pagination: {
       first: 'Erste Seite',

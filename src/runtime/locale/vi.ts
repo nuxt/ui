@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Tìm kiếm…',
       noMatch: 'Không có kết quả phù hợp'
     },
-    dashboardSearch: {
-      theme: 'Chủ đề'
-    },
-    dashboardSearchButton: {
-      label: 'Tìm kiếm…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Thu gọn thanh bên',
-      expand: 'Mở rộng thanh bên'
-    },
-    dashboardSidebarToggle: {
-      close: 'Đóng thanh bên',
-      open: 'Mở thanh bên'
-    },
     drawer: {
       close: 'Đóng'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Đóng'
+    },
+    navbar: {
+      close: 'Đóng thanh bên',
+      open: 'Mở thanh bên'
     },
     pagination: {
       first: 'Trang đầu tiên',

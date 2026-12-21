@@ -135,11 +135,11 @@ Most components follow consistent slot naming:
 
 | Slot | Used by | Purpose |
 |---|---|---|
-| `#header` | Card, Modal, Slideover, DashboardPanel | Top section |
-| `#body` | DashboardPanel | Scrollable content area |
-| `#footer` | Card, Modal, Slideover, DashboardPanel | Bottom section |
-| `#start` | Page, DashboardNavbar | Sidebar or content at the start |
-| `#end` | Page, DashboardNavbar, Header | Sidebar or content at the end |
+| `#header` | Card, Modal, Slideover, Sidebar | Top section |
+| `#body` | Modal, Slideover | Scrollable content area |
+| `#footer` | Card, Modal, Slideover, Sidebar | Bottom section |
+| `#start` | Page, Header, Navbar | Sidebar or content at the start |
+| `#end` | Page, Header, Navbar | Sidebar or content at the end |
 | `#leading` | Input, Button, Alert | Before main content (icon area) |
 | `#trailing` | Input, Button | After main content (icon area) |
 | `#content` | Modal, Slideover, Popover, Tooltip | Full content override |
@@ -368,7 +368,7 @@ npm create nuxt@latest -- -t ui/shop       # Shop (Shopify storefront)
 
 ## Responsive patterns
 
-- Dashboard sidebar hides on mobile, shows a slideover/drawer via `UDashboardSidebar` `mode` prop
+- Dashboard sidebar hides on mobile, shows a slideover/drawer via the `USidebar` `mode` prop
 - `UHeader` body slot is the mobile menu content (shown when hamburger is tapped)
 - Most components handle responsiveness automatically — avoid manual breakpoint classes unless needed
 - Use `UPageAside` for sidebars that should hide below `lg` breakpoint

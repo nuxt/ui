@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Kërko…',
       noMatch: 'Nuk ka të dhëna që përputhen'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Kërko…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Palos panelin anësor',
-      expand: 'Zgjero panelin anësor'
-    },
-    dashboardSidebarToggle: {
-      close: 'Mbyll panelin anësor',
-      open: 'Hap panelin anësor'
-    },
     drawer: {
       close: 'Mbyll'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Mbyll'
+    },
+    navbar: {
+      close: 'Mbyll panelin anësor',
+      open: 'Hap panelin anësor'
     },
     pagination: {
       first: 'Faqja e parë',

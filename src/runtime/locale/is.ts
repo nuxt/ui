@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Leita…',
       noMatch: 'Engin gögn fundust'
     },
-    dashboardSearch: {
-      theme: 'Þema'
-    },
-    dashboardSearchButton: {
-      label: 'Leita…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Fella hliðarstiku saman',
-      expand: 'Stækka hliðarstiku'
-    },
-    dashboardSidebarToggle: {
-      close: 'Loka hliðarstiku',
-      open: 'Opna hliðarstiku'
-    },
     drawer: {
       close: 'Loka'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Loka'
+    },
+    navbar: {
+      close: 'Loka hliðarstiku',
+      open: 'Opna hliðarstiku'
     },
     pagination: {
       first: 'Fyrsta síða',

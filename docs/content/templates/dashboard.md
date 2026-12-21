@@ -9,12 +9,12 @@ date: 2026-10-27T10:00:00.000Z
 
 By the end of this tutorial, you'll have an admin dashboard with:
 
-- **A dashboard layout** with a resizable and collapsible sidebar, built with [`UDashboardGroup`](/docs/components/dashboard-group) and [`UDashboardSidebar`](/docs/components/dashboard-sidebar)
+- **A dashboard layout** with a collapsible sidebar, built with [`USidebar`](/docs/components/sidebar), [`USidebarInset`](/docs/components/sidebar-inset) and [`UNavbar`](/docs/components/navbar)
 - **A command palette** to jump between pages and switch the color mode
 - **A home page** with stats, a revenue chart and a date range picker
 - **A customers table** with sorting, filtering, pagination, row selection and row actions
 - **Modals** to add and delete customers, with a form validated by [Zod](https://zod.dev)
-- **An inbox** with a resizable list of mails, where the selected mail opens in a slideover on mobile
+- **An inbox** with a list of mails, where the selected mail opens in a slideover on mobile
 - **Notifications** in a slideover and **keyboard shortcuts** to move around
 - **Settings pages** with forms, switches and a list of members
 
@@ -39,23 +39,23 @@ cd nuxt-dashboard
 
 ### Installing dependencies
 
-Install Nuxt UI and Tailwind CSS:
+Install Nuxt UI, Tailwind CSS and [VueUse](https://vueuse.org):
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @nuxt/ui tailwindcss
+pnpm add @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [yarn]
-yarn add @nuxt/ui tailwindcss
+yarn add @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [npm]
-npm install @nuxt/ui tailwindcss
+npm install @nuxt/ui tailwindcss @vueuse/core
 ```
 
 ```bash [bun]
-bun add @nuxt/ui tailwindcss
+bun add @nuxt/ui tailwindcss @vueuse/core
 ```
 ::
 
@@ -98,11 +98,57 @@ Nuxt UI requires wrapping your app with `UApp` for tooltips, toasts and overlays
 
 ## Creating the layout
 
-The dashboard components work together. [`UDashboardGroup`](/docs/components/dashboard-group) wraps the whole app and shares its state with a [`UDashboardSidebar`](/docs/components/dashboard-sidebar) and one or more [`UDashboardPanel`](/docs/components/dashboard-panel) next to it.
+The layout is a [`USidebar`](/docs/components/sidebar) next to the pages. Its `v-model:open` holds both states of the sidebar: expanded or collapsed on desktop, and the menu on mobile.
 
 ### Adding the sidebar
 
-Create a default layout with the group, the sidebar and a `<slot />` where each page renders its panels:
+The sidebar and the buttons that toggle it, in the navbar of each page, read the same state. Keep it in a composable shared with `createSharedComposable`:
+
+::code-tree-intersection
+```ts [app/composables/useDashboard.ts]
+import { createSharedComposable } from '@vueuse/core'
+
+// Same breakpoint as `USidebar`
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
+
+const _useDashboard = () => {
+  const route = useRoute()
+
+  // One model for both states of the sidebar: expanded on desktop, the menu on mobile.
+  // Only the desktop state is kept between visits.
+  const collapsed = useCookie<boolean>('sidebar-collapsed', { default: () => false })
+  const isSidebarOpen = ref(!collapsed.value)
+
+  watch(isSidebarOpen, (open) => {
+    if (isDesktop()) {
+      collapsed.value = !open
+    }
+  })
+
+  // The menu covers the page on mobile, close it once a link is picked
+  function closeSidebarOnMobile() {
+    if (!isDesktop()) {
+      isSidebarOpen.value = false
+    }
+  }
+
+  watch(() => route.fullPath, () => {
+    closeSidebarOnMobile()
+  })
+
+  return {
+    isSidebarOpen,
+    closeSidebarOnMobile
+  }
+}
+
+export const useDashboard = createSharedComposable(_useDashboard)
+```
+::
+
+The collapsed state is kept in a cookie, so it survives a reload without a flash on the server render. Below the sidebar's `lg` breakpoint, `open` is the menu instead: the composable only saves it on desktop, and closes the menu on mobile when the route changes or a link is picked, even the current one.
+
+Create a default layout with the sidebar and a `<slot />` where each page renders:
 
 ::code-tree-intersection
 :::code-collapse
@@ -111,19 +157,24 @@ Create a default layout with the group, the sidebar and a `<slot />` where each 
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
+const { isSidebarOpen, closeSidebarOnMobile } = useDashboard()
+
 const links = [[{
   label: 'Home',
   icon: 'i-lucide-house',
-  to: '/'
+  to: '/',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
   to: '/inbox',
-  badge: '4'
+  badge: '4',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Customers',
   icon: 'i-lucide-users',
-  to: '/customers'
+  to: '/customers',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Settings',
   to: '/settings',
@@ -133,16 +184,20 @@ const links = [[{
   children: [{
     label: 'General',
     to: '/settings',
-    exact: true
+    exact: true,
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Members',
-    to: '/settings/members'
+    to: '/settings/members',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Notifications',
-    to: '/settings/notifications'
+    to: '/settings/notifications',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Security',
-    to: '/settings/security'
+    to: '/settings/security',
+    onSelect: closeSidebarOnMobile
   }]
 }], [{
   label: 'Feedback',
@@ -158,16 +213,15 @@ const links = [[{
 </script>
 
 <template>
-  <UDashboardGroup unit="rem">
-    <UDashboardSidebar
-      id="default"
-      collapsible
-      resizable
-      class="bg-elevated/25"
+  <div class="flex h-svh overflow-hidden">
+    <USidebar
+      v-model:open="isSidebarOpen"
+      collapsible="icon"
+      :ui="{ container: 'bg-soft/25' }"
     >
-      <template #default="{ collapsed }">
+      <template #default="{ state }">
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[0]"
           orientation="vertical"
           tooltip
@@ -175,17 +229,19 @@ const links = [[{
         />
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[1]"
           orientation="vertical"
           tooltip
           class="mt-auto"
         />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
-    <slot />
-  </UDashboardGroup>
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
+  </div>
 </template>
 ```
 
@@ -194,17 +250,17 @@ const links = [[{
 
 Here's how the layout works:
 
-**The group**
-
-`UDashboardGroup` stores the size and collapsed state of the sidebar in a cookie, so they survive a reload without a flash on the server render. With `unit="rem"`, the sizes are expressed in `rem` instead of percentages.
-
 **The sidebar**
 
-The [`resizable`](/docs/components/dashboard-sidebar#resizable) prop lets you drag its edge, and [`collapsible`](/docs/components/dashboard-sidebar#collapsible) lets you collapse it to icons by dragging it near the edge of the screen. Its `id` is part of the cookie name. On mobile, the sidebar opens in a slideover and closes on its own when the route changes.
+With `collapsible="icon"`, the sidebar collapses to its icons on desktop. On mobile, it opens in a slideover, and each link closes it with `onSelect`.
 
 **The navigation**
 
-The slots of `UDashboardSidebar` expose a `collapsed` boolean. Passed to [`UNavigationMenu`](/docs/components/navigation-menu), it hides the labels and shows them in a tooltip instead, while `popover` displays the children of the `Settings` item in a popover. The `trigger` type makes `Settings` expand its children instead of navigating.
+The slots of `USidebar` expose a `state`. Passed to [`UNavigationMenu`](/docs/components/navigation-menu) as `collapsed`, it hides the labels and shows them in a tooltip instead, while `popover` displays the children of the `Settings` item in a popover. The `trigger` type makes `Settings` expand its children instead of navigating.
+
+**The page**
+
+[`USidebarInset`](/docs/components/sidebar-inset) renders each page next to the sidebar, in a `<main>` element that takes the remaining width.
 
 The links to the other pages lead to a 404 for now. They're created in the next sections.
 
@@ -222,27 +278,25 @@ Then wrap the pages with `NuxtLayout`:
 ```
 ::
 
-### Creating the first panel
+### Creating the first page
 
-Every page renders a `UDashboardPanel`. Its `header` slot stays at the top while its `body` slot scrolls:
+Every page starts with a [`UNavbar`](/docs/components/navbar) and its title. Bound to the sidebar state with `v-model:open`, it displays a button that collapses the sidebar on desktop and opens the menu on mobile. Its `leading`, `trailing` and `end` slots take what each page adds to it.
+
+Render it in the home page, in a column that fills the height of the page:
 
 ::code-tree-intersection
 ```vue [app/pages/index.vue]
+<script setup lang="ts">
+const { isSidebarOpen } = useDashboard()
+</script>
+
 <template>
-  <UDashboardPanel id="home">
-    <template #header>
-      <UDashboardNavbar title="Home">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-      </UDashboardNavbar>
-    </template>
-  </UDashboardPanel>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home" />
+  </div>
 </template>
 ```
 ::
-
-The [`UDashboardNavbar`](/docs/components/dashboard-navbar) component displays the title of the panel. On mobile, it also displays a button that opens the sidebar. The [`UDashboardSidebarCollapse`](/docs/components/dashboard-sidebar-collapse) button in its `leading` slot collapses the sidebar on desktop.
 
 ### Adding the team and user menus
 
@@ -312,10 +366,10 @@ const items = computed<DropdownMenuItem[][]>(() => {
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-[state=open]:bg-soft"
       :class="[!collapsed && 'py-2']"
       :ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-faint'
       }"
     />
   </UDropdownMenu>
@@ -417,9 +471,9 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-elevated"
+      class="data-[state=open]:bg-soft"
       :ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-faint'
       }"
     />
   </UDropdownMenu>
@@ -433,30 +487,136 @@ Both menus receive the `collapsed` state to only show an avatar when the sidebar
 
 ### Adding the search
 
-The [`UDashboardSearch`](/docs/components/dashboard-search) component is a [`UCommandPalette`](/docs/components/command-palette) in a modal. It opens with :kbd{value="meta"} :kbd{value="k" class="ms-px"} or with the [`UDashboardSearchButton`](/docs/components/dashboard-search-button) component.
+The search is a [`UCommandPalette`](/docs/components/command-palette) in a [`UModal`](/docs/components/modal), with a group to switch the color mode:
 
-Add the menus to the `header` and `footer` slots of the sidebar, and the search with the links of the sidebar as a group:
+::code-tree-intersection
+```vue [app/components/AppSearch.vue]
+<script setup lang="ts">
+import type { CommandPaletteGroup } from '@nuxt/ui'
+
+const props = defineProps<{
+  groups: CommandPaletteGroup[]
+}>()
+
+const { isSearchOpen } = useDashboard()
+const colorMode = useColorMode()
+
+const groups = computed(() => [...props.groups, {
+  id: 'theme',
+  label: 'Theme',
+  items: [
+    { label: 'System', value: 'system', icon: 'i-lucide-monitor' },
+    { label: 'Light', value: 'light', icon: 'i-lucide-sun' },
+    { label: 'Dark', value: 'dark', icon: 'i-lucide-moon' }
+  ].map(item => ({
+    ...item,
+    active: colorMode.preference === item.value,
+    onSelect: () => {
+      colorMode.preference = item.value
+    }
+  }))
+}])
+</script>
+
+<template>
+  <UModal v-model:open="isSearchOpen" title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+    <template #content>
+      <UCommandPalette
+        :groups="groups"
+        close
+        @update:model-value="isSearchOpen = false"
+        @update:open="isSearchOpen = $event"
+      />
+    </template>
+  </UModal>
+</template>
+```
+::
+
+Add its open state to the composable, with a :kbd{value="meta"} :kbd{value="k" class="ms-px"} shortcut that toggles it:
 
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/layouts/default.vue] {49-53,63,65-67,70,89-91,94}
+```ts [app/composables/useDashboard.ts] {8,21-26,40}
+import { createSharedComposable } from '@vueuse/core'
+
+// Same breakpoint as `USidebar`
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
+
+const _useDashboard = () => {
+  const route = useRoute()
+  const isSearchOpen = ref(false)
+
+  // One model for both states of the sidebar: expanded on desktop, the menu on mobile.
+  // Only the desktop state is kept between visits.
+  const collapsed = useCookie<boolean>('sidebar-collapsed', { default: () => false })
+  const isSidebarOpen = ref(!collapsed.value)
+
+  watch(isSidebarOpen, (open) => {
+    if (isDesktop()) {
+      collapsed.value = !open
+    }
+  })
+
+  defineShortcuts({
+    meta_k: {
+      usingInput: true,
+      handler: () => isSearchOpen.value = !isSearchOpen.value
+    }
+  })
+
+  // The menu covers the page on mobile, close it once a link is picked
+  function closeSidebarOnMobile() {
+    if (!isDesktop()) {
+      isSidebarOpen.value = false
+    }
+  }
+
+  watch(() => route.fullPath, () => {
+    closeSidebarOnMobile()
+  })
+
+  return {
+    isSearchOpen,
+    isSidebarOpen,
+    closeSidebarOnMobile
+  }
+}
+
+export const useDashboard = createSharedComposable(_useDashboard)
+```
+
+:::
+::
+
+Add the menus to the `header` and `footer` slots of the sidebar, a button that opens the search, and the search with the links of the sidebar as a group:
+
+::code-tree-intersection
+:::code-collapse
+
+```vue [app/layouts/default.vue] {4,58-62,72-83,86-102,121-123,130}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+
+const { isSidebarOpen, isSearchOpen, closeSidebarOnMobile } = useDashboard()
 
 const links = [[{
   label: 'Home',
   icon: 'i-lucide-house',
-  to: '/'
+  to: '/',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Inbox',
   icon: 'i-lucide-inbox',
   to: '/inbox',
-  badge: '4'
+  badge: '4',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Customers',
   icon: 'i-lucide-users',
-  to: '/customers'
+  to: '/customers',
+  onSelect: closeSidebarOnMobile
 }, {
   label: 'Settings',
   to: '/settings',
@@ -466,16 +626,20 @@ const links = [[{
   children: [{
     label: 'General',
     to: '/settings',
-    exact: true
+    exact: true,
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Members',
-    to: '/settings/members'
+    to: '/settings/members',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Notifications',
-    to: '/settings/notifications'
+    to: '/settings/notifications',
+    onSelect: closeSidebarOnMobile
   }, {
     label: 'Security',
-    to: '/settings/security'
+    to: '/settings/security',
+    onSelect: closeSidebarOnMobile
   }]
 }], [{
   label: 'Feedback',
@@ -497,23 +661,46 @@ const groups = [{
 </script>
 
 <template>
-  <UDashboardGroup unit="rem">
-    <UDashboardSidebar
-      id="default"
-      collapsible
-      resizable
-      class="bg-elevated/25"
-      :ui="{ footer: 'lg:border-t lg:border-default' }"
+  <div class="flex h-svh overflow-hidden">
+    <USidebar
+      v-model:open="isSidebarOpen"
+      collapsible="icon"
+      :ui="{ container: 'bg-soft/25' }"
     >
-      <template #header="{ collapsed }">
-        <TeamsMenu :collapsed="collapsed" />
+      <template #header="{ state, close }">
+        <UButton
+          icon="i-lucide-x"
+          color="neutral"
+          variant="ghost"
+          aria-label="Close sidebar"
+          class="lg:hidden"
+          @click="close"
+        />
+
+        <TeamsMenu :collapsed="state === 'collapsed'" />
       </template>
 
-      <template #default="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
+      <template #default="{ state }">
+        <UButton
+          icon="i-lucide-search"
+          :label="state === 'collapsed' ? undefined : 'Search...'"
+          color="neutral"
+          :variant="state === 'collapsed' ? 'ghost' : 'outline'"
+          :square="state === 'collapsed'"
+          aria-label="Search"
+          class="bg-transparent ring-default"
+          @click="isSearchOpen = true"
+        >
+          <template v-if="state === 'expanded'" #trailing>
+            <div class="flex items-center gap-0.5 ms-auto">
+              <UKbd value="meta" variant="subtle" />
+              <UKbd value="k" variant="subtle" />
+            </div>
+          </template>
+        </UButton>
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[0]"
           orientation="vertical"
           tooltip
@@ -521,7 +708,7 @@ const groups = [{
         />
 
         <UNavigationMenu
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           :items="links[1]"
           orientation="vertical"
           tooltip
@@ -529,24 +716,24 @@ const groups = [{
         />
       </template>
 
-      <template #footer="{ collapsed }">
-        <UserMenu :collapsed="collapsed" />
+      <template #footer="{ state }">
+        <UserMenu :collapsed="state === 'collapsed'" />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
-    <UDashboardSearch :groups="groups" />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
 
-    <slot />
-  </UDashboardGroup>
+    <AppSearch :groups="groups" />
+  </div>
 </template>
 ```
 
 :::
 ::
 
-::tip{to="/docs/components/dashboard-search#color-mode"}
-The search also adds a group to switch the color mode. Set the `color-mode` prop to `false` to remove it.
-::
+The sidebar only renders its own close button in the menu with its default header. With a `header` slot, the `close` function it exposes closes the menu from your own button.
 
 ## Building the home page
 
@@ -758,7 +945,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       color="neutral"
       variant="ghost"
       icon="i-lucide-calendar"
-      class="data-[state=open]:bg-elevated group"
+      class="data-[state=open]:bg-soft group"
     >
       <span class="truncate">
         <template v-if="selected.start">
@@ -775,7 +962,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       </span>
 
       <template #trailing>
-        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-faint size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
       </template>
     </UButton>
 
@@ -789,7 +976,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
             color="neutral"
             variant="ghost"
             class="rounded-none px-4"
-            :class="[isRangeSelected(range) ? 'bg-elevated' : 'hover:bg-elevated/50']"
+            :class="[isRangeSelected(range) ? 'bg-soft' : 'hover:bg-tint']"
             truncate
             @click="selectRange(range)"
           />
@@ -863,8 +1050,8 @@ watch(periods, () => {
     v-model="model"
     :items="periods"
     variant="ghost"
-    class="data-[state=open]:bg-elevated"
-    :ui="{ value: 'capitalize', itemLabel: 'capitalize', trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+    class="data-[state=open]:bg-soft"
+    :ui="{ value: 'capitalize', itemLabel: 'capitalize' }"
   />
 </template>
 ```
@@ -963,7 +1150,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
       class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
     >
       <div class="flex items-center gap-2">
-        <span class="text-2xl font-semibold text-highlighted">
+        <span class="text-2xl font-semibold text-strong">
           {{ stat.value }}
         </span>
 
@@ -1044,7 +1231,7 @@ const total = computed(() => data.value.reduce((acc: number, { amount }) => acc 
         <p class="text-xs text-muted uppercase mb-1.5">
           Revenue
         </p>
-        <p class="text-3xl text-highlighted font-semibold">
+        <p class="text-3xl text-strong font-semibold">
           {{ formatNumber(total) }}
         </p>
       </div>
@@ -1190,7 +1377,7 @@ const columns: TableColumn<Sale>[] = [
     class="shrink-0"
     :ui="{
       base: 'table-fixed border-separate border-spacing-0',
-      thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
+      thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
       tbody: '[&>tr]:last:[&>td]:border-b-0',
       th: 'first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
       td: 'border-b border-default'
@@ -1206,16 +1393,18 @@ Components rendered with `h()` need `resolveComponent`, since Nuxt only auto-imp
 
 ### Assembling the page
 
-Add the components to the home page. The [`UDashboardToolbar`](/docs/components/dashboard-toolbar) component displays the date range picker and the period select below the navbar:
+Add the components to the home page. A toolbar below the navbar displays the date range picker and the period select, and the stats, the chart and the sales scroll below it:
 
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {1-4,6-14,16-21,26,31-35,38-40,42-45,47-50}
+```vue [app/pages/index.vue] {2-4,8-16,18-22,27-33,35-39,41-45}
 <script setup lang="ts">
 import { sub } from 'date-fns'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
+
+const { isSidebarOpen } = useDashboard()
 
 const items = [[{
   label: 'New mail',
@@ -1235,35 +1424,27 @@ const period = ref<Period>('daily')
 </script>
 
 <template>
-  <UDashboardPanel id="home">
-    <template #header>
-      <UDashboardNavbar title="Home" :ui="{ end: 'gap-3' }">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home">
+      <template #end>
+        <UDropdownMenu :items="items">
+          <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
+        </UDropdownMenu>
+      </template>
+    </UNavbar>
 
-        <template #end>
-          <UDropdownMenu :items="items">
-            <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-          </UDropdownMenu>
-        </template>
-      </UDashboardNavbar>
+    <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+      <HomeDateRangePicker v-model="range" class="-ms-1" />
 
-      <UDashboardToolbar>
-        <template #start>
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
+      <HomePeriodSelect v-model="period" :range="range" />
+    </div>
 
-          <HomePeriodSelect v-model="period" :range="range" />
-        </template>
-      </UDashboardToolbar>
-    </template>
-
-    <template #body>
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <HomeStats :period="period" :range="range" />
       <HomeChart :period="period" :range="range" />
       <HomeSales :period="period" :range="range" />
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1274,29 +1455,29 @@ The range is a `shallowRef` since the date range picker always replaces it with 
 
 ## Building the customers page
 
-The customers page lists the customers in a [`UTable`](/docs/components/table) with sorting, filtering, pagination and row selection, all handled by [TanStack Table](https://tanstack.com/table/v8).
+The customers page lists the customers in a [`UTable`](/docs/components/table) with sorting, filtering, pagination and row selection, all handled by [TanStack Table](https://tanstack.com/table/v9).
 
 ### Installing the table dependencies
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @tanstack/table-core scule zod
+pnpm add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [yarn]
-yarn add @tanstack/table-core scule zod
+yarn add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [npm]
-npm install @tanstack/table-core scule zod
+npm install @tanstack/vue-table @tanstack/table-core scule zod
 ```
 
 ```bash [bun]
-bun add @tanstack/table-core scule zod
+bun add @tanstack/vue-table @tanstack/table-core scule zod
 ```
 ::
 
-`@tanstack/table-core` provides the pagination row model and the `Row` type, `scule` formats the column names and `zod` validates the form to add a customer.
+`@tanstack/vue-table` powers the [`UTable`](/docs/components/table) component and provides the pagination feature, `scule` formats the column names and `zod` validates the form to add a customer.
 
 ### Creating the customers API route
 
@@ -1565,10 +1746,9 @@ Fetch the customers, define the columns of the table and add the filters, the pa
 
 ```vue [app/pages/customers.vue]
 <script setup lang="ts">
-import type { TableColumn } from '@nuxt/ui'
+import type { TableColumn, TableRow } from '@nuxt/ui'
 import { upperFirst } from 'scule'
-import { getPaginationRowModel } from '@tanstack/table-core'
-import type { Row } from '@tanstack/table-core'
+import { createPaginatedRowModel, rowPaginationFeature } from '@tanstack/vue-table'
 import type { User } from '~/types'
 
 const UAvatar = resolveComponent('UAvatar')
@@ -1577,8 +1757,10 @@ const UBadge = resolveComponent('UBadge')
 const UDropdownMenu = resolveComponent('UDropdownMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
+const { isSidebarOpen } = useDashboard()
 const toast = useToast()
 const table = useTemplateRef('table')
+const features = { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }
 
 const columnFilters = ref([{
   id: 'email',
@@ -1591,7 +1773,7 @@ const { data, status } = await useFetch<User[]>('/api/customers', {
   lazy: true
 })
 
-function getRowItems(row: Row<User>) {
+function getRowItems(row: TableRow<User>) {
   return [
     {
       type: 'label',
@@ -1641,9 +1823,9 @@ const columns: TableColumn<User>[] = [
     id: 'select',
     header: ({ table }) =>
       h(UCheckbox, {
-        'modelValue': table.getIsSomePageRowsSelected()
-          ? 'indeterminate'
-          : table.getIsAllPageRowsSelected(),
+        'modelValue': table.getIsAllPageRowsSelected()
+          ? true
+          : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
         'onUpdate:modelValue': (value: boolean | 'indeterminate') =>
           table.toggleAllPageRowsSelected(!!value),
         'ariaLabel': 'Select all'
@@ -1669,7 +1851,7 @@ const columns: TableColumn<User>[] = [
           size: 'lg'
         }),
         h('div', undefined, [
-          h('p', { class: 'font-medium text-highlighted' }, row.original.name),
+          h('p', { class: 'font-medium text-strong' }, row.original.name),
           h('p', undefined, `@${row.original.name}`)
         ])
       ])
@@ -1773,20 +1955,14 @@ const pagination = ref({
 </script>
 
 <template>
-  <UDashboardPanel id="customers">
-    <template #header>
-      <UDashboardNavbar title="Customers">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Customers">
+      <template #end>
+        <CustomersAddModal />
+      </template>
+    </UNavbar>
 
-        <template #end>
-          <CustomersAddModal />
-        </template>
-      </UDashboardNavbar>
-    </template>
-
-    <template #body>
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
         <UInput
           v-model="email"
@@ -1820,7 +1996,6 @@ const pagination = ref({
               { label: 'Unsubscribed', value: 'unsubscribed' },
               { label: 'Bounced', value: 'bounced' }
             ]"
-            :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
             placeholder="Filter status"
             class="min-w-28"
           />
@@ -1859,16 +2034,14 @@ const pagination = ref({
         v-model:column-visibility="columnVisibility"
         v-model:row-selection="rowSelection"
         v-model:pagination="pagination"
-        :pagination-options="{
-          getPaginationRowModel: getPaginationRowModel()
-        }"
+        :features="features"
         class="shrink-0"
         :data="data"
         :columns="columns"
         :loading="status === 'pending'"
         :ui="{
           base: 'table-fixed border-separate border-spacing-0',
-          thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
+          thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
           tbody: '[&>tr]:last:[&>td]:border-b-0',
           th: 'py-2 first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
           td: 'border-b border-default',
@@ -1884,15 +2057,15 @@ const pagination = ref({
 
         <div class="flex items-center gap-1.5">
           <UPagination
-            :default-page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
-            :items-per-page="table?.tableApi?.getState().pagination.pageSize"
+            :default-page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1"
+            :items-per-page="table?.tableApi?.atoms.pagination.get().pageSize"
             :total="table?.tableApi?.getFilteredRowModel().rows.length"
             @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
           />
         </div>
       </div>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1929,7 +2102,7 @@ The `Display` dropdown menu lists the columns that can be hidden as checkboxes. 
 
 **The pagination**
 
-Client side pagination needs the `getPaginationRowModel()` function in `pagination-options`. The [`UPagination`](/docs/components/pagination) component below the table changes the page through `tableApi`, which also gives the number of selected and filtered rows.
+Client side pagination needs the `rowPaginationFeature` and its row model in the `features` prop. The [`UPagination`](/docs/components/pagination) component below the table changes the page through `tableApi`, which also gives the number of selected and filtered rows.
 
 **The modals**
 
@@ -1945,29 +2118,29 @@ The Table documentation has an example for each of these features, like row acti
 
 The inbox displays two panels side by side: a resizable list of mails, and the selected mail next to it. On mobile, the mail opens in a slideover instead.
 
-### Installing VueUse
+### Installing the VueUse module
 
-[VueUse](https://vueuse.org) provides the breakpoints of the inbox, and a few utilities used in the next section:
+VueUse provides the breakpoints of the inbox, and a few utilities used in the next section. Install its Nuxt module:
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @vueuse/core @vueuse/nuxt
+pnpm add @vueuse/nuxt
 ```
 
 ```bash [yarn]
-yarn add @vueuse/core @vueuse/nuxt
+yarn add @vueuse/nuxt
 ```
 
 ```bash [npm]
-npm install @vueuse/core @vueuse/nuxt
+npm install @vueuse/nuxt
 ```
 
 ```bash [bun]
-bun add @vueuse/core @vueuse/nuxt
+bun add @vueuse/nuxt
 ```
 ::
 
-Register its module to auto-import its composables:
+Register it to auto-import its composables:
 
 ::code-tree-intersection
 ```ts [nuxt.config.ts] {2-5}
@@ -2169,7 +2342,7 @@ defineShortcuts({
 </script>
 
 <template>
-  <div class="overflow-y-auto divide-y divide-default">
+  <div class="overflow-y-auto overscroll-none divide-y divide-default">
     <div
       v-for="(mail, index) in mails"
       :key="index"
@@ -2178,7 +2351,7 @@ defineShortcuts({
       <div
         class="p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
         :class="[
-          mail.unread ? 'text-highlighted' : 'text-toned',
+          mail.unread ? 'text-strong' : 'text-default',
           selectedMail && selectedMail.id === mail.id
             ? 'border-primary bg-primary/10'
             : 'border-bg hover:border-primary hover:bg-primary/5'
@@ -2197,7 +2370,7 @@ defineShortcuts({
         <p class="truncate" :class="[mail.unread && 'font-semibold']">
           {{ mail.subject }}
         </p>
-        <p class="text-dimmed line-clamp-1">
+        <p class="text-faint line-clamp-1">
           {{ mail.body }}
         </p>
       </div>
@@ -2213,7 +2386,7 @@ With [`defineShortcuts`](/docs/composables/define-shortcuts), the :kbd{value="ar
 
 ### Displaying a mail
 
-The selected mail renders in its own `UDashboardPanel`, with a reply form at the bottom:
+The selected mail renders in its own column, with a reply form at the bottom:
 
 ::code-tree-intersection
 :::code-collapse
@@ -2267,8 +2440,8 @@ function onSubmit() {
 </script>
 
 <template>
-  <UDashboardPanel id="inbox-2">
-    <UDashboardNavbar :title="mail.subject" :toggle="false">
+  <div class="flex flex-col flex-1 min-w-0">
+    <UNavbar :title="mail.subject">
       <template #leading>
         <UButton
           icon="i-lucide-x"
@@ -2300,7 +2473,7 @@ function onSubmit() {
           />
         </UDropdownMenu>
       </template>
-    </UDashboardNavbar>
+    </UNavbar>
 
     <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
       <div class="flex items-start gap-4 sm:my-1.5">
@@ -2311,7 +2484,7 @@ function onSubmit() {
         />
 
         <div class="min-w-0">
-          <p class="font-semibold text-highlighted">
+          <p class="font-semibold text-strong">
             {{ mail.from.name }}
           </p>
           <p class="text-muted">
@@ -2325,14 +2498,14 @@ function onSubmit() {
       </p>
     </div>
 
-    <div class="flex-1 p-4 sm:p-6 overflow-y-auto">
+    <div class="flex-1 p-4 sm:p-6 overflow-y-auto overscroll-none">
       <p class="whitespace-pre-wrap">
         {{ mail.body }}
       </p>
     </div>
 
     <div class="pb-4 px-4 sm:px-6 shrink-0">
-      <UCard variant="subtle" class="mt-auto" :ui="{ header: 'flex items-center gap-1.5 text-dimmed' }">
+      <UCard variant="subtle" class="mt-auto" :ui="{ header: 'flex items-center gap-1.5 text-faint' }">
         <template #header>
           <UIcon name="i-lucide-reply" class="size-5" />
 
@@ -2382,18 +2555,18 @@ function onSubmit() {
         </form>
       </UCard>
     </div>
-  </UDashboardPanel>
+  </div>
 </template>
 ```
 
 :::
 ::
 
-This panel uses the default slot instead of `header` and `body`, so it lays out its content itself. Setting `toggle` to `false` on the navbar removes the button that opens the sidebar on mobile, since the close button takes its place.
+This navbar isn't bound to the sidebar state, so it shows no toggle and the close button takes its place.
 
 ### Creating the inbox page
 
-Put both panels side by side in the inbox page:
+Put the list and the mail side by side in the inbox page:
 
 ::code-tree-intersection
 :::code-collapse
@@ -2443,50 +2616,45 @@ watch(filteredMails, () => {
   }
 })
 
+const { isSidebarOpen } = useDashboard()
+
 const breakpoints = useBreakpoints(breakpointsTailwind)
 const isMobile = breakpoints.smaller('lg')
 </script>
 
 <template>
-  <UDashboardPanel
-    id="inbox-1"
-    :default-size="25"
-    :min-size="20"
-    :max-size="30"
-    resizable
-  >
-    <UDashboardNavbar title="Inbox">
-      <template #leading>
-        <UDashboardSidebarCollapse />
-      </template>
-      <template #trailing>
-        <UBadge :label="filteredMails.length" variant="subtle" />
-      </template>
+  <div class="flex flex-1 min-h-0">
+    <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+      <UNavbar v-model:open="isSidebarOpen" title="Inbox">
+        <template #trailing>
+          <UBadge :label="filteredMails.length" variant="subtle" />
+        </template>
 
-      <template #end>
-        <UTabs
-          v-model="selectedTab"
-          :items="tabItems"
-          :content="false"
-          size="xs"
-        />
-      </template>
-    </UDashboardNavbar>
-    <InboxList v-model="selectedMail" :mails="filteredMails" />
-  </UDashboardPanel>
+        <template #end>
+          <UTabs
+            v-model="selectedTab"
+            :items="tabItems"
+            :content="false"
+            size="xs"
+          />
+        </template>
+      </UNavbar>
+      <InboxList v-model="selectedMail" :mails="filteredMails" />
+    </div>
 
-  <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-  <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-    <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
+    <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
+    <div v-else class="hidden lg:flex flex-1 items-center justify-center">
+      <UIcon name="i-lucide-inbox" class="size-32 text-faint" />
+    </div>
+
+    <ClientOnly>
+      <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
+        <template #content>
+          <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
+        </template>
+      </USlideover>
+    </ClientOnly>
   </div>
-
-  <ClientOnly>
-    <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
-      <template #content>
-        <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-      </template>
-    </USlideover>
-  </ClientOnly>
 </template>
 ```
 
@@ -2495,9 +2663,9 @@ const isMobile = breakpoints.smaller('lg')
 
 Here's how the page works:
 
-**The resizable panel**
+**The columns**
 
-The first panel is [`resizable`](/docs/components/dashboard-panel#resizable) between its `min-size` and `max-size`, in the `rem` unit of the group. The second one takes the remaining space, or shows an inbox icon when no mail is selected.
+The page has a single root, so Nuxt can transition between pages. The list takes the whole width on mobile and `25rem` from the `lg` breakpoint. The mail takes the remaining space, or an inbox icon shows when no mail is selected.
 
 **The tabs**
 
@@ -2618,36 +2786,71 @@ export default defineEventHandler(async () => {
 
 ### Sharing the state
 
-The open state of the slideover is needed by the slideover itself and by the button that opens it. Keep it in a composable shared with `createSharedComposable`, which also registers the shortcuts once for the whole app:
+The open state of the slideover is needed by the slideover itself and by the button that opens it. Add it to the composable, which also registers the shortcuts once for the whole app:
 
 ::code-tree-intersection
-```ts [app/composables/useDashboard.ts]
+:::code-collapse
+
+```ts [app/composables/useDashboard.ts] {8-9,24-29,43,49}
 import { createSharedComposable } from '@vueuse/core'
+
+// Same breakpoint as `USidebar`
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
 
 const _useDashboard = () => {
   const route = useRoute()
   const router = useRouter()
   const isNotificationsSlideoverOpen = ref(false)
+  const isSearchOpen = ref(false)
+
+  // One model for both states of the sidebar: expanded on desktop, the menu on mobile.
+  // Only the desktop state is kept between visits.
+  const collapsed = useCookie<boolean>('sidebar-collapsed', { default: () => false })
+  const isSidebarOpen = ref(!collapsed.value)
+
+  watch(isSidebarOpen, (open) => {
+    if (isDesktop()) {
+      collapsed.value = !open
+    }
+  })
 
   defineShortcuts({
     'g-h': () => router.push('/'),
     'g-i': () => router.push('/inbox'),
     'g-c': () => router.push('/customers'),
     'g-s': () => router.push('/settings'),
-    'n': () => isNotificationsSlideoverOpen.value = !isNotificationsSlideoverOpen.value
+    'n': () => isNotificationsSlideoverOpen.value = !isNotificationsSlideoverOpen.value,
+    'meta_k': {
+      usingInput: true,
+      handler: () => isSearchOpen.value = !isSearchOpen.value
+    }
   })
+
+  // The menu covers the page on mobile, close it once a link is picked
+  function closeSidebarOnMobile() {
+    if (!isDesktop()) {
+      isSidebarOpen.value = false
+    }
+  }
 
   watch(() => route.fullPath, () => {
     isNotificationsSlideoverOpen.value = false
+
+    closeSidebarOnMobile()
   })
 
   return {
-    isNotificationsSlideoverOpen
+    isNotificationsSlideoverOpen,
+    isSearchOpen,
+    isSidebarOpen,
+    closeSidebarOnMobile
   }
 }
 
 export const useDashboard = createSharedComposable(_useDashboard)
 ```
+
+:::
 ::
 
 The `g-h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} to go home. In the same way, :kbd{value="g"} followed by :kbd{value="i"}, :kbd{value="c"} or :kbd{value="s"} opens the inbox, the customers or the settings. The slideover closes when the route changes.
@@ -2679,7 +2882,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
         v-for="notification in notifications"
         :key="notification.id"
         to="/inbox"
-        class="px-3 py-2.5 rounded-md hover:bg-elevated/50 flex items-center gap-3 relative -mx-3 first:-mt-3 last:-mb-3"
+        class="px-3 py-2.5 rounded-md hover:bg-tint flex items-center gap-3 relative -mx-3 first:-mt-3 last:-mb-3"
         @click="isNotificationsSlideoverOpen = false"
       >
         <UChip
@@ -2696,7 +2899,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
 
         <div class="text-sm flex-1">
           <p class="flex items-center justify-between">
-            <span class="text-highlighted font-medium">{{ notification.sender.name }}</span>
+            <span class="text-strong font-medium">{{ notification.sender.name }}</span>
 
             <time
               :datetime="notification.date"
@@ -2705,7 +2908,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
             />
           </p>
 
-          <p class="text-dimmed">
+          <p class="text-faint">
             {{ notification.body }}
           </p>
         </div>
@@ -2718,13 +2921,17 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
 :::
 ::
 
-Add it at the end of the `UDashboardGroup` in `app/layouts/default.vue`, so it's available on every page:
+Add it at the end of the layout in `app/layouts/default.vue`, so it's available on every page:
 
 ```vue
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
+
+    <AppSearch :groups="groups" />
 
     <NotificationsSlideover />
-  </UDashboardGroup>
+  </div>
 ```
 
 Then add the bell button to the navbar of the home page. The `kbds` prop of [`UTooltip`](/docs/components/tooltip) displays the key next to its text:
@@ -2732,13 +2939,13 @@ Then add the bell button to the navbar of the home page. The `kbds` prop of [`UT
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {6,34-45}
+```vue [app/pages/index.vue] {6,29-40}
 <script setup lang="ts">
 import { sub } from 'date-fns'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
-const { isNotificationsSlideoverOpen } = useDashboard()
+const { isSidebarOpen, isNotificationsSlideoverOpen } = useDashboard()
 
 const items = [[{
   label: 'New mail',
@@ -2758,48 +2965,40 @@ const period = ref<Period>('daily')
 </script>
 
 <template>
-  <UDashboardPanel id="home">
-    <template #header>
-      <UDashboardNavbar title="Home" :ui="{ end: 'gap-3' }">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home">
+      <template #end>
+        <UTooltip text="Notifications" :kbds="['n']">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            square
+            @click="isNotificationsSlideoverOpen = true"
+          >
+            <UChip color="error" inset>
+              <UIcon name="i-lucide-bell" class="size-5 shrink-0" />
+            </UChip>
+          </UButton>
+        </UTooltip>
 
-        <template #end>
-          <UTooltip text="Notifications" :kbds="['n']">
-            <UButton
-              color="neutral"
-              variant="ghost"
-              square
-              @click="isNotificationsSlideoverOpen = true"
-            >
-              <UChip color="error" inset>
-                <UIcon name="i-lucide-bell" class="size-5 shrink-0" />
-              </UChip>
-            </UButton>
-          </UTooltip>
+        <UDropdownMenu :items="items">
+          <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
+        </UDropdownMenu>
+      </template>
+    </UNavbar>
 
-          <UDropdownMenu :items="items">
-            <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-          </UDropdownMenu>
-        </template>
-      </UDashboardNavbar>
+    <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+      <HomeDateRangePicker v-model="range" class="-ms-1" />
 
-      <UDashboardToolbar>
-        <template #start>
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
+      <HomePeriodSelect v-model="period" :range="range" />
+    </div>
 
-          <HomePeriodSelect v-model="period" :range="range" />
-        </template>
-      </UDashboardToolbar>
-    </template>
-
-    <template #body>
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <HomeStats :period="period" :range="range" />
       <HomeChart :period="period" :range="range" />
       <HomeSales :period="period" :range="range" />
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -2808,7 +3007,7 @@ const period = ref<Period>('daily')
 
 ## Building the settings pages
 
-The settings are split into four pages, displayed in a single panel with a horizontal navigation in its toolbar.
+The settings are split into four pages, displayed in a single column with a horizontal navigation in its toolbar.
 
 ### Creating the settings layout
 
@@ -2844,28 +3043,24 @@ const links = [[{
   to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
   target: '_blank'
 }]] satisfies NavigationMenuItem[][]
+
+const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <UDashboardPanel id="settings" :ui="{ body: 'lg:py-12' }">
-    <template #header>
-      <UDashboardNavbar title="Settings">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-      </UDashboardNavbar>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Settings" />
 
-      <UDashboardToolbar>
-        <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
-      </UDashboardToolbar>
-    </template>
+    <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+      <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
+    </div>
 
-    <template #body>
+    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none p-4 sm:p-6 lg:py-12">
       <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full lg:max-w-2xl mx-auto">
         <NuxtPage />
       </div>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -3159,7 +3354,7 @@ const items = [{
         />
 
         <div class="text-sm min-w-0">
-          <p class="text-highlighted font-medium truncate">
+          <p class="text-strong font-medium truncate">
             {{ member.name }}
           </p>
           <p class="text-muted truncate">
@@ -3448,16 +3643,16 @@ The server routes are deployed as Vercel Functions. No environment variable is n
 
 You've built an admin dashboard with:
 
-- **A resizable and collapsible layout** with Nuxt UI's dashboard components
+- **A collapsible layout** with `USidebar`
 - **A command palette and keyboard shortcuts** to move around
 - **Charts and tables** with `UChart` and `UTable`, built on TanStack
 - **Forms, modals and slideovers** to add, edit and delete data
 
 **Resources:**
 
-- [Nuxt UI Dashboard Components](/docs/components/dashboard-group)
+- [Nuxt UI Sidebar Component](/docs/components/sidebar)
 - [Nuxt UI Table Component](/docs/components/table)
 - [Nuxt UI Chart Component](/docs/components/chart)
-- [TanStack Table Documentation](https://tanstack.com/table/v8/docs)
+- [TanStack Table Documentation](https://tanstack.com/table/v9/docs)
 - [Nuxt Dashboard Template](https://github.com/nuxt-ui-templates/dashboard)
 - [Vue Dashboard Template](https://github.com/nuxt-ui-templates/dashboard-vue)

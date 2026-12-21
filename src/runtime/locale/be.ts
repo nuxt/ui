@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Пошук…',
       noMatch: 'Супадзенняў не знойдзена'
     },
-    dashboardSearch: {
-      theme: 'Тэма'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згарнуць бакавую панэль',
-      expand: 'Разгарнуць бакавую панэль'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрыць бакавую панэль',
-      open: 'Адкрыць бакавую панэль'
-    },
     drawer: {
       close: 'Закрыць'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Закрыць'
+    },
+    navbar: {
+      close: 'Закрыць бакавую панэль',
+      open: 'Адкрыць бакавую панэль'
     },
     pagination: {
       first: 'Першая старонка',
