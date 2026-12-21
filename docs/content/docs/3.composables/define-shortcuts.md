@@ -66,8 +66,8 @@ Define keyboard shortcuts for your application. Returns a function that removes 
 Shortcuts are defined using the following format:
 
 - Single key: `'a'`, `'b'`, `'1'`, `'?'`, etc.
-- Key combinations: Use `_` to separate keys, e.g. `'meta_k'`, `'ctrl_shift_f'`
-- Key sequences: Use `-` to define a sequence, e.g. `'g-d'`
+- Key combinations: Use `_` to separate keys, like `'meta_k'`, `'ctrl_shift_f'`.
+- Key sequences: Use `-` to define a sequence, like `'g-d'`.
 
 ### Modifiers
 

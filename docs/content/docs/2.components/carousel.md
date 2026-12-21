@@ -279,7 +279,7 @@ const carousel = useTemplateRef('carousel')
 </template>
 ```
 
-This will give you access to the following:
+This gives you access to the following:
 
 | Name | Type |
 | ---- | ---- |

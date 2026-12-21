@@ -178,7 +178,7 @@ props:
 
 Use the `providers` prop to add providers to the form.
 
-You can pass any property from the [Button](/docs/components/button) component such as `variant`, `color`, `to`, etc.
+You can pass any property from the [Button](/docs/components/button) component, like `variant`, `color` or `to`.
 
 ::component-code
 ---
@@ -314,7 +314,7 @@ props:
 
 Use the `submit` prop to change the submit button of the Form.
 
-You can pass any property from the [Button](/docs/components/button) component such as `variant`, `color`, `to`, etc.
+You can pass any property from the [Button](/docs/components/button) component, like `variant`, `color` or `to`.
 
 ::component-code
 ---
@@ -385,7 +385,7 @@ This component also supports all native `<form>` HTML attributes.
 
 ### Expose
 
-You can access the typed component instance (exposing formRef and state) using [`useTemplateRef`](https://vuejs.org/api/composition-api-helpers.html#usetemplateref). For example, in a separate form (e.g. a "reset" form) you can do:
+You can access the typed component instance (exposing formRef and state) using [`useTemplateRef`](https://vuejs.org/api/composition-api-helpers.html#usetemplateref). For example, in a separate form like a reset form, you can do:
 
 ```vue
 <script setup lang="ts">

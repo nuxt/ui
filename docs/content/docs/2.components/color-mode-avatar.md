@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeAvatar component extends the [Avatar](/docs/components/avatar) component, so you can pass any property such as `size`, `icon`, etc.
+The ColorModeAvatar component extends the [Avatar](/docs/components/avatar) component, so you can pass any property, like `size` or `icon`.
 
 Use the `light` and `dark` props to define the source for light and dark mode.
 
