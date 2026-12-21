@@ -32,20 +32,12 @@ const items: NavigationMenuItem[] = [{
       />
     </USidebar>
 
-    <div class="flex-1 flex flex-col">
-      <div class="h-(--ui-header-height) shrink-0 flex items-center px-4 border-b border-default">
-        <UButton
-          icon="i-lucide-panel-left"
-          color="neutral"
-          variant="ghost"
-          :aria-label="open ? 'Close sidebar' : 'Open sidebar'"
-          @click="open = !open"
-        />
-      </div>
+    <USidebarInset>
+      <UNavbar v-model:open="open" />
 
       <div class="flex-1 p-4">
         <Placeholder class="size-full" />
       </div>
-    </div>
+    </USidebarInset>
   </div>
 </template>

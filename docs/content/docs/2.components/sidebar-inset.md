@@ -40,6 +40,10 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 The SidebarInset reads the Sidebar before it in the DOM. For a sidebar on the end side, keep the Sidebar first and reverse the row with `flex-row-reverse`.
 ::
 
+::tip{to="/docs/components/sidebar#within-a-dashboard-layout"}
+Check out the Sidebar dashboard layout example to build a full page with a SidebarInset and a Navbar.
+::
+
 ::tip
 The page around an `inset` sidebar shows through it. Give the wrapper a background, like `bg-soft`, so the boxed page stands out.
 ::
@@ -54,48 +58,6 @@ Use the `breakpoint` prop to match the `breakpoint` of the Sidebar. Below it, th
     <USidebar variant="inset" breakpoint="md" />
 
     <USidebarInset breakpoint="md" />
-  </div>
-</template>
-```
-
-## Examples
-
-### Within a layout
-
-Use the SidebarInset component with the [Navbar](/docs/components/navbar) component in a layout, and share the open state of the sidebar with `useState`:
-
-```vue [layouts/dashboard.vue]
-<script setup lang="ts">
-const open = useState('sidebar-open', () => true)
-</script>
-
-<template>
-  <div class="flex h-svh overflow-hidden">
-    <USidebar v-model:open="open" collapsible="icon" />
-
-    <USidebarInset>
-      <slot />
-    </USidebarInset>
-  </div>
-</template>
-```
-
-```vue [pages/index.vue]
-<script setup lang="ts">
-definePageMeta({
-  layout: 'dashboard'
-})
-
-const open = useState<boolean>('sidebar-open')
-</script>
-
-<template>
-  <div class="flex flex-col flex-1 min-h-0">
-    <UNavbar v-model:open="open" title="Home" />
-
-    <div class="flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)">
-      <HomeStats />
-    </div>
   </div>
 </template>
 ```
