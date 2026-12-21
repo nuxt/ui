@@ -264,6 +264,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
               :icon="props.closeIcon || appConfig.ui.icons.close"
               color="neutral"
               variant="ghost"
+              size="xs"
               :aria-label="t('sidebar.close')"
               v-bind="(typeof props.close === 'object' ? props.close : {})"
               data-slot="sidebar-close"
