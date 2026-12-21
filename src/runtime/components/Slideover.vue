@@ -211,7 +211,7 @@ const ui = computed(() => tv(theme, overrides.value)({
                         :icon="props.closeIcon || appConfig.ui.icons.close"
                         color="neutral"
                         variant="ghost"
-                        size="sm"
+                        size="xs"
                         :aria-label="t('slideover.close')"
                         v-bind="(typeof props.close === 'object' ? props.close : {})"
                         data-slot="slideover-close"
