@@ -13,6 +13,8 @@ The Sidebar component is a standalone, fixed sidebar that pushes the page conten
 
 Use the `header`, `default` and `footer` slots to customize the sidebar content. The `v-model:open` directive is viewport-aware: on desktop it controls the expanded/collapsed state, on mobile it controls the menu.
 
+Render the page in a [SidebarInset](/docs/components/sidebar-inset) right after the Sidebar. It fills the space the sidebar leaves and follows its `variant` and collapsed state. A [Navbar](/docs/components/navbar) at the top of the page toggles the sidebar.
+
 ::component-example
 ---
 collapse: true
@@ -25,7 +27,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ### Variant
 
-Use the `variant` prop to change the visual style of the sidebar. Defaults to `sidebar`.
+Use the `variant` prop to change the visual style of the sidebar. Defaults to `sidebar`. With `inset`, the [SidebarInset](/docs/components/sidebar-inset) boxes the page beside it.
 
 ::component-example
 ---
