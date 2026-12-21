@@ -106,6 +106,18 @@ describe('Sidebar', () => {
     expect(kept.find('[role="dialog"]').exists()).toBe(true)
   })
 
+  it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {
+    const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas' } })
+    expect(offcanvas.find('[data-slot="container"]').attributes('inert')).toBeDefined()
+
+    await offcanvas.setProps({ open: true })
+    expect(offcanvas.find('[data-slot="container"]').attributes('inert')).toBeUndefined()
+
+    // The icons of a collapsed icon sidebar stay reachable
+    const icon = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'icon' } })
+    expect(icon.find('[data-slot="container"]').attributes('inert')).toBeUndefined()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {

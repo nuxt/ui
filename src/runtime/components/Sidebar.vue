@@ -338,6 +338,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       <div
         data-slot="container"
         :data-state="state"
+        :inert="state === 'collapsed' && props.collapsible === 'offcanvas'"
         :class="ui.container({ class: props.ui?.container })"
       >
         <ReuseInnerTemplate />
