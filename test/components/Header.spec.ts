@@ -35,6 +35,13 @@ describe('Header', () => {
     expect(wrapper.html()).toMatchSnapshot()
   })
 
+  it('renders no title link without a title', async () => {
+    const wrapper = await mountSuspended(Header)
+
+    expect(wrapper.find('[data-slot="header-title"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Nuxt UI')
+  })
+
   it('labels the menu dialog with the translated toggle label', async () => {
     const wrapper = await mountSuspended(Header, { props: { open: true, menu: { portal: false } } })
     await vi.dynamicImportSettled()

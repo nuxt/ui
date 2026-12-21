@@ -72,7 +72,7 @@ options:
 Use the `virtualize` prop to render only the items currently in view, significantly boosting performance when working with large datasets.
 
 ::note
-When virtualization is **enabled**, customize spacing via the `virtualize` prop options like `gap`, `paddingStart`, and `paddingEnd`. Otherwise, use the `ui` prop to apply classes like `gap p-4` on the `viewport` slot.
+When virtualization is **enabled**, customize spacing with the `virtualize` prop options like `gap`, `paddingStart`, and `paddingEnd`. Otherwise, use the `ui` prop to apply classes like `gap p-4` on the `viewport` slot.
 ::
 
 ::tip
@@ -107,7 +107,7 @@ name: 'scroll-area-shadow-example'
 ::
 
 ::tip
-Pass an object to the `shadow` prop to configure the fade size, e.g. `:shadow="{ size: 48 }"`. The fade runs on the `animation` property, so it can't share the root with an `animate-*` class.
+Pass an object to the `shadow` prop to configure the fade size, like `:shadow="{ size: 48 }"`. The fade runs on the `animation` property, so it can't share the root with an `animate-*` class.
 ::
 
 ## Examples
@@ -141,7 +141,7 @@ options:
 ::
 
 ::tip
-For optimal performance, set `estimateSize` close to your average item height. Increasing `overscan` improves scrolling smoothness but renders more off-screen items.
+Set `estimateSize` close to your average item height. Increasing `overscan` improves scrolling smoothness but renders more off-screen items.
 ::
 
 ### With responsive lanes
@@ -159,7 +159,7 @@ class: '!p-0'
 
 ### With external scroll element :badge{label="4.10+" class="align-middle"}
 
-Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the component's own viewport. Set `scrollMargin` to the list's offset from the scroll element's start (e.g. the height of the content above it).
+Pass a `getScrollElement` function in the `virtualize` prop to virtualize against an ancestor scroll container instead of the component's own viewport. Set `scrollMargin` to the list's offset from the scroll element's start (for example the height of the content above it).
 
 ::component-example
 ---
@@ -261,7 +261,7 @@ function scrollToItem(index: number) {
 </template>
 ```
 
-This will give you access to the following:
+This gives you access to the following:
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |

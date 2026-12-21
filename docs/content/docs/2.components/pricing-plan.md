@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PricingPlan component provides a flexible way to display a pricing plan with customizable content including title, description, price, features, etc.
+The PricingPlan component displays a pricing plan with content like a title, a description, a price and features.
 
 ::code-preview
 
@@ -141,7 +141,7 @@ props:
 
 ### Discount
 
-Use the `discount` prop to set a discounted price that will be displayed alongside the original price (which will be shown with a strikethrough).
+Use the `discount` prop to set a discounted price, displayed next to the original price with a strikethrough.
 
 ::component-code
 ---

@@ -1,6 +1,6 @@
 ---
 title: ProseFieldGroup
-description: 'Group related fields together for comprehensive API documentation.'
+description: 'Group fields in a list to document an API.'
 category: components
 navigation.title: FieldGroup
 links:
