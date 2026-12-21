@@ -56,25 +56,25 @@ catalog:
   "@tanstack/charts": ^1.5.1
   "@tanstack/vue-table": ^8.21.3
   "@tanstack/vue-virtual": ^3.14.4
-  "@tiptap/core": ^3.35.2
-  "@tiptap/extension-bubble-menu": ^3.35.2
-  "@tiptap/extension-code": ^3.35.2
-  "@tiptap/extension-collaboration": ^3.35.2
-  "@tiptap/extension-drag-handle": ^3.35.2
-  "@tiptap/extension-drag-handle-vue-3": ^3.35.2
-  "@tiptap/extension-emoji": ^3.35.2
-  "@tiptap/extension-floating-menu": ^3.35.2
-  "@tiptap/extension-horizontal-rule": ^3.35.2
-  "@tiptap/extension-image": ^3.35.2
-  "@tiptap/extension-mention": ^3.35.2
-  "@tiptap/extension-node-range": ^3.35.2
-  "@tiptap/extension-placeholder": ^3.35.2
-  "@tiptap/extension-text-align": ^3.35.2
-  "@tiptap/markdown": ^3.35.2
-  "@tiptap/pm": ^3.35.2
-  "@tiptap/starter-kit": ^3.35.2
-  "@tiptap/suggestion": ^3.35.2
-  "@tiptap/vue-3": ^3.35.2
+  "@tiptap/core": ^3.35.3
+  "@tiptap/extension-bubble-menu": ^3.35.3
+  "@tiptap/extension-code": ^3.35.3
+  "@tiptap/extension-collaboration": ^3.35.3
+  "@tiptap/extension-drag-handle": ^3.35.3
+  "@tiptap/extension-drag-handle-vue-3": ^3.35.3
+  "@tiptap/extension-emoji": ^3.35.3
+  "@tiptap/extension-floating-menu": ^3.35.3
+  "@tiptap/extension-horizontal-rule": ^3.35.3
+  "@tiptap/extension-image": ^3.35.3
+  "@tiptap/extension-mention": ^3.35.3
+  "@tiptap/extension-node-range": ^3.35.3
+  "@tiptap/extension-placeholder": ^3.35.3
+  "@tiptap/extension-text-align": ^3.35.3
+  "@tiptap/markdown": ^3.35.3
+  "@tiptap/pm": ^3.35.3
+  "@tiptap/starter-kit": ^3.35.3
+  "@tiptap/suggestion": ^3.35.3
+  "@tiptap/vue-3": ^3.35.3
   "@types/sortablejs": ^1.15.9
   "@unhead/vue": ^3.5.5
   "@vercel/analytics": ^2.0.1
