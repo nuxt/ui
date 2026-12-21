@@ -317,6 +317,7 @@ function clearMessages() {
           :icon="studioIcons.reset"
           color="neutral"
           variant="ghost"
+          size="sm"
           aria-label="Reset theme"
           @click="resetTheme()"
         />
@@ -327,6 +328,7 @@ function clearMessages() {
           :icon="studioIcons.clear"
           color="neutral"
           variant="ghost"
+          size="sm"
           @click="clearMessages"
         />
       </UTooltip>
@@ -338,6 +340,7 @@ function clearMessages() {
           :icon="studioIcons.panelRightClose"
           color="neutral"
           variant="ghost"
+          size="sm"
           aria-label="Close"
           @click="open = false"
         />
