@@ -324,9 +324,6 @@ const themeClassMatchers = [
  */
 const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
 
-// `leadingIcon` → `leading-icon`: `ui` keys stay camelCase, `data-slot` values are kebab case.
-const kebab = slot => slot.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
-
 const dataSlotNamespace = {
   meta: {
     type: 'problem',
