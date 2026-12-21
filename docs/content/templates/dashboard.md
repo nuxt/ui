@@ -9,7 +9,7 @@ date: 2026-10-27T10:00:00.000Z
 
 By the end of this tutorial, you'll have an admin dashboard with:
 
-- **A dashboard layout** with a collapsible sidebar, built with [`USidebar`](/docs/components/sidebar)
+- **A dashboard layout** with a collapsible sidebar, built with [`USidebar`](/docs/components/sidebar), [`USidebarInset`](/docs/components/sidebar-inset) and [`UNavbar`](/docs/components/navbar)
 - **A command palette** to jump between pages and switch the color mode
 - **A home page** with stats, a revenue chart and a date range picker
 - **A customers table** with sorting, filtering, pagination, row selection and row actions
@@ -238,7 +238,9 @@ const links = [[{
       </template>
     </USidebar>
 
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
   </div>
 </template>
 ```
@@ -256,6 +258,10 @@ With `collapsible="icon"`, the sidebar collapses to its icons on desktop. On mob
 
 The slots of `USidebar` expose a `state`. Passed to [`UNavigationMenu`](/docs/components/navigation-menu) as `collapsed`, it hides the labels and shows them in a tooltip instead, while `popover` displays the children of the `Settings` item in a popover. The `trigger` type makes `Settings` expand its children instead of navigating.
 
+**The page**
+
+[`USidebarInset`](/docs/components/sidebar-inset) renders each page next to the sidebar, in a `<main>` element that takes the remaining width.
+
 The links to the other pages lead to a 404 for now. They're created in the next sections.
 
 Then wrap the pages with `NuxtLayout`:
@@ -272,61 +278,21 @@ Then wrap the pages with `NuxtLayout`:
 ```
 ::
 
-### Creating the first panel
+### Creating the first page
 
-Every page has a navbar with its title and a button that toggles the sidebar. Create it once as a component:
+Every page starts with a [`UNavbar`](/docs/components/navbar) and its title. Bound to the sidebar state with `v-model:open`, it displays a button that collapses the sidebar on desktop and opens the menu on mobile. Its `leading`, `trailing` and `end` slots take what each page adds to it.
+
+Render it in the home page, in a column that fills the height of the page:
 
 ::code-tree-intersection
-```vue [app/components/AppNavbar.vue]
+```vue [app/pages/index.vue]
 <script setup lang="ts">
-withDefaults(defineProps<{
-  title?: string
-  toggle?: boolean
-}>(), {
-  toggle: true
-})
-
 const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="h-(--ui-header-height) shrink-0 flex items-center justify-between gap-1.5 px-4 sm:px-6 border-b border-default">
-    <div class="flex items-center gap-1.5 min-w-0">
-      <UButton
-        v-if="toggle"
-        :icon="isSidebarOpen ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
-        color="neutral"
-        variant="ghost"
-        aria-label="Toggle sidebar"
-        @click="isSidebarOpen = !isSidebarOpen"
-      />
-
-      <slot name="leading" />
-
-      <h1 v-if="title" class="font-semibold text-highlighted truncate">
-        {{ title }}
-      </h1>
-
-      <slot name="trailing" />
-    </div>
-
-    <div class="flex items-center shrink-0 gap-1.5">
-      <slot name="end" />
-    </div>
-  </div>
-</template>
-```
-::
-
-The button collapses the sidebar on desktop and opens the menu on mobile. Its `leading`, `trailing` and `end` slots take what each page adds to its navbar.
-
-Then render it in the home page, in a column that takes the remaining width:
-
-::code-tree-intersection
-```vue [app/pages/index.vue]
-<template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Home" />
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home" />
   </div>
 </template>
 ```
@@ -629,7 +595,7 @@ Add the menus to the `header` and `footer` slots of the sidebar, a button that o
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/layouts/default.vue] {4,58-62,72-73,75-83,86-102,121-123,128}
+```vue [app/layouts/default.vue] {4,58-62,72-83,86-102,121-123,130}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
@@ -702,16 +668,16 @@ const groups = [{
       :ui="{ container: 'bg-elevated/25' }"
     >
       <template #header="{ state, close }">
-        <TeamsMenu :collapsed="state === 'collapsed'" />
-
         <UButton
           icon="i-lucide-x"
           color="neutral"
           variant="ghost"
-          aria-label="Close menu"
+          aria-label="Close sidebar"
           class="lg:hidden"
           @click="close"
         />
+
+        <TeamsMenu :collapsed="state === 'collapsed'" />
       </template>
 
       <template #default="{ state }">
@@ -755,7 +721,9 @@ const groups = [{
       </template>
     </USidebar>
 
-    <slot />
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
 
     <AppSearch :groups="groups" />
   </div>
@@ -1430,11 +1398,13 @@ Add the components to the home page. A toolbar below the navbar displays the dat
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {1-4,6-14,16-21,25-31,33-34,36-37,39-43}
+```vue [app/pages/index.vue] {2-4,8-16,18-22,27-33,35-39,41-45}
 <script setup lang="ts">
 import { sub } from 'date-fns'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
+
+const { isSidebarOpen } = useDashboard()
 
 const items = [[{
   label: 'New mail',
@@ -1454,14 +1424,14 @@ const period = ref<Period>('daily')
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Home">
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home">
       <template #end>
         <UDropdownMenu :items="items">
           <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
         </UDropdownMenu>
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
       <HomeDateRangePicker v-model="range" class="-ms-1" />
@@ -1788,6 +1758,7 @@ const UBadge = resolveComponent('UBadge')
 const UDropdownMenu = resolveComponent('UDropdownMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
+const { isSidebarOpen } = useDashboard()
 const toast = useToast()
 const table = useTemplateRef('table')
 
@@ -1984,12 +1955,12 @@ const pagination = ref({
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Customers">
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Customers">
       <template #end>
         <CustomersAddModal />
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -2473,7 +2444,7 @@ function onSubmit() {
 
 <template>
   <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar :title="mail.subject" :toggle="false">
+    <UNavbar :title="mail.subject">
       <template #leading>
         <UButton
           icon="i-lucide-x"
@@ -2505,7 +2476,7 @@ function onSubmit() {
           />
         </UDropdownMenu>
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
       <div class="flex items-start gap-4 sm:my-1.5">
@@ -2594,7 +2565,7 @@ function onSubmit() {
 :::
 ::
 
-Setting `toggle` to `false` on the navbar removes the button that toggles the sidebar, since the close button takes its place.
+This navbar isn't bound to the sidebar state, so it shows no toggle and the close button takes its place.
 
 ### Creating the inbox page
 
@@ -2648,41 +2619,45 @@ watch(filteredMails, () => {
   }
 })
 
+const { isSidebarOpen } = useDashboard()
+
 const breakpoints = useBreakpoints(breakpointsTailwind)
 const isMobile = breakpoints.smaller('lg')
 </script>
 
 <template>
-  <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
-    <AppNavbar title="Inbox">
-      <template #trailing>
-        <UBadge :label="filteredMails.length" variant="subtle" />
-      </template>
+  <div class="flex flex-1 min-h-0">
+    <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
+      <UNavbar v-model:open="isSidebarOpen" title="Inbox">
+        <template #trailing>
+          <UBadge :label="filteredMails.length" variant="subtle" />
+        </template>
 
-      <template #end>
-        <UTabs
-          v-model="selectedTab"
-          :items="tabItems"
-          :content="false"
-          size="xs"
-        />
-      </template>
-    </AppNavbar>
-    <InboxList v-model="selectedMail" :mails="filteredMails" />
+        <template #end>
+          <UTabs
+            v-model="selectedTab"
+            :items="tabItems"
+            :content="false"
+            size="xs"
+          />
+        </template>
+      </UNavbar>
+      <InboxList v-model="selectedMail" :mails="filteredMails" />
+    </div>
+
+    <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
+    <div v-else class="hidden lg:flex flex-1 items-center justify-center">
+      <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
+    </div>
+
+    <ClientOnly>
+      <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
+        <template #content>
+          <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
+        </template>
+      </USlideover>
+    </ClientOnly>
   </div>
-
-  <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-  <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-    <UIcon name="i-lucide-inbox" class="size-32 text-dimmed" />
-  </div>
-
-  <ClientOnly>
-    <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
-      <template #content>
-        <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
-      </template>
-    </USlideover>
-  </ClientOnly>
 </template>
 ```
 
@@ -2693,7 +2668,7 @@ Here's how the page works:
 
 **The columns**
 
-The list takes the whole width on mobile and `25rem` from the `lg` breakpoint. The mail takes the remaining space, or an inbox icon shows when no mail is selected.
+The page has a single root, so Nuxt can transition between pages. The list takes the whole width on mobile and `25rem` from the `lg` breakpoint. The mail takes the remaining space, or an inbox icon shows when no mail is selected.
 
 **The tabs**
 
@@ -2971,7 +2946,7 @@ import { sub } from 'date-fns'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
-const { isNotificationsSlideoverOpen } = useDashboard()
+const { isSidebarOpen, isNotificationsSlideoverOpen } = useDashboard()
 
 const items = [[{
   label: 'New mail',
@@ -2991,8 +2966,8 @@ const period = ref<Period>('daily')
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Home">
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Home">
       <template #end>
         <UTooltip text="Notifications" :kbds="['n']">
           <UButton
@@ -3011,7 +2986,7 @@ const period = ref<Period>('daily')
           <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
         </UDropdownMenu>
       </template>
-    </AppNavbar>
+    </UNavbar>
 
     <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
       <HomeDateRangePicker v-model="range" class="-ms-1" />
@@ -3069,11 +3044,13 @@ const links = [[{
   to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
   target: '_blank'
 }]] satisfies NavigationMenuItem[][]
+
+const { isSidebarOpen } = useDashboard()
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-w-0">
-    <AppNavbar title="Settings" />
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Settings" />
 
     <div class="shrink-0 flex items-center gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
       <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
