@@ -965,6 +965,40 @@ describe('Table', () => {
     wrapper.unmount()
   })
 
+  it('leaves the cell selection alone from a popup in a cell', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data: data.slice(0, 2),
+        columns: [{ accessorKey: 'id' }, {
+          id: 'actions',
+          cell: () => h('div', { popover: 'manual' }, [h('div', { role: 'menuitem', tabindex: -1 }, 'Edit')])
+        }] as any,
+        features: { cellSelectionFeature }
+      },
+      attachTo: document.body
+    })
+    const tableApi = (wrapper.vm as any).tableApi
+    const item = wrapper.find('tbody tr [role="menuitem"]')
+    ;(item.element as HTMLElement).focus()
+
+    await item.trigger('mousedown', { button: 0 })
+    await item.trigger('keydown', { key: 'ArrowDown' })
+    await item.trigger('keydown', { key: 'a', ctrlKey: true })
+    expect(tableApi.getSelectedCellCount()).toBe(0)
+    expect(document.activeElement).toBe(item.element)
+
+    // A drag that started on a cell doesn't extend into a popup either
+    const cells = () => wrapper.findAll('tbody td')
+    await cells()[0]!.trigger('mousedown', { button: 0 })
+    const extend = new MouseEvent('mouseenter', { button: 0, buttons: 1 })
+    Object.defineProperty(extend, 'composedPath', { value: () => [item.element, item.element.parentElement, cells()[1]!.element] })
+    cells()[1]!.element.dispatchEvent(extend)
+    await flushPromises()
+    expect(tableApi.getSelectedCellCount()).toBe(1)
+
+    wrapper.unmount()
+  })
+
   it('makes a cell focused from code the active cell', async () => {
     const wrapper = await mountSuspended(Table, {
       props: { data: data.slice(0, 2), columns: [{ accessorKey: 'id' }, { accessorKey: 'email' }] as any, features: { cellSelectionFeature } },

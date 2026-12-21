@@ -666,7 +666,7 @@ function isInteractive(e: Event) {
   return isWithin(e, 'a, button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), [role~="button"], [role~="checkbox"], [role~="radio"], [role~="switch"], [role~="slider"]')
 }
 
-// Popups render in place, so a click inside a menu or popover opened from a cell bubbles to its row.
+// Popups render in place, so a click or key inside a menu or popover opened from a cell bubbles to its row and cell.
 function isInPopup(e: Event) {
   return isWithin(e, '[popover], dialog')
 }
@@ -674,7 +674,7 @@ function isInPopup(e: Event) {
 let isPointerFocus = false
 
 function onCellMousedown(e: MouseEvent, cell: Cell<TableFeatures, T, unknown>) {
-  if (e.button !== 0 || isInteractive(e)) {
+  if (e.button !== 0 || isInteractive(e) || isInPopup(e)) {
     return
   }
   // Keep the drag from selecting text, then focus the cell ourselves. The pointer already set the selection,
@@ -695,7 +695,7 @@ const cellSelectionKeys: Record<string, CellSelectionDirection> = {
 }
 
 function onCellKeydown(e: KeyboardEvent) {
-  if (isInteractive(e)) {
+  if (isInteractive(e) || isInPopup(e)) {
     return
   }
   // Focus stays where it is, so a virtualized table doesn't scroll to the first row.
@@ -749,7 +749,7 @@ function getCellSelectionListeners(cell: Cell<TableFeatures, T, unknown>) {
   }
   return {
     mousedown: (e: MouseEvent) => onCellMousedown(e, cell),
-    mouseenter: cell.getSelectionExtendHandler(),
+    mouseenter: (e: MouseEvent) => !isInPopup(e) && cell.getSelectionExtendHandler()(e),
     keydown: onCellKeydown,
     focus: () => onCellFocus(cell)
   }
