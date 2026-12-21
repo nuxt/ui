@@ -105,7 +105,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, label?: ClassNameValue, separator?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelExternalIcon?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, itemTrailingKbds?: ClassNameValue }`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -339,7 +339,7 @@ slots:
 
 ### With checkbox items
 
-You can use the `type` property with `checkbox` and use the `checked` / `onUpdateChecked` properties to control the checked state of the item.
+Use the `type` property with `checkbox` and use the `checked` / `onUpdateChecked` properties to control the checked state of the item.
 
 ::component-example
 ---
@@ -354,7 +354,7 @@ To ensure reactivity for the `checked` state of items, it's recommended to wrap 
 
 ### With color items
 
-You can use the `color` property to highlight certain items with a color.
+Use the `color` property to highlight certain items with a color.
 
 ::component-example
 ---
@@ -382,7 +382,7 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

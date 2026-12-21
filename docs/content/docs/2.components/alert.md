@@ -114,7 +114,7 @@ props:
 Use the `close` prop to display a [Button](/docs/components/button) to dismiss the Alert.
 
 ::tip
-An `update:open` event will be emitted when the close button is clicked.
+An `update:open` event is emitted when the close button is clicked.
 ::
 
 ::component-code

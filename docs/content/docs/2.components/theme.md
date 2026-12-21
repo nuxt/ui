@@ -48,12 +48,12 @@ name: 'theme-props-example'
 ::
 
 ::tip
-Explicit props on a component (e.g. `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
+Explicit props on a component (like `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
 ::
 
 ### Default variants
 
-Use the `'*'` key of `props` to change the default `color` and `size` of every descendant component. It only replaces the library defaults, `primary` and `md`, so a component with its own default keeps it: Avatar, AvatarGroup, ChatMessage, Kbd, Separator and the prose Callout and Code stay `neutral`, Separator stays `xs`, and the items of DropdownMenu and ContextMenu stay uncolored. A default you give a component in `app.config.ui.<name>.defaultVariants` counts as its own too. A value a component doesn't have is skipped, like `xl` on a Kbd, which stops at `lg`. A component's own key takes priority over `'*'`, even from a Theme further out: buttons inside `<UTheme :props="{ '*': { size: 'xs' } }">` stay `xl` when an outer Theme sets `{ button: { size: 'xl' } }`.
+Use the `'*'` key of `props` to change the default `color` and `size` of every descendant component. It only replaces the library defaults, `primary` and `md`, so a component with its own default keeps it, like the `neutral` Avatar or the `xs` Separator. So does a default you set in `app.config.ui.<name>.defaultVariants`. A value a component doesn't have is skipped, like `xl` on a Kbd. A component's own key wins over `'*'`, even from an outer Theme: `{ button: { size: 'xl' } }` outside beats `{ '*': { size: 'xs' } }` inside.
 
 ::component-example
 ---
@@ -75,7 +75,7 @@ To change them for your whole app, set `defaultVariants` in the `ui` option of t
 
 ### Unstyled
 
-Use the `unstyled` prop to render descendant components without their theme classes. Only the classes you supply through `class`, `ui` or `app.config.ui` remain, so you can style them from scratch. The `color` prop keeps working: its `[--ui-accent:…]` class stays, so the `accent` utilities you add, like `bg-accent`, follow it. Set it to `false` on a nested Theme to style a subtree again.
+Use the `unstyled` prop to render descendant components without their theme classes. Only the classes you supply through `class`, `ui` or `app.config.ui` remain. The `color` prop keeps working, so the `accent` utilities you add, like `bg-accent`, follow it. Set it to `false` on a nested Theme to style a subtree again.
 
 ::component-example
 ---
@@ -174,7 +174,7 @@ In this example, `MyButton` is a custom component that renders a `UButton` inter
 ::
 
 ::warning
-Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, not where you call them, so they take the `Theme` around `<UApp>` and not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UModal` or `USlideover` written in your template keeps the `Theme` around it.
+Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, so they take the `Theme` around `<UApp>`, not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UModal` or `USlideover` written in your template keeps the `Theme` around it.
 ::
 
 ### Form components
@@ -193,7 +193,7 @@ name: 'theme-form-example'
 
 ### Prose components
 
-Use the `prose` namespace to theme typography components. Keys are nested under `prose` (e.g. `prose.p`, `prose.code`).
+Use the `prose` namespace to theme typography components. Keys are nested under `prose` (like `prose.p`, `prose.code`).
 
 ::component-example
 ---

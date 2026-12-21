@@ -15,7 +15,7 @@ links:
 
 The ChatPromptSubmit component is used inside the [ChatPrompt](/docs/components/chat-prompt) component to submit the prompt. It automatically handles the different `status` values to control the chat.
 
-It extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+It extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::code-preview
 

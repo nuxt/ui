@@ -1,6 +1,6 @@
 ---
 title: ProseSteps
-description: 'Transform headings into numbered step-by-step guides and tutorials.'
+description: 'Turn headings into numbered steps.'
 category: components
 navigation.title: Steps
 links:
@@ -13,7 +13,7 @@ links:
 
 Wrap your headings with the Steps component to display a list of steps.
 
-Use the `level` prop to define which heading will be used for the steps.
+Use the `level` prop to set which heading level marks the steps.
 
 :::code-preview{class="[&>div]:*:w-full"}
 ::steps{level="4"}
