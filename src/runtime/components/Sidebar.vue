@@ -226,6 +226,8 @@ let lastPointer = ''
 let pointerHolds = false
 // Set while Escape hands focus back to the button, so its `focusin` doesn't peek again
 let returningFocus = false
+// The button that started the peek, Escape returns focus to it
+let peekController: HTMLElement | null = null
 
 function setPeeking(value: boolean, delay: number) {
   clearTimeout(peekTimer)
@@ -262,7 +264,8 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }, point
   }
   const target = event.target as Element | null
   // The sidebar itself only keeps a peek open, hovering the collapsed sidebar doesn't start one
-  const controls = !!target?.closest?.(controlsSelector())
+  const controller = target?.closest?.<HTMLElement>(controlsSelector()) ?? null
+  const controls = !!controller
   const inside = !!container.value?.contains(target)
   if (pointer) {
     pointerHolds = controls || inside
@@ -272,7 +275,10 @@ function onPeekTarget(event: Event, delay: { show: number, hide: number }, point
     peekTimer = undefined
   } else if (!peeking.value && controls) {
     // Focus replaces a pending hover delay and shows it at once
-    if (start && (!peekTimer || !pointer)) setPeeking(true, delay.show)
+    if (start && (!peekTimer || !pointer)) {
+      peekController = controller
+      setPeeking(true, delay.show)
+    }
   } else if ((peeking.value || peekTimer) && !(pointer ? focusHolds() : pointerHolds)) {
     setPeeking(false, peeking.value ? delay.hide : 0)
   }
@@ -308,7 +314,8 @@ useEventListener(peekTarget, 'keydown', (event: KeyboardEvent) => {
     // Focus in the sidebar goes back to the button, the collapsed sidebar can't keep it
     if (container.value?.contains(document.activeElement)) {
       returningFocus = true
-      document.querySelector<HTMLElement>(controlsSelector())?.focus()
+      const controller = peekController?.isConnected ? peekController : document.querySelector<HTMLElement>(controlsSelector())
+      controller?.focus()
       returningFocus = false
     }
     setPeeking(false, 0)

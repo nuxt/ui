@@ -84,9 +84,12 @@ describe('Sidebar', () => {
   })
 
   it('keeps a peeked offcanvas sidebar usable', async () => {
+    // A first button that controls the sidebar too, Escape returns focus to the one that peeked
+    const other = document.createElement('button')
+    other.setAttribute('aria-controls', 'sidebar')
     const toggle = document.createElement('button')
     toggle.setAttribute('aria-controls', 'sidebar')
-    document.body.append(toggle)
+    document.body.append(other, toggle)
 
     const wrapper = await mountSuspended(Sidebar, {
       props: { peek: true, id: 'sidebar', open: false, collapsible: 'offcanvas', breakpoint: 'sm' },
@@ -110,6 +113,7 @@ describe('Sidebar', () => {
     expect(inner().attributes('inert')).toBeDefined()
 
     wrapper.unmount()
+    other.remove()
     toggle.remove()
   })
 
