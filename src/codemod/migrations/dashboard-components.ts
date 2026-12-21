@@ -19,7 +19,6 @@ const SIDEBAR_PROPS: Record<string, string> = {
   id: 'Sidebar keeps no state, write `open` to a cookie on desktop only to restore it',
   toggle: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
   toggleSide: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
-  autoClose: 'close the menu on navigation, only below the Sidebar\'s `breakpoint`',
   ui: 'its slots changed, move these classes to the Sidebar slots'
 }
 
