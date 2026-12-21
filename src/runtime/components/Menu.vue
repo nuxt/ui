@@ -362,13 +362,17 @@ function onSelect(item: MenuActionItem, event: Event, details: ActionDetails) {
 
 function onAction(value: string, details: MenuActionDetails) {
   const item = selected ? undefined : find(entries.value, value)
-  // Cancelable, so an `onSelect` that prevents the default keeps a link item where it is
+  // Cancelable, so an `onSelect` that prevents the default skips `@action` and keeps a link item where it is, like a pressed item
   const event = details.event ?? new Event('select', { cancelable: true })
-  const results = [item?.onSelect?.(event, { source: details.source }), props.onAction?.(value, details)].filter(result => result instanceof Promise)
-  if (item && (item.to || item.href) && !event.defaultPrevented) {
-    followLink(item)
+  const results = [item?.onSelect?.(event, { source: details.source })]
+  if (!item || !event.defaultPrevented) {
+    results.push(props.onAction?.(value, details))
+    if (item?.to || item?.href) {
+      followLink(item)
+    }
   }
-  return results.length ? Promise.all(results) : undefined
+  const pending = results.filter(result => result instanceof Promise)
+  return pending.length ? Promise.all(pending) : undefined
 }
 
 // A closed menu renders no item, so the shortcut of a link item clicks a link of its own, rendered for the moment:

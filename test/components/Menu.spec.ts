@@ -507,6 +507,26 @@ describe('Menu', () => {
       wrapper.unmount()
     })
 
+    it('skips @action when the onSelect of a closed item prevents the default', async () => {
+      const onAction = vi.fn()
+      const onSelect = vi.fn((event: Event) => event.preventDefault())
+      const wrapper = await mountSuspended(Menu, {
+        props: { items: [{ label: 'Zoom in', shortcut: 'mod+i', onSelect }, { label: 'Zoom out', shortcut: 'mod+o' }], onAction },
+        slots: { default: () => 'Open' },
+        attachTo: document.body
+      })
+
+      press('i')
+      expect(onSelect).toHaveBeenCalledTimes(1)
+      expect(onAction).not.toHaveBeenCalled()
+
+      press('o')
+      expect(onAction).toHaveBeenCalledTimes(1)
+      expect(onAction.mock.calls[0]![0]).toBe('Zoom out')
+
+      wrapper.unmount()
+    })
+
     it('clicks a link like the item would, with its target', async () => {
       const clicked: { href: string | null, target: string | null }[] = []
       const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
