@@ -166,7 +166,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.close
 
 ### Side
 
-Use the `side` prop to set the side of the screen where the Slideover will slide in from. Defaults to `end`.
+Use the `side` prop to set the side of the screen where the Slideover slides in from. Defaults to `end`.
 
 ::component-code
 ---
@@ -314,7 +314,7 @@ slots:
 Use the `dismissible` prop to control whether the Slideover is dismissible when clicking outside of it or pressing escape. Defaults to `true`.
 
 ::note
-A `close:prevent` event will be emitted when the user tries to close it.
+A `close:prevent` event is emitted when the user tries to close it.
 ::
 
 ::tip
@@ -407,7 +407,7 @@ This lets you move the trigger outside of the Slideover or remove it entirely.
 You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Slideover programmatically.
 
 ::warning
-Make sure to wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
+Wrap your app with the [`App`](/docs/components/app) component which uses the [`OverlayProvider`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/OverlayProvider.vue) component.
 ::
 
 First, create a slideover component that will be opened programmatically:

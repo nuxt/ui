@@ -1,6 +1,6 @@
 ---
 title: ProseField
-description: 'Document API parameters, props, and configuration options clearly.'
+description: 'Document a prop, parameter or configuration option.'
 category: components
 navigation.title: Field
 links:

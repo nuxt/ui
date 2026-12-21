@@ -93,7 +93,7 @@ const open = useState<boolean>('sidebar-open')
   <div class="flex flex-col flex-1 min-h-0">
     <UNavbar v-model:open="open" title="Home" />
 
-    <div class="flex-1 overflow-y-auto p-(--ui-gutter)">
+    <div class="flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)">
       <HomeStats />
     </div>
   </div>

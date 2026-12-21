@@ -58,7 +58,7 @@ You can also pass an array of arrays to the `items` prop to create separated gro
 
 ### Char
 
-Use the `char` prop to change the trigger character. Defaults to `@`{lang="ts-type"}. The trigger character is also used as the prefix when rendering the inserted mention (e.g. `#channel` instead of `@channel`).
+Use the `char` prop to change the trigger character. Defaults to `@`{lang="ts-type"}. The trigger character is also used as the prefix when rendering the inserted mention (like `#channel` instead of `@channel`).
 
 ```vue
 <template>

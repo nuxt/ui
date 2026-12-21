@@ -23,7 +23,7 @@ UApp
         │   └── div.flex.flex-col.flex-1.min-w-0
         │       ├── navbar (title, sidebar toggle, actions)
         │       ├── toolbar (optional, filters)
-        │       └── body (overflow-y-auto)
+        │       └── body (overflow-y-auto overscroll-none)
         └── UModal + UCommandPalette (search)
 ```
 
@@ -177,7 +177,7 @@ const { isSidebarOpen } = useDashboard()
       </template>
     </UNavbar>
 
-    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <!-- Page content -->
     </div>
   </div>
@@ -188,6 +188,7 @@ const { isSidebarOpen } = useDashboard()
 
 - Forgetting `definePageMeta({ layout: 'dashboard' })`: the page won't use the dashboard layout without it.
 - Missing `overflow-hidden` on the layout or `overflow-y-auto` on the page body: the whole window scrolls and the sidebar scrolls away with it.
+- Missing `overscroll-none` on the page body: on macOS the whole page bounces once the body reaches its end.
 - Not reading the `state` slot prop: sidebar content should adapt when collapsed (hide labels, center icons).
 - Writing the cookie on mobile: `open` is the menu there, so a closed menu would save the sidebar as collapsed.
 
@@ -221,14 +222,14 @@ const { isSidebarOpen } = useDashboard()
   <div class="flex flex-1 min-h-0">
     <div class="flex flex-col w-full lg:w-100 shrink-0 lg:border-e lg:border-default">
       <UNavbar v-model:open="isSidebarOpen" title="Inbox" />
-      <div class="flex-1 overflow-y-auto">
+      <div class="flex-1 overflow-y-auto overscroll-none">
         <!-- Email list -->
       </div>
     </div>
 
     <div class="hidden lg:flex flex-col flex-1 min-w-0">
       <UNavbar title="Message" />
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
         <!-- Email content -->
       </div>
     </div>
@@ -247,7 +248,7 @@ const { isSidebarOpen } = useDashboard()
     <USelect :items="['All', 'Active', 'Inactive']" />
   </div>
 
-  <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+  <div class="flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
     <!-- Table -->
   </div>
 </div>

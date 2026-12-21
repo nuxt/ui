@@ -614,6 +614,12 @@ export default defineNuxtConfig({
 
   mcp: {
     name: 'Nuxt UI',
+    instructions: [
+      'Call `get-component-metadata` for what a component accepts and `get-component-theme` before customizing one.',
+      'Style your own markup around the components with the same semantic utilities their themes use, never Tailwind palette colors like `bg-gray-100` or `text-white`: `bg-default`, `bg-tint`, `bg-soft` for surfaces, `text-strong`, `text-default`, `text-muted`, `text-faint` for text, `ring-default` and `border-default` for borders, `rounded-lg` for cards, `p-(--ui-gutter)` for their padding.',
+      'For color, set `[--ui-accent:var(--ui-primary)]` on a wrapper and use `bg-accent` with `text-accent-contrast`, `bg-accent-soft`, `text-accent` or `ring-accent-strong` inside it.',
+      'Every utility reads a `--ui-*` variable, so your markup follows dark mode and named themes. The full list is on the CSS Variables page, `/docs/getting-started/theme/css-variables`.'
+    ].join(' '),
     browserRedirect: '/docs/getting-started/ai/mcp'
   },
 

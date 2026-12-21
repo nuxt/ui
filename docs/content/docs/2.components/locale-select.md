@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The LocaleSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The LocaleSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::framework-only
 #nuxt
@@ -29,7 +29,7 @@ This component is meant to be used with the **i18n** system. Learn more about it
 ::
 
 ::warning
-The flags are displayed using Unicode characters. This may result in a different display, e.g. Microsoft Edge under Windows displays the ISO 3166-1 alpha-2 code instead, as no flag icons are shipped with the OS fonts.
+The flags are displayed using Unicode characters. This may result in a different display, for example Microsoft Edge under Windows displays the ISO 3166-1 alpha-2 code instead, as no flag icons are shipped with the OS fonts.
 ::
 
 ### Locales

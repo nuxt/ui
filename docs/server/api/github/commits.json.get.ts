@@ -3,9 +3,9 @@ import { getQuery, createError } from 'h3'
 import type { H3Event } from 'h3'
 import { Octokit } from '@octokit/rest'
 
-// The component changelog only asks for a component and its theme
-const MAX_PATHS = 2
-const PATH_RE = /^src\/(?:runtime\/components\/(?:[a-z-]+\/)?[A-Za-z0-9]+\.vue|theme\/(?:[a-z-]+\/)?[a-z0-9-]+\.ts)$/
+// The component changelog asks for a component, its theme and where the theme lived before v5
+const MAX_PATHS = 3
+const PATH_RE = /^src\/(?:runtime\/components\/(?:[a-z-]+\/)?[A-Za-z0-9]+\.vue|(?:runtime\/)?theme\/(?:[a-z-]+\/)?[a-z0-9-]+\.ts)$/
 
 function getPaths(event: H3Event): string[] {
   const query = getQuery(event) as { path?: string | string[] }
