@@ -51,8 +51,17 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
   renameTag(ctx, element, 'DashboardSidebar', 'Sidebar')
 
   const attributes = attributesOf(element)
+  // A bound `open` already has its listener
+  const boundOpen = attributes.some(attribute => attribute.name === 'open' && (attribute.kind === 'model' || attribute.kind === 'bind'))
+  const collapsible = attributes.find(attribute => attribute.name === 'collapsible')
+  if (!collapsible || valueSource(ctx, collapsible) === 'false') {
+    report(ctx, SECTION, collapsible ? collapsible.prop.loc.start.offset : element.loc.start.offset, 'DashboardSidebar didn\'t collapse on desktop: keep the default `collapsible="offcanvas"` and set `open` only below the Sidebar\'s `breakpoint`, `collapsible="none"` also drops the mobile menu')
+  }
   for (const attribute of attributes) {
     const name = attribute.kind === 'on' ? attribute.name.replace(/^update:/, '') : attribute.name
+    if (attribute.kind === 'on' && name === 'open' && boundOpen) {
+      continue
+    }
     if (attribute.name === 'collapsible') {
       const value = valueSource(ctx, attribute)
       if (value === 'true' || value === '\'true\'' || value === '\'\'') {
@@ -62,7 +71,7 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
       } else {
         report(ctx, SECTION, attribute.prop.loc.start.offset, '`collapsible` takes `offcanvas`, `icon` or `none` on Sidebar, `true` is `icon`')
       }
-    } else if (['open', 'collapsed'].includes(name) && attribute.kind !== 'static') {
+    } else if ((name === 'open' && attribute.kind !== 'static') || name === 'collapsed') {
       report(ctx, SECTION, attribute.prop.loc.start.offset, name === 'open'
         ? '`open` is now the desktop collapse and the mobile menu at once, close the menu only below the Sidebar\'s `breakpoint`'
         : '`collapsed` is now `!open` on `v-model:open`, which is also the mobile menu')
@@ -70,7 +79,7 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
       report(ctx, SECTION, attribute.prop.loc.start.offset, `\`${name}\` is removed, ${SIDEBAR_PROPS[name]}`)
     }
   }
-  if (!attributes.some(attribute => attribute.kind === 'model' && attribute.name === 'open')) {
+  if (!boundOpen) {
     report(ctx, SECTION, element.loc.start.offset, `Bind \`v-model:open\` of ${ctx.prefix}Sidebar to a ref shared with ${ctx.prefix}Navbar, or nothing opens the mobile menu`)
   }
   const mode = attributes.find(attribute => attribute.name === 'mode')
@@ -111,7 +120,7 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
 function run(ctx: Context) {
   const removed = (name: string) => NAVBAR.test(name)
     ? `\`${name}\` is now \`${name.replace('DashboardNavbar', 'Navbar').replace('dashboard-navbar', 'navbar')}\``
-    : /(?:DashboardSidebar|dashboard-sidebar)$/.test(name)
+    : /(?:DashboardSidebar|dashboard-sidebar)(?:Props|Slots)?$/.test(name)
       ? `\`${name}\` is now \`${name.replace('DashboardSidebar', 'Sidebar').replace('dashboard-sidebar', 'sidebar')}\`, which keeps \`side\`, \`mode\`, \`menu\` and \`resizable\` only`
       : `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`
 

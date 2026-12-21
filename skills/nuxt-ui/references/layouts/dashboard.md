@@ -19,11 +19,12 @@ UApp
         │   ├── #header (logo, team menu) receives { state, open, close }
         │   ├── #default (search button, navigation) receives { state, open, close }
         │   └── #footer (user menu)
-        ├── NuxtPage
-        │   └── div.flex.flex-col.flex-1.min-w-0
-        │       ├── navbar (title, sidebar toggle, actions)
-        │       ├── toolbar (optional, filters)
-        │       └── body (overflow-y-auto overscroll-none)
+        ├── USidebarInset
+        │   └── NuxtPage
+        │       └── div.flex.flex-col.flex-1.min-w-0
+        │           ├── navbar (title, sidebar toggle, actions)
+        │           ├── toolbar (optional, filters)
+        │           └── body (overflow-y-auto overscroll-none)
         └── UModal + UCommandPalette (search)
 ```
 
