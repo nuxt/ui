@@ -807,6 +807,14 @@ variants.tv({ extend: base })
   })
 
   it('renames DashboardSidebar to Sidebar and reports the props it no longer has', () => {
+    // Sidebar has `autoClose` too
+    const kept = run(`<template>
+  <UDashboardSidebar v-model:open="open" :auto-close="false" />
+</template>
+`)
+    expect(kept.code).toContain('<USidebar v-model:open="open" :auto-close="false" />')
+    expect(kept.reports.map(report => report.message).filter(message => message.includes('autoClose'))).toEqual([])
+
     const { code, reports } = run(`<template>
   <UDashboardSidebar v-model:open="open" collapsible resizable :min-size="12" side="right" mode="drawer" :menu="{ side: 'left' }">
     <template #header="{ collapsed }">
