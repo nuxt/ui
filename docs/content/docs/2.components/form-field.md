@@ -181,6 +181,31 @@ slots:
 :u-input{placeholder="Enter your email" class="w-full"}
 ::
 
+### Disabled :badge{label="Soon" class="align-text-top"}
+
+Use the `disabled` prop to disable the form control and dim the label, description, hint, help and error. The `disabled` state is proxied to the form control and exposed on the default slot, so you can forward it to components that don't read it automatically.
+
+::component-code
+---
+prettier: true
+ignore:
+  - label
+  - description
+  - hint
+props:
+  label: Email
+  description: We'll never share your email with anyone else.
+  hint: Optional
+  disabled: true
+slots:
+  default: |
+
+    <UInput placeholder="Enter your email" class="w-full" />
+---
+
+:u-input{placeholder="Enter your email" class="w-full"}
+::
+
 ### Orientation :badge{label="4.3+" class="align-text-top"}
 
 Use the `orientation` prop to change the layout of the FormField. Defaults to `vertical`.

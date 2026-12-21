@@ -15,7 +15,9 @@ const feedbacks = [
   { description: 'This is a description' },
   { error: 'This is an error' },
   { hint: 'This is a hint' },
-  { help: 'Help! I need somebody!' }
+  { help: 'Help! I need somebody!' },
+  { disabled: true, description: 'This is a description', hint: 'This is a hint', help: 'Help! I need somebody!' },
+  { disabled: true, error: 'This is an error' }
 ]
 </script>
 

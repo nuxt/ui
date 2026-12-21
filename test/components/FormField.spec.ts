@@ -77,6 +77,8 @@ describe('FormField', () => {
     // Props
     ['with label and description', { props: { label: 'Username', description: 'Enter your username' } }],
     ['with required', { props: { label: 'Username', required: true } }],
+    ['with disabled', { props: { label: 'Username', description: 'Enter your username', hint: 'Optional', help: 'Username must be unique', disabled: true } }],
+    ['with disabled and error', { props: { label: 'Username', error: 'Username is already taken', disabled: true } }],
     ['with help', { props: { help: 'Username must be unique' } }],
     ['with error', { props: { error: 'Username is already taken' } }],
     ['with hint', { props: { hint: 'Use letters, numbers, and special characters' } }],
@@ -146,6 +148,15 @@ describe('FormField', () => {
         expect(invalid[0]!.attributes('aria-describedby')).toBe('v-0-0-error')
       })
     }
+
+    test('disables the input when disabled', async () => {
+      const wrapper = await renderFormField({
+        props: { label: 'Label', disabled: true },
+        inputComponent
+      })
+
+      expect(wrapper.find('[disabled], [data-disabled], [aria-disabled="true"]').exists()).toBe(true)
+    })
 
     test('binds hints with aria-describedby', async () => {
       const wrapper = await renderFormField({
