@@ -3,7 +3,7 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 import { useMediaQuery } from '@vueuse/core'
 
 // Same breakpoint as the Sidebar
-const isDesktop = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1024 })
+const isDesktop = useMediaQuery('(min-width: 64rem)', { ssrWidth: 1024 })
 
 // Below the breakpoint `open` is the menu, so only the desktop state is kept
 const collapsed = useCookie('sidebar-collapsed', { default: () => false })
