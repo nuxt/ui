@@ -33,6 +33,7 @@ Use the `title` prop to set the title of the navbar.
 
 ::component-code
 ---
+prettier: true
 hide:
   - class
 props:
@@ -52,6 +53,7 @@ Use the `icon` prop to set the icon of the navbar.
 
 ::component-code
 ---
+prettier: true
 hide:
   - class
 ignore:
@@ -82,6 +84,7 @@ Use the `toggle` prop to customize the button. You can pass any property from th
 
 ::component-code
 ---
+prettier: true
 hide:
   - class
 ignore:
@@ -104,6 +107,7 @@ Use the `toggle-side` prop to change the side of the toggle button. Defaults to 
 
 ::component-code
 ---
+prettier: true
 hide:
   - class
 ignore:
