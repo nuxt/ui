@@ -82,6 +82,27 @@ describe('Sidebar', () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 
+  it('keeps a peeked offcanvas sidebar usable', async () => {
+    const toggle = document.createElement('button')
+    toggle.setAttribute('aria-controls', 'sidebar')
+    document.body.append(toggle)
+
+    const wrapper = await mountSuspended(Sidebar, {
+      props: { peek: true, id: 'sidebar', open: false, collapsible: 'offcanvas', breakpoint: 'sm' },
+      attachTo: document.body
+    })
+    const inner = () => wrapper.find('[data-slot="inner"]')
+    expect(inner().attributes('inert')).toBeDefined()
+
+    toggle.focus()
+    await new Promise(resolve => setTimeout(resolve, 10))
+    expect(wrapper.find('[data-slot="container"]').attributes('data-peek')).toBe('true')
+    expect(inner().attributes('inert')).toBeUndefined()
+
+    wrapper.unmount()
+    toggle.remove()
+  })
+
   it('peeks while a button that controls it is hovered or focused', async () => {
     const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
     const toggle = document.createElement('button')
