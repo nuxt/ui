@@ -988,6 +988,13 @@ import type { DashboardSidebarProps } from '@nuxt/ui'
     ])
     expect(bound.reports.find(report => report.message.startsWith('`DashboardSidebarProps`'))?.message).toContain('`SidebarProps`')
 
+    // A one-way `:open` doesn't write the menu's dismissal back to the ref
+    const oneWay = run(`<template>
+  <UDashboardSidebar :open="open" collapsible />
+</template>
+`)
+    expect(oneWay.reports.map(report => report.message.split(' ').slice(0, 2).join(' '))).toEqual(['Bind `v-model:open`', '`open` is'])
+
     const edge = run(`<template>
   <UDashboardSidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">
     {{ collapsed }}

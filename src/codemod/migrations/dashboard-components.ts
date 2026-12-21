@@ -51,8 +51,9 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
   renameTag(ctx, element, 'DashboardSidebar', 'Sidebar')
 
   const attributes = attributesOf(element)
-  // A bound `open` already has its listener
-  const boundOpen = attributes.some(attribute => attribute.name === 'open' && (attribute.kind === 'model' || attribute.kind === 'bind'))
+  // `v-model:open`, or `:open` with its `@update:open`, already writes back to the ref
+  const boundOpen = attributes.some(attribute => attribute.name === 'open' && attribute.kind === 'model')
+    || (attributes.some(attribute => attribute.name === 'open' && attribute.kind === 'bind') && attributes.some(attribute => attribute.kind === 'on' && attribute.name === 'update:open'))
   const collapsible = attributes.find(attribute => attribute.name === 'collapsible')
   if (!collapsible || valueSource(ctx, collapsible) === 'false') {
     report(ctx, SECTION, collapsible ? collapsible.prop.loc.start.offset : element.loc.start.offset, 'DashboardSidebar didn\'t collapse on desktop: keep the default `collapsible="offcanvas"` and set `open` only below the Sidebar\'s `breakpoint`, `collapsible="none"` also drops the mobile menu')
