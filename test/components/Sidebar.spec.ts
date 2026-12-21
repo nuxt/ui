@@ -213,6 +213,32 @@ describe('Sidebar', () => {
     expect(kept.find('[role="dialog"]').exists()).toBe(true)
   })
 
+  it('names the mobile menu without a title', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', menu: { portal: false } } })
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+
+    const dialog = wrapper.find('[role="dialog"]')
+    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Open sidebar')
+
+    await wrapper.setProps({ title: 'Navigation' })
+    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Navigation')
+  })
+
+  it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {
+    const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas', rail: true } })
+    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeDefined()
+    // The rail reopens it
+    expect(offcanvas.find('[data-slot="rail"]').element.closest('[inert]')).toBeNull()
+
+    await offcanvas.setProps({ open: true })
+    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+
+    // The icons of a collapsed icon sidebar stay reachable
+    const icon = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'icon' } })
+    expect(icon.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {

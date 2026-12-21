@@ -3,7 +3,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName, lastAssista
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming, isToolApprovalPending, toFileUIParts } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 const toast = useToast()
 

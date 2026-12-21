@@ -342,7 +342,8 @@ const Menu = computed(() => ({
 })[props.mode as SidebarMode])
 
 const menuProps = toRef(() => defu(props.menu, {
-  title: props.title,
+  // The menu dialog needs a name, even when the sidebar has no title
+  title: props.title || t('dashboardSidebarToggle.open'),
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon
@@ -403,7 +404,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
   </DefineContentTemplate>
 
   <DefineInnerTemplate>
-    <div data-slot="inner" :class="ui.inner({ class: props.ui?.inner })">
+    <div data-slot="inner" :inert="state === 'collapsed' && props.collapsible === 'offcanvas'" :class="ui.inner({ class: props.ui?.inner })">
       <ReuseContentTemplate />
     </div>
   </DefineInnerTemplate>

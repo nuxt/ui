@@ -139,6 +139,13 @@ describe('ChatPrompt', () => {
       return { wrapper, item: wrapper.findAll('[data-slot="queueItem"]')[1]! }
     }
 
+    it('renders the queue before the header to match the visual order', async () => {
+      const wrapper = await mountSuspended(ChatPrompt, { props: { queue }, slots: { header: () => 'Header' } })
+      const slots = wrapper.findAll('[data-slot="queue"], [data-slot="header"]').map(el => el.attributes('data-slot'))
+
+      expect(slots).toEqual(['queue', 'header'])
+    })
+
     it('moves the message to the front and emits send', async () => {
       const { wrapper, item } = await mountQueue()
       await item.findAll('button').at(-3)!.trigger('click')

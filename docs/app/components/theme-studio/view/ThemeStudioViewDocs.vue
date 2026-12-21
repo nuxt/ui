@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 import type { ContentNavigationLink, ContentSurroundLink, PageLink } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
