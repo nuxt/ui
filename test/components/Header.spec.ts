@@ -4,8 +4,11 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Header from '../../src/runtime/components/Header.vue'
 import Modal from '../../src/runtime/components/Modal.vue'
+import theme from '#build/ui/header'
 
 describe('Header', () => {
+  const breakpoints = Object.keys(theme.variants.breakpoint) as any
+
   renderEach(Header, [
     // Props
     ['with title', { props: { title: 'Documentation' } }],
@@ -16,6 +19,7 @@ describe('Header', () => {
     ['without toggle', { props: { toggle: false } }],
     ['with toggle', { props: { toggle: { color: 'primary', variant: 'solid' } } }],
     ['with toggleSide', { props: { toggleSide: 'left' } }],
+    ...breakpoints.map((breakpoint: string) => [`with breakpoint ${breakpoint}`, { props: { breakpoint } }]),
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'border-b-0' } }],
     ['with ui', { props: { ui: { container: 'gap-1.5' } } }],

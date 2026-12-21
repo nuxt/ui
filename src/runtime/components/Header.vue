@@ -42,6 +42,11 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
    */
   toggleSide?: 'left' | 'right'
   /**
+   * The breakpoint below which the header renders the toggle and the menu.
+   * @defaultValue 'lg'
+   */
+  breakpoint?: Header['variants']['breakpoint']
+  /**
    * Automatically close when route changes.
    * @defaultValue true
    */
@@ -87,6 +92,7 @@ const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   autoClose: true,
   toggle: true,
   toggleSide: 'right',
+  breakpoint: 'lg',
   to: '/',
   title: 'Nuxt UI'
 })
@@ -116,7 +122,9 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.header || {}) })())
+const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.header || {}) })({
+  breakpoint: props.breakpoint
+}))
 
 const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
 

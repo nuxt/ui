@@ -180,6 +180,20 @@ props:
 ---
 ::
 
+### Breakpoint :badge{label="Soon" class="align-text-top"}
+
+Use the `breakpoint` prop to change the breakpoint below which the header renders the toggle button and the menu. Defaults to `lg`.
+
+```vue
+<template>
+  <UHeader breakpoint="md" />
+</template>
+```
+
+::note
+The values follow the default Tailwind CSS breakpoints. Custom `--breakpoint-*` values are not picked up.
+::
+
 ## Examples
 
 ### With animated toggle
