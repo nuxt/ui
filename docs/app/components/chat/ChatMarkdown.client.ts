@@ -1,5 +1,5 @@
 import { defineMarkdownComponent } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
 import { SHIKI_OPTIONS } from '../../utils/markdown'
 
