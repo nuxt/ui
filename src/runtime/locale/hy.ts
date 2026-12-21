@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Արժեք {index}՝ {total}-ից'
     },
     stepper: {
-      announcement: 'Քայլ {step}՝ {total}-ից',
       label: 'առաջընթաց'
     },
     table: {

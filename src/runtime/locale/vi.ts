@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Giá trị {index} trên {total}'
     },
     stepper: {
-      announcement: 'Bước {step} trên {total}',
       label: 'tiến trình'
     },
     table: {

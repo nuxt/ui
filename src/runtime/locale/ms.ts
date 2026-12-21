@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} daripada {total}'
     },
     stepper: {
-      announcement: 'Langkah {step} daripada {total}',
       label: 'kemajuan'
     },
     table: {

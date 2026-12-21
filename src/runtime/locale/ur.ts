@@ -294,7 +294,6 @@ export default defineLocale<Messages>({
       value: '{total} میں سے قدر {index}'
     },
     stepper: {
-      announcement: '{total} میں سے مرحلہ {step}',
       label: 'پیش رفت'
     },
     table: {

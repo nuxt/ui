@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Vlera {index} nga {total}'
     },
     stepper: {
-      announcement: 'Hapi {step} nga {total}',
       label: 'përparimi'
     },
     table: {

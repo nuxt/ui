@@ -36,6 +36,7 @@ export const publicComposables: Record<string, string[]> = {
     'createSegmentedControlController',
     'createSelectController',
     'createSliderController',
+    'createStepperController',
     'createSwitchController',
     'createTabsController',
     'createTimeInputController',

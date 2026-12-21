@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'តម្លៃទី {index} នៃ {total}'
     },
     stepper: {
-      announcement: 'ជំហានទី {step} នៃ {total}',
       label: 'វឌ្ឍនភាព'
     },
     table: {

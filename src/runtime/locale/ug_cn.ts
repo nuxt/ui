@@ -294,7 +294,6 @@ export default defineLocale<Messages>({
       value: '{index}-قىممەت، جەمئىي {total}'
     },
     stepper: {
-      announcement: '{step}-قەدەم، جەمئىي {total}',
       label: 'ئىلگىرىلەش'
     },
     table: {

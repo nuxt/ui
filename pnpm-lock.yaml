@@ -644,9 +644,6 @@ importers:
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
-      reka-ui:
-        specifier: 'catalog:'
-        version: 2.12.0(vue@3.5.46(typescript@6.0.3))
       scule:
         specifier: 'catalog:'
         version: 1.3.0
@@ -792,6 +789,9 @@ importers:
       nuxt:
         specifier: 'catalog:'
         version: 4.7.1(826324cf9f3bfc786d1704609fa52b00)
+      reka-ui:
+        specifier: 'catalog:'
+        version: 2.12.0(vue@3.5.46(typescript@6.0.3))
       unbuild:
         specifier: 'catalog:'
         version: 3.6.1(typescript@6.0.3)(vue-sfc-transformer@0.3.5(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/compiler-core@3.5.46)(@vue/language-core@3.3.14)(esbuild@0.28.2)(rolldown@1.3.4)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue-tsc@3.3.11(typescript@6.0.3))(vue@3.5.46(typescript@6.0.3))

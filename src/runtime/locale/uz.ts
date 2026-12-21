@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{index}-qiymat, jami {total}'
     },
     stepper: {
-      announcement: '{step}-qadam, jami {total}',
       label: 'jarayon'
     },
     table: {

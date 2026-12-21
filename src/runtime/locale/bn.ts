@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total}-এর মধ্যে মান {index}'
     },
     stepper: {
-      announcement: '{total}-এর মধ্যে ধাপ {step}',
       label: 'অগ্রগতি'
     },
     table: {

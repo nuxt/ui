@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total}個中{index}番目の値'
     },
     stepper: {
-      announcement: '{total}ステップ中{step}番目のステップ',
       label: '進捗'
     },
     table: {

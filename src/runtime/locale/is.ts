@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Gildi {index} af {total}'
     },
     stepper: {
-      announcement: 'Skref {step} af {total}',
       label: 'framvinda'
     },
     table: {

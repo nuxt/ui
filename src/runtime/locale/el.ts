@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Τιμή {index} από {total}'
     },
     stepper: {
-      announcement: 'Βήμα {step} από {total}',
       label: 'πρόοδος'
     },
     table: {

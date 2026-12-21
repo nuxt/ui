@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Hodnota {index} z {total}'
     },
     stepper: {
-      announcement: 'Krok {step} z {total}',
       label: 'priebeh'
     },
     table: {

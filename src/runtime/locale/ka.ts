@@ -295,7 +295,6 @@ export default defineLocale<Messages>({
       value: 'მნიშვნელობა {index} {total}-დან'
     },
     stepper: {
-      announcement: 'ნაბიჯი {step} {total}-დან',
       label: 'პროგრესი'
     },
     table: {

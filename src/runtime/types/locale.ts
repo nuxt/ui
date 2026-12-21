@@ -297,7 +297,6 @@ export type Messages = {
     value: string
   }
   stepper: {
-    announcement: string
     label: string
   }
   table: {

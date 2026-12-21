@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Reikšmė {index} iš {total}'
     },
     stepper: {
-      announcement: '{step} žingsnis iš {total}',
       label: 'eiga'
     },
     table: {

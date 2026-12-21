@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'ຄ່າທີ {index} ຈາກ {total}'
     },
     stepper: {
-      announcement: 'ຂັ້ນຕອນທີ {step} ຈາກ {total}',
       label: 'ຄວາມຄືບໜ້າ'
     },
     table: {

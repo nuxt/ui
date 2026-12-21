@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total} утгын {index}-р утга'
     },
     stepper: {
-      announcement: '{total} алхмын {step}-р алхам',
       label: 'явц'
     },
     table: {

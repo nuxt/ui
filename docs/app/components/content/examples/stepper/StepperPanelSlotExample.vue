@@ -18,8 +18,8 @@ const items: StepperItem[] = [
 </script>
 
 <template>
-  <UStepper ref="stepper" :items="items" class="w-full">
-    <template #content="{ item }">
+  <UStepper :items="items" class="w-full">
+    <template #panel="{ item }">
       <Placeholder class="aspect-video">
         This is the {{ item?.title }} step.
       </Placeholder>

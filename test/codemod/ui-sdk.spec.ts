@@ -70,6 +70,32 @@ import type { DialogProps } from '@nuxt/ui'
 `)
   })
 
+  it('migrates the Stepper slot, controls and number values', () => {
+    const { code, reports } = run(`<template>
+  <UStepper ref="stepper" :items="items" :default-value="1" :ui="{ header: 'gap-2', content: 'p-4' }" @next="onNext">
+    <template #content="{ item }">{{ item.title }}</template>
+  </UStepper>
+  <UButton :disabled="!stepper?.hasNext" @click="stepper?.next()" />
+</template>
+<script setup lang="ts">
+const stepper = useTemplateRef('stepper')
+const back = () => stepper.value?.prev()
+</script>
+`)
+    expect(code).toBe(`<template>
+  <UStepper ref="stepper" :items="items" default-value="1" :ui="{ list: 'gap-2', panel: 'p-4' }" @next="onNext">
+    <template #panel="{ item }">{{ item.title }}</template>
+  </UStepper>
+  <UButton :disabled="!stepper?.hasNext" @click="stepper?.next()" />
+</template>
+<script setup lang="ts">
+const stepper = useTemplateRef('stepper')
+const back = () => stepper.value?.controller.previous()
+</script>
+`)
+    expect(reports.map(report => report.message)).toEqual(expect.arrayContaining([expect.stringContaining('`next-press`')]))
+  })
+
   it('migrates component props and slots', () => {
     const { code } = run(`<template>
   <UAccordion type="multiple" :unmount-on-hide="false" :items="items">

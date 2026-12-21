@@ -250,15 +250,6 @@ export default defineNuxtModule<ModuleOptions>({
       }
     })
 
-    // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
-    const [uiRekaUi, ...layerRekaUis] = await Promise.all([
-      tryResolveModule('reka-ui', import.meta.url),
-      ...getLayerDirectories(nuxt).map(layer => tryResolveModule('reka-ui', directoryToURL(layer.root)))
-    ])
-    if (layerRekaUis.some(path => path && path !== uiRekaUi)) {
-      nuxt.options.build.transpile.push('reka-ui')
-    }
-
     // Pre-bundle every UI SDK entry, so the app and `@ui-sdk/vue` share one copy of the core
     nuxt.options.vite.optimizeDeps ||= {}
     nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), ...getOptimizeDepsInclude(resolve('./runtime'), nuxt.options.rootDir)]

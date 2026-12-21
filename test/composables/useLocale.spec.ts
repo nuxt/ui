@@ -340,10 +340,10 @@ describe('useLocale', () => {
     expect(wrapper.findComponent(UStepper).attributes('aria-label')).toBe('progression')
   })
 
-  it('announces the Stepper step in the App locale', async () => {
+  it('labels Stepper in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(UStepper, { items: [{ title: 'A' }, { title: 'B' }] }))
 
-    expect(wrapper.get('[role="status"]').text()).toBe('Étape 1 sur 2')
+    expect(wrapper.get('[data-slot="stepper"]').attributes('aria-label')).toBe('progression')
   })
 
   it('labels Toaster in the App locale', async () => {

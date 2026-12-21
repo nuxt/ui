@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total} ичинен {index}-маани'
     },
     stepper: {
-      announcement: '{total} ичинен {step}-кадам',
       label: 'прогресс'
     },
     table: {

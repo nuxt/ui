@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Verdi {index} av {total}'
     },
     stepper: {
-      announcement: 'Trinn {step} av {total}',
       label: 'fremdrift'
     },
     table: {

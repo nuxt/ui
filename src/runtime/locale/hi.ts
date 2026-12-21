@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total} में से मान {index}'
     },
     stepper: {
-      announcement: '{total} में से चरण {step}',
       label: 'प्रगति'
     },
     table: {

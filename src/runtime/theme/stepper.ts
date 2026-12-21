@@ -4,17 +4,18 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'flex gap-4',
-    header: 'flex',
-    item: 'group text-center relative w-full data-disabled:opacity-(--ui-disabled-opacity) data-disabled:cursor-not-allowed',
+    list: 'flex',
+    // A step out of reach, disabled or past the next one in a linear stepper, has `data-disabled`
+    item: 'text-center relative w-full',
     container: 'relative',
-    trigger: 'rounded-full text-center align-middle flex items-center justify-center font-semibold group-data-[state=completed]:text-accent-contrast group-data-[state=active]:text-accent-contrast text-muted bg-soft focus-visible:outline-(length:--ui-focus-width) group-data-[state=completed]:bg-accent group-data-[state=active]:bg-accent outline-accent-focus',
+    trigger: 'rounded-full text-center align-middle flex items-center justify-center font-semibold text-muted bg-soft data-complete:bg-accent data-complete:text-accent-contrast data-current:bg-accent data-current:text-accent-contrast data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
     indicator: 'flex items-center justify-center size-full',
     icon: 'shrink-0',
-    separator: 'absolute rounded-full bg-border-strong group-data-[state=completed]:bg-accent',
+    separator: 'absolute rounded-full bg-border-strong data-complete:bg-accent',
     wrapper: '',
-    title: 'font-medium text-default',
-    description: 'text-muted text-wrap',
-    content: 'size-full'
+    title: 'font-medium text-default data-disabled:opacity-(--ui-disabled-opacity)',
+    description: 'text-muted text-wrap data-disabled:opacity-(--ui-disabled-opacity)',
+    panel: 'size-full'
   },
 
   variants: {
@@ -26,7 +27,7 @@ export default defineTheme({
         wrapper: 'mt-1'
       },
       vertical: {
-        header: 'flex-col gap-4',
+        list: 'flex-col gap-4',
         item: 'flex text-start gap-(--ui-control-gap)',
         separator: 'inset-s-[calc(50%-(--spacing(0.25)))] top-[calc(var(--ui-control-size)+6px)] -bottom-2.5 w-0.5'
       }

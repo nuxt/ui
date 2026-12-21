@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Väärtus {index} {total}-st'
     },
     stepper: {
-      announcement: 'Samm {step} {total}-st',
       label: 'edenemine'
     },
     table: {

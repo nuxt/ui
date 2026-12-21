@@ -294,7 +294,6 @@ export default defineLocale<Messages>({
       value: 'بەهای {index} لە {total}'
     },
     stepper: {
-      announcement: 'هەنگاوی {step} لە {total}',
       label: 'پێشکەوتن'
     },
     table: {

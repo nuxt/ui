@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{index}. érték (összesen {total})'
     },
     stepper: {
-      announcement: '{step}. lépés (összesen {total})',
       label: 'előrehaladás'
     },
     table: {

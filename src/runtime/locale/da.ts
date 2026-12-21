@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Værdi {index} af {total}'
     },
     stepper: {
-      announcement: 'Trin {step} af {total}',
       label: 'fremskridt'
     },
     table: {

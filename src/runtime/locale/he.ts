@@ -294,7 +294,6 @@ export default defineLocale<Messages>({
       value: 'ערך {index} מתוך {total}'
     },
     stepper: {
-      announcement: 'שלב {step} מתוך {total}',
       label: 'התקדמות'
     },
     table: {

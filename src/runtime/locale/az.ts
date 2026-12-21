@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Dəyər {index} / {total}'
     },
     stepper: {
-      announcement: 'Addım {step} / {total}',
       label: 'irəliləyiş'
     },
     table: {

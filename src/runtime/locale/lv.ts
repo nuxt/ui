@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Vērtība {index} no {total}'
     },
     stepper: {
-      announcement: 'Solis {step} no {total}',
       label: 'norise'
     },
     table: {

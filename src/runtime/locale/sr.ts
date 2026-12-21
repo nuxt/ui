@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Вредност {index} од {total}'
     },
     stepper: {
-      announcement: 'Корак {step} од {total}',
       label: 'напредак'
     },
     table: {

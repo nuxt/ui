@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Arvo {index}/{total}'
     },
     stepper: {
-      announcement: 'Vaihe {step}/{total}',
       label: 'edistyminen'
     },
     table: {

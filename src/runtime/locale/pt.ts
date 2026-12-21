@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: 'Valor {index} de {total}'
     },
     stepper: {
-      announcement: 'Passo {step} de {total}',
       label: 'progresso'
     },
     table: {

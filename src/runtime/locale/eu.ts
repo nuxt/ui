@@ -293,7 +293,6 @@ export default defineLocale<Messages>({
       value: '{total}(e)tik {index}. balioa'
     },
     stepper: {
-      announcement: '{total}(e)tik {step}. urratsa',
       label: 'aurrerapena'
     },
     table: {

@@ -613,7 +613,7 @@ const codeColors = buttonColors
             stepper
           </div>
           <div v-for="color in stepperColors" :key="`stepper-${color}`" class="flex justify-center w-72">
-            <UStepper :items="stepperItems" :default-value="1" :color="(color as any)" />
+            <UStepper :items="stepperItems" default-value="1" :color="(color as any)" />
           </div>
         </div>
       </div>

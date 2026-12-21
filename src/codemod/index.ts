@@ -76,6 +76,7 @@ import resizable from './migrations/resizable'
 import select from './migrations/select'
 import slider from './migrations/slider'
 import table from './migrations/table'
+import stepper from './migrations/stepper'
 import tabs from './migrations/tabs'
 import timeline from './migrations/timeline'
 import toggleAndToggleGroup from './migrations/toggle-and-togglegroup'
@@ -187,6 +188,7 @@ export const migrations: Migration[] = [
   resizable,
   select,
   slider,
+  stepper,
   table,
   tabs,
   timeline,
