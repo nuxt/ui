@@ -32,7 +32,7 @@ exports[`Combobox > renders with allowCustomValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="Anything"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="Anything"></textarea>"
 `;
 
 exports[`Combobox > renders with ariaLabel correctly 1`] = `
@@ -67,7 +67,7 @@ exports[`Combobox > renders with ariaLabel correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with arrow correctly 1`] = `
@@ -102,7 +102,7 @@ exports[`Combobox > renders with arrow correctly 1`] = `
     <div class="size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-1/2 data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:bottom-0 data-[side=top]:translate-y-1/2 data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:right-0 data-[side=left]:translate-x-1/2 data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:left-0 data-[side=right]:-translate-x-1/2 data-[side=right]:border-s data-[side=right]:border-b" data-slot="combobox-arrow" aria-hidden="true" data-open=""></div>
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with avatar and leadingIcon correctly 1`] = `
@@ -111,7 +111,7 @@ exports[`Combobox > renders with avatar and leadingIcon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with avatar and trailingIcon correctly 1`] = `
@@ -121,7 +121,7 @@ exports[`Combobox > renders with avatar and trailingIcon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:arrow-right shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with avatar correctly 1`] = `
@@ -131,7 +131,7 @@ exports[`Combobox > renders with avatar correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with chip-remove slot correctly 1`] = `
@@ -150,7 +150,7 @@ exports[`Combobox > renders with chip-remove slot correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -170,7 +170,7 @@ exports[`Combobox > renders with chip-remove slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -190,7 +190,7 @@ exports[`Combobox > renders with chip-text slot correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -210,7 +210,7 @@ exports[`Combobox > renders with chip-text slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -229,7 +229,7 @@ exports[`Combobox > renders with chips-overflow slot correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -249,7 +249,7 @@ exports[`Combobox > renders with chips-overflow slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -285,7 +285,7 @@ exports[`Combobox > renders with class correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with clear and clearIcon correctly 1`] = `
@@ -302,7 +302,7 @@ exports[`Combobox > renders with clear and clearIcon correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -322,7 +322,7 @@ exports[`Combobox > renders with clear and clearIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with clear and no value correctly 1`] = `
@@ -357,7 +357,7 @@ exports[`Combobox > renders with clear and no value correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with clear correctly 1`] = `
@@ -374,7 +374,7 @@ exports[`Combobox > renders with clear correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -394,7 +394,7 @@ exports[`Combobox > renders with clear correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with content correctly 1`] = `
@@ -429,7 +429,7 @@ exports[`Combobox > renders with content correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with content-bottom slot correctly 1`] = `
@@ -464,7 +464,7 @@ exports[`Combobox > renders with content-bottom slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with content-top slot correctly 1`] = `
@@ -499,7 +499,7 @@ exports[`Combobox > renders with content-top slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with create correctly 1`] = `
@@ -524,7 +524,7 @@ exports[`Combobox > renders with create correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with create position top correctly 1`] = `
@@ -549,7 +549,7 @@ exports[`Combobox > renders with create position top correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with create slot correctly 1`] = `
@@ -572,7 +572,7 @@ exports[`Combobox > renders with create slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with default slot correctly 1`] = `
@@ -607,7 +607,7 @@ exports[`Combobox > renders with default slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with defaultValue correctly 1`] = `
@@ -622,7 +622,7 @@ exports[`Combobox > renders with defaultValue correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -642,7 +642,7 @@ exports[`Combobox > renders with defaultValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with disabled correctly 1`] = `
@@ -677,7 +677,7 @@ exports[`Combobox > renders with disabled correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with disabled item correctly 1`] = `
@@ -701,7 +701,7 @@ exports[`Combobox > renders with disabled item correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with empty slot correctly 1`] = `
@@ -736,7 +736,7 @@ exports[`Combobox > renders with empty slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with emptyItems correctly 1`] = `
@@ -762,7 +762,7 @@ exports[`Combobox > renders with emptyItems correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with filter false correctly 1`] = `
@@ -797,7 +797,7 @@ exports[`Combobox > renders with filter false correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with groups and separators correctly 1`] = `
@@ -839,7 +839,7 @@ exports[`Combobox > renders with groups and separators correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with html autocomplete attribute correctly 1`] = `
@@ -874,7 +874,7 @@ exports[`Combobox > renders with html autocomplete attribute correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with icon correctly 1`] = `
@@ -883,7 +883,7 @@ exports[`Combobox > renders with icon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with id correctly 1`] = `
@@ -918,7 +918,7 @@ exports[`Combobox > renders with id correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with inputInContent and modelValue correctly 1`] = `
@@ -939,7 +939,7 @@ exports[`Combobox > renders with inputInContent and modelValue correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -959,7 +959,7 @@ exports[`Combobox > renders with inputInContent and modelValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with inputInContent and multiple correctly 1`] = `
@@ -976,10 +976,10 @@ exports[`Combobox > renders with inputInContent and multiple correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-in_progress" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-arrow-up" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">In Progress</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -996,7 +996,7 @@ exports[`Combobox > renders with inputInContent and multiple correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">
 <input data-slot="combobox-value-input" type="hidden" value="todo">"
 `;
@@ -1037,7 +1037,7 @@ exports[`Combobox > renders with inputInContent correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with item slot correctly 1`] = `
@@ -1062,7 +1062,7 @@ exports[`Combobox > renders with item slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with item-description slot correctly 1`] = `
@@ -1087,7 +1087,7 @@ exports[`Combobox > renders with item-description slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with item-label slot correctly 1`] = `
@@ -1122,7 +1122,7 @@ exports[`Combobox > renders with item-label slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with item-leading slot correctly 1`] = `
@@ -1157,7 +1157,7 @@ exports[`Combobox > renders with item-leading slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with item-trailing slot correctly 1`] = `
@@ -1192,7 +1192,7 @@ exports[`Combobox > renders with item-trailing slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with itemToValue correctly 1`] = `
@@ -1208,7 +1208,7 @@ exports[`Combobox > renders with itemToValue correctly 1`] = `
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-1" aria-selected="true" data-selected="">
         <!--v-if--><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Ada</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <!--v-if-->
     </div>
@@ -1216,7 +1216,7 @@ exports[`Combobox > renders with itemToValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="1"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="1"></textarea>"
 `;
 
 exports[`Combobox > renders with items correctly 1`] = `
@@ -1251,7 +1251,7 @@ exports[`Combobox > renders with items correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with items with avatar and chip correctly 1`] = `
@@ -1279,7 +1279,7 @@ exports[`Combobox > renders with items with avatar and chip correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with items with description correctly 1`] = `
@@ -1304,7 +1304,7 @@ exports[`Combobox > renders with items with description correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with leading and icon correctly 1`] = `
@@ -1313,7 +1313,7 @@ exports[`Combobox > renders with leading and icon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with leading slot correctly 1`] = `
@@ -1347,7 +1347,7 @@ exports[`Combobox > renders with leading slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with leadingIcon correctly 1`] = `
@@ -1356,7 +1356,7 @@ exports[`Combobox > renders with leadingIcon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with loading and avatar correctly 1`] = `
@@ -1365,7 +1365,7 @@ exports[`Combobox > renders with loading and avatar correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with loading correctly 1`] = `
@@ -1374,7 +1374,7 @@ exports[`Combobox > renders with loading correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with loading trailing correctly 1`] = `
@@ -1383,7 +1383,7 @@ exports[`Combobox > renders with loading trailing correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:loader-circle shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size) animate-spin" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with loadingIcon correctly 1`] = `
@@ -1392,7 +1392,7 @@ exports[`Combobox > renders with loadingIcon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with modelValue correctly 1`] = `
@@ -1407,7 +1407,7 @@ exports[`Combobox > renders with modelValue correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1427,7 +1427,7 @@ exports[`Combobox > renders with modelValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with multiple and chipsOverflow correctly 1`] = `
@@ -1446,10 +1446,10 @@ exports[`Combobox > renders with multiple and chipsOverflow correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-in_progress" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-arrow-up" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">In Progress</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1466,7 +1466,7 @@ exports[`Combobox > renders with multiple and chipsOverflow correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">
 <input data-slot="combobox-value-input" type="hidden" value="todo">"
 `;
@@ -1487,7 +1487,7 @@ exports[`Combobox > renders with multiple and maxSelected correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" aria-disabled="true" data-disabled="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1507,7 +1507,7 @@ exports[`Combobox > renders with multiple and maxSelected correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -1528,10 +1528,10 @@ exports[`Combobox > renders with multiple and modelValue correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-in_progress" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-arrow-up" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">In Progress</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1548,7 +1548,7 @@ exports[`Combobox > renders with multiple and modelValue correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">
 <input data-slot="combobox-value-input" type="hidden" value="todo">"
 `;
@@ -1570,7 +1570,7 @@ exports[`Combobox > renders with multiple and selectAll correctly 1`] = `
       <div class="group relative w-full flex items-center select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-disabled:pointer-events-none text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-select-all" role="option" id="ui-sdk-v-0-0-0-select-all" aria-selected="false" aria-checked="mixed" data-indeterminate="">Select all <span data-slot="combobox-select-all-indicator" class="ms-auto shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)"><span class="iconify i-lucide:minus" aria-hidden="true"></span></span></div>
       <div class="-mx-1 my-1 h-px bg-border" data-slot="combobox-separator" role="none" aria-hidden="true"></div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1590,7 +1590,7 @@ exports[`Combobox > renders with multiple and selectAll correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -1630,7 +1630,7 @@ exports[`Combobox > renders with multiple and selectAll label correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with multiple correctly 1`] = `
@@ -1668,7 +1668,7 @@ exports[`Combobox > renders with multiple correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with name and multiple correctly 1`] = `
@@ -1688,10 +1688,10 @@ exports[`Combobox > renders with name and multiple correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-in_progress" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-arrow-up" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">In Progress</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1708,7 +1708,7 @@ exports[`Combobox > renders with name and multiple correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog,todo"></textarea>
 <input data-slot="combobox-value-input" type="hidden" name="name" value="backlog">
 <input data-slot="combobox-value-input" type="hidden" name="name" value="todo">"
 `;
@@ -1745,7 +1745,7 @@ exports[`Combobox > renders with name correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with placeholder correctly 1`] = `
@@ -1780,7 +1780,7 @@ exports[`Combobox > renders with placeholder correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with query and no match correctly 1`] = `
@@ -1815,7 +1815,7 @@ exports[`Combobox > renders with query and no match correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with query correctly 1`] = `
@@ -1850,7 +1850,7 @@ exports[`Combobox > renders with query correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with readOnly correctly 1`] = `
@@ -1885,7 +1885,7 @@ exports[`Combobox > renders with readOnly correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with removeIcon correctly 1`] = `
@@ -1904,7 +1904,7 @@ exports[`Combobox > renders with removeIcon correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -1924,7 +1924,7 @@ exports[`Combobox > renders with removeIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>
 <input data-slot="combobox-value-input" type="hidden" value="backlog">"
 `;
 
@@ -1960,7 +1960,7 @@ exports[`Combobox > renders with required correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with select-all slot correctly 1`] = `
@@ -1999,7 +1999,7 @@ exports[`Combobox > renders with select-all slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with selectedIcon correctly 1`] = `
@@ -2014,7 +2014,7 @@ exports[`Combobox > renders with selectedIcon correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check-check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check-check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -2034,7 +2034,7 @@ exports[`Combobox > renders with selectedIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with status loading correctly 1`] = `
@@ -2050,7 +2050,7 @@ exports[`Combobox > renders with status loading correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with status slot correctly 1`] = `
@@ -2085,7 +2085,7 @@ exports[`Combobox > renders with status slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with string items correctly 1`] = `
@@ -2113,7 +2113,7 @@ exports[`Combobox > renders with string items correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with trailing and icon correctly 1`] = `
@@ -2122,7 +2122,7 @@ exports[`Combobox > renders with trailing and icon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:chevron-down shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with trailing slot correctly 1`] = `
@@ -2157,7 +2157,7 @@ exports[`Combobox > renders with trailing slot correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with trailingIcon correctly 1`] = `
@@ -2166,7 +2166,7 @@ exports[`Combobox > renders with trailingIcon correctly 1`] = `
   <!--v-if--><button class="group/combobox-trigger flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-field-py)+(--spacing(1))),--spacing(1))] [--ui-accent:var(--ui-neutral)] p-[calc(var(--ui-field-py)-(--spacing(1)))] rounded-sm enabled:hover:bg-accent-soft enabled:active:bg-accent-soft disabled:cursor-not-allowed focus:outline-none transition-colors group-has-[>[data-slot=combobox-clear]]/combobox:hidden" aria-label="Show options" data-slot="combobox-trigger" type="button" aria-expanded="false" data-closed="" tabindex="-1"><span class="iconify i-lucide:arrow-right shrink-0 text-faint group-data-open/combobox-trigger:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none size-(--ui-control-icon-size)" aria-hidden="true" data-slot="combobox-trailing-icon"></span></button>
   <!---->
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with ui correctly 1`] = `
@@ -2201,7 +2201,7 @@ exports[`Combobox > renders with ui correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;
 
 exports[`Combobox > renders with valueIcon correctly 1`] = `
@@ -2215,7 +2215,7 @@ exports[`Combobox > renders with valueIcon correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-backlog" aria-selected="true" data-selected="" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-help" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Backlog</span>
-        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected="" data-starting-style=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
+        <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><span class="shrink-0 inline-flex *:size-full size-(--ui-control-icon-size)" data-slot="combobox-item-indicator" aria-hidden="true" data-selected=""><span class="iconify i-lucide:check" aria-hidden="true"></span></span></span>
       </div>
       <div class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) text-default data-highlighted:not-data-disabled:text-strong data-highlighted:not-data-disabled:before:bg-soft transition-colors before:transition-colors in-data-has-icons:not-data-has-icon:not-has-[>[data-slot=combobox-item-leading-avatar],>[data-slot=combobox-item-leading-chip]]:ps-[calc(var(--ui-control-px)-(--spacing(1))+var(--ui-control-icon-size)+var(--ui-control-gap))] px-[calc(var(--ui-control-px)-(--spacing(1)))] py-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) gap-(--ui-control-gap)" data-slot="combobox-item" role="option" id="ui-sdk-v-0-0-0-option-todo" aria-selected="false" data-has-icon=""><span class="shrink-0 inline-flex *:size-full text-faint group-data-highlighted:not-group-data-disabled:text-default transition-colors size-(--ui-control-icon-size)" data-slot="combobox-item-icon" aria-hidden="true"><span class="iconify i-lucide:circle-plus" aria-hidden="true"></span></span><span data-slot="combobox-item-wrapper" class="flex-1 flex flex-col min-w-0"><span class="truncate [&amp;_mark]:bg-transparent [&amp;_mark]:text-strong [&amp;_mark]:font-medium" data-slot="combobox-item-text">Todo</span>
         <!--v-if--></span><span data-slot="combobox-item-trailing" class="ms-auto inline-flex gap-(--ui-control-gap) items-center"><!----></span>
@@ -2235,7 +2235,7 @@ exports[`Combobox > renders with valueIcon correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="backlog"></textarea>"
 `;
 
 exports[`Combobox > renders with virtualize correctly 1`] = `
@@ -2272,5 +2272,5 @@ exports[`Combobox > renders with virtualize correctly 1`] = `
     <!--v-if-->
   </div>
 </div>
-<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
+<textarea data-slot="combobox-form-input" id="ui-sdk-v-0-0-0-form-input" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value=""></textarea>"
 `;

@@ -108,11 +108,13 @@ describe('ColorPicker', () => {
     }
   })
 
-  it('draws the hue strip at full saturation in hsv and hsl', async () => {
-    for (const [space, rainbow] of [[undefined, true], ['hsv', true], ['hsl', true], ['oklch', false]] as const) {
+  it('draws the hue strip from UI SDK\'s spectrum, every hue at full saturation', async () => {
+    for (const [space, spectrum] of [[undefined, true], ['hsv', true], ['hsl', true], ['oklch', true], ['srgb', false]] as const) {
       const wrapper = await mountSuspended(ColorPicker, { props: { space } })
+      const slider = wrapper.find('[data-slot="color-picker-slider"]')
 
-      expect(wrapper.find('[data-slot="color-picker-slider"]').classes().join(' ').includes('linear-gradient(to_top,red'), space).toBe(rainbow)
+      expect(slider.classes()).toContain('data-[channel=hue]:bg-(image:--color-slider-spectrum)')
+      expect(slider.attributes('style')?.includes('--color-slider-spectrum: linear-gradient'), space).toBe(spectrum)
     }
   })
 

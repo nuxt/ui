@@ -13,7 +13,7 @@ exports[`FileInput > renders with accept correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" accept="image/*" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" accept="image/*" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -38,7 +38,7 @@ exports[`FileInput > renders with actions slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -55,7 +55,7 @@ exports[`FileInput > renders with ariaLabel correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -72,11 +72,11 @@ exports[`FileInput > renders with class correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
-exports[`FileInput > renders with default slot correctly 1`] = `"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">Default slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></div>"`;
+exports[`FileInput > renders with default slot correctly 1`] = `"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">Default slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></div>"`;
 
 exports[`FileInput > renders with description correctly 1`] = `
 "<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
@@ -91,7 +91,7 @@ exports[`FileInput > renders with description correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -116,7 +116,7 @@ exports[`FileInput > renders with description slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -133,7 +133,7 @@ exports[`FileInput > renders with disabled correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -150,7 +150,7 @@ exports[`FileInput > renders with disabled correctly 2`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -164,7 +164,7 @@ exports[`FileInput > renders with disabled variant button correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -183,7 +183,7 @@ exports[`FileInput > renders with file slot correctly 1`] = `
   </div>
   <div data-slot="file-input-list" role="list">
     <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0">File slot</div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -205,7 +205,7 @@ exports[`FileInput > renders with file-leading slot correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </button></div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -230,7 +230,7 @@ exports[`FileInput > renders with file-name slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -255,7 +255,7 @@ exports[`FileInput > renders with file-size slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -277,7 +277,7 @@ exports[`FileInput > renders with file-trailing slot correctly 1`] = `
       <!--v-if--></span>
       <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div>File trailing slot
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -302,7 +302,7 @@ exports[`FileInput > renders with fileDelete correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -327,7 +327,7 @@ exports[`FileInput > renders with fileDeleteIcon correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -352,7 +352,7 @@ exports[`FileInput > renders with fileIcon correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -368,7 +368,7 @@ exports[`FileInput > renders with files slot correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
     </div>
-  </div>Files slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div>Files slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -393,7 +393,7 @@ exports[`FileInput > renders with files-bottom slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div>Files bottom slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div>Files bottom slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -417,7 +417,7 @@ exports[`FileInput > renders with files-top slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -434,7 +434,7 @@ exports[`FileInput > renders with highlight correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -451,7 +451,7 @@ exports[`FileInput > renders with highlight neutral correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -468,7 +468,7 @@ exports[`FileInput > renders with icon correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -485,7 +485,7 @@ exports[`FileInput > renders with id correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -500,7 +500,7 @@ exports[`FileInput > renders with label correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -525,7 +525,7 @@ exports[`FileInput > renders with label slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -550,7 +550,7 @@ exports[`FileInput > renders with layout grid correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -570,7 +570,7 @@ exports[`FileInput > renders with layout grid multiple correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -595,7 +595,7 @@ exports[`FileInput > renders with layout list correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -620,7 +620,7 @@ exports[`FileInput > renders with layout list multiple correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -644,7 +644,7 @@ exports[`FileInput > renders with leading slot correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -669,7 +669,7 @@ exports[`FileInput > renders with modelValue correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -689,7 +689,7 @@ exports[`FileInput > renders with multiple correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -706,7 +706,7 @@ exports[`FileInput > renders with name correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -723,7 +723,7 @@ exports[`FileInput > renders with neutral color correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -743,7 +743,7 @@ exports[`FileInput > renders with position inside correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -763,7 +763,7 @@ exports[`FileInput > renders with position inside multiple correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -788,7 +788,7 @@ exports[`FileInput > renders with position outside correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -808,7 +808,7 @@ exports[`FileInput > renders with position outside multiple correctly 1`] = `
     </div>
     <!--v-if-->
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -825,7 +825,7 @@ exports[`FileInput > renders with required correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -842,7 +842,7 @@ exports[`FileInput > renders with required correctly 2`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -859,7 +859,7 @@ exports[`FileInput > renders with ui correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -876,7 +876,7 @@ exports[`FileInput > renders without dropzone correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -899,7 +899,7 @@ exports[`FileInput > renders without fileDelete correctly 1`] = `
       <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div>
       <!--v-if-->
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -924,7 +924,7 @@ exports[`FileInput > renders without fileImage correctly 1`] = `
         <!--v-if-->
       </button>
     </div>
-  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -940,7 +940,7 @@ exports[`FileInput > renders without interactive correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -957,7 +957,7 @@ exports[`FileInput > renders without preview correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;
 
@@ -974,6 +974,6 @@ exports[`FileInput > renders without preview with multiple correctly 1`] = `
       <!--v-if-->
     </div>
   </div>
-  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
 </div>"
 `;

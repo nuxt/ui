@@ -7,6 +7,6 @@ exports[`Checkbox parts > renders the DOM the app arranges 1`] = `
   </div>
   <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" id="ui-sdk-v-0-0-0-control" aria-labelledby="ui-sdk-v-0-0-0-label" aria-describedby="ui-sdk-v-0-0-0-description">
       <!---->
-    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
 </div>"
 `;
