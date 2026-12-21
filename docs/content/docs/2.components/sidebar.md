@@ -325,7 +325,7 @@ Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode 
 
 ### Within a dashboard layout
 
-Use the Sidebar with a [SidebarInset](/docs/components/sidebar-inset) and a [Navbar](/docs/components/navbar) at the top of each panel to build a dashboard. The list and the mail sit side by side from the `lg` breakpoint, and the mail opens in a [Slideover](/docs/components/slideover) below it.
+Use the Sidebar with a [SidebarInset](/docs/components/sidebar-inset) and a [Navbar](/docs/components/navbar) at the top of the page to build a dashboard. Use [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `ref` to keep the sidebar state across page reloads.
 
 ::component-example
 ---
@@ -395,24 +395,6 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ::note
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the open state of the Sidebar by pressing :kbd{value="O"}.
-::
-
-### Persist open state
-
-Use [`useLocalStorage`](https://vueuse.org/core/useLocalStorage/) from VueUse or [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `ref` to persist the sidebar state across page reloads.
-
-::component-example
----
-collapse: true
-prettier: true
-name: 'sidebar-persist-example'
-overflowHidden: true
-class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
----
-::
-
-::note
-The only difference with the previous example is replacing `ref(true)` with `useLocalStorage('sidebar-open', true)`.
 ::
 
 ### With custom width
