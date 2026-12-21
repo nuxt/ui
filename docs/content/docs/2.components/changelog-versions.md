@@ -199,7 +199,7 @@ The `to` prop is overridden here since `@nuxt/content` uses the `path` property.
 
 ### With sticky indicator
 
-You can use the `ui` prop and the different slots to make the indicators sticky:
+Use the `ui` prop and the different slots to make the indicators sticky:
 
 ::component-example
 ---
@@ -212,7 +212,7 @@ props:
 ---
 ::
 
-### With scroll container :badge{label="4.4+" class="align-text-top"}
+### With scroll container :badge{label="4.4+" class="align-middle"}
 
 Pass an object with a `container` to the `indicator` prop to track the scroll of the nearest container the component sits in. Only its presence matters, the element itself isn't read. By default, the indicator tracks the scroll of the page.
 

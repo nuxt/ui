@@ -1,6 +1,6 @@
 ---
 title: ProsePrompt
-description: 'Display pre-built AI prompts with one-click copy and IDE integration.'
+description: 'Display an AI prompt users can copy or open in their IDE.'
 category: components
 navigation.title: Prompt
 links:
@@ -13,7 +13,7 @@ links:
 
 Use the `prompt` component to display a pre-built AI prompt that users can copy to their clipboard or open directly in their IDE.
 
-### Prompt :badge{label="4.12+" class="align-text-top"}
+### Prompt :badge{label="4.12+" class="align-middle"}
 
 Use the `prompt` prop to set the text that gets copied. The `description` prop is shown as the visible label.
 

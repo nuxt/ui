@@ -85,6 +85,9 @@ The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, 
 | `--font-heading` (in `@theme`) | `h1`–`h6`, component titles | Unset: body font |
 | `--ui-font-weight-heading` | Prose headings, component titles | Unset |
 | `--ui-font-weight-body` | Body text | Unset: `400` |
+| `--ui-prose-flow` | Space between prose blocks, headings, `hr` and list items as multiples | `--spacing(5)` |
+| `--ui-prose-leading` | Line height of prose paragraphs, lists, code blocks, callouts and tables | `1.75` |
+| `--ui-prose-scale-ratio` | Ratio between prose heading levels, sizes in `em` of the wrapper | `1.125` |
 | `--ui-chart-1` … `-6` | Chart series | `--ui-primary`, blue, violet, amber, rose, cyan |
 
 Radius steps in use: controls, menus and popovers `rounded-md` (1.5×), cards, alerts, toasts and modals `rounded-lg` (2×), small badges and tooltips `rounded-sm` (1×). A scale that isn't proportional goes in `@theme` as `--radius-md` / `--radius-lg` / `--radius-xl`, next to `--ui-radius`.

@@ -37,7 +37,7 @@ name: 'theme-ui-example'
 ---
 ::
 
-### Prop defaults :badge{label="4.8+" class="align-text-top"}
+### Prop defaults :badge{label="4.8+" class="align-middle"}
 
 Use the `props` prop to override the default value of any prop on descendant components. Each key maps to a partial of that component's props.
 
@@ -48,7 +48,7 @@ name: 'theme-props-example'
 ::
 
 ::tip
-Explicit props on a component (e.g. `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
+Explicit props on a component (like `<UButton color="primary" />`) always win over `<UTheme :props>`. Theme defaults only apply when the prop wasn't passed explicitly.
 ::
 
 ### Default variants
@@ -75,7 +75,7 @@ To change them for your whole app, set `defaultVariants` in the `ui` option of t
 
 ### Unstyled
 
-Use the `unstyled` prop to render descendant components without their theme classes. Only the classes you supply through `class`, `ui` or `app.config.ui` remain, so you can style them from scratch. The `color` prop keeps working: its `[--ui-accent:…]` class stays, so the `accent` utilities you add, like `bg-accent`, follow it. Set it to `false` on a nested Theme to style a subtree again.
+Use the `unstyled` prop to render descendant components without their theme classes. Only the classes you supply through `class`, `ui` or `app.config.ui` remain. The `color` prop keeps working, so the `accent` utilities you add, like `bg-accent`, follow it. Set it to `false` on a nested Theme to style a subtree again.
 
 ::component-example
 ---
@@ -119,7 +119,7 @@ A value you add this way works at runtime, but it isn't part of the component's 
 
 ### Icons
 
-Use the `icons` prop to change the icons descendant components use, merged over `app.config.ui.icons`. The icons of ContentSearch's results are the exception: its search index is shared by the whole app, so they always come from `app.config.ui.icons`. To change the icon set of your whole app, set it in your app config so ContentSearch uses it too.
+Use the `icons` prop to change the icons descendant components use, merged over `app.config.ui.icons`. ContentSearch results always use `app.config.ui.icons`, so set your app's icon set there.
 
 ::component-example
 ---
@@ -193,7 +193,7 @@ name: 'theme-form-example'
 
 ### Prose components
 
-Use the `prose` namespace to theme typography components. Keys are nested under `prose` (e.g. `prose.p`, `prose.code`).
+Use the `prose` namespace to theme typography components. Keys are nested under `prose` (like `prose.p`, `prose.code`).
 
 ::component-example
 ---

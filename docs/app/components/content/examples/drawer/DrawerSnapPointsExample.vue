@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SnapPoint } from '@nuxt/ui'
 
-const { inset = true } = defineProps<{
+const { inset = false } = defineProps<{
   inset?: boolean
 }>()
 

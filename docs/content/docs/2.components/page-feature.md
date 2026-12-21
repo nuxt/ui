@@ -70,7 +70,7 @@ props:
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 With `onClick` and no `to`, a `button` covers the PageFeature instead, so it can be reached with the keyboard.
 

@@ -31,7 +31,7 @@ Use it inside the default slot of the [DashboardGroup](/docs/components/dashboar
 ```
 
 ::warning
-This component does not have a single root element when using the `resizable` prop, so wrap it in a container (e.g. `<div class="flex flex-1">`) if you use page transitions or require a single root for layout.
+This component does not have a single root element when using the `resizable` prop, so wrap it in a container (like `<div class="flex flex-1">`) if you use page transitions or require a single root for layout.
 ::
 
 Use the `header`, `default` and `footer` slots to customize the sidebar and the `body` or `content` slots to customize the sidebar menu.
@@ -198,7 +198,7 @@ Use the `mode` prop to change the mode of the sidebar menu. Defaults to `drawer`
 Use the `body` slot to fill the menu body (under the header) or the `content` slot to fill the entire menu.
 
 ::tip{to="#props"}
-You can use the `menu` prop to customize the menu of the sidebar, it will adapt depending on the mode you choose.
+Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode you choose.
 ::
 
 ::component-example

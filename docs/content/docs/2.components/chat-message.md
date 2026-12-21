@@ -58,7 +58,7 @@ props:
 ::
 
 ::note
-The `parts` prop is the recommended format for the AI SDK. Each part has a `type` (e.g. 'text') and corresponding content.
+The `parts` prop is the recommended format for the AI SDK. Each part has a `type` (like 'text') and corresponding content.
 ::
 
 ### Side
@@ -113,7 +113,7 @@ props:
 When using the [`ChatMessages`](/docs/components/chat-messages) component, the `variant` prop is set to `naked` for `assistant` messages and `soft` for `user` messages.
 ::
 
-### Color :badge{label="4.8+" class="align-text-top"}
+### Color :badge{label="4.8+" class="align-middle"}
 
 Use the `color` prop to change the color of the message.
 

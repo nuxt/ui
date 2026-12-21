@@ -91,7 +91,7 @@ Use the `items` prop as an array of objects with the following properties:
 
 The `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to, its label. Its other `aria-*` attributes go to its `treeitem`, the element that takes the focus. Its `aria-label` stays on the label, which names the `treeitem`.
 
-You can pass any property from the [Link](/docs/components/link#api) component such as `to`, `target`, etc. to [render an item as a link](#with-links).
+You can pass any property from the [Link](/docs/components/link#api) component, like `to` or `target`, to [render an item as a link](#with-links).
 
 ::component-code
 ---
@@ -957,7 +957,7 @@ name: 'tree-drag-and-drop-example'
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

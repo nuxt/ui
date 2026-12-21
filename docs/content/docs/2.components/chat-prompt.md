@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ChatPrompt component renders a `<form>` element and extends the [Textarea](/docs/components/textarea) component so you can pass any property such as `icon`, `placeholder`, `autofocus`, etc.
+The ChatPrompt component renders a `<form>` element and extends the [Textarea](/docs/components/textarea) component so you can pass any property, like `icon`, `placeholder` or `autofocus`.
 
 ::component-example
 ---
@@ -45,7 +45,7 @@ props:
 ---
 ::
 
-### Files :badge{label="4.13+" class="align-text-top"}
+### Files :badge{label="4.13+" class="align-middle"}
 
 Use the `v-model:files` directive to let users attach files. They can paste them in the textarea or drop them on the prompt, and each one shows above the textarea as a [ChatAttachment](/docs/components/chat-attachment) they can remove. The `#footer` slot receives an `open` function to pick files from a button.
 
@@ -109,7 +109,7 @@ async function onSubmit() {
 ```
 ::
 
-### Queue :badge{label="4.13+" class="align-text-top"}
+### Queue :badge{label="4.13+" class="align-middle"}
 
 Use the `v-model:queue` directive to queue the messages submitted while the chat is `submitted` or `streaming` instead of ignoring them. They show in a panel attached above the prompt, where the user can send one now, put it back in the prompt to edit it, or remove it. The `send` event is emitted when one is picked to be sent now, after it moved to the front of the queue. While the prompt holds a message to queue, a [ChatPromptSubmit](/docs/components/chat-prompt-submit) inside it queues the message instead of stopping the response.
 
@@ -132,7 +132,7 @@ Sending the queued messages is up to you, check the **With queued messages** exa
 Check the **Chat** overview page for installation instructions, server setup and usage examples.
 ::
 
-### With an Editor :badge{label="4.10+" class="align-text-top"}
+### With an Editor :badge{label="4.10+" class="align-middle"}
 
 Compose the `#body` and `#footer` slots with `v-model:files` to build a rich prompt: file attachments, an [Editor](/docs/components/editor) with `@` mentions and `/` commands through [EditorMentionMenu](/docs/components/editor-mention-menu), and a mode selector.
 
@@ -185,7 +185,7 @@ async function onSubmit() {
 </template>
 ```
 
-### With queued messages :badge{label="4.13+" class="align-text-top"}
+### With queued messages :badge{label="4.13+" class="align-middle"}
 
 By default, the AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead: the prompt lists the queued messages in a panel above it, where the user can send one now, edit it or remove it, and you send the next one once the chat is `ready` again.
 
@@ -405,7 +405,7 @@ This component also supports all native `<textarea>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

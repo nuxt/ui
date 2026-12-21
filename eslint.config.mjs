@@ -305,7 +305,7 @@ const themeClassMatchers = [
 /**
  * Namespace `data-slot` with the component name: every element styled by a
  * theme slot carries `data-slot="<component>-<slot>"`, and the outermost one
- * the component name alone (`card`, `card-header`, `button-leadingIcon`). Each
+ * the component name alone (`card`, `card-header`, `button-leading-icon`). Each
  * value is unique across the library, so a stylesheet can target one part of
  * one component.
  *
@@ -323,6 +323,9 @@ const themeClassMatchers = [
  * it hands over, takes the part's `data-slot` from them: it needs none of ours.
  */
 const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
+
+// `leadingIcon` → `leading-icon`: `ui` keys stay camelCase, `data-slot` values are kebab case.
+const kebab = slot => slot.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 
 const dataSlotNamespace = {
   meta: {

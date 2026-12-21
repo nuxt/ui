@@ -1,6 +1,6 @@
 ---
 title: ProseCodeCollapse
-description: 'Make long code blocks collapsible to save space and improve readability.'
+description: 'Make long code blocks collapsible.'
 category: components
 navigation.title: CodeCollapse
 links:

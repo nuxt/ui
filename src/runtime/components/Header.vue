@@ -86,8 +86,7 @@ const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   autoClose: true,
   toggle: true,
   toggleSide: 'end',
-  to: '/',
-  title: 'Nuxt UI'
+  to: '/'
 })
 const slots = defineSlots<HeaderSlots>()
 
@@ -106,7 +105,7 @@ const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Nuxt UI').trim()
+  return (slotText || props.title)?.trim() || undefined
 })
 
 watch(() => route.fullPath, () => {
@@ -160,7 +159,7 @@ function toggleOpen() {
       <ReuseToggleTemplate v-if="props.toggleSide === 'start'" />
 
       <slot name="start">
-        <ULink :to="props.to" :aria-label="ariaLabel" data-slot="header-title" :class="ui.title({ class: props.ui?.title })">
+        <ULink v-if="props.title || !!slots.title" :to="props.to" :aria-label="ariaLabel" data-slot="header-title" :class="ui.title({ class: props.ui?.title })">
           <slot name="title">
             {{ props.title }}
           </slot>

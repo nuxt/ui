@@ -9,7 +9,7 @@ const sides = ['top', 'end', 'bottom', 'start'] as const
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
 
 const open = ref(false)
-const inset = ref(true)
+const inset = ref(false)
 const handle = ref(true)
 const side = ref<typeof sides[number]>('bottom')
 const size = ref<typeof sizes[number]>('md')

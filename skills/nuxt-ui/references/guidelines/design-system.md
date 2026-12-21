@@ -93,29 +93,7 @@ Every `color` prop then takes it, `<UButton color="tertiary" />`, and it gets ut
 
 ## Semantic utility classes
 
-Use these everywhere instead of raw palette colors:
-
-### Text
-- `text-strong` — headings and important labels
-- `text-default` — primary body text
-- `text-muted` — secondary text (descriptions, hints)
-- `text-faint` — placeholders and disabled text
-- `text-contrast` — text on a solid (`bg-neutral`, `bg-accent`)
-
-### Backgrounds
-- `bg-default` — page background
-- `bg-tint` — the lightest fill (hovered items, code blocks, table heads)
-- `bg-backdrop` — the layer behind a Modal, a Slideover and a Drawer
-- `bg-soft` — soft fills and raised areas
-- `bg-strong` — strong fills (the hover of `bg-soft`)
-- `bg-neutral` — the neutral solid (dark on light, light on dark)
-
-### Borders
-- `border-default` — standard borders (dividers, separators)
-- `border-strong` — stronger borders (field outlines), `bg-border-strong` for tracks
-- `border-neutral` — the neutral solid as a border
-
-Inside a component with a `color`, the same words with `accent-` follow that color: `bg-accent-soft`, `text-accent-muted`, `ring-accent-default`. `bg-accent` is the color itself, with `text-accent-contrast` on it.
+The text, background, border and `accent` utilities, and which one goes where in your own markup, are in [tokens](tokens.md).
 
 ## Variants
 

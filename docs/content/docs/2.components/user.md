@@ -159,7 +159,7 @@ props:
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 With `onClick` and no `to`, a `button` covers the User instead, so it can be reached with the keyboard.
 
@@ -181,7 +181,7 @@ props:
 ::
 
 ::note
-The `NuxtLink` component will inherit all other attributes you pass to the `User` component.
+The `NuxtLink` component inherits all other attributes you pass to the `User` component.
 ::
 
 ## Parts

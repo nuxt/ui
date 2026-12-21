@@ -266,10 +266,10 @@ const urlSearchParams = computed(() => {
     </template>
 
     <template v-if="props.source">
-      <div v-if="!!slots.code" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!">
+      <div v-if="!!slots.code" class="[&_pre]:rounded-t-none! [--ui-prose-flow:0]">
         <slot name="code" />
       </div>
-      <DocsMarkdown v-else-if="markdown" :value="markdown" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!" />
+      <DocsMarkdown v-else-if="markdown" :value="markdown" class="[&_pre]:rounded-t-none! [--ui-prose-flow:0]" />
     </template>
   </div>
 </template>

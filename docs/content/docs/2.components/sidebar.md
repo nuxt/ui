@@ -281,7 +281,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.close
 :::
 ::
 
-### Breakpoint :badge{label="4.12+" class="align-text-top"}
+### Breakpoint :badge{label="4.12+" class="align-middle"}
 
 Use the `breakpoint` prop to change the breakpoint below which the sidebar renders as a menu. Defaults to `lg`.
 
@@ -320,7 +320,7 @@ props:
 ::
 
 ::tip{to="#props"}
-You can use the `menu` prop to customize the menu of the sidebar, it will adapt depending on the mode you choose.
+Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode you choose.
 ::
 
 ## Examples

@@ -61,7 +61,7 @@ function contextSlot(ctx: Context, element: ElementNode) {
 }
 
 /** The props a Slideover becomes a Drawer with, as v4 drew it: from the side, against the edge, with a close button. */
-const SLIDEOVER = [['side', '\'end\''], ['inset', 'false'], ['size', '\'sm\''], ['close', 'true']] as const
+const SLIDEOVER = [['side', '\'end\''], ['size', '\'sm\''], ['close', 'true']] as const
 
 /** The local names a script reads a Slideover from: `#components` and file imports, `resolveComponent('USlideover')`. */
 function slideoverNames(ctx: Context): Set<string> {
@@ -88,7 +88,7 @@ function slideoverNames(ctx: Context): Set<string> {
 function slideoverCalls(ctx: Context) {
   const names = slideoverNames(ctx)
   if (!names.size) return
-  const message = (name: string) => `\`${name}\` is now ${ctx.prefix}Drawer: pass \`side: 'end'\`, \`inset: false\`, \`size: 'sm'\` and \`close: true\` for the v4 Slideover`
+  const message = (name: string) => `\`${name}\` is now ${ctx.prefix}Drawer: pass \`side: 'end'\`, \`size: 'sm'\` and \`close: true\` for the v4 Slideover`
   const missing = (object?: Node) => SLIDEOVER.filter(([key]) => !properties(object).some(([name]) => name === key)).map(([key, value]) => `${key}: ${value}`)
   for (const script of ctx.scripts) {
     walk(script, (node) => {
@@ -185,7 +185,6 @@ function run(ctx: Context) {
       // A Drawer from the side, against the edge, with a close button, as the v4 Slideover
       const added = [
         !has(attributes, 'side') && 'side="end"',
-        !has(attributes, 'inset') && ':inset="false"',
         !has(attributes, 'size') && 'size="sm"',
         !has(attributes, 'close') && 'close'
       ].filter((attribute): attribute is string => Boolean(attribute))

@@ -64,7 +64,7 @@ props:
 Use the `close` prop to display a [Button](/docs/components/button) to dismiss the Banner. Defaults to `false`.
 
 ::tip
-A `close` event will be emitted when the close button is clicked.
+A `close` event is emitted when the close button is clicked.
 ::
 
 ::component-example
@@ -164,7 +164,7 @@ The action buttons default to `color="neutral"` and `size="xs"`. You can customi
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 ::component-code
 ---
@@ -183,7 +183,7 @@ props:
 ::
 
 ::note
-The `NuxtLink` component will inherit all other attributes you pass to the `Banner` component.
+The `NuxtLink` component inherits all other attributes you pass to the `Banner` component.
 ::
 
 ## Examples

@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'relative group my-5',
+    root: 'relative group my-(--ui-prose-flow)',
     // The anchor name stays inside its list, so each indicator only looks through its own tabs
     list: 'relative flex items-center gap-1 border border-default dark:border-strong bg-default border-b-0 rounded-t-md overflow-x-auto p-1.5 pe-10 [anchor-scope:--code-group-tab]',
     // UI SDK measures the selected tab into `--active-tab-*` in the browser. Until then, on a page rendered

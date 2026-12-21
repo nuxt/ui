@@ -106,7 +106,7 @@ Errors are matched to the corresponding [Field](/docs/components/field) using it
 Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<UField name="user.email">`{lang="vue"}.
 
 ::warning
-Errors on array items include the index in their name (e.g. `tags.0`, `tags.1`) and won't match `<UField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like a [Combobox](/docs/components/combobox) with `multiple`.
+Errors on array items include the index in their name (like `tags.0`, `tags.1`) and won't match `<UField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like a [Combobox](/docs/components/combobox) with `multiple`.
 ::
 
 ::component-example
@@ -187,7 +187,7 @@ Without `default-value`, an Input, a Textarea or a PasswordInput empties and the
 
 To reset from your code, set the `state` back and call `form.clear()`. A control bound with `v-model` empties when its value goes back to `undefined`.
 
-### HTML5 validation :badge{label="4.5+" class="align-text-top"}
+### HTML5 validation :badge{label="4.5+" class="align-middle"}
 
 When calling `form.submit()` programmatically, the Form component automatically triggers native HTML5 validation before submission.
 
@@ -259,7 +259,7 @@ const form = useTemplateRef('form')
 </template>
 ```
 
-This will give you access to the following:
+This gives you access to the following:
 
 | Name | Type |
 | ---- | ---- |

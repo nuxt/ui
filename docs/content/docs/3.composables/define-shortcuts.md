@@ -52,8 +52,8 @@ Define keyboard shortcuts for your application. Returns a function that removes 
 Shortcuts are defined using the following format:
 
 - Single key: `'a'`, `'1'`, `'?'`, `'escape'`, etc.
-- Key combinations: Use `+` to join keys, e.g. `'mod+k'`, `'ctrl+shift+f'`
-- Several keys for one action: Use a space between them, e.g. `'mod+shift+z mod+y'`
+- Key combinations: Use `+` to join keys, like `'mod+k'` or `'ctrl+shift+f'`.
+- Several keys for one action: Use a space between them, like `'mod+shift+z mod+y'`.
 
 Key sequences, like `'g then d'`, are not supported yet.
 

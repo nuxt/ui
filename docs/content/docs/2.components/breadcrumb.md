@@ -49,7 +49,7 @@ Use the `items` prop as an array of objects with the following properties:
 
 The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -116,7 +116,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.chevr
 :::
 ::
 
-### Color :badge{label="4.8+" class="align-text-top"}
+### Color :badge{label="4.8+" class="align-middle"}
 
 Use the `color` prop to change the color of the active Breadcrumb.
 
@@ -155,7 +155,7 @@ Use the `#separator` slot to customize the separator between each item.
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

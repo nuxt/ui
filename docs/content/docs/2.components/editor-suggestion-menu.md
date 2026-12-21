@@ -57,7 +57,7 @@ class: 'p-8'
 ::
 
 ::tip
-Use groups with a `label` for section headers and `type: 'separator'` for visual dividers to organize commands into logical groups for better discoverability. The label names the group for screen readers.
+Use groups with a `label` for section headers and `type: 'separator'` for visual dividers to group commands. The label names the group for screen readers.
 ::
 
 ### Char

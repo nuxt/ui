@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property such as `items`, `input`, `back`, etc.
+The DashboardSearch component extends the [Command](/docs/components/command) component, so you can pass any property, like `items`, `input` or `back`.
 
 Use it inside the default slot of the [DashboardGroup](/docs/components/dashboard-group) component:
 
@@ -89,7 +89,7 @@ You can disable this behavior by setting the `color-mode` prop to `false`:
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

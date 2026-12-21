@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The ChangelogVersion component provides a flexible way to display an `<article>` element with customizable content including title, description, image, etc.
+The ChangelogVersion component displays an `<article>` element with content like a title, a description and an image.
 
 ::code-preview
 
@@ -185,7 +185,7 @@ Use the `image` prop to display an image in the ChangelogVersion.
 ::framework-only
 #nuxt
 :::note
-If [`@nuxt/image`](/docs/getting-started/integrations/image) is installed, the `<NuxtImg>` component will be used instead of the native `img` tag.
+If [`@nuxt/image`](/docs/getting-started/integrations/image) is installed, the `<NuxtImg>` component is used instead of the native `img` tag.
 :::
 ::
 
@@ -221,7 +221,7 @@ Use the `authors` prop to display a list of [User](/docs/components/user) in the
 - `size?: UserProps['size']`{lang="ts-type"}
 - `orientation?: UserProps['orientation']`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -274,7 +274,7 @@ props:
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 With `onClick` and no `to`, a `button` covers the title and the image instead, so it can be reached with the keyboard.
 
@@ -338,7 +338,7 @@ When the `indicator` prop is `false`, the date will be displayed over the title.
 
 ### With body slot
 
-You can use the `body` slot to display custom content between the image and the authors with:
+Use the `body` slot to display custom content between the image and the authors with:
 
 - the [Markdown](https://comark.dev/rendering/vue) component from `@comark/vue` to display some markdown.
 - the [ContentRenderer](https://content.nuxt.com/docs/components/content-renderer) component from `@nuxt/content` to render the content of the page or list.

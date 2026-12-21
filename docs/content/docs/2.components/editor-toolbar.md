@@ -61,7 +61,7 @@ A command, a button and a menu take the following properties:
 - `menu?: Omit<MenuProps, 'items'>`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 
-You can pass any property from the [Button](/docs/components/button#props) component such as `color`, `variant`, `size`, etc.
+You can pass any property from the [Button](/docs/components/button#props) component, like `color`, `variant` or `size`.
 
 The `aria-*` and `data-*` attributes of an item, a group or a separator, like `data-testid`, go to the element its `class` goes to.
 

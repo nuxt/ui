@@ -581,7 +581,7 @@ props:
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-code
 ---
@@ -619,7 +619,7 @@ props:
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-code
 ---

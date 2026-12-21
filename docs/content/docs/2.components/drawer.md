@@ -216,7 +216,7 @@ slots:
 
 ### Inset
 
-Use the `inset` prop to control whether the Drawer floats away from the edges of the screen. Defaults to `true`.
+Use the `inset` prop to inset the Drawer from the edges of the screen.
 
 ::component-code
 ---
@@ -226,8 +226,8 @@ ignore:
   - side
 props:
   side: 'end'
-  inset: false
-  title: 'Drawer against the edge'
+  inset: true
+  title: 'Drawer off the edges'
 slots:
   default: |
 
@@ -322,7 +322,7 @@ name: 'drawer-snap-points-example'
 options:
   - name: 'inset'
     label: 'inset'
-    default: true
+    default: false
     items:
       - true
       - false

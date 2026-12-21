@@ -468,6 +468,6 @@ const { data: markdown } = useAsyncData(codeKey, async () => {
       </ClientOnly>
     </div>
 
-    <DocsMarkdown v-if="markdown" :value="markdown" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!" />
+    <DocsMarkdown v-if="markdown" :value="markdown" class="[&_pre]:rounded-t-none! [--ui-prose-flow:0]" />
   </div>
 </template>

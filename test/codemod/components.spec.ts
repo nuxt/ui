@@ -248,6 +248,20 @@ describe('theme', () => {
 `)
   })
 
+  it('moves `extend` out of `twMergeConfig`', () => {
+    const { code, reports } = run(`export default defineAppConfig({
+  ui: {
+    tv: {
+      twMergeConfig: { extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } } }
+    }
+  }
+})
+`, 'app.config.ts')
+    expect(code).toContain(`extend: { classGroups: { 'font-size': [{ text: ['hero'] }] } }`)
+    expect(code).not.toContain('twMergeConfig')
+    expect(reports).toEqual([])
+  })
+
   it('names the box slot of fields whose `base` moved', () => {
     const { code, reports } = run(`export default defineAppConfig({
   ui: {
@@ -354,6 +368,11 @@ document.querySelector('[data-slot="header"]')
 document.querySelector('[data-slot="card"]')
 `)
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
+  })
+
+  it('suggests a kebab case `data-slot` for a camelCase slot', () => {
+    const { reports } = run(`document.querySelector('[data-slot="leadingIcon"]')\n`, 'a.ts')
+    expect(reports.map(report => report.message)).toEqual(['`data-slot="leadingIcon"` is now `<component>-leading-icon`, or the component name on its outermost element'])
   })
 })
 

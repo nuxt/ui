@@ -174,7 +174,7 @@ You can customize this icon globally in your `vite.config.ts` under `icons.loadi
 :::
 ::
 
-### Error :badge{label="4.13+" class="align-text-top"}
+### Error :badge{label="4.13+" class="align-middle"}
 
 Use the `error` prop to show that the tool call failed, for example when the part state is `output-error`. Use the `error-icon` prop to customize the error icon.
 
@@ -191,7 +191,7 @@ props:
 ---
 ::
 
-### Error Icon :badge{label="4.13+" class="align-text-top"}
+### Error Icon :badge{label="4.13+" class="align-middle"}
 
 Use the `error-icon` prop to customize the error icon. Defaults to `i-lucide-circle-x`.
 
@@ -307,7 +307,7 @@ slots:
 ---
 ::
 
-### Actions :badge{label="4.10+" class="align-text-top"}
+### Actions :badge{label="4.10+" class="align-middle"}
 
 Use the `actions` prop to display a list of [Button](/docs/components/button) below the trigger, useful for tools that require a user confirmation before running.
 
@@ -495,7 +495,7 @@ export default defineEventHandler(async (event) => {
 })
 ```
 
-### With approval flow :badge{label="4.10+" class="align-text-top"}
+### With approval flow :badge{label="4.10+" class="align-middle"}
 
 Use the `actions` prop to build a tool approval flow with the [AI SDK](https://ai-sdk.dev/docs/agents/tool-approvals). When a tool part is in the `approval-requested` state, display the approve and deny actions and respond with `addToolApprovalResponse`.
 

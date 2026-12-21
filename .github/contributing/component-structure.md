@@ -237,10 +237,10 @@ The same `?? props.X` pattern applies to `useAvatarGroup` (`size`) and any other
 
 ## `data-slot` namespacing
 
-Every element styled by a slot carries `data-slot="<component>-<slot>"`, except the outermost one, which carries the component name alone: `data-slot="card"`, `data-slot="card-header"`, `data-slot="button-leadingIcon"`. Each value is unique across the library, so a stylesheet can target one part of one component.
+Every element styled by a slot carries `data-slot="<component>-<slot>"`, except the outermost one, which carries the component name alone: `data-slot="card"`, `data-slot="card-header"`, `data-slot="button-leading-icon"`. Each value is unique across the library, so a stylesheet can target one part of one component.
 
 - `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `content-toc` for `../../theme/content/content-toc`.
-- `<slot>` is the theme slot key as written, camelCase included.
+- `<slot>` is the theme slot key in kebab case: `leadingIcon` is `leading-icon`. The `ui` keys stay camelCase.
 - The outermost element is the `root` slot, or the `base` that `class` lands on when there is no `root` (Button, Select). Overlays have neither, their teleported content is `modal-content` like any other part.
 - Prose components emit no marker: one on every `<p>` and `<li>` of a rendered document is weight nobody selects on.
 
@@ -248,7 +248,7 @@ Don't write the values by hand. The `nuxt-ui/data-slot-namespace` lint rule deri
 
 ## `data-slot` on the root
 
-Parents label a child by passing `data-slot`, with **their own** namespace: `Button` writes `<UIcon data-slot="button-leadingIcon" />` and `PageHero` writes `<UContainer data-slot="page-hero-container" />`, because those are Button's `leadingIcon` slot and PageHero's `container` slot, styled from their theme. The child's own name only shows on a standalone `<UIcon>` or `<UContainer>`. The rule is: **a caller-supplied `data-slot` always wins on the component's root element**, with the component's own name as the fallback. Inner elements keep their own `data-slot`.
+Parents label a child by passing `data-slot`, with **their own** namespace: `Button` writes `<UIcon data-slot="button-leading-icon" />` and `PageHero` writes `<UContainer data-slot="page-hero-container" />`, because those are Button's `leadingIcon` slot and PageHero's `container` slot, styled from their theme. The child's own name only shows on a standalone `<UIcon>` or `<UContainer>`. The rule is: **a caller-supplied `data-slot` always wins on the component's root element**, with the component's own name as the fallback. Inner elements keep their own `data-slot`.
 
 How you achieve it depends on how the root receives attributes:
 
@@ -286,7 +286,7 @@ const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponen
 </script>
 
 <template>
-  <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-leadingIcon" :class="ui.leadingIcon()" />
+  <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="input-leading-icon" :class="ui.leadingIcon()" />
 </template>
 ```
 

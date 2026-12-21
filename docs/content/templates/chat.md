@@ -900,7 +900,7 @@ The `refreshNuxtData('chats')` call in the chat page's `onData` callback (as sho
 
 ## Adding multi-model support
 
-One of the benefits of using [AI Gateway](https://vercel.com/docs/ai-gateway) is the ability to switch between models seamlessly. This section adds a model selector to the chat.
+One of the benefits of using [AI Gateway](https://vercel.com/docs/ai-gateway) is the ability to switch between models. This section adds a model selector to the chat.
 
 ### Creating a models composable
 
@@ -1445,7 +1445,7 @@ onMounted(() => {
 
 The [`UChatTool`](/docs/components/chat-tool) component shows the tool name and a shimmer while it runs. The `isToolStreaming` utility from `@nuxt/ui/utils/ai` detects if a tool call is still running. When a tool waits for approval, the `actions` prop displays the approve and deny buttons, which answer with `addToolApprovalResponse`. The `sendAutomaticallyWhen` option then sends the responses back to the server so the conversation continues.
 
-## Queuing messages :badge{label="4.13+" class="align-text-top"}
+## Queuing messages :badge{label="4.13+" class="align-middle"}
 
 The AI SDK doesn't queue messages: calling `sendMessage` during a response starts a second request next to the current one. With `status`, `UChatPrompt` ignores submits while the chat is `submitted` or `streaming`. Bind `v-model:queue` to keep them instead, then send the next one once the chat is `ready` again:
 
@@ -1617,7 +1617,7 @@ onMounted(() => {
 
 The prompt lists the queued messages in a panel above it, where users can send one now, put it back in the prompt to edit it, or remove it. Picking one to send now emits `send` with that message at the front of the queue, so `onSend` stops the current response and the `status` watcher sends it. A response waiting for a tool approval is `ready` too, so the prompt gets the `submitted` status until the user answers, which keeps new messages in the queue, and `sendNext` waits as well. After an `error`, the queue waits until the user sends a new message or reloads the failed response.
 
-## Attaching files :badge{label="4.13+" class="align-text-top"}
+## Attaching files :badge{label="4.13+" class="align-middle"}
 
 Bind `v-model:files` on the prompt to let users attach images and PDFs. They can paste them, drop them on the prompt or pick them with the button in the `#footer` slot:
 
@@ -1872,7 +1872,7 @@ You've built a complete AI chatbot with:
 - **A complete chat interface** using Nuxt UI components
 - **Real-time streaming responses** with the AI SDK
 - **Streaming Markdown rendering** with Comark for rich content display
-- **Multi-model support** via AI Gateway
+- **Multi-model support** through AI Gateway
 - **Tools** with web search, MCP and user approval
 - **Queued messages and file attachments** in the prompt
 - **Database persistence** with SQLite (local) / Turso (production) and Drizzle ORM

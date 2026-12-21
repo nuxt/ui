@@ -1020,7 +1020,7 @@ props:
 
 ### With icons in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
 
 ::component-example
 ---
@@ -1039,7 +1039,7 @@ You can also use the `#leading` slot and its `item` prop to display the selected
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-example
 ---
@@ -1058,7 +1058,7 @@ You can also use the `#leading` slot and its `item` prop to display the selected
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-example
 ---
@@ -1387,7 +1387,7 @@ This component also supports all native `<button>` HTML attributes. They land on
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

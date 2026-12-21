@@ -42,12 +42,12 @@ function getSlotClasses(slotName: string): string {
   return Array.isArray(baseClasses) ? baseClasses.filter(Boolean).join(' ') : baseClasses
 }
 
-// A slot is marked `data-slot="card-header"`, and the outermost one, `root`,
-// carries the component name alone. The prefixed name is tried first: a
-// selector list would match in document order.
+// A slot is marked `data-slot="card-header"`, in kebab case (`button-leading-icon`),
+// and the outermost one, `root`, carries the component name alone. The prefixed
+// name is tried first: a selector list would match in document order.
 function querySlot(scope: ParentNode, slotName: string): Element | null {
   const namespace = kebabCase(camelName.value)
-  const element = scope.querySelector(`[data-slot="${namespace}-${slotName}"]`)
+  const element = scope.querySelector(`[data-slot="${namespace}-${kebabCase(slotName)}"]`)
   if (element || slotName !== 'root') {
     return element
   }

@@ -10,7 +10,7 @@ links:
 
 ## Usage
 
-The PageCard component provides a flexible way to display content in a card with an illustration in the default slot.
+The PageCard component displays content in a card with an illustration in the default slot.
 
 ::code-preview
 
@@ -89,7 +89,7 @@ props:
 
 ### Link
 
-You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component such as `to`, `target`, `rel`, etc.
+You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
 With `onClick` and no `to`, a `button` covers the PageCard instead, so it can be reached with the keyboard.
 

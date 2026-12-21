@@ -18,7 +18,7 @@ This component is only available when the `@nuxt/content` module is installed.
 
 ## Usage
 
-The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It searches in the browser or with server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property such as `items`, `input`, `back`, etc.
+The ContentSearch component extends the [Command](/docs/components/command) component with built-in [`@nuxt/content`](https://content.nuxt.com) search support, navigation grouping and color mode commands. It searches in the browser or with server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html). You can pass any Command property, like `items`, `input` or `back`.
 
 ::component-example
 ---
@@ -86,7 +86,7 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 The search matches the title of each page and section, and the titles of the sections it sits in. While the search is empty, the pages are listed without their sections.
 ::
 
-### Search :badge{label="4.8+" class="align-text-top"}
+### Search :badge{label="4.8+" class="align-middle"}
 
 Use the `search` prop with [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) for server-side [FTS5 full-text search](https://www.sqlite.org/fts5.html) instead of searching in the browser:
 
@@ -216,7 +216,7 @@ You can disable this behavior by setting the `color-mode` prop to `false`:
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

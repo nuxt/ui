@@ -353,22 +353,6 @@ function clearMessages() {
           h4: { anchor: false }
         }
       }"
-      :ui="{
-        prose: {
-          p: { root: 'my-2 text-sm/6' },
-          li: { root: 'my-0.5 text-sm/6' },
-          ul: { root: 'my-2' },
-          ol: { root: 'my-2' },
-          h1: { root: 'text-xl mb-4' },
-          h2: { root: 'text-lg mt-6 mb-3' },
-          h3: { root: 'text-base mt-4 mb-2' },
-          h4: { root: 'text-sm mt-3 mb-1.5' },
-          code: { root: 'text-xs' },
-          pre: { root: 'my-2', base: 'text-xs/5' },
-          table: { root: 'my-2' },
-          hr: { root: 'my-4' }
-        }
-      }"
     >
       <UChatMessages
         should-auto-scroll

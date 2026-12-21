@@ -38,6 +38,7 @@ function onConfirm() {
     title="Pick a delivery time"
     description="We'll prepare your order as soon as possible."
     side="end"
+    inset
     close
     :ui="{ footer: 'justify-end' }"
   >

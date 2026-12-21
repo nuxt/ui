@@ -1,6 +1,6 @@
 ---
 title: ProseCodeTree
-description: 'Visualize file and folder structures with syntax-highlighted code.'
+description: 'Display code blocks in a file tree.'
 category: components
 navigation.title: CodeTree
 links:
@@ -11,7 +11,7 @@ links:
 
 ## Usage
 
-Wrap your code blocks with a `code-tree` component in any particular order to display a tree view of your files.
+Wrap your code blocks with a `code-tree` component in any order to display a tree view of your files.
 
 ::code-preview{class="[&>div]:*:my-0 [&>div]:*:w-full"}
 

@@ -31,57 +31,39 @@ function onSubmit() {
 
   input.value = ''
 }
-
-const ui = {
-  prose: {
-    p: { root: 'my-2 leading-6' },
-    li: { root: 'my-0.5 leading-6' },
-    ul: { root: 'my-2' },
-    ol: { root: 'my-2' },
-    h1: { root: 'text-xl my-2' },
-    h2: { root: 'text-lg my-2' },
-    h3: { root: 'text-base my-2' },
-    h4: { root: 'text-sm my-2' },
-    pre: { root: 'my-2' },
-    table: { root: 'my-2' },
-    hr: { root: 'my-2' }
-  }
-}
 </script>
 
 <template>
   <UDialog open :ui="{ content: 'sm:max-w-3xl sm:h-112' }">
     <template #content>
-      <UTheme :ui="ui">
-        <UChatPalette>
-          <UChatMessages
-            :messages="messages"
-            :status="status"
-            :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
-            :assistant="{ icon: 'i-lucide-bot' }"
-          >
-            <template #part="{ part, message, streaming }">
-              <Markdown
-                v-if="isTextUIPart(part) && message.role === 'assistant'"
-                :value="part.text"
-                :streaming="isPartStreaming(part, streaming)"
-                :plugins="plugins"
-                class="*:first:mt-0 *:last:mb-0"
-              />
-            </template>
-          </UChatMessages>
-
-          <template #prompt>
-            <UChatPrompt
-              v-model="input"
-              icon="i-lucide-search"
-              variant="naked"
-              :status="status"
-              @submit="onSubmit"
+      <UChatPalette>
+        <UChatMessages
+          :messages="messages"
+          :status="status"
+          :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
+          :assistant="{ icon: 'i-lucide-bot' }"
+        >
+          <template #part="{ part, message, streaming }">
+            <Markdown
+              v-if="isTextUIPart(part) && message.role === 'assistant'"
+              :value="part.text"
+              :streaming="isPartStreaming(part, streaming)"
+              :plugins="plugins"
+              class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
             />
           </template>
-        </UChatPalette>
-      </UTheme>
+        </UChatMessages>
+
+        <template #prompt>
+          <UChatPrompt
+            v-model="input"
+            icon="i-lucide-search"
+            variant="naked"
+            :status="status"
+            @submit="onSubmit"
+          />
+        </template>
+      </UChatPalette>
     </template>
   </UDialog>
 </template>

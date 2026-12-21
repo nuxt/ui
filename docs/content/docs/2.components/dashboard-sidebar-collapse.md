@@ -17,7 +17,7 @@ The DashboardSidebarCollapse component is used to collapse/expand the [Dashboard
 
 :component-code
 
-It extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+It extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 ::component-code
 ---

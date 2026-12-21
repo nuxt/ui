@@ -6,6 +6,9 @@ import { importedName, importsFrom, localNames, moveSpecifiers, namespaceMember 
 
 const SECTION = 'variants-engine'
 
+/** The `twMergeConfig` keys `cn` takes on `tv` itself. */
+const MERGE_KEYS = ['prefix', 'cacheSize', 'extend', 'override']
+
 const TYPES = ['ClassValue', 'ClassProp', 'TVVariants', 'TVCompoundVariants', 'TVDefaultVariants', 'TVProps', 'TVReturnType', 'TVSlots', 'VariantProps', 'TVConfig']
 const GENERICS = ['TVVariants', 'TVCompoundVariants', 'TVDefaultVariants', 'TVProps', 'TVReturnType']
 
@@ -32,12 +35,12 @@ function run(ctx: Context) {
     const merge = objectOption(ctx, tv.object, 'twMergeConfig')
     if (!merge) continue
     const entries = properties(merge.object)
-    if (entries.length === merge.object.properties.length && entries.every(([key]) => key === 'prefix' || key === 'cacheSize')) {
+    if (entries.length === merge.object.properties.length && entries.every(([key]) => MERGE_KEYS.includes(key))) {
       insertBefore(ctx, tv.object, merge.property, entries.map(([key, property]) => `${key}: ${sourceAt(ctx, property.value, '')}`))
       removeProperty(ctx, tv.object, merge.property)
       record(ctx, SECTION)
     } else {
-      report(ctx, SECTION, merge.property.start, '`twMergeConfig` is removed: `prefix` and `cacheSize` move to `tv`, the rest has no equivalent')
+      report(ctx, SECTION, merge.property.start, '`twMergeConfig` is removed: `prefix`, `cacheSize`, `extend` and `override` move to `tv`, the rest has no equivalent')
     }
   }
 

@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The LocaleSelect component extends the [Select](/docs/components/select) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The LocaleSelect component extends the [Select](/docs/components/select) component, so you can pass any property, like `color`, `variant` or `size`.
 
 Screen readers name the select `Language`, from the `localeSelect.label` locale key. Inside a [Field](/docs/components/field), its label names it. Pass an `aria-label` to name it yourself.
 
@@ -31,7 +31,7 @@ This component is meant to be used with the **i18n** system. Learn more about it
 ::
 
 ::warning
-The flags are displayed using Unicode characters. This may result in a different display, e.g. Microsoft Edge under Windows displays the ISO 3166-1 alpha-2 code instead, as no flag icons are shipped with the OS fonts.
+The flags are displayed using Unicode characters. This may result in a different display, for example Microsoft Edge under Windows displays the ISO 3166-1 alpha-2 code instead, as no flag icons are shipped with the OS fonts.
 ::
 
 ### Locales

@@ -198,7 +198,7 @@ props:
 ---
 ::
 
-### Highlight Variant :badge{label="4.6+" class="align-text-top"}
+### Highlight Variant :badge{label="4.6+" class="align-middle"}
 
 Use the `highlight-variant` prop to change the style of the highlight. Defaults to `straight`.
 

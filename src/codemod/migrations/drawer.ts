@@ -39,12 +39,11 @@ function run(ctx: Context) {
     const label = `${ctx.prefix}${component}`
 
     if (component === 'Drawer') {
-      // `inset` now defaults to `true`, and the handle no longer shows from the sides
+      // The handle no longer shows from the sides
       const added: string[] = []
-      if (!attributes.some(attribute => attribute.name === 'inset')) added.push(':inset="false"')
       const direction = attributes.find(attribute => attribute.name === 'direction')
       const sided = direction?.kind === 'static' && ['left', 'right'].includes(direction.value?.value ?? '')
-      if (sided && !attributes.some(attribute => attribute.name === 'handle')) added.unshift('handle')
+      if (sided && !attributes.some(attribute => attribute.name === 'handle')) added.push('handle')
       if (direction && direction.kind !== 'static' && !attributes.some(attribute => attribute.name === 'handle')) {
         report(ctx, SECTION, direction.prop.loc.start.offset, `\`direction\` on ${label}: the handle no longer shows from the \`start\` and the \`end\`, add \`handle\` where it gives \`left\` or \`right\``)
       }
@@ -59,7 +58,7 @@ function run(ctx: Context) {
       const mode = attributes.find(attribute => attribute.name === 'mode')
       if (!mode) return
       if (mode.kind !== 'static') {
-        report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode\` on ${label}: \`modal\` is \`dialog\` and \`slideover\` is \`drawer\` now, and an old \`drawer\` keeps its bottom sheet with \`:menu="{ side: 'bottom', inset: true }"\``)
+        report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode\` on ${label}: \`modal\` is \`dialog\` and \`slideover\` is \`drawer\` now, and an old \`drawer\` keeps its bottom sheet with \`:menu="{ side: 'bottom' }"\``)
         return
       }
       const value = mode.value?.value
@@ -68,9 +67,9 @@ function run(ctx: Context) {
         record(ctx, SECTION)
       } else if (value === 'drawer') {
         if (attributes.some(attribute => attribute.name === 'menu')) {
-          report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode="drawer"\` on ${label} is a side drawer now: add \`side: 'bottom', inset: true\` to \`menu\` to keep the bottom sheet`)
+          report(ctx, SECTION, mode.prop.loc.start.offset, `\`mode="drawer"\` on ${label} is a side drawer now: add \`side: 'bottom'\` to \`menu\` to keep the bottom sheet`)
         } else {
-          ctx.s.appendLeft(mode.prop.loc.end.offset, ' :menu="{ side: \'bottom\', inset: true }"')
+          ctx.s.appendLeft(mode.prop.loc.end.offset, ' :menu="{ side: \'bottom\' }"')
           record(ctx, SECTION)
         }
       }
@@ -82,7 +81,7 @@ function run(ctx: Context) {
     walk(script, (node, parent) => {
       if (parent?.type === 'TSImportType' || parent?.type === 'TSLiteralType') return
       if (node.type === 'StringLiteral' && /^@nuxt\/ui\/components\/Drawer\.vue$/.test(node.value)) {
-        report(ctx, SECTION, node.start, 'Drawers rendered from this import: `inset` now defaults to `true`, add `:inset="false"` for the v4 look, and `direction` is now `side`')
+        report(ctx, SECTION, node.start, 'Drawers rendered from this import: `direction` is now `side`, and the handle no longer shows from the `start` and the `end`, add `handle` there for the v4 look')
       }
     })
   }

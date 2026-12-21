@@ -162,7 +162,7 @@ props:
 
 ### Link
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The Button then renders an `<a>` and stays a link: it keeps its `href` and can open in a new tab.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`. The Button then renders an `<a>` and stays a link: it keeps its `href` and can open in a new tab.
 
 ::component-code
 ---

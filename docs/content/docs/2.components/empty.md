@@ -99,7 +99,7 @@ props:
 ---
 ::
 
-### Loading :badge{label="4.10+" class="align-text-top"}
+### Loading :badge{label="4.10+" class="align-middle"}
 
 Use the `loading` prop to show a loading icon in place of the icon. The layout stays identical, so you can toggle between loading and empty states without layout shifts.
 
@@ -118,7 +118,7 @@ props:
 ---
 ::
 
-### Loading Icon :badge{label="4.10+" class="align-text-top"}
+### Loading Icon :badge{label="4.10+" class="align-middle"}
 
 Use the `loading-icon` prop to customize the loading icon. Defaults to `i-lucide-loader-circle`.
 

@@ -65,7 +65,7 @@ The inserted mention node gets the `id` of the item, or its `label` when it has 
 
 ### Char
 
-Use the `char` prop to change the trigger character. Defaults to `@`{lang="ts-type"}. The trigger character is also used as the prefix when rendering the inserted mention (e.g. `#channel` instead of `@channel`).
+Use the `char` prop to change the trigger character. Defaults to `@`{lang="ts-type"}. The trigger character is also used as the prefix when rendering the inserted mention (like `#channel` instead of `@channel`).
 
 ```vue
 <template>

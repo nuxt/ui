@@ -335,7 +335,7 @@ For a password, use the [PasswordInput](/docs/components/password-input) compone
 
 ### With character limit
 
-You can use the `#trailing` slot to add a character limit to the Input.
+Use the `#trailing` slot to add a character limit to the Input.
 
 ::component-example
 ---
@@ -369,7 +369,7 @@ name: 'input-mask-example'
 
 ### With floating label
 
-You can use the `#default` slot to add a floating label to the Input.
+Use the `#default` slot to add a floating label to the Input.
 
 ::component-example
 ---
@@ -379,7 +379,7 @@ name: 'input-floating-label-example'
 
 ### Within a Field
 
-You can use the Input within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc. The Field labels and describes the Input. Set `required` on the Input: the Field reads it from there.
+You can use the Input within a [Field](/docs/components/field) component to display a label, help text or a required indicator. The Field labels and describes the Input. Set `required` on the Input: the Field reads it from there.
 
 ::component-example
 ---
@@ -486,7 +486,7 @@ The `value-change` event receives the text and its `details`: the `reason`, the 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

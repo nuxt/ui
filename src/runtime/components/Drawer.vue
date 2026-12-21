@@ -40,7 +40,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   backdrop?: boolean
   /**
    * Whether to inset the drawer from the edges of the screen.
-   * @defaultValue true
+   * @defaultValue false
    */
   inset?: boolean
   /**
@@ -118,7 +118,7 @@ import UButton from './Button.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DrawerProps<P>>(), {
-  inset: true
+  inset: false
 })
 const emits = defineEmits<DrawerEmits<P>>()
 const slots = defineSlots<DrawerSlots<P>>()

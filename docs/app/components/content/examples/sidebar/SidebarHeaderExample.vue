@@ -19,7 +19,7 @@ const items: NavigationAccordionItem[] = [{
 
 <template>
   <div class="flex flex-col flex-1">
-    <UHeader toggle-side="start" :ui="{ container: 'px-4!' }">
+    <UHeader title="Nuxt UI" toggle-side="start" :ui="{ container: 'px-4!' }">
       <template #toggle>
         <UButton
           icon="i-lucide-panel-left"

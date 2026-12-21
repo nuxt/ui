@@ -176,6 +176,13 @@
     --ui-focus-width: 3px;
     --ui-disabled-opacity: 75%;
 
+    /* The rhythm of prose: the space between blocks, the line height of the text
+       and the ratio between heading levels. Sizes follow the font size of the
+       element prose sits in, so `text-sm` on a wrapper shrinks it all */
+    --ui-prose-flow: --spacing(5);
+    --ui-prose-leading: 1.75;
+    --ui-prose-scale-ratio: 1.125;
+
     /* The control scale of Button, the fields, the menus and the other controls,
        and the box of Checkbox, RadioGroup and the Switch and Slider thumbs. The
        line height of a size matches its icon, so an icon alone is as tall as a label.

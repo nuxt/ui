@@ -69,7 +69,7 @@ export default defineTheme({
   },
   defaultVariants: {
     size: 'md',
-    inset: true,
+    inset: false,
     title: true
   }
 })

@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeSelect component extends the [Select](/docs/components/select) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The ColorModeSelect component extends the [Select](/docs/components/select) component, so you can pass any property, like `color`, `variant` or `size`.
 
 Screen readers name the select `Color mode`, from the `colorMode.label` locale key. Inside a [Field](/docs/components/field), its label names it. Pass an `aria-label` to name it yourself.
 
