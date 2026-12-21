@@ -855,6 +855,7 @@ variants.tv({ extend: base })
       [2, '`open` is'],
       [2, '`resizable` is'],
       [2, '`minSize` is'],
+      [3, 'With your'],
       [3, 'The slots'],
       [11, 'The `#toggle`'],
       [15, 'Bind `v-model:open`'],
