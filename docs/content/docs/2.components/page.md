@@ -9,7 +9,7 @@ links:
 
 ## Usage
 
-The Page component helps you create layouts with optional left and right columns. It's perfect for building documentation sites and other content-focused pages.
+The Page component helps you create layouts with optional left and right columns. Use it for documentation sites and other content pages.
 
 ```vue {2,6}
 <template>

@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeTabs component extends the [Tabs](/docs/components/tabs) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The ColorModeTabs component extends the [Tabs](/docs/components/tabs) component, so you can pass any property, like `color`, `variant` or `size`.
 
 :component-code{prefix="color-mode"}
 

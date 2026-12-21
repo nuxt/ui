@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The ColorModeSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property, like `color`, `variant` or `size`.
 
 :component-code{prefix="color-mode"}
 

@@ -151,7 +151,7 @@ slots:
 
 ### Side
 
-Use the `side` prop to set the side of the screen where the Drawer will slide in from. Defaults to `bottom`.
+Use the `side` prop to set the side of the screen where the Drawer slides in from. Defaults to `bottom`.
 
 ::component-code
 ---
@@ -205,7 +205,7 @@ slots:
 Use the `handle` prop to render a grab handle on the Drawer. Defaults to `false`.
 
 ::note
-The handle is decorative, the whole content is draggable without it, so it's most useful as a hint on touch devices.
+The handle is only a visual hint, the whole content drags without it.
 ::
 
 ::component-code
@@ -311,7 +311,7 @@ slots:
 Use the `dismissible` prop to control whether the Drawer can be dismissed by clicking outside of it, pressing escape or swiping it away. Defaults to `true`.
 
 ::note
-A `close:prevent` event will be emitted when a click outside, the escape key or a swipe is blocked. The close button still closes the Drawer, and the trigger only can when `modal` is `false`, so give a modal Drawer a close button.
+A `close:prevent` event is emitted when a click outside, the escape key or a swipe is blocked. The close button still closes the Drawer, and the trigger only can when `modal` is `false`, so give a modal Drawer a close button.
 ::
 
 ::tip

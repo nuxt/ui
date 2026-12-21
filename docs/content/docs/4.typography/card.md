@@ -1,6 +1,6 @@
 ---
 title: ProseCard
-description: 'Create highlighted content blocks with optional links and navigation.'
+description: 'Highlight content in a card with an optional link.'
 category: components
 navigation.title: Card
 links:

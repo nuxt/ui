@@ -407,7 +407,7 @@ props:
 
 ### With items type
 
-You can use the `type` property with `separator` to display a separator between items or `label` to display a label.
+Use the `type` property with `separator` to display a separator between items or `label` to display a label.
 
 ::component-code
 ---
@@ -446,7 +446,7 @@ When using `label` items as group headings, pass an array of arrays so a label g
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items.
 
 ::component-code
 ---
@@ -479,7 +479,7 @@ props:
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-code
 ---
@@ -512,7 +512,7 @@ props:
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-code
 ---
@@ -542,7 +542,7 @@ props:
 
 ### With description in items
 
-You can use the `description` property to display additional text below the label.
+Use the `description` property to display additional text below the label.
 
 ::component-code
 ---

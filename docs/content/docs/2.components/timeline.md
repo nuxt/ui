@@ -290,7 +290,7 @@ Use the `ui` prop to create a Timeline with alternating layout.
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}-indicator`{lang="ts-type"}
 - `#{{ item.slot }}-date`{lang="ts-type"}

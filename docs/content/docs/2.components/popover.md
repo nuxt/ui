@@ -205,7 +205,7 @@ slots:
 Use the `dismissible` prop to control whether the Popover is dismissible when clicking outside of it or pressing escape. Defaults to `true`.
 
 ::note
-A `close:prevent` event will be emitted when the user tries to close it.
+A `close:prevent` event is emitted when the user tries to close it.
 ::
 
 ::component-example
@@ -284,7 +284,7 @@ name: 'popover-cursor-example'
 
 ### With anchor slot
 
-You can use the `#anchor` slot to position the Popover against a custom element.
+Use the `#anchor` slot to position the Popover against a custom element.
 
 ::warning
 This slot only works when `mode` is `click`.
