@@ -99,7 +99,7 @@ const ui = computed(() => tv(theme, overrides.value)())
         size="xs"
         :aria-label="open ? t('navbar.close') : t('navbar.open')"
         :aria-expanded="open"
-        :ui="{ leadingIcon: ui.toggleIcon({ class: props.ui?.toggleIcon, toggleSide: props.toggleSide }) }"
+        :ui="{ leadingIcon: ui.toggleIcon({ class: props.ui?.toggleIcon, toggleSide: props.toggleSide }), trailingIcon: ui.toggleIcon({ class: props.ui?.toggleIcon, toggleSide: props.toggleSide }) }"
         v-bind="(typeof props.toggle === 'object' ? props.toggle : {})"
         data-slot="navbar-toggle"
         :class="ui.toggle({ class: props.ui?.toggle, toggleSide: props.toggleSide })"
