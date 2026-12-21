@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ColorModeButton component extends the [Button](/docs/components/button) component, so you can pass any property such as `color`, `variant`, `size`, etc.
+The ColorModeButton component extends the [Button](/docs/components/button) component, so you can pass any property, like `color`, `variant` or `size`.
 
 :component-code{prefix="color-mode"}
 

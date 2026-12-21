@@ -38,7 +38,7 @@ provide('components', components)
         <RouterView v-if="route.path.startsWith('/components/sidebar')" />
         <USidebarInset v-else>
           <div
-            class="flex flex-col flex-1 overflow-y-auto p-(--ui-gutter)"
+            class="flex flex-col flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)"
             :class="[
               (route.path.startsWith('/components') || route.path === '/colors' || route.path === '/tokens') && 'mt-16',
               route.path.startsWith('/components/scroll-area') && 'p-0!'
