@@ -13,6 +13,10 @@ The Navbar component is a bar the height of the header, with a border at the bot
 
 Use the `start`, `default` and `end` slots to customize the navbar.
 
+::tip{to="/docs/components/sidebar#within-a-dashboard-layout"}
+Check out the Sidebar dashboard layout example to use the Navbar in a full page.
+::
+
 ::component-example
 ---
 prettier: true
@@ -121,52 +125,6 @@ props:
 class: '!px-0 !pt-0'
 ---
 ::
-
-## Examples
-
-### Within a layout
-
-Use the Navbar component at the top of each page in a [SidebarInset](/docs/components/sidebar-inset), and share the open state of the [Sidebar](/docs/components/sidebar) with `useState`:
-
-```vue [layouts/dashboard.vue]
-<script setup lang="ts">
-const open = useState('sidebar-open', () => true)
-</script>
-
-<template>
-  <div class="flex h-svh overflow-hidden">
-    <USidebar v-model:open="open" collapsible="icon" />
-
-    <USidebarInset>
-      <slot />
-    </USidebarInset>
-  </div>
-</template>
-```
-
-```vue [pages/index.vue]
-<script setup lang="ts">
-definePageMeta({
-  layout: 'dashboard'
-})
-
-const open = useState<boolean>('sidebar-open')
-</script>
-
-<template>
-  <div class="flex flex-col flex-1 min-h-0">
-    <UNavbar v-model:open="open" title="Home">
-      <template #end>
-        <UButton icon="i-lucide-plus" label="New" />
-      </template>
-    </UNavbar>
-
-    <div class="flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)">
-      <HomeStats />
-    </div>
-  </div>
-</template>
-```
 
 ## API
 
