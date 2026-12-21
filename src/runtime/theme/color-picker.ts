@@ -2,10 +2,8 @@ import { defineTheme } from '../utils/theme'
 
 // UI SDK positions the thumbs inline, at the start of their point: each one is centered on it here.
 // The area and the sliders are drawn by the gradients UI SDK writes in `--color-area-background`
-// and `--color-slider-background`, or by the area's canvas where no gradient can
-// UI SDK draws the hue at the color's saturation and lightness, one flat bar on black or a gray.
-// In `hsv` and `hsl` the hue strip is drawn at full saturation instead, from red at 0° to red at 360°.
-const hue = 'data-[channel=hue]:data-[orientation=vertical]:bg-[linear-gradient(to_top,red,yellow,lime,cyan,blue,magenta,red)] data-[channel=hue]:data-[orientation=horizontal]:bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)] data-[channel=hue]:data-[orientation=horizontal]:rtl:bg-[linear-gradient(to_left,red,yellow,lime,cyan,blue,magenta,red)]'
+// and `--color-slider-background`, or by the area's canvas where no gradient can.
+// A hue slider draws `--color-slider-spectrum` instead, every hue at full saturation, so it doesn't fade as the color goes gray or dark.
 
 export default defineTheme({
   slots: {
@@ -14,7 +12,7 @@ export default defineTheme({
     areaCanvas: 'rounded-md',
     areaThumb: 'size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)',
     // The alpha channel is drawn over a checkerboard, so its transparent end shows as such
-    slider: 'shrink-0 rounded-md bg-(image:--color-slider-background) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px]',
+    slider: 'shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px]',
     sliderThumb: 'size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2',
     swatch: 'shrink-0 size-8 rounded-md bg-(--color-picker-color) ring ring-inset ring-default',
     swatches: 'flex flex-wrap gap-1.5',
@@ -28,8 +26,8 @@ export default defineTheme({
   },
   variants: {
     space: {
-      hsv: { slider: hue },
-      hsl: { slider: hue },
+      hsv: '',
+      hsl: '',
       srgb: '',
       oklch: ''
     },

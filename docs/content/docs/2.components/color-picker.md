@@ -65,7 +65,7 @@ props:
 
 ### Space
 
-Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`. In `hsv` and `hsl`, the hue slider shows every hue at full saturation. In `oklch`, it shows them at the current lightness and chroma. The thumbs of the area and the sliders are named and read in the language of the [locale](/docs/getting-started/integrations/i18n/nuxt), like `Saturation and brightness` and `Saturation 50%, Brightness 30%`.
+Use the `space` prop to set the space the area and the slider edit in: `hsv` has hue, saturation and brightness, `hsl` hue, saturation and lightness, `srgb` red, green and blue, and `oklch` lightness, chroma and hue. Defaults to `hsv`. The hue slider shows every hue at full saturation, whatever the other channels. The thumbs of the area and the sliders are named and read in the language of the [locale](/docs/getting-started/integrations/i18n/nuxt), like `Saturation and brightness` and `Saturation 50%, Brightness 30%`.
 
 ::component-code
 ---
@@ -246,7 +246,7 @@ The `value-change` and `value-commit` events receive the value and its `details`
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
