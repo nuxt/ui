@@ -1,20 +1,29 @@
-import { computed, getCurrentInstance, inject, onScopeDispose, provide, shallowRef, toRef, toValue } from 'vue'
-import type { App, ComputedRef, InjectionKey, MaybeRefOrGetter, Ref, ShallowRef } from 'vue'
-import { createSharedComposable } from '@vueuse/core'
+import { computed, effectScope, getCurrentInstance, inject, onScopeDispose, provide, shallowRef, toValue, unref } from 'vue'
+import type { App, ComputedRef, InjectionKey, MaybeRef, MaybeRefOrGetter, Ref, ShallowRef } from 'vue'
 import { useHead } from '#imports'
 import type { Direction, Locale, Messages } from '../types/locale'
 import { buildLocaleContext } from '../utils/locale'
+import type { LocaleContext } from '../utils/locale'
 import en from '../locale/en'
 
 export const localeContextInjectionKey: InjectionKey<Ref<Locale<unknown> | undefined>> = Symbol.for('nuxt-ui.locale-context')
 
-const _useLocale = (localeOverrides?: Ref<Locale<Messages> | undefined>) => {
-  const locale = localeOverrides || toRef(inject<Locale<Messages>>(localeContextInjectionKey, en))
+// One context per locale source, shared by every component that reads it: a nested `provideLocale` keeps its own.
+// Built outside the component that reads it first, so it outlives it.
+const contexts = new WeakMap<object, LocaleContext<Messages>>()
+const noLocale = {}
 
-  return buildLocaleContext<Messages>(computed(() => locale.value || en))
+export function useLocale(localeOverrides?: Ref<Locale<Messages> | undefined>): LocaleContext<Messages> {
+  const source = localeOverrides ?? inject<MaybeRef<Locale<Messages> | undefined> | undefined>(localeContextInjectionKey, undefined)
+  const key = source ?? noLocale
+  let context = contexts.get(key)
+  if (!context) {
+    context = effectScope(true).run(() => buildLocaleContext<Messages>(computed(() => unref(source) || en)))!
+    contexts.set(key, context)
+  }
+
+  return context
 }
-
-export const useLocale = /* @__PURE__ */ import.meta.client ? createSharedComposable(_useLocale) : _useLocale
 
 export interface ProvideLocaleOptions {
   /** Overrides the direction of the locale, like `rtl` with the English messages. */

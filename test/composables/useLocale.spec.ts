@@ -29,12 +29,12 @@ import fr from '../../src/runtime/locale/fr'
 const teardowns: Array<() => void> = []
 
 // What an app does without `<UApp>`: `provideLocale()` in its root, and a `<UToaster>`
-type AppProps = { locale?: typeof ar, dir?: 'ltr' | 'rtl', toaster?: null }
+type AppProps = { locale?: typeof ar, dir?: 'ltr' | 'rtl' }
 const UApp = defineComponent({
-  props: { locale: Object, dir: String, toaster: { type: null, default: undefined } },
+  props: { locale: Object, dir: String },
   setup(props, { slots }) {
     provideLocale(() => props.locale as typeof ar | undefined, { dir: () => props.dir as 'ltr' | 'rtl' | undefined })
-    return () => [slots.default?.(), props.toaster === null ? null : h(UToaster)]
+    return () => [slots.default?.(), h(UToaster)]
   }
 })
 
@@ -42,7 +42,7 @@ afterEach(() => {
   teardowns.splice(0).forEach(fn => fn())
 })
 
-async function mountDir(appProps?: Pick<AppProps, 'dir' | 'locale' | 'toaster'>, localeOverride?: typeof ar, providedLocale?: typeof ar) {
+async function mountDir(appProps?: Pick<AppProps, 'dir' | 'locale'>, localeOverride?: typeof ar, providedLocale?: typeof ar) {
   let dir: string | undefined
 
   const Probe = defineComponent({
@@ -65,7 +65,7 @@ async function mountDir(appProps?: Pick<AppProps, 'dir' | 'locale' | 'toaster'>,
   return dir
 }
 
-async function mountInApp(appProps: Pick<AppProps, 'locale' | 'toaster'>, render: () => VNode) {
+async function mountInApp(appProps: Pick<AppProps, 'locale'>, render: () => VNode) {
   const wrapper = await mountSuspended(defineComponent({
     render: () => h(UApp, appProps, render)
   }))
@@ -104,8 +104,7 @@ describe('useLocale', () => {
   })
 
   it('keeps the dir of a locale passed to useLocale over the App dir prop', async () => {
-    // `useLocale` is shared on the client: without `toaster: null`, `UToaster` would call it first.
-    expect(await mountDir({ dir: 'ltr', toaster: null }, ar)).toBe('rtl')
+    expect(await mountDir({ dir: 'ltr' }, ar)).toBe('rtl')
   })
 
   describe('provideLocale', () => {
@@ -172,6 +171,44 @@ describe('useLocale', () => {
       expect(subtree).toBe('ar rtl')
       expect(appLocale()).toBe('fr ltr')
       expect(warnings()).toEqual([])
+    })
+
+    it('keeps the components of a nested call to its subtree once another subtree reads the locale', async () => {
+      const codes: Record<string, string> = {}
+      const Probe = (name: string) => defineComponent({
+        setup() {
+          const { code, dir, t } = useLocale()
+          return () => {
+            codes[name] = `${code.value} ${dir.value} ${t('pagination.next')}`
+            return null
+          }
+        }
+      })
+      const nested = shallowRef<typeof de>(ar)
+      const Nested = defineComponent({
+        setup() {
+          provideLocale(() => nested.value)
+          return () => h(Probe('nested'))
+        }
+      })
+      const show = ref(true)
+      await mountUnderAppLocale(() => h(Provider(fr, undefined, () => [h(Probe('app')), show.value ? h(Nested) : null])))
+
+      expect(codes).toEqual({ app: `fr ltr ${fr.messages.pagination.next}`, nested: `ar rtl ${ar.messages.pagination.next}` })
+
+      nested.value = de
+      await nextTick()
+      expect(codes.nested).toBe(`de ltr ${de.messages.pagination.next}`)
+      expect(codes.app).toBe(`fr ltr ${fr.messages.pagination.next}`)
+
+      // Remounted, the subtree reads its own locale again
+      show.value = false
+      await nextTick()
+      show.value = true
+      await nextTick()
+      nested.value = ar
+      await nextTick()
+      expect(codes.nested).toBe(`ar rtl ${ar.messages.pagination.next}`)
     })
   })
 
