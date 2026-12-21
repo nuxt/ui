@@ -47,7 +47,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, link?: ClassNameValue, linkLeadingIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLabel?: ClassNameValue, separator?: ClassNameValue, separatorIcon?: ClassNameValue }`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---
@@ -153,7 +153,7 @@ Use the `#separator` slot to customize the separator between each item.
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

@@ -58,11 +58,11 @@ Creates a new locale object with the provided options.
       ::field-group
 
         ::field{name="name" type="string" required}
-        The display name of the locale (e.g. `'English'`, `'Français'`).
+        The display name of the locale (like `'English'`, `'Français'`).
         ::
 
         ::field{name="code" type="string" required}
-        The ISO code of the locale (e.g. `'en'`, `'fr'`, `'de-AT'`).
+        The ISO code of the locale (like `'en'`, `'fr'`, `'de-AT'`).
         ::
 
         ::field{name="dir" type="'ltr' | 'rtl'"}

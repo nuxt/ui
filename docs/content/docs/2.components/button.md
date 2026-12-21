@@ -155,7 +155,7 @@ props:
 
 ### Link
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
 ---

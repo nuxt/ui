@@ -13,7 +13,7 @@ links:
 
 ## Usage
 
-The ChatPrompt component renders a `<form>` element and extends the [Textarea](/docs/components/textarea) component so you can pass any property such as `icon`, `placeholder`, `autofocus`, etc.
+The ChatPrompt component renders a `<form>` element and extends the [Textarea](/docs/components/textarea) component so you can pass any property, like `icon`, `placeholder` or `autofocus`.
 
 ::component-example
 ---
@@ -401,7 +401,7 @@ This component also supports all native `<textarea>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

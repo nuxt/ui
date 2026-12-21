@@ -54,7 +54,7 @@ You can also pass an array of arrays to the `items` prop to create separated gro
 ::
 
 ::tip
-Use `type: 'label'` for section headers and `type: 'separator'` for visual dividers to organize commands into logical groups for better discoverability.
+Use `type: 'label'` for section headers and `type: 'separator'` for visual dividers to group commands.
 ::
 
 ### Char

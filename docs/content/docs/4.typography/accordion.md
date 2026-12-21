@@ -1,6 +1,6 @@
 ---
 title: ProseAccordion
-description: 'Create expandable content sections for better information organization.'
+description: 'Display expandable sections in your content.'
 category: components
 navigation.title: Accordion
 links:

@@ -1469,7 +1469,7 @@ const period = ref<Period>('daily')
       <HomePeriodSelect v-model="period" :range="range" />
     </div>
 
-    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <HomeStats :period="period" :range="range" />
       <HomeChart :period="period" :range="range" />
       <HomeSales :period="period" :range="range" />
@@ -1991,7 +1991,7 @@ const pagination = ref({
       </template>
     </AppNavbar>
 
-    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-1.5">
         <UInput
           v-model="email"
@@ -2374,7 +2374,7 @@ defineShortcuts({
 </script>
 
 <template>
-  <div class="overflow-y-auto divide-y divide-default">
+  <div class="overflow-y-auto overscroll-none divide-y divide-default">
     <div
       v-for="(mail, index) in mails"
       :key="index"
@@ -2530,7 +2530,7 @@ function onSubmit() {
       </p>
     </div>
 
-    <div class="flex-1 p-4 sm:p-6 overflow-y-auto">
+    <div class="flex-1 p-4 sm:p-6 overflow-y-auto overscroll-none">
       <p class="whitespace-pre-wrap">
         {{ mail.body }}
       </p>
@@ -3019,7 +3019,7 @@ const period = ref<Period>('daily')
       <HomePeriodSelect v-model="period" :range="range" />
     </div>
 
-    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6">
+    <div class="flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto overscroll-none p-4 sm:p-6">
       <HomeStats :period="period" :range="range" />
       <HomeChart :period="period" :range="range" />
       <HomeSales :period="period" :range="range" />
@@ -3079,7 +3079,7 @@ const links = [[{
       <UNavigationMenu :items="links" highlight class="-mx-1 flex-1" />
     </div>
 
-    <div class="flex flex-col flex-1 overflow-y-auto p-4 sm:p-6 lg:py-12">
+    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none p-4 sm:p-6 lg:py-12">
       <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full lg:max-w-2xl mx-auto">
         <NuxtPage />
       </div>

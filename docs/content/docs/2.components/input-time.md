@@ -216,7 +216,7 @@ props:
 
 ### Within a FormField
 
-You can use the InputTime within a [FormField](/docs/components/form-field) component to display a label, help text, required indicator, etc.
+You can use the InputTime within a [FormField](/docs/components/form-field) component to display a label, help text or a required indicator.
 
 ::component-example
 ---

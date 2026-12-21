@@ -265,7 +265,7 @@ props:
 
 ### Within a FormField
 
-You can use the InputTags within a [FormField](/docs/components/form-field) component to display a label, help text, required indicator, etc.
+You can use the InputTags within a [FormField](/docs/components/form-field) component to display a label, help text or a required indicator.
 
 ::component-example
 ---
@@ -293,7 +293,7 @@ This component also supports all native `<input>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

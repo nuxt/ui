@@ -86,7 +86,7 @@ props:
 
 ### Accept
 
-Use the `accept` prop to specify the allowed file types for the input. Provide a comma-separated list of [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types) or file extensions (e.g. `image/png,application/pdf,.jpg`). Defaults to `*` (all file types).
+Use the `accept` prop to specify the allowed file types for the input. Provide a comma-separated list of [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types) or file extensions (like `image/png,application/pdf,.jpg`). Defaults to `*` (all file types).
 
 ::component-code
 ---
@@ -348,7 +348,7 @@ name: 'file-upload-default-slot-example'
 
 ### With files-bottom slot
 
-You can use the `files-bottom` slot to add a [Button](/docs/components/button) under the files list to remove all files for example.
+Use the `files-bottom` slot to add a [Button](/docs/components/button) under the files list to remove all files for example.
 
 ::component-example
 ---
@@ -364,7 +364,7 @@ The `interactive` prop is set to `false` in this example to prevent the default 
 
 ### With files-top slot
 
-You can use the `files-top` slot to add a [Button](/docs/components/button) above the files list to add new files for example.
+Use the `files-top` slot to add a [Button](/docs/components/button) above the files list to add new files for example.
 
 ::component-example
 ---
@@ -394,7 +394,7 @@ This component also supports all native `<input>` HTML attributes.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
