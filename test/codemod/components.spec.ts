@@ -963,6 +963,7 @@ variants.tv({ extend: base })
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [2, '`open` is'],
       [2, '`minSize` is'],
+      [3, 'With your'],
       [3, 'The slots'],
       [11, 'The `#toggle`'],
       [15, 'Bind `v-model:open`'],
