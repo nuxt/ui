@@ -27,7 +27,7 @@ import type { ModalProps } from '@nuxt/ui'
   <UDialog v-model:open="open" title="Hi">
     <UButton label="Open" />
   </UDialog>
-  <UDrawer title="Panel" side="end" :inset="false" size="sm" close />
+  <UDrawer title="Panel" side="end" size="sm" close />
   <USelect v-model="value" :items="items" input />
   <UCombobox v-model="tags" :max-selected="5" multiple allow-custom-value />
   <UMenu :items="items">
@@ -191,7 +191,6 @@ const toolbar = computed(() => [{ icon: 'i-lucide-heading', menu: { content: { a
     v-model:open="open"
     title="Panel"
     side="end"
-    :inset="false"
     size="sm"
     close
   />
@@ -446,8 +445,8 @@ import button from '#build/ui/button'
     expect(code).toBe(`<template>
   <USelect v-model:query="query" :items="results" :filter="false" input />
   <USelect v-model="v" :items="items" input />
-  <UDrawer title="A" :content="{ keepMounted: true }" side="end" :inset="false" size="sm" close />
-  <UDrawer title="B" side="end" :inset="false" size="sm" close />
+  <UDrawer title="A" :content="{ keepMounted: true }" side="end" size="sm" close />
+  <UDrawer title="B" side="end" size="sm" close />
   <UField label="C"><USelect v-model="v" :items="i" input required /></UField>
   <UField label="D"><UNumberInput v-model="n" required /></UField>
   <UField label="E"><UTextarea v-model="t" auto-resize required /></UField>
@@ -547,9 +546,9 @@ const e = h(USlideover, { title: 'E' })
 import { UDrawer, LazyUDrawer } from '#components'
 import Panel from '@nuxt/ui/components/Drawer.vue'
 const overlay = useOverlay()
-const a = overlay.create(UDrawer, { props: { side: 'end', inset: false, size: 'sm', close: true } })
-const b = overlay.create(LazyUDrawer, { props: { title: 'B', side: 'start', inset: false, size: 'sm', close: true } })
-const c = overlay.create(Panel, { destroyOnClose: true, props: { side: 'end', inset: false, size: 'sm', close: true } })
+const a = overlay.create(UDrawer, { props: { side: 'end', size: 'sm', close: true } })
+const b = overlay.create(LazyUDrawer, { props: { title: 'B', side: 'start', size: 'sm', close: true } })
+const c = overlay.create(Panel, { destroyOnClose: true, props: { side: 'end', size: 'sm', close: true } })
 const d = overlay.create(UDrawer, { props: defaults })
 const e = h(UDrawer, { title: 'E' })
 </script>

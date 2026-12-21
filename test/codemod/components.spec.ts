@@ -108,7 +108,7 @@ table.value?.tableApi?.atoms.pagination.get()
 </script>
 
 <template>
-  <UDrawer side="end" v-model:snap-point="snap" @close="onClose" handle :inset="false" />
+  <UDrawer side="end" v-model:snap-point="snap" @close="onClose" handle />
   <UCarousel :default-page="3" :drag="false" @update:page="onSelect" />
   <UTable v-model:column-resizing="info" :options="{ enableMultiSort: true }" />
 </template>
@@ -150,8 +150,8 @@ table.value?.tableApi?.atoms.pagination.get()
 `)
     expect(code).toBe(`<template>
   <div data-vaul-drawer-wrapper>
-    <UDrawer :snap-points="[0.4, 1]" :inset="false" />
-    <UDrawer handle :snap-points="points" :inset="false" />
+    <UDrawer :snap-points="[0.4, 1]" />
+    <UDrawer handle :snap-points="points" />
     <UCarousel />
     <UCarousel :interval="2000" />
   </div>
