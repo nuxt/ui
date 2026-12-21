@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Ҷустуҷӯ…',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд'
     },
-    dashboardSearch: {
-      theme: 'Мавзӯъ'
-    },
-    dashboardSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Кам кардан',
-      expand: 'Васеъ кардан'
-    },
-    dashboardSidebarToggle: {
-      close: 'Пӯшидан',
-      open: 'Кушодан'
-    },
     drawer: {
       close: 'Бастан'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Бастан'
+    },
+    navbar: {
+      close: 'Пӯшидан',
+      open: 'Кушодан'
     },
     pagination: {
       first: 'Саҳифаи аввал',

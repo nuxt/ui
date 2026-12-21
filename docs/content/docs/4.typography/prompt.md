@@ -30,7 +30,7 @@ props:
     You are a Nuxt UI expert. Help me build a dashboard layout with a collapsible sidebar and a sticky top navbar.
 
     Requirements:
-    - Use `UDashboardPanel`, `UDashboardSidebar`, and `UDashboardNavbar`
+    - Use `USidebar` with `collapsible="icon"` beside a scrolling page column
     - Use semantic color tokens like `bg-soft` and `text-muted` for theming
     - The sidebar should include navigation links with icons using `UNavigationMenu`
     - The navbar should display a breadcrumb, a search button, and a user dropdown menu

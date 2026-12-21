@@ -1,5 +1,5 @@
 ---
-description: 'A collapsible sidebar with multiple visual variants.'
+description: 'A collapsible sidebar with multiple visual variants to build a dashboard layout.'
 category: layout
 links:
   - label: GitHub
@@ -10,10 +10,6 @@ links:
 ## Usage
 
 The Sidebar component is a standalone, fixed sidebar that pushes the page content. On desktop, it renders inline and can be collapsed; on mobile, it opens a [Modal](/docs/components/modal), [Slideover](/docs/components/slideover) or [Drawer](/docs/components/drawer) component.
-
-::tip{to="/docs/components/dashboard-sidebar"}
-**Sidebar vs DashboardSidebar**: This component is a simple, standalone sidebar you can drop anywhere (chat panel, settings, navigation). If you need integration with [DashboardGroup](/docs/components/dashboard-group), use [DashboardSidebar](/docs/components/dashboard-sidebar) instead.
-::
 
 Use the `header`, `default` and `footer` slots to customize the sidebar content. The `v-model:open` directive is viewport-aware: on desktop it controls the expanded/collapsed state, on mobile it controls the menu.
 
@@ -27,9 +23,13 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 ---
 ::
 
+::tip{to="/docs/components/sidebar-inset"}
+Use the `SidebarInset` component to render the page beside the sidebar, with a `Navbar` component on top to toggle it.
+::
+
 ### Variant
 
-Use the `variant` prop to change the visual style of the sidebar. Defaults to `sidebar`.
+Use the `variant` prop to change the visual style of the sidebar. Defaults to `sidebar`. With `inset`, the [SidebarInset](/docs/components/sidebar-inset) boxes the page beside it.
 
 ::component-example
 ---
@@ -178,7 +178,8 @@ props:
   rail: true
   collapsible: icon
   title: Navigation
-  ui.container: h-full
+  ui:
+    container: h-full
 slots:
   default: |
 
@@ -189,7 +190,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
-### Resizable :badge{label="Soon" class="align-text-top"}
+### Resizable
 
 Use the `resizable` prop to let the user drag the rail to resize the sidebar. A click on the rail still toggles it, and dragging below half the minimum width collapses it. It has no effect when `collapsible` is `none`.
 
@@ -225,7 +226,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 Pass an object to set the width range in rem, the default is `{ min: 12, max: 24 }`.
 ::
 
-### Peek :badge{label="Soon" class="align-text-top"}
+### Peek
 
 Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open. It's also `resizable` here, so dragging its edge while it peeks keeps it open at that width.
 
@@ -374,7 +375,7 @@ props:
 Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode you choose.
 ::
 
-### Auto close :badge{label="Soon" class="align-text-top"}
+### Auto close
 
 The sidebar menu closes on mobile when the route changes. Set the `auto-close` prop to `false` to keep it open.
 
@@ -385,6 +386,62 @@ The sidebar menu closes on mobile when the route changes. Set the `auto-close` p
 ```
 
 ## Examples
+
+### Within a dashboard layout
+
+Use the Sidebar with a [SidebarInset](/docs/components/sidebar-inset) and a [Navbar](/docs/components/navbar) at the top of the page to build a dashboard. Use [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `ref` to keep the sidebar state across page reloads.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-dashboard-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Below its breakpoint, the Sidebar uses `open` for its menu. In this example, only the desktop state is saved in a cookie, so a visit on mobile doesn't reset it.
+::
+
+In an app, keep the Sidebar in a layout and share its open state with the Navbar of each page with `useState`. Each page renders a single root, which fills the SidebarInset:
+
+```vue [layouts/dashboard.vue]
+<script setup lang="ts">
+const open = useState('sidebar-open', () => true)
+</script>
+
+<template>
+  <div class="flex h-svh overflow-hidden">
+    <USidebar v-model:open="open" collapsible="icon" />
+
+    <USidebarInset>
+      <slot />
+    </USidebarInset>
+  </div>
+</template>
+```
+
+```vue [pages/index.vue]
+<script setup lang="ts">
+definePageMeta({
+  layout: 'dashboard'
+})
+
+const open = useState<boolean>('sidebar-open')
+</script>
+
+<template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <UNavbar v-model:open="open" title="Home" />
+
+    <div class="flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)">
+      <HomeStats />
+    </div>
+  </div>
+</template>
+```
 
 ### Control open state
 
@@ -404,25 +461,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the open state of the Sidebar by pressing :kbd{value="O"}.
 ::
 
-### Persist open state
-
-Use [`useLocalStorage`](https://vueuse.org/core/useLocalStorage/) from VueUse or [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `ref` to persist the sidebar state across page reloads.
-
-::component-example
----
-collapse: true
-prettier: true
-name: 'sidebar-persist-example'
-overflowHidden: true
-class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
----
-::
-
-::note
-The only difference with the previous example is replacing `ref(true)` with `useLocalStorage('sidebar-open', true)`.
-::
-
-### Persist width :badge{label="Soon" class="align-text-top"}
+### Persist width
 
 Bind the `width` of a `resizable` sidebar with `v-model:width` to keep it across page reloads. The value is in rem and sets the `--sidebar-width` CSS variable.
 

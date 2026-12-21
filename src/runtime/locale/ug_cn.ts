@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'ئىزدەش…',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
     },
-    dashboardSearch: {
-      theme: 'تېما'
-    },
-    dashboardSearchButton: {
-      label: 'ئىزدەش…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'تارايتىش',
-      expand: 'كېڭەيتىش'
-    },
-    dashboardSidebarToggle: {
-      close: 'تاقاش',
-      open: 'ئېچىش'
-    },
     drawer: {
       close: 'تاقاش'
     },
@@ -167,6 +153,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'تاقاش'
+    },
+    navbar: {
+      close: 'تاقاش',
+      open: 'ئېچىش'
     },
     pagination: {
       first: 'بىرىنچى بەت',

@@ -36,23 +36,7 @@ function onSubmit() {
 </script>
 
 <template>
-  <div class="flex flex-1">
-    <div class="flex-1 flex flex-col">
-      <div class="h-(--ui-header-height) shrink-0 flex items-center justify-end px-4 border-b border-default">
-        <UButton
-          icon="i-lucide-panel-right"
-          color="neutral"
-          variant="ghost"
-          aria-label="Toggle sidebar"
-          @click="open = !open"
-        />
-      </div>
-
-      <div class="flex-1 p-4">
-        <Placeholder class="size-full" />
-      </div>
-    </div>
-
+  <div class="flex flex-1 flex-row-reverse">
     <USidebar
       v-model:open="open"
       side="end"
@@ -97,5 +81,13 @@ function onSubmit() {
         </UChatPrompt>
       </template>
     </USidebar>
+
+    <USidebarInset>
+      <UNavbar v-model:open="open" toggle-side="end" />
+
+      <div class="flex-1 p-4">
+        <Placeholder class="size-full" />
+      </div>
+    </USidebarInset>
   </div>
 </template>

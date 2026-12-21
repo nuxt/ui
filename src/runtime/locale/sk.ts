@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Hľadať…',
       noMatch: 'Žiadna zhoda'
     },
-    dashboardSearch: {
-      theme: 'Farebný režim'
-    },
-    dashboardSearchButton: {
-      label: 'Hľadať…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zbaliť bočný panel',
-      expand: 'Rozbaliť bočný panel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zatvoriť bočný panel',
-      open: 'Otvoriť bočný panel'
-    },
     drawer: {
       close: 'Zatvoriť'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Zatvoriť'
+    },
+    navbar: {
+      close: 'Zatvoriť bočný panel',
+      open: 'Otvoriť bočný panel'
     },
     pagination: {
       first: 'Prvá stránka',

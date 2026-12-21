@@ -12,36 +12,16 @@ provide('components', components)
 
 <template>
   <UApp>
-    <UDashboardGroup unit="rem">
-      <UDashboardSidebar class="bg-soft/25">
-        <template #header>
-          <NuxtLink to="/" class="text-strong">
-            <Logo class="h-5 w-auto" />
-          </NuxtLink>
+    <div class="flex h-svh overflow-hidden">
+      <PlaygroundSidebar :items="items" :components="components" />
 
-          <div class="flex items-center ms-auto">
-            <ThemeDropdown />
-
-            <UColorModeButton />
-          </div>
-        </template>
-
-        <UDashboardSearchButton />
-
-        <UNavigationMenu :items="items" orientation="vertical" />
-
-        <USeparator type="dashed" />
-
-        <UNavigationMenu :items="components" orientation="vertical" />
-      </UDashboardSidebar>
-
-      <UDashboardPanel>
-        <UDashboardNavbar class="border-b-0" />
+      <div class="relative flex flex-col flex-1 min-w-0">
+        <PlaygroundNavbar class="border-b-0" />
 
         <UError :error="error" />
-      </UDashboardPanel>
+      </div>
 
-      <UDashboardSearch :groups="groups" />
-    </UDashboardGroup>
+      <PlaygroundSearch :groups="groups" />
+    </div>
   </UApp>
 </template>

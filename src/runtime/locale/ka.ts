@@ -91,20 +91,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'ძიება…',
       noMatch: 'შესატყვისი მონაცემები არ არის'
     },
-    dashboardSearch: {
-      theme: 'თემა'
-    },
-    dashboardSearchButton: {
-      label: 'ძიება…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'გვერდითი ზოლის ჩაკეცვა',
-      expand: 'გვერდითი ზოლის გაშლა'
-    },
-    dashboardSidebarToggle: {
-      close: 'გვერდითი ზოლის დახურვა',
-      open: 'გვერდითი ზოლის გახსნა'
-    },
     drawer: {
       close: 'დახურვა'
     },
@@ -169,6 +155,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'დახურვა'
+    },
+    navbar: {
+      close: 'გვერდითი ზოლის დახურვა',
+      open: 'გვერდითი ზოლის გახსნა'
     },
     pagination: {
       first: 'პირველი გვერდი',

@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Cari…',
       noMatch: 'Tidak ada data yang cocok'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cari…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ciutkan sidebar',
-      expand: 'Perluas sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tutup sidebar',
-      open: 'Buka sidebar'
-    },
     drawer: {
       close: 'Tutup'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Tutup'
+    },
+    navbar: {
+      close: 'Tutup sidebar',
+      open: 'Buka sidebar'
     },
     pagination: {
       first: 'Halaman pertama',

@@ -15,6 +15,7 @@ const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
 const input = ref('')
+const sidebarOpen = ref(true)
 
 const initialMessages: UIMessage[] = [{
   id: '1',
@@ -23,7 +24,7 @@ const initialMessages: UIMessage[] = [{
 }, {
   id: '2',
   role: 'assistant',
-  parts: [{ type: 'text', text: 'Great choice! Start with UDashboardGroup as the root layout, then add a UDashboardSidebar for navigation and a UDashboardPanel for each page. The sidebar is collapsible and resizable out of the box, so you get a polished shell before writing any custom code.' }]
+  parts: [{ type: 'text', text: 'Great choice! Start with USidebar for navigation beside a column for each page. The sidebar collapses to icons on desktop and becomes a menu on mobile, so you get a polished shell before writing any custom code.' }]
 }, {
   id: '3',
   role: 'user',
@@ -96,31 +97,33 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
 
 <template>
   <!-- The template's layout: a collapsible sidebar beside a floating panel on a
-       muted body. UDashboardGroup is `fixed inset-0` by default, so it gets
+       muted body. The sidebar container is `fixed` by default, so it gets
        contained in the preview pane instead. -->
-  <UDashboardGroup
-    unit="rem"
-    :persistent="false"
-    class="relative inset-auto size-full bg-tint"
-  >
-    <UDashboardSidebar
-      collapsible
-      resizable
-      :min-size="12"
-      :menu="{ inset: true }"
-      class="flex min-h-0 bg-transparent border-r-0 py-4"
+  <div class="relative flex size-full overflow-hidden bg-tint">
+    <USidebar
+      v-model:open="sidebarOpen"
+      collapsible="icon"
+      variant="inset"
+      :ui="{ container: 'absolute h-full' }"
     >
-      <template #header="{ collapsed }">
-        <div v-if="!collapsed" class="flex items-center gap-1.5 px-2.5 py-1">
+      <template #header="{ state }">
+        <div v-if="state === 'expanded'" class="flex items-center gap-1.5 px-2.5 py-1">
           <UIcon :name="studioIcons.messageCircle" class="size-6 text-primary shrink-0" />
           <span class="text-xl font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-strong">Chat</span>
         </div>
 
-        <UDashboardSidebarCollapse class="ms-auto" />
+        <UButton
+          :icon="state === 'expanded' ? appConfig.ui.icons.panelClose : appConfig.ui.icons.panelOpen"
+          color="neutral"
+          variant="ghost"
+          aria-label="Toggle sidebar"
+          class="ms-auto"
+          @click="sidebarOpen = !sidebarOpen"
+        />
       </template>
 
-      <template #default="{ collapsed }">
-        <UNavigationMenu :collapsed="collapsed" :items="menuItems" orientation="vertical">
+      <template #default="{ state }">
+        <UNavigationMenu :collapsed="state === 'collapsed'" :items="menuItems" orientation="vertical">
           <template #item-trailing="{ item }">
             <div v-if="item.kbds?.length" class="flex items-center gap-px opacity-0 group-hover:opacity-100 transition-opacity">
               <UKbd
@@ -136,7 +139,7 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
         </UNavigationMenu>
 
         <UNavigationMenu
-          v-if="!collapsed"
+          v-if="state === 'expanded'"
           :items="historyItems"
           orientation="vertical"
           :ui="{
@@ -162,61 +165,67 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
         </UNavigationMenu>
       </template>
 
-      <template #footer="{ collapsed }">
+      <template #footer="{ state }">
         <UDropdownMenu
           :items="userItems"
           :content="{ align: 'center', collisionPadding: 12 }"
-          :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+          :ui="{ content: state === 'collapsed' ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
         >
           <UButton
-            :label="collapsed ? undefined : 'Benjamin Canac'"
+            :label="state === 'collapsed' ? undefined : 'Benjamin Canac'"
             :avatar="{ src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac' }"
-            :trailing-icon="collapsed ? undefined : studioIcons.sort"
+            :trailing-icon="state === 'collapsed' ? undefined : studioIcons.sort"
             color="neutral"
             variant="ghost"
             block
-            :square="collapsed"
+            :square="state === 'collapsed'"
             class="data-[state=open]:bg-soft"
             :ui="{ trailingIcon: 'ms-auto text-faint' }"
           />
         </UDropdownMenu>
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
     <!-- The template's signature: the conversation floats over the body. -->
     <div class="flex-1 flex m-4 lg:ms-0 rounded-lg ring ring-default bg-default/75 shadow-sm min-w-0 overflow-hidden">
-      <UDashboardPanel class="relative min-h-0" :ui="{ body: 'p-0 sm:p-0 overscroll-none scroll-pt-(--ui-header-height)' }">
-        <template #header>
-          <!-- Transparent and absolute, so the messages scroll under a blur.
-               Rounded like the panel: a backdrop filter paints its own square
-               corners past the parent's overflow clip. -->
-          <UDashboardNavbar class="absolute top-0 inset-x-0 rounded-t-lg border-b-0 z-10 backdrop-blur-sm sm:px-4">
-            <template #leading>
-              <span />
-            </template>
+      <div class="relative flex flex-col flex-1 min-w-0 min-h-0">
+        <!-- Transparent and absolute, so the messages scroll under a blur.
+             Rounded like the panel: a backdrop filter paints its own square
+             corners past the parent's overflow clip. -->
+        <div class="absolute top-0 inset-x-0 z-10 h-(--ui-header-height) flex items-center gap-1.5 px-4 rounded-t-lg backdrop-blur-sm">
+          <UButton
+            :icon="appConfig.ui.icons.menu"
+            color="neutral"
+            variant="ghost"
+            aria-label="Open menu"
+            class="lg:hidden"
+            @click="sidebarOpen = true"
+          />
 
-            <template #title>
-              <UDropdownMenu :items="chatActions" :content="{ align: 'start' }">
-                <UButton
-                  label="Building a dashboard with Nuxt UI"
-                  :trailing-icon="appConfig.ui.icons.chevronDown"
-                  color="neutral"
-                  variant="ghost"
-                  class="max-w-3xs data-[state=open]:bg-soft"
-                  :ui="{ trailingIcon: 'text-faint shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200' }"
-                />
-              </UDropdownMenu>
-            </template>
+          <UDropdownMenu :items="chatActions" :content="{ align: 'start' }">
+            <UButton
+              label="Building a dashboard with Nuxt UI"
+              :trailing-icon="appConfig.ui.icons.chevronDown"
+              color="neutral"
+              variant="ghost"
+              class="max-w-3xs data-[state=open]:bg-soft"
+              :ui="{ trailingIcon: 'text-faint shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+            />
+          </UDropdownMenu>
 
-            <template #end>
-              <UTooltip text="Share chat">
-                <UButton :icon="studioIcons.share" color="neutral" variant="ghost" square aria-label="Share chat" />
-              </UTooltip>
-            </template>
-          </UDashboardNavbar>
-        </template>
+          <UTooltip text="Share chat">
+            <UButton
+              :icon="studioIcons.share"
+              color="neutral"
+              variant="ghost"
+              square
+              aria-label="Share chat"
+              class="ms-auto"
+            />
+          </UTooltip>
+        </div>
 
-        <template #body>
+        <div class="flex flex-col flex-1 overflow-y-auto overscroll-none scroll-pt-(--ui-header-height)">
           <!-- The template caps the column at --ui-container-width: 3xl. -->
           <UContainer class="flex-1 flex flex-col gap-4 sm:gap-6" style="--ui-container-width: var(--container-3xl)">
             <UChatMessages
@@ -285,8 +294,8 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
               </template>
             </UChatMessages>
           </UContainer>
-        </template>
-      </UDashboardPanel>
+        </div>
+      </div>
     </div>
-  </UDashboardGroup>
+  </div>
 </template>

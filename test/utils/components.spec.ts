@@ -52,7 +52,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
   })
 
   it('resolves the lazy loaded overlays of menu components', async () => {
-    for (const component of ['Header', 'DashboardSidebar', 'Sidebar']) {
+    for (const component of ['Header', 'Sidebar']) {
       const detected = await detectUsedComponents([fixtureUsing(`<U${component} />`)], 'U', componentDir)
 
       expect(detected).toContain('Modal')

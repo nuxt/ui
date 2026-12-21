@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: '搜尋…',
       noMatch: '沒有相符的資料'
     },
-    dashboardSearch: {
-      theme: '主題'
-    },
-    dashboardSearchButton: {
-      label: '搜尋…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '收起側邊欄',
-      expand: '展開側邊欄'
-    },
-    dashboardSidebarToggle: {
-      close: '關閉側邊欄',
-      open: '開啟側邊欄'
-    },
     drawer: {
       close: '關閉'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: '關閉'
+    },
+    navbar: {
+      close: '關閉側邊欄',
+      open: '開啟側邊欄'
     },
     pagination: {
       first: '第一頁',

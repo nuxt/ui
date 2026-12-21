@@ -90,20 +90,6 @@ export default defineLocale<Messages>({
       filterPlaceholder: 'Søg…',
       noMatch: 'Ingen matchende data'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Søg…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sammenfold sidemenu',
-      expand: 'Udvid sidemenu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Luk sidemenu',
-      open: 'Åbn sidemenu'
-    },
     drawer: {
       close: 'Luk'
     },
@@ -166,6 +152,10 @@ export default defineLocale<Messages>({
     },
     modal: {
       close: 'Luk'
+    },
+    navbar: {
+      close: 'Luk sidemenu',
+      open: 'Åbn sidemenu'
     },
     pagination: {
       first: 'Første side',
