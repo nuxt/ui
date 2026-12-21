@@ -365,7 +365,7 @@ The root sets `--timeline-count`, how many events it holds, and each item `--tim
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

@@ -54,7 +54,7 @@ Use the `items` prop as an array of objects with the following properties:
 
 The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to its tab. Its `class` goes to its panel.
 
-You can pass any property from the [Link](/docs/components/link#api) component such as `to`, `target`, etc. to [render a tab as a link](#with-links).
+You can pass any property from the [Link](/docs/components/link#api) component, like `to` or `target`, to [render a tab as a link](#with-links).
 
 ::component-code
 ---
@@ -156,7 +156,7 @@ props:
 
 ### Keep Mounted
 
-Panels unmount when another tab is selected. Use the `keep-mounted` prop to keep them hidden in the page, which preserves their local state such as a draft.
+Panels unmount when another tab is selected. Use the `keep-mounted` prop to keep them hidden in the page, which preserves their local state, like a draft.
 
 ::component-code
 ---
@@ -424,7 +424,7 @@ You can control the selected tab by a URL query parameter, using `route.query.ta
 
 ### With links
 
-Give the items a `to` or `href` property to render the tabs as links. They keep their tab role, and modified clicks such as :kbd{value="mod"} + click keep their browser behavior. Derive the selected value from the route, the navigation updates it.
+Give the items a `to` or `href` property to render the tabs as links. They keep their tab role, and modified clicks like :kbd{value="mod"} + click keep their browser behavior. Derive the selected value from the route, the navigation updates it.
 
 :component-example{name="tabs-links-example"}
 
@@ -438,7 +438,7 @@ Use the `#panel` slot to customize the panel of each item.
 
 Use the `slot` property to customize the panel of a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 

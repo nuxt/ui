@@ -341,7 +341,7 @@ name: 'number-input-without-buttons-example'
 
 ### Within a Field
 
-You can use the NumberInput within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc.
+You can use the NumberInput within a [Field](/docs/components/field) component to display a label, help text or a required indicator.
 
 ::component-example
 ---
@@ -445,7 +445,7 @@ The `value-change` and `value-commit` events receive the value and its `details`
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

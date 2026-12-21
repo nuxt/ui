@@ -545,7 +545,7 @@ props:
 
 ### With icons in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
 
 ::component-code
 ---

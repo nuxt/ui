@@ -213,7 +213,7 @@ The `leading` and `trailing` slots receive the `state` of the input, with `capsL
 
 ### With strength indicator
 
-You can use the [Progress](/docs/components/progress) component to display the password strength.
+Use the [Progress](/docs/components/progress) component to display the password strength.
 
 ::component-example
 ---
@@ -292,7 +292,7 @@ The `value-change` and `visible-change` events receive the new value and its `de
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

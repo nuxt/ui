@@ -1047,7 +1047,7 @@ props:
 
 ### With icon in items
 
-You can use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
+Use the `icon` property to display an [Icon](/docs/components/icon) inside the items. The icon stays out of the name of the item, of the search and of the match marks. Add `mirror` to an icon that points a way, like an arrow, to flip it in right-to-left text.
 
 ::component-example
 ---
@@ -1062,7 +1062,7 @@ This example uses the [`value-icon`](#value-icon) prop to display the icon of th
 
 ### With avatar in items
 
-You can use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
+Use the `avatar` property to display an [Avatar](/docs/components/avatar) inside the items.
 
 ::component-example
 ---
@@ -1077,7 +1077,7 @@ In this example, the `#leading` slot uses its `item` prop to display the avatar 
 
 ### With chip in items
 
-You can use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
+Use the `chip` property to display a [Chip](/docs/components/chip) inside the items.
 
 ::component-example
 ---
@@ -1232,7 +1232,7 @@ Inside a [Form](/docs/components/form) and a [Field](/docs/components/field), th
 
 ### With floating label
 
-You can use the default slot with the `ui.input` slot to create a floating label.
+Use the default slot with the `ui.input` slot to create a floating label.
 
 ::component-example
 ---
@@ -1424,7 +1424,7 @@ This component also supports all native `<input>` HTML attributes. They land on 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
@@ -1445,7 +1445,7 @@ When accessing the component via a template ref, you can use the following:
 
 ## Theme
 
-The parts follow UI SDK's Combobox: each one has a `data-slot` like `combobox-input` or `combobox-item`, and shows its state through data attributes such as `data-open`, `data-highlighted`, `data-selected` and `data-disabled`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from, and `data-modality="keyboard"` while the keyboard moves the highlight.
+The parts follow UI SDK's Combobox: each one has a `data-slot` like `combobox-input` or `combobox-item`, and shows its state through data attributes like `data-open`, `data-highlighted`, `data-selected` and `data-disabled`. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from, and `data-modality="keyboard"` while the keyboard moves the highlight.
 
 :component-theme
 

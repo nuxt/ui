@@ -1,5 +1,5 @@
 ---
-description: Show a measurement within a known range, such as storage used or an account quota.
+description: Show a measurement within a known range, like storage used or an account quota.
 category: element
 keywords:
   - meter

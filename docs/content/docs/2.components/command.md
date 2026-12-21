@@ -106,7 +106,7 @@ A command takes the following properties:
 
 The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The command is then rendered as a link: :kbd{value="Enter"} follows it like a click.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`. The command is then rendered as a link: :kbd{value="Enter"} follows it like a click.
 
 ::tip
 Type your items with `CommandItem[]`{lang="ts-type"}. Custom fields go in its generic, like `CommandItem<{ id: number }>[]`{lang="ts-type"}, and reach the item slots typed.
@@ -694,7 +694,7 @@ This can be useful when using the Command inside a [Dialog](/docs/components/dia
 
 ### With footer slot
 
-Use the `#footer` slot to add custom content at the bottom of the Command, such as keyboard shortcuts help or additional actions.
+Use the `#footer` slot to add custom content at the bottom of the Command, like keyboard shortcuts help or additional actions.
 
 ::component-example
 ---
@@ -708,7 +708,7 @@ class: '!p-0'
 
 Use the `slot` property to customize a specific command.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}
@@ -805,7 +805,7 @@ The module also exports `unstyled`, the same parts without a class.
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

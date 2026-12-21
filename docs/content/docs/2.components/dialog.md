@@ -34,7 +34,7 @@ name: 'dialog-example'
 ::
 
 ::tip
-You can use the `#header` and `#footer` slots to customize the Dialog's content, or the `#content` slot to replace it entirely.
+Use the `#header` and `#footer` slots to customize the Dialog's content, or the `#content` slot to replace it entirely.
 ::
 
 ### Title
@@ -537,12 +537,12 @@ This lets you move the trigger outside of the Dialog or remove it entirely.
 ::
 
 ::note
-Listen to the `open-change` event to know why the Dialog opens or closes. Its second argument holds the `reason`, such as `escape-key` or `outside-press`, and a `cancel()` function to stop the change.
+Listen to the `open-change` event to know why the Dialog opens or closes. Its second argument holds the `reason`, like `escape-key` or `outside-press`, and a `cancel()` function to stop the change.
 ::
 
 ### Programmatic usage
 
-You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Dialog programmatically.
+Use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Dialog programmatically.
 
 ::note
 The overlays of `useOverlay` mount themselves, there is nothing to add to your app.
@@ -808,7 +808,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

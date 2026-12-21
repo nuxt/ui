@@ -280,7 +280,7 @@ props:
 
 ### Within a Field
 
-You can use the Textarea within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc. The Field labels and describes the Textarea. Set `required` on the Textarea: the Field reads it from there.
+You can use the Textarea within a [Field](/docs/components/field) component to display a label, help text or a required indicator. The Field labels and describes the Textarea. Set `required` on the Textarea: the Field reads it from there.
 
 ::component-example
 ---

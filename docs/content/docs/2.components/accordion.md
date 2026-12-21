@@ -414,7 +414,7 @@ props:
 
 ### With a kept panel
 
-Use the `panel.keepMounted` property of an item to keep its panel in the page while closed. This preserves local state, such as a draft in a field.
+Use the `panel.keepMounted` property of an item to keep its panel in the page while closed. This preserves local state, like a draft in a field.
 
 ::component-example
 ---
@@ -673,7 +673,7 @@ The `value-change` event receives the open items and its `details`: the `reason`
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

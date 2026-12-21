@@ -140,7 +140,7 @@ props:
 ::
 
 ::tip
-The `value` of an item identifies it in the selection, the expanded branches and the checked items. It is a string, unique in the whole tree: a path such as `app/components/Card.vue` works well. An item with `children`, even empty, is a branch.
+The `value` of an item identifies it in the selection, the expanded branches and the checked items. It is a string, unique in the whole tree: a path like `app/components/Card.vue` works well. An item with `children`, even empty, is a branch.
 ::
 
 ### Paths
@@ -1073,7 +1073,7 @@ The `value-change`, `expanded-change` and `checked-change` events receive the ne
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

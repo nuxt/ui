@@ -392,7 +392,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

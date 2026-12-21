@@ -144,7 +144,7 @@ An item takes the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemWrapper?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelExternalIcon?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue, itemIndicator?: ClassNameValue }`{lang="ts-type"}
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The item is then rendered as a link: :kbd{value="Enter"} follows it like a click, and keeps its target and modifier keys.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`. The item is then rendered as a link: :kbd{value="Enter"} follows it like a click, and keeps its target and modifier keys.
 
 ::component-code
 ---
@@ -961,7 +961,7 @@ const menu = createMenuController<File>()
 
 Use the `slot` property to customize a specific item.
 
-You will have access to the following slots:
+You have access to the following slots:
 
 - `#{{ item.slot }}`{lang="ts-type"}
 - `#{{ item.slot }}-leading`{lang="ts-type"}

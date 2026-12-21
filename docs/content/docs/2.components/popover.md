@@ -440,7 +440,7 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 ::
 
 ::note
-Listen to the `open-change` event to know why the Popover opens or closes. Its second argument holds the `reason`, such as `escape-key` or `outside-press`, and a `cancel()` function to stop the change.
+Listen to the `open-change` event to know why the Popover opens or closes. Its second argument holds the `reason`, like `escape-key` or `outside-press`, and a `cancel()` function to stop the change.
 ::
 
 ### Open on hover
@@ -643,7 +643,7 @@ The `open-change` event receives the new state and its `details`: the `reason`, 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

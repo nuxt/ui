@@ -191,7 +191,7 @@ props:
 
 ### Within a Field
 
-You can use the TimeInput within a [Field](/docs/components/field) component to display a label, help text, required indicator, etc.
+You can use the TimeInput within a [Field](/docs/components/field) component to display a label, help text or a required indicator.
 
 ::component-example
 ---
@@ -235,7 +235,7 @@ The `value-change` event runs before `update:modelValue`. It receives the new va
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

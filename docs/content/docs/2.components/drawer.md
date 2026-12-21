@@ -520,12 +520,12 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 ::
 
 ::note
-Listen to the `open-change` event to know why the Drawer opens or closes. Its second argument holds the `reason`, such as `swipe` or `escape-key`, and a `cancel()` function to stop the change.
+Listen to the `open-change` event to know why the Drawer opens or closes. Its second argument holds the `reason`, like `swipe` or `escape-key`, and a `cancel()` function to stop the change.
 ::
 
 ### Programmatic usage
 
-You can use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Drawer programmatically.
+Use the [`useOverlay`](/docs/composables/use-overlay) composable to open a Drawer programmatically.
 
 First, create a drawer component that will be opened programmatically:
 
@@ -716,7 +716,7 @@ The `snap-point-change` event receives the new snap point and its `details`, wit
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

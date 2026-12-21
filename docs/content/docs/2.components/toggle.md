@@ -156,7 +156,7 @@ Use the `v-model` directive or the `model-value` prop to control the pressed sta
 
 ### With a controller
 
-Every Toggle has a controller, exposed through a template ref, to press it from anywhere, such as a keyboard shortcut. `toggle()` and `setPressed()` run `pressed-change` with the `imperative` reason, and return `false` when the change is canceled.
+Every Toggle has a controller, exposed through a template ref, to press it from anywhere, like a keyboard shortcut. `toggle()` and `setPressed()` run `pressed-change` with the `imperative` reason, and return `false` when the change is canceled.
 
 ::component-example
 ---
@@ -251,7 +251,7 @@ The `pressed-change` event receives the new state and its `details`: the `reason
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

@@ -82,7 +82,7 @@ props:
 
 ### Accept
 
-Use the `accept` prop to specify the allowed file types. Provide [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types), wildcards and file extensions, in a comma-separated string or an array (e.g. `['image/*', '.pdf']`). It checks the files from the picker, drops and pastes. By default, any file is accepted.
+Use the `accept` prop to specify the allowed file types. Provide [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types), wildcards and file extensions, in a comma-separated string or an array (like `['image/*', '.pdf']`). It checks the files from the picker, drops and pastes. By default, any file is accepted.
 
 ::component-code
 ---
@@ -353,7 +353,7 @@ name: 'file-input-form-validation-example'
 
 ### With rejected files
 
-Files that fail the `accept`, `max-files`, `min-size` or `max-size` checks are left out. Listen to the `reject` event to say why: each rejection has its `file` and its `reasons`, such as `file-type` or `file-too-large`. Use the `validate` prop for checks of your own, it returns the reason to reject a file.
+Files that fail the `accept`, `max-files`, `min-size` or `max-size` checks are left out. Listen to the `reject` event to say why: each rejection has its `file` and its `reasons`, like `file-type` or `file-too-large`. Use the `validate` prop for checks of your own, it returns the reason to reject a file.
 
 ::component-example
 ---
@@ -375,7 +375,7 @@ Screen readers hear the files that were added, removed or rejected, in English. 
 
 ### With default slot
 
-You can use the default slot to make your own FileInput component.
+Use the default slot to make your own FileInput component.
 
 ::component-example
 ---
@@ -387,7 +387,7 @@ name: 'file-input-default-slot-example'
 
 ### With files-bottom slot
 
-You can use the `files-bottom` slot to add a [Button](/docs/components/button) under the files list to remove all files for example.
+Use the `files-bottom` slot to add a [Button](/docs/components/button) under the files list to remove all files for example.
 
 ::component-example
 ---
@@ -403,7 +403,7 @@ The `interactive` prop is set to `false` in this example to prevent the default 
 
 ### With files-top slot
 
-You can use the `files-top` slot to add a [Button](/docs/components/button) above the files list to add new files for example.
+Use the `files-top` slot to add a [Button](/docs/components/button) above the files list to add new files for example.
 
 ::component-example
 ---
@@ -479,7 +479,7 @@ The `value-change` event receives the files and its `details`: the `reason`, the
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

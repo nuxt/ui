@@ -304,7 +304,7 @@ The `value-change` and `value-commit` events receive the code and its `details`:
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

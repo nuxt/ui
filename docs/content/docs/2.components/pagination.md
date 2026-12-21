@@ -434,7 +434,7 @@ The `page-change` event receives the new page and its `details`: the `reason`, t
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

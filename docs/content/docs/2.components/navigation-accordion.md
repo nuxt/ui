@@ -96,7 +96,7 @@ Use the `items` prop as an array of objects with the following properties:
 
 The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. An item can also be a group, `{ type: 'group', label?: string, items: NavigationAccordionLinkItem[] }`, or a separator, `{ type: 'separator' }`.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`. An item can also be a group, `{ type: 'group', label?: string, items: NavigationAccordionLinkItem[] }`, or a separator, `{ type: 'separator' }`.
 
 ::note
 A section with a link renders the link, and a chevron button beside it that opens the section. A section without a link is a single button with its label and a chevron.
@@ -642,7 +642,7 @@ Every NavigationAccordion has a controller for its first level, exposed through 
 
 ### With custom slot
 
-Use the `slot` property to customize a specific item. You will have access to the `#{{ item.slot }}`{lang="ts-type"}, `#{{ item.slot }}-leading`{lang="ts-type"}, `#{{ item.slot }}-label`{lang="ts-type"} and `#{{ item.slot }}-trailing`{lang="ts-type"} slots.
+Use the `slot` property to customize a specific item. You have access to the `#{{ item.slot }}`{lang="ts-type"}, `#{{ item.slot }}-leading`{lang="ts-type"}, `#{{ item.slot }}-label`{lang="ts-type"} and `#{{ item.slot }}-trailing`{lang="ts-type"} slots.
 
 ::tip{to="#slots"}
 You can also use the `#item`, `#item-leading`, `#item-label` and `#item-trailing` slots to customize all items.
@@ -724,7 +724,7 @@ The `value-change` event receives the open sections of the first level and its `
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

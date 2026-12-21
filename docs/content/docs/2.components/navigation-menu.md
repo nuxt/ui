@@ -127,7 +127,7 @@ Use the `items` prop as an array of objects with the following properties:
 
 The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
 
-You can pass any property from the [Link](/docs/components/link#props) component such as `to`, `target`, etc. The `description` of a child shows under its label in a horizontal menu.
+You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`. The `description` of a child shows under its label in a horizontal menu.
 
 An item can also be a group, `{ type: 'group', label?: string, items: NavigationMenuLinkItem[] }`, or a separator, `{ type: 'separator' }`, like in a [Menu](/docs/components/menu).
 
@@ -1194,7 +1194,7 @@ The `value-change` event receives the open item's value, or `null`, and its `det
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |

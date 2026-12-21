@@ -1,6 +1,6 @@
 ---
 title: TriggerMenu
-description: A textarea that suggests what to insert when typing a trigger such as @, / or #.
+description: A textarea that suggests what to insert when typing a trigger like @, / or #.
 category: form
 keywords:
   - mention
@@ -571,7 +571,7 @@ This component also supports all native `<textarea>` HTML attributes. They land 
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
@@ -592,7 +592,7 @@ When accessing the component via a template ref, you can use the following:
 
 ## Theme
 
-The parts follow UI SDK's TriggerMenu: each one has a `data-slot` like `trigger-menu-input` or `trigger-menu-item`, and shows its state through data attributes such as `data-open`, `data-highlighted` and `data-disabled`. The content has `data-trigger`, the `char` of the open trigger, to style each list its own way. It gets `data-has-icons` while one of its items has an icon, and each of those items `data-has-icon`. Its `data-modality` says whether the `keyboard` or a `pointer` moved the highlight, and its list has `aria-busy` while the items load, which the theme fades. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from.
+The parts follow UI SDK's TriggerMenu: each one has a `data-slot` like `trigger-menu-input` or `trigger-menu-item`, and shows its state through data attributes like `data-open`, `data-highlighted` and `data-disabled`. The content has `data-trigger`, the `char` of the open trigger, to style each list its own way. It gets `data-has-icons` while one of its items has an icon, and each of those items `data-has-icon`. Its `data-modality` says whether the `keyboard` or a `pointer` moved the highlight, and its list has `aria-busy` while the items load, which the theme fades. The content has `data-starting-style` and `data-ending-style` while it opens and closes, which the theme transitions from.
 
 :component-theme
 

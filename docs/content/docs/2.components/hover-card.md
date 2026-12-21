@@ -93,7 +93,7 @@ slots:
 :placeholder{class="size-48 m-4 inline-flex"}
 ::
 
-The `content` prop also positions the card against something other than the link with `anchor`: an element, a selector, a point such as `{ x, y }`, or an object with `getBoundingClientRect()`. `keepMounted` keeps the closed card in the page, hidden.
+The `content` prop also positions the card against something other than the link with `anchor`: an element, a selector, a point like `{ x, y }`, or an object with `getBoundingClientRect()`. `keepMounted` keeps the closed card in the page, hidden.
 
 ```vue
 <template>
@@ -218,7 +218,7 @@ In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcu
 ::
 
 ::note
-Listen to the `open-change` event to know why the HoverCard opens or closes. Its second argument holds the `reason`, such as `trigger-hover`, `trigger-focus` or `escape-key`, and a `cancel()` function to stop the change.
+Listen to the `open-change` event to know why the HoverCard opens or closes. Its second argument holds the `reason`, like `trigger-hover`, `trigger-focus` or `escape-key`, and a `cancel()` function to stop the change.
 ::
 
 ### One card for many links
@@ -332,7 +332,7 @@ The `payload-change` event receives the new payload and its `details`, when anot
 
 ### Expose
 
-When accessing the component via a template ref, you can use the following:
+When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
