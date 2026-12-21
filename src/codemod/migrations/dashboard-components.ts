@@ -106,6 +106,9 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
       continue
     }
     const name = slot.arg?.type === 4 ? slot.arg.content : 'default'
+    if (name === 'header') {
+      report(ctx, SECTION, slot.loc.start.offset, 'With your own `#header`, add a close button for the mobile menu: the slot gives `close`')
+    }
     if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
       report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'Sidebar has no drag to resize'}`)
     } else if (slot.exp?.type === 4 && ['header', 'default', 'footer'].includes(name) && (/\bcollapsed?\b/.test(slot.exp.content) || /^\s*[\w$]+\s*$/.test(slot.exp.content))) {
