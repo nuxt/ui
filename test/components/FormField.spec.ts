@@ -33,22 +33,44 @@ vi.mock('vue', async () => {
 
 const inputComponents = [UInput, URadioGroup, UTextarea, UCheckbox, USelect, USelectMenu, UInputMenu, UInputNumber, USwitch, USlider, UPinInput, UFileUpload]
 
+// The interactive element(s) of each control, used to assert they are actually disabled.
+const controlSelectors: Record<string, string> = {
+  Input: 'input',
+  RadioGroup: '[role="radio"]',
+  Textarea: 'textarea',
+  Checkbox: '[role="checkbox"]',
+  Select: '[role="combobox"]',
+  SelectMenu: 'button[data-slot="base"]',
+  InputMenu: 'input[role="combobox"]',
+  InputNumber: 'input[role="spinbutton"]',
+  Switch: '[role="switch"]',
+  Slider: '[role="slider"]',
+  PinInput: 'input[data-slot="base"]',
+  FileUpload: 'input[type="file"]'
+}
+
+// Props some controls need to render their interactive elements.
+const controlProps: Record<string, Record<string, any>> = {
+  RadioGroup: { items: ['A', 'B'] }
+}
+
 async function renderFormField(options: {
   props: Partial<FormFieldProps>
   inputComponent: typeof inputComponents[number]
+  inputProps?: Record<string, any>
 }) {
   return await mountSuspended(UFormField, {
     props: options.props,
     slots: {
       default: {
         // @ts-expect-error - Object literal may only specify known properties, and setup does not exist in type
-        setup: () => ({ inputComponent: options.inputComponent }),
+        setup: () => ({ inputComponent: options.inputComponent, inputProps: options.inputProps }),
         components: {
           UFormField,
           ...inputComponents
         },
         template: `
-          <component :is="inputComponent" />
+          <component :is="inputComponent" v-bind="inputProps" />
         `
       }
     }
@@ -149,13 +171,18 @@ describe('FormField', () => {
       })
     }
 
-    test('disables the input when disabled', async () => {
+    test('disables the control when disabled', async () => {
       const wrapper = await renderFormField({
         props: { label: 'Label', disabled: true },
-        inputComponent
+        inputComponent,
+        inputProps: controlProps[name]
       })
 
-      expect(wrapper.find('[disabled], [data-disabled], [aria-disabled="true"]').exists()).toBe(true)
+      const controls = wrapper.findAll(controlSelectors[name]!)
+      expect(controls.length).toBeGreaterThan(0)
+      for (const control of controls) {
+        expect(control.attributes('disabled') !== undefined || control.attributes('aria-disabled') === 'true').toBe(true)
+      }
     })
 
     test('binds hints with aria-describedby', async () => {
