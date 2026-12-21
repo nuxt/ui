@@ -43,9 +43,6 @@ const categories = {
     id: 'page',
     title: 'Page'
   }, {
-    id: 'dashboard',
-    title: 'Dashboard'
-  }, {
     id: 'chat',
     title: 'AI Chat'
   }, {

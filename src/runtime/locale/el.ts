@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Σε αυτή τη σελίδα'
     },
-    dashboardSearch: {
-      theme: 'Θέμα'
-    },
-    dashboardSearchButton: {
-      label: 'Αναζήτηση…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Σύμπτυξη πλευρικής μπάρας',
-      expand: 'Επέκταση πλευρικής μπάρας'
-    },
-    dashboardSidebarToggle: {
-      close: 'Κλείσιμο πλευρικής μπάρας',
-      open: 'Άνοιγμα πλευρικής μπάρας'
-    },
     drawer: {
       close: 'Κλείσιμο',
       pending: 'Φόρτωση',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Κλείσιμο',
       pending: 'Φόρτωση'
+    },
+    navbar: {
+      close: 'Κλείσιμο πλευρικής μπάρας',
+      open: 'Άνοιγμα πλευρικής μπάρας'
     },
     pagination: {
       first: 'Πρώτη σελίδα',

@@ -421,7 +421,7 @@ The `#footer` slot measures the prompt's height itself, so the last message keep
 ::
 
 ::tip
-When the prompt sits outside the scroll container, like in the footer of a [DashboardPanel](/docs/components/dashboard-panel) or a [Sidebar](/docs/components/sidebar), make the auto scroll button stick to the bottom of the scroll container with `:ui="{ viewport: 'sticky top-auto bottom-4 h-0' }"`.
+When the prompt sits outside the scroll container, like in the footer of a [Sidebar](/docs/components/sidebar), make the auto scroll button stick to the bottom of the scroll container with `:ui="{ viewport: 'sticky top-auto bottom-4 h-0' }"`.
 ::
 
 ### With agent steps :badge{label="4.13+" class="align-middle"}

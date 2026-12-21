@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'На цій сторінці'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згорнути бічну панель',
-      expand: 'Розгорнути бічну панель'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрити бічну панель',
-      open: 'Відкрити бічну панель'
-    },
     drawer: {
       close: 'Закрити',
       pending: 'Завантаження',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Закрити',
       pending: 'Завантаження'
+    },
+    navbar: {
+      close: 'Закрити бічну панель',
+      open: 'Відкрити бічну панель'
     },
     pagination: {
       first: 'Перша сторінка',

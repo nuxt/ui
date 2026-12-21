@@ -1,6 +1,6 @@
 # Dashboard Layout
 
-Build admin interfaces with resizable sidebars, multi-panel layouts, and toolbars.
+Build admin interfaces with a collapsible sidebar next to scrolling pages.
 
 ## When to use
 
@@ -14,224 +14,70 @@ Build admin interfaces with resizable sidebars, multi-panel layouts, and toolbar
 ```
 app.vue
 └── NuxtLayout (dashboard)
-    └── UDashboardGroup
-        ├── UDashboardSidebar
-        │   ├── #header (logo, search button)
-        │   ├── #default (navigation) — receives { collapsed } slot prop
+    └── div.flex.h-svh.overflow-hidden
+        ├── USidebar (v-model:open, collapsible="icon")
+        │   ├── #header (logo, team menu) receives { state, open, close }
+        │   ├── #default (search button, navigation) receives { state, open, close }
         │   └── #footer (user menu)
-        └── NuxtPage
-            └── UDashboardPanel
-                ├── #header → UDashboardNavbar + UDashboardToolbar
-                ├── #body (scrollable content)
-                └── #footer (optional)
+        ├── USidebarInset
+        │   └── NuxtPage
+        │       └── div.flex.flex-col.flex-1.min-w-0
+        │           ├── navbar (title, sidebar toggle, actions)
+        │           ├── toolbar (optional, filters)
+        │           └── body (overflow-y-auto overscroll-none)
+        └── UDialog + UCommand (search)
 ```
 
-## Layout
+## Shared state
 
-```vue [layouts/dashboard.vue]
-<script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+The sidebar and the toggle in each navbar read the same state. On desktop `open` means expanded, below the sidebar's `breakpoint` (`lg`) it means the mobile menu is open.
 
-const items = computed<NavigationMenuItem[]>(() => [{
-  label: 'Home',
-  icon: 'i-lucide-house',
-  to: '/dashboard'
-}, {
-  label: 'Inbox',
-  icon: 'i-lucide-inbox',
-  to: '/dashboard/inbox'
-}, {
-  label: 'Users',
-  icon: 'i-lucide-users',
-  to: '/dashboard/users'
-}, {
-  label: 'Settings',
-  icon: 'i-lucide-settings',
-  to: '/dashboard/settings'
-}])
-</script>
+```ts [composables/useDashboard.ts]
+import { createSharedComposable } from '@vueuse/core'
 
-<template>
-  <UDashboardGroup>
-    <UDashboardSidebar collapsible resizable>
-      <template #header="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" />
-      </template>
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
 
-      <template #default="{ collapsed }">
-        <UNavigationMenu
-          :collapsed="collapsed"
-          :items="items"
-          orientation="vertical"
-        />
-      </template>
+export const useDashboard = createSharedComposable(() => {
+  const route = useRoute()
+  const isSearchOpen = ref(false)
 
-      <template #footer="{ collapsed }">
-        <UButton
-          :icon="collapsed ? 'i-lucide-log-out' : undefined"
-          :label="collapsed ? undefined : 'Sign out'"
-          color="neutral"
-          variant="ghost"
-          block
-        />
-      </template>
-    </UDashboardSidebar>
+  // Keep the desktop state between visits, never the mobile menu
+  const collapsed = useCookie<boolean>('sidebar-collapsed', { default: () => false })
+  const isSidebarOpen = ref(!collapsed.value)
 
-    <slot />
-  </UDashboardGroup>
-</template>
+  watch(isSidebarOpen, (open) => {
+    if (isDesktop()) {
+      collapsed.value = !open
+    }
+  })
+
+  function closeSidebarOnMobile() {
+    if (!isDesktop()) {
+      isSidebarOpen.value = false
+    }
+  }
+
+  watch(() => route.fullPath, closeSidebarOnMobile)
+
+  // A page shortcut, so it pauses while the search dialog is open: Escape closes it
+  defineShortcuts({
+    'mod+k': () => isSearchOpen.value = true
+  })
+
+  return { isSidebarOpen, isSearchOpen, closeSidebarOnMobile }
+})
 ```
 
-## Page
+## Common mistakes
 
-```vue [pages/dashboard/index.vue]
-<script setup lang="ts">
-definePageMeta({ layout: 'dashboard' })
-</script>
+- Forgetting `definePageMeta({ layout: 'dashboard' })`: the page won't use the dashboard layout without it.
+- Missing `overflow-hidden` on the layout or `overflow-y-auto` on the page body: the whole window scrolls and the sidebar scrolls away with it.
+- Missing `overscroll-none` on the page body: on macOS the whole page bounces once the body reaches its end.
+- Not reading the `state` slot prop: sidebar content should adapt when collapsed (hide labels, center icons).
+- Writing the cookie on mobile: `open` is the menu there, so a closed menu would save the sidebar as collapsed.
 
-<template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Home">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-        <template #end>
-          <UButton icon="i-lucide-plus" label="New" />
-        </template>
-      </UDashboardNavbar>
-    </template>
+## Going further
 
-    <template #body>
-      <!-- Page content -->
-    </template>
-  </UDashboardPanel>
-</template>
-```
-
-### Common mistakes
-
-- Forgetting `definePageMeta({ layout: 'dashboard' })` — the page won't use the dashboard layout without it.
-- Putting content directly in `UDashboardPanel` without using `#body` slot — content won't scroll properly.
-- Not handling the `collapsed` slot prop — sidebar content should adapt when collapsed (hide labels, center icons).
-
-## Key components
-
-### DashboardGroup
-
-Root wrapper. Manages sidebar state and persistence.
-
-| Prop | Default | Purpose |
-|---|---|---|
-| `storage` | `'cookie'` | `'cookie'` or `'local'` |
-| `persistent` | `true` | Set to `false` to stop saving sizes |
-| `storage-key` | `'dashboard'` | Storage key name |
-| `unit` | `'%'` | `'%'`, `'rem'` or `'px'` for the panel sizes |
-
-### DashboardSidebar
-
-Resizable, collapsible sidebar. Must be inside `DashboardGroup`.
-
-| Prop | Default | Purpose |
-|---|---|---|
-| `resizable` | `false` | Drag to resize |
-| `collapsible` | `false` | Collapse when dragged to edge |
-| `side` | `'start'` | `'start'` or `'end'` |
-| `mode` | `'drawer'` | Mobile: `'drawer'`, or `'modal'` for a dialog |
-
-All slots receive `{ collapsed, collapse }` — `collapsed` is the boolean state, `collapse(value)` toggles it programmatically. Use `v-model:collapsed` and `v-model:open` (mobile) for state control.
-
-### DashboardPanel
-
-Content panel with `#header`, `#body` (scrollable), `#footer`, and `#default` (raw, no scroll) slots.
-
-### DashboardNavbar / DashboardToolbar
-
-Navbar: `#leading`, `#start`, `#default`, `#end` slots + `title` prop. Use `UDashboardSidebarCollapse` in `#leading` to collapse the sidebar on desktop. The navbar already renders a mobile toggle, customized with its `toggle` prop.
-Toolbar: same slots, sits below navbar for filters/actions.
-
-### UNavigationMenu in sidebar
-
-Always pass `:collapsed="collapsed"` to `UNavigationMenu` inside a collapsible sidebar — it auto-hides labels and centers icons. Use a separate `UNavigationMenu` for the footer links (main nav + footer links), and `{ type: 'separator' }` or `{ type: 'group', label, items }` entries to split one list. Children open in a flyout beside the sidebar.
-
-## Multi-panel (list-detail)
-
-```vue [pages/dashboard/inbox.vue]
-<script setup lang="ts">
-definePageMeta({ layout: 'dashboard' })
-</script>
-
-<template>
-  <UDashboardPanel id="inbox-list" resizable>
-    <template #header>
-      <UDashboardNavbar title="Inbox" />
-    </template>
-    <template #body>
-      <!-- Email list -->
-    </template>
-  </UDashboardPanel>
-
-  <UDashboardPanel id="inbox-detail" class="hidden lg:flex">
-    <template #header>
-      <UDashboardNavbar title="Message" />
-    </template>
-    <template #body>
-      <!-- Email content -->
-    </template>
-  </UDashboardPanel>
-</template>
-```
-
-## With toolbar
-
-```vue
-<UDashboardPanel>
-  <template #header>
-    <UDashboardNavbar title="Users" />
-    <UDashboardToolbar>
-      <template #start>
-        <UInput icon="i-lucide-search" placeholder="Search..." />
-      </template>
-      <template #end>
-        <USelect :items="['All', 'Active', 'Inactive']" />
-      </template>
-    </UDashboardToolbar>
-  </template>
-</UDashboardPanel>
-```
-
-## With search
-
-`UDashboardSearch` is a `UCommand` in a dialog, opened by `UDashboardSearchButton` or `Cmd+K`. Its `items` are flat, with `{ type: 'group', label, items }` entries.
-
-```vue [layouts/dashboard.vue]
-<template>
-  <UDashboardGroup>
-    <UDashboardSidebar>
-      <template #header>
-        <UDashboardSearchButton />
-      </template>
-    </UDashboardSidebar>
-
-    <slot />
-
-    <UDashboardSearch :items="searchItems" />
-  </UDashboardGroup>
-</template>
-```
-
-## Right sidebar
-
-```vue
-<UDashboardGroup>
-  <UDashboardSidebar collapsible resizable>
-    <!-- Left sidebar -->
-  </UDashboardSidebar>
-
-  <slot />
-
-  <UDashboardSidebar side="end" resizable>
-    <!-- Right sidebar -->
-  </UDashboardSidebar>
-</UDashboardGroup>
-```
+- [Sidebar](https://ui.nuxt.com/docs/components/sidebar#within-a-dashboard-layout): the dashboard layout example, with the layout and a page.
+- [SidebarInset](https://ui.nuxt.com/docs/components/sidebar-inset) and [Navbar](https://ui.nuxt.com/docs/components/navbar): the page beside the sidebar and its top bar.
+- [Dashboard guide](https://ui.nuxt.com/templates/dashboard): a full dashboard step by step, with search, a list and detail inbox, toolbars and settings pages.

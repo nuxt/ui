@@ -10,6 +10,8 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UFooter` | Footer with left/right/top/bottom slots |
 | `UFooterColumns` | Multi-column footer with link groups |
 | `UMain` | Main content area |
+| `USidebarInset` | `<main>` beside a `USidebar`, boxed by its `inset` variant |
+| `UNavbar` | Page bar with a title, actions and a sidebar toggle |
 | `UContainer` | Centered max-width container |
 | `UResizable` | Resizable panels separated by draggable handles |
 | `ULink` | Enhanced link — NuxtLink/RouterLink with active states |
@@ -113,21 +115,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 |---|---|
 | `UTable` | Data table (TanStack Table) with sorting, selection, pinning |
 | `UTree` | Hierarchical tree view |
-
-## Dashboard
-
-| Component | Purpose |
-|---|---|
-| `UDashboardGroup` | Root dashboard wrapper |
-| `UDashboardSidebar` | Resizable, collapsible sidebar |
-| `UDashboardPanel` | Content panel with header/body/footer |
-| `UDashboardNavbar` | Panel header bar |
-| `UDashboardToolbar` | Filter/action bar below navbar |
-| `UDashboardResizeHandle` | Resize handle between panels |
-| `UDashboardSidebarToggle` | Mobile sidebar toggle button |
-| `UDashboardSearchButton` | Search button for sidebar |
-| `UDashboardSearch` | Dashboard-level search overlay |
-| `UDashboardSidebarCollapse` | Collapse button for sidebar |
 
 ## Page (marketing)
 

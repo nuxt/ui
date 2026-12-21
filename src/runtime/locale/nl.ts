@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Op deze pagina'
     },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Zoeken…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zijbalk invouwen',
-      expand: 'Zijbalk uitvouwen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zijbalk sluiten',
-      open: 'Zijbalk openen'
-    },
     drawer: {
       close: 'Sluiten',
       pending: 'Laden',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Sluiten',
       pending: 'Laden'
+    },
+    navbar: {
+      close: 'Zijbalk sluiten',
+      open: 'Zijbalk openen'
     },
     pagination: {
       first: 'Eerste pagina',

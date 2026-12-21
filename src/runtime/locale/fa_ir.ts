@@ -136,20 +136,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'در این صفحه'
     },
-    dashboardSearch: {
-      theme: 'تم'
-    },
-    dashboardSearchButton: {
-      label: 'جستجو…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'جمع کردن نوار کناری',
-      expand: 'گسترش نوار کناری'
-    },
-    dashboardSidebarToggle: {
-      close: 'بستن نوار کناری',
-      open: 'باز کردن نوار کناری'
-    },
     drawer: {
       close: 'بستن',
       pending: 'در حال بارگذاری',
@@ -225,6 +211,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'بستن',
       pending: 'در حال بارگذاری'
+    },
+    navbar: {
+      close: 'بستن نوار کناری',
+      open: 'باز کردن نوار کناری'
     },
     pagination: {
       first: 'صفحه‌ی اول',

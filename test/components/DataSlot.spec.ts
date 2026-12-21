@@ -36,7 +36,6 @@ const skip: Record<string, string> = {
   Tooltip: 'closed overlay, requires TooltipProvider',
   Toast: 'requires ToastProvider context',
   Toaster: 'teleported toast provider',
-  DashboardSearch: 'closed modal, renders nothing by default',
   EditorEmojiMenu: 'renderless, requires editor context',
   EditorMentionMenu: 'renderless, requires editor context',
   EditorSuggestionMenu: 'renderless, requires editor context'
@@ -142,9 +141,6 @@ const collapsibleRoot: Record<string, string> = {
 // Components whose root is a `UButton`, so a UI SDK part names it `button`.
 const buttonRoot: Record<string, string> = {
   ChatPromptSubmit: 'renders a UButton',
-  DashboardSearchButton: 'renders a UButton',
-  DashboardSidebarCollapse: 'renders a UButton',
-  DashboardSidebarToggle: 'renders a UButton',
   Toggle: 'renders a UButton'
 }
 

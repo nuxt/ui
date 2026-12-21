@@ -9,7 +9,7 @@ describe('start-and-end-sides', () => {
   <USlideover side="left" />
   <UChip position="bottom-left" inset />
   <UHeader toggle-side="right" />
-  <UDashboardSidebar side="right" :toggleSide="'left'" />
+  <USidebar side="right" />
   <UToaster position="top-right" />
   <USlideover side="top" />
 </template>
@@ -18,7 +18,7 @@ describe('start-and-end-sides', () => {
   <USlideover side="start" />
   <UChip position="bottom-start" inset />
   <UHeader toggle-side="end" />
-  <UDashboardSidebar side="end" :toggleSide="'start'" />
+  <USidebar side="end" />
   <UToaster position="top-end" />
   <USlideover side="top" />
 </template>
@@ -498,7 +498,7 @@ const plain = useResizable('plain')
   <UAvatar chip />
   <UAvatar :chip="true" v-bind="avatar" />
   <UHeader mode="slideover" :menu="{ side: 'left' }" />
-  <UDashboardSidebar mode="drawer" :menu="{ direction: 'right', handle: false }" />
+  <USidebar :menu="{ direction: 'right', handle: false }" />
 </template>
 `)
     expect(code).toBe(`<template>
@@ -507,7 +507,7 @@ const plain = useResizable('plain')
   <UAvatar chip />
   <UAvatar :chip="true" v-bind="avatar" />
   <UHeader mode="slideover" :menu="{ side: 'start' }" />
-  <UDashboardSidebar mode="drawer" :menu="{ side: 'end', handle: false }" />
+  <USidebar :menu="{ side: 'end', handle: false }" />
 </template>
 `)
     expect(reports).toEqual([])

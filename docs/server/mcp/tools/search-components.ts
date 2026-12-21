@@ -14,7 +14,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    category: z.string().optional().describe('Exact category: layout, form, element, navigation, data, overlay, dashboard, page, chat, content, editor, color-mode or i18n'),
+    category: z.string().optional().describe('Exact category: layout, form, element, navigation, data, overlay, page, chat, content, editor, color-mode or i18n'),
     search: z.string().optional().describe('Search term to filter components by name, description, or intent (alternate names like "segmented control" are matched)')
   },
   inputExamples: [

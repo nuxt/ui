@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Ezen az oldalon'
     },
-    dashboardSearch: {
-      theme: 'Téma'
-    },
-    dashboardSearchButton: {
-      label: 'Keresés…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Oldalsáv összecsukása',
-      expand: 'Oldalsáv kinyitása'
-    },
-    dashboardSidebarToggle: {
-      close: 'Oldalsáv bezárása',
-      open: 'Oldalsáv megnyitása'
-    },
     drawer: {
       close: 'Bezárás',
       pending: 'Betöltés',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Bezárás',
       pending: 'Betöltés'
+    },
+    navbar: {
+      close: 'Oldalsáv bezárása',
+      open: 'Oldalsáv megnyitása'
     },
     pagination: {
       first: 'Első oldal',

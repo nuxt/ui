@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: '本頁內容'
     },
-    dashboardSearch: {
-      theme: '主題'
-    },
-    dashboardSearchButton: {
-      label: '搜尋…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '收起側邊欄',
-      expand: '展開側邊欄'
-    },
-    dashboardSidebarToggle: {
-      close: '關閉側邊欄',
-      open: '開啟側邊欄'
-    },
     drawer: {
       close: '關閉',
       pending: '載入中',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: '關閉',
       pending: '載入中'
+    },
+    navbar: {
+      close: '關閉側邊欄',
+      open: '開啟側邊欄'
     },
     pagination: {
       first: '第一頁',

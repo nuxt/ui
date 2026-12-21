@@ -136,20 +136,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'في هذه الصفحة'
     },
-    dashboardSearch: {
-      theme: 'السمة'
-    },
-    dashboardSearchButton: {
-      label: 'بحث…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'طي الشريط الجانبي',
-      expand: 'توسيع الشريط الجانبي'
-    },
-    dashboardSidebarToggle: {
-      close: 'إغلاق الشريط الجانبي',
-      open: 'فتح الشريط الجانبي'
-    },
     drawer: {
       close: 'إغلاق',
       pending: 'جارٍ التحميل',
@@ -225,6 +211,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'إغلاق',
       pending: 'جارٍ التحميل'
+    },
+    navbar: {
+      close: 'إغلاق الشريط الجانبي',
+      open: 'فتح الشريط الجانبي'
     },
     pagination: {
       first: 'الصفحة الأولى',

@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na tej stronie'
     },
-    dashboardSearch: {
-      theme: 'Motyw'
-    },
-    dashboardSearchButton: {
-      label: 'Szukaj…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zwiń pasek boczny',
-      expand: 'Rozwiń pasek boczny'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zamknij pasek boczny',
-      open: 'Otwórz pasek boczny'
-    },
     drawer: {
       close: 'Zamknij',
       pending: 'Ładowanie',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zamknij',
       pending: 'Ładowanie'
+    },
+    navbar: {
+      close: 'Zamknij pasek boczny',
+      open: 'Otwórz pasek boczny'
     },
     pagination: {
       first: 'Pierwsza strona',

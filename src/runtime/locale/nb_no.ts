@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'På denne siden'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Søk…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Skjul sidepanel',
-      expand: 'Utvid sidepanel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Lukk sidepanel',
-      open: 'Åpne sidepanel'
-    },
     drawer: {
       close: 'Lukk',
       pending: 'Laster inn',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Lukk',
       pending: 'Laster inn'
+    },
+    navbar: {
+      close: 'Lukk sidepanel',
+      open: 'Åpne sidepanel'
     },
     pagination: {
       first: 'Første side',

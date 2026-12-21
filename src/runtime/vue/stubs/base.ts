@@ -1,4 +1,4 @@
-import { ref, onScopeDispose } from 'vue'
+import { ref } from 'vue'
 import type { Ref, Plugin as VuePlugin } from 'vue'
 import { createHooks } from 'hookable'
 import { useColorMode as useColorModeVueUse } from '@vueuse/core'
@@ -69,19 +69,6 @@ export function useNuxtApp() {
     hooks,
     hook: hooks.hook
   }
-}
-
-export function useRuntimeHook(name: string, fn: (...args: any[]) => void): void {
-  // `hooks` is shared by every app and scopes are never disposed during SSR, so the hook would leak
-  if (import.meta.env.SSR) {
-    return
-  }
-
-  const nuxtApp = useNuxtApp()
-
-  const unregister = nuxtApp.hook(name, fn)
-
-  onScopeDispose(unregister)
 }
 
 export function useRuntimeConfig() {

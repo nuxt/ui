@@ -130,20 +130,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'On this page'
     },
-    dashboardSearch: {
-      theme: 'Theme'
-    },
-    dashboardSearchButton: {
-      label: 'Search…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Collapse sidebar',
-      expand: 'Expand sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Close sidebar',
-      open: 'Open sidebar'
-    },
     drawer: {
       close: 'Close',
       pending: 'Loading',
@@ -219,6 +205,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Close',
       pending: 'Loading'
+    },
+    navbar: {
+      close: 'Close sidebar',
+      open: 'Open sidebar'
     },
     pagination: {
       first: 'First page',

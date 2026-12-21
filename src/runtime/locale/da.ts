@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'På denne side'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Søg…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sammenfold sidemenu',
-      expand: 'Udvid sidemenu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Luk sidemenu',
-      open: 'Åbn sidemenu'
-    },
     drawer: {
       close: 'Luk',
       pending: 'Indlæser',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Luk',
       pending: 'Indlæser'
+    },
+    navbar: {
+      close: 'Luk sidemenu',
+      open: 'Åbn sidemenu'
     },
     pagination: {
       first: 'Første side',

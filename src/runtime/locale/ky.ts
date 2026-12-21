@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Бул бетте'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Издөө…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Каптал тилкесин жыйноо',
-      expand: 'Каптал тилкесин кеңейтүү'
-    },
-    dashboardSidebarToggle: {
-      close: 'Каптал тилкесин жабуу',
-      open: 'Каптал тилкесин ачуу'
-    },
     drawer: {
       close: 'Жабуу',
       pending: 'Жүктөлүүдө',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Жабуу',
       pending: 'Жүктөлүүдө'
+    },
+    navbar: {
+      close: 'Каптал тилкесин жабуу',
+      open: 'Каптал тилкесин ачуу'
     },
     pagination: {
       first: 'Биринчи бет',

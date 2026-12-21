@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Bu səhifədə'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Axtar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Yan paneli daralt',
-      expand: 'Yan paneli genişlət'
-    },
-    dashboardSidebarToggle: {
-      close: 'Yan paneli bağla',
-      open: 'Yan paneli aç'
-    },
     drawer: {
       close: 'Bağla',
       pending: 'Yüklənir',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Bağla',
       pending: 'Yüklənir'
+    },
+    navbar: {
+      close: 'Yan paneli bağla',
+      open: 'Yan paneli aç'
     },
     pagination: {
       first: 'İlk səhifə',

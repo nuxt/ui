@@ -366,7 +366,6 @@ Configure icons in your Vite config.
 | `layout` | Container, etc. |
 | `data` | Table, Tree, etc. |
 | `page` | PageHero, PageSection, PageCard, etc. |
-| `dashboard` | DashboardGroup, DashboardSidebar, DashboardPanel, etc. |
 | `chat` | ChatMessages, ChatPrompt, ChatPalette, etc. |
 | `editor` | Editor, EditorToolbar, EditorSuggestionMenu, etc. |
 | `content` | ContentSearch, ContentToc, etc. |

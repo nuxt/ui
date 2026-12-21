@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Trong trang này'
     },
-    dashboardSearch: {
-      theme: 'Chủ đề'
-    },
-    dashboardSearchButton: {
-      label: 'Tìm kiếm…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Thu gọn thanh bên',
-      expand: 'Mở rộng thanh bên'
-    },
-    dashboardSidebarToggle: {
-      close: 'Đóng thanh bên',
-      open: 'Mở thanh bên'
-    },
     drawer: {
       close: 'Đóng',
       pending: 'Đang tải',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Đóng',
       pending: 'Đang tải'
+    },
+    navbar: {
+      close: 'Đóng thanh bên',
+      open: 'Mở thanh bên'
     },
     pagination: {
       first: 'Trang đầu tiên',

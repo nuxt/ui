@@ -171,17 +171,13 @@ async function onSubmit() {
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #body>
-      <UContainer>
-        <h1>How can I help you today?</h1>
+  <UContainer>
+    <h1>How can I help you today?</h1>
 
-        <UChatPrompt v-model="input" :status="status" @submit="onSubmit">
-          <UChatPromptSubmit :status="status" />
-        </UChatPrompt>
-      </UContainer>
-    </template>
-  </UDashboardPanel>
+    <UChatPrompt v-model="input" :status="status" @submit="onSubmit">
+      <UChatPromptSubmit :status="status" />
+    </UChatPrompt>
+  </UContainer>
 </template>
 ```
 

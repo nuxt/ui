@@ -8,7 +8,7 @@ const SECTION = 'kbd-keys'
 /** `meta` is `mod`, Command on Apple platforms and Control elsewhere, as it was. */
 function run(ctx: Context) {
   walkComponents(ctx, (element, component) => {
-    const name = component === 'Kbd' ? 'value' : ['DashboardSearchButton', 'ContentSearchButton'].includes(component) ? 'kbds' : undefined
+    const name = component === 'Kbd' ? 'value' : component === 'ContentSearchButton' ? 'kbds' : undefined
     if (!name) return
     for (const attribute of attributesOf(element)) {
       if (attribute.name !== name || attribute.kind === 'on') continue

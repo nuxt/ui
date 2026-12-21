@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Á þessari síðu'
     },
-    dashboardSearch: {
-      theme: 'Þema'
-    },
-    dashboardSearchButton: {
-      label: 'Leita…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Fella hliðarstiku saman',
-      expand: 'Stækka hliðarstiku'
-    },
-    dashboardSidebarToggle: {
-      close: 'Loka hliðarstiku',
-      open: 'Opna hliðarstiku'
-    },
     drawer: {
       close: 'Loka',
       pending: 'Hleður',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Loka',
       pending: 'Hleður'
+    },
+    navbar: {
+      close: 'Loka hliðarstiku',
+      open: 'Opna hliðarstiku'
     },
     pagination: {
       first: 'Fyrsta síða',

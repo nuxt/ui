@@ -30,8 +30,7 @@ function run(ctx: Context) {
       slotReports: { container: 'removed, move its classes to `content`' }
     },
     Slideover: OVERLAY,
-    Header: { slots: { overlay: 'backdrop' } },
-    DashboardSidebar: { slots: { overlay: 'backdrop' } }
+    Header: { slots: { overlay: 'backdrop' } }
   })
 
   walkComponents(ctx, (element, component) => {

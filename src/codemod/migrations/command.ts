@@ -26,14 +26,13 @@ const RULES: Record<string, ComponentRule> = {
     slots: { content: 'list', viewport: 'list', label: 'groupLabel', itemLeadingIcon: 'itemIcon', itemLabel: 'itemText', itemLabelBase: 'itemText', itemTrailingKbds: 'shortcut' },
     slotReports: { itemLabelPrefix: 'removed with item `prefix`', itemLabelSuffix: 'removed with item `suffix`', itemTrailingHighlightedIcon: 'removed' }
   },
-  DashboardSearch: SEARCH,
   ContentSearch: { props: { groups: SEARCH.props!.groups!, searchTerm: SEARCH.props!.searchTerm!, fuse: { remove: true } } }
 }
 
 /** CommandPalette is Command: `groups` is `items`, `search-term` is `query`, the selection and Fuse props go. */
 function run(ctx: Context) {
   migrateComponents(ctx, SECTION, RULES)
-  migrateExposed(ctx, SECTION, ['DashboardSearch', 'ContentSearch'], { commandPaletteRef: { to: 'commandRef' } })
+  migrateExposed(ctx, SECTION, ['ContentSearch'], { commandPaletteRef: { to: 'commandRef' } })
 }
 
 export default {

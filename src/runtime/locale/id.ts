@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Pada halaman ini'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cari…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ciutkan sidebar',
-      expand: 'Perluas sidebar'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tutup sidebar',
-      open: 'Buka sidebar'
-    },
     drawer: {
       close: 'Tutup',
       pending: 'Memuat',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Tutup',
       pending: 'Memuat'
+    },
+    navbar: {
+      close: 'Tutup sidebar',
+      open: 'Buka sidebar'
     },
     pagination: {
       first: 'Halaman pertama',

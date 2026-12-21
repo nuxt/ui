@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Op dëser Säit'
     },
-    dashboardSearch: {
-      theme: 'Thema'
-    },
-    dashboardSearchButton: {
-      label: 'Sichen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sidebar zouklappen',
-      expand: 'Sidebar opklappen'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sidebar zoumaachen',
-      open: 'Sidebar opmaachen'
-    },
     drawer: {
       close: 'Zoumaachen',
       pending: 'Lueden',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zoumaachen',
       pending: 'Lueden'
+    },
+    navbar: {
+      close: 'Sidebar zoumaachen',
+      open: 'Sidebar opmaachen'
     },
     pagination: {
       first: 'Éischt Säit',

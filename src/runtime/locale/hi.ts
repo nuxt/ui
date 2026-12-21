@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'इस पृष्ठ पर'
     },
-    dashboardSearch: {
-      theme: 'थीम'
-    },
-    dashboardSearchButton: {
-      label: 'खोजें…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'साइडबार संकुचित करें',
-      expand: 'साइडबार विस्तारित करें'
-    },
-    dashboardSidebarToggle: {
-      close: 'साइडबार बंद करें',
-      open: 'साइडबार खोलें'
-    },
     drawer: {
       close: 'बंद करें',
       pending: 'लोड हो रहा है',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'बंद करें',
       pending: 'लोड हो रहा है'
+    },
+    navbar: {
+      close: 'साइडबार बंद करें',
+      open: 'साइडबार खोलें'
     },
     pagination: {
       first: 'पहला पृष्ठ',

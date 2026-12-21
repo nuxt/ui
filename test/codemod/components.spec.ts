@@ -10,7 +10,6 @@ describe('components', () => {
   <USelectMenu :search-input="false" :ui="{ input: 'border-b-0' }" />
   <UCommandPalette placeholder="Search..." icon="i-lucide-box" :autofocus="false" />
   <UCommandPalette :input="{ variant: 'none' }" placeholder="Go" />
-  <UDashboardSearch :input="false" />
   <UListbox filter autofocus />
   <UListbox :items="items" autofocus :autofocus-delay="100" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
@@ -20,7 +19,6 @@ describe('components', () => {
   <USelect :input="false" :ui="{ inputGroup: 'border-b-0' }" />
   <UCommand :input="{ placeholder: 'Search...', icon: 'i-lucide-box' }" />
   <UCommand :input="{ variant: 'none', placeholder: 'Go' }" />
-  <UDashboardSearch :input="false" />
   <UListbox />
   <UListbox :items="items" />
   <UTheme :ui="{ dropdownMenu: { input: 'h-8' } }" />
@@ -723,5 +721,301 @@ variants.tv({ extend: base })
 </template>
 `)
     expect(sections(bound.reports)).toEqual(['fields', 'rotating-chevrons', 'accent-color', 'accent-color'])
+  })
+
+  it('renames DashboardNavbar to Navbar and reports what it no longer does', () => {
+    const { code, reports } = run(`<template>
+  <UDashboardNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
+    <template #leading="{ ui }">
+      <UButton :class="ui.toggle()" />
+    </template>
+  </UDashboardNavbar>
+  <u-dashboard-navbar title="Home" />
+  <LazyUDashboardNavbar>
+    <template #end="{ toggleSidebar }">
+      <UButton @click="toggleSidebar" />
+    </template>
+  </LazyUDashboardNavbar>
+  <div class="[&_[data-slot=dashboard-navbar-title]]:text-lg" />
+  <UDashboardNavbar class="data-[slot=dashboard-navbar]:h-14" :toggle="false" />
+</template>
+
+<style>
+[data-slot^="dashboard-navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
+</style>
+`)
+    expect(code).toBe(`<template>
+  <UNavbar title="Inbox" :toggle="false" :ui="{ title: 'text-lg' }">
+    <template #leading="{ ui }">
+      <UButton :class="ui.toggle()" />
+    </template>
+  </UNavbar>
+  <u-navbar title="Home" />
+  <LazyUNavbar>
+    <template #end="{ toggleSidebar }">
+      <UButton @click="toggleSidebar" />
+    </template>
+  </LazyUNavbar>
+  <div class="[&_[data-slot=navbar-title]]:text-lg" />
+  <UNavbar class="data-[slot=navbar]:h-14" :toggle="false" />
+</template>
+
+<style>
+[data-slot^="navbar"] { gap: 0 }
+[data-slot="dashboard-navbar-custom"] { gap: 0 }
+</style>
+`)
+    expect(reports.map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [7, 'UNavbar shows'],
+      [8, 'UNavbar shows'],
+      [9, 'The slots'],
+      [19, '`data-slot="dashboard-navbar-custom"` is']
+    ])
+  })
+
+  it('moves the v4 sides of DashboardNavbar before renaming it', () => {
+    const { code } = run(`<template>
+  <UDashboardNavbar toggle-side="right" :ui="{ left: 'gap-2', right: 'gap-3' }">
+    <template #left>
+      Left
+    </template>
+    <template #right>
+      Right
+    </template>
+  </UDashboardNavbar>
+  <div class="[&_[data-slot=dashboard-navbar-left]]:gap-1" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UNavbar toggle-side="end" :ui="{ start: 'gap-2', end: 'gap-3' }">
+    <template #start>
+      Left
+    </template>
+    <template #end>
+      Right
+    </template>
+  </UNavbar>
+  <div class="[&_[data-slot=navbar-start]]:gap-1" />
+</template>
+`)
+  })
+
+  it('renames DashboardSidebar to Sidebar and reports the props it no longer has', () => {
+    // Sidebar has `autoClose` too
+    const kept = run(`<template>
+  <UDashboardSidebar v-model:open="open" :auto-close="false" />
+</template>
+`)
+    expect(kept.code).toContain('<USidebar v-model:open="open" :auto-close="false" />')
+    expect(kept.reports.map(report => report.message).filter(message => message.includes('autoClose'))).toEqual([])
+
+    const { code, reports } = run(`<template>
+  <UDashboardSidebar v-model:open="open" collapsible resizable :min-size="12" side="right" mode="drawer" :menu="{ side: 'left' }">
+    <template #header="{ collapsed }">
+      <AppLogo v-if="!collapsed" />
+    </template>
+
+    <template #default>
+      <UNavigationMenu :items="links" orientation="vertical" />
+    </template>
+
+    <template #toggle>
+      <UButton />
+    </template>
+  </UDashboardSidebar>
+  <u-dashboard-sidebar :collapsible="false" :toggle="false" />
+  <LazyUDashboardSidebar v-model:collapsed="collapsed" :collapsible="canCollapse" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USidebar v-model:open="open" collapsible="icon" resizable :min-size="12" side="end" mode="drawer" :menu="{ side: 'start' }">
+    <template #header="{ collapsed }">
+      <AppLogo v-if="!collapsed" />
+    </template>
+
+    <template #default>
+      <UNavigationAccordion :items="links" />
+    </template>
+
+    <template #toggle>
+      <UButton />
+    </template>
+  </USidebar>
+  <u-sidebar :toggle="false" />
+  <LazyUSidebar v-model:collapsed="collapsed" :collapsible="canCollapse" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [2, '`open` is'],
+      [2, '`resizable` is'],
+      [2, '`minSize` is'],
+      [3, 'With your'],
+      [3, 'The slots'],
+      [11, 'The `#toggle`'],
+      [15, 'Bind `v-model:open`'],
+      [15, 'DashboardSidebar didn\'t'],
+      [15, '`toggle` is'],
+      [16, 'Bind `v-model:open`'],
+      [16, '`collapsed` is'],
+      [16, '`collapsible` takes']
+    ])
+
+    const bound = run(`<template>
+  <UDashboardSidebar :open="open" collapsible collapsed @update:open="open = $event" />
+</template>
+<script setup lang="ts">
+import type { DashboardSidebarProps } from '@nuxt/ui'
+</script>
+`)
+    expect(bound.reports.filter(report => report.section === 'dashboard-components').map(report => report.message.split(' ').slice(0, 2).join(' '))).toEqual([
+      '`open` is',
+      '`collapsed` is',
+      '`DashboardSidebarProps` is'
+    ])
+    expect(bound.reports.find(report => report.message.startsWith('`DashboardSidebarProps`'))?.message).toContain('`SidebarProps`')
+
+    // A one-way `:open` doesn't write the menu's dismissal back to the ref
+    const oneWay = run(`<template>
+  <UDashboardSidebar :open="open" collapsible />
+</template>
+`)
+    expect(oneWay.reports.map(report => report.message.split(' ').slice(0, 2).join(' '))).toEqual(['Bind `v-model:open`', '`open` is'])
+
+    const edge = run(`<template>
+  <UDashboardSidebar v-model:open="open" v-bind="options" mode="modal" v-slot="{ collapsed }">
+    {{ collapsed }}
+  </UDashboardSidebar>
+  <UDashboardSidebar v-model:open="open">
+    <template #footer="slotProps">
+      {{ slotProps.collapsed }}
+    </template>
+    <template #content="slotProps">
+      {{ slotProps.close }}
+    </template>
+  </UDashboardSidebar>
+  <UDashboardSidebar v-model:open="open" :mode="mobileMode">
+    <template #[slotName]="{ collapsed }">
+      {{ collapsed }}
+    </template>
+  </UDashboardSidebar>
+</template>
+`)
+    expect(edge.code).toContain('<USidebar v-model:open="open" v-bind="options" mode="dialog" v-slot="{ collapsed }">')
+    expect(migrate(`<template>
+  <DashboardSidebarUDashboardSidebar v-model:open="open" />
+</template>
+`, 'app.vue', { prefix: 'DashboardSidebarU' }).code).toContain('<DashboardSidebarUSidebar v-model:open="open" />')
+    expect(edge.reports.filter(report => report.section === 'dashboard-components' && !report.message.startsWith('DashboardSidebar didn')).map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
+      [2, '`open` is'],
+      [2, '`v-bind` is'],
+      [2, '`mode="modal"` is'],
+      [2, 'The slots'],
+      [5, '`open` is'],
+      [6, 'The slots'],
+      [13, '`open` is'],
+      [13, '`mode="modal"` is'],
+      [14, 'A dynamic']
+    ])
+  })
+
+  it('reports the removed Dashboard components, their theme keys and hooks', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const nuxtApp = useNuxtApp()
+nuxtApp.hooks.hook('dashboard:sidebar:collapse', value => console.log(value))
+const Search = resolveComponent('UDashboardSearch')
+const page = 'DashboardSearch'
+import DashboardPanel from '~/components/DashboardPanel.vue'
+import type { DashboardPanelProps as PanelProps, ButtonProps } from '@nuxt/ui'
+import { DashboardCard, UDashboardNavbar } from '#components'
+export type { DashboardSidebarSlots as Slots } from '@nuxt/ui'; export * as UI from '@nuxt/ui'
+</script>
+
+<template>
+  <UDashboardGroup>
+    <UDashboardSidebar collapsible />
+    <LazyUDashboardPanel />
+  </UDashboardGroup>
+  <USidebar />
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' } }" :props="{ dashboardSidebar: { collapsible: true } }" />
+  <div class="[&_[data-slot=dashboard-panel]]:p-0" />
+</template>
+
+<style>
+[data-slot = "dashboard-sidebar"] { width: 20rem; }
+</style>
+`)
+    expect(code).toContain('<UDashboardGroup>')
+    expect(code).toContain('<USidebar collapsible="icon" />')
+    expect(code).toContain(`<UTheme :ui="{ navbar: { root: 'h-12' } }"`)
+    expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [3, 'The'],
+      [4, '`UDashboardSearch`'],
+      [7, '`DashboardPanelProps`'],
+      [8, '`UDashboardNavbar`'],
+      [9, '`DashboardSidebarSlots`'],
+      [13, 'UDashboardGroup'],
+      [14, 'Bind'],
+      [15, 'UDashboardPanel'],
+      [18, '`dashboardSidebar`'],
+      [19, '`data-slot="dashboard-panel"`'],
+      [23, '`data-slot="dashboard-sidebar"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    dashboardSidebarCollapse: { collapse: 'Fold' },
+    dashboardSidebarToggle: { open: 'Show menu', close: 'Hide menu' },
+    sidebar: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'dashboard-components']])
+    expect(locale.code).toContain(`navbar: { open: 'Show menu', close: 'Hide menu' }`)
+
+    const collision = run(`<template>
+  <UTheme :ui="{ dashboardNavbar: { root: 'h-12' }, navbar: { root: 'h-14' } }" />
+</template>
+`)
+    expect(collision.code).toContain('dashboardNavbar: { root')
+    expect(collision.reports.map(report => report.message.split(' ').slice(0, 4).join(' '))).toEqual(['`dashboardNavbar` is now `navbar`,'])
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    dashboardSidebar: { root: 'w-64' },
+    sidebar: { root: 'w-64' }
+  }
+})
+`, 'app.config.ts')
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'dashboard-components']])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as Components from '#components'
+type Panel = UI.DashboardPanelProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="Components.UDashboardPanel" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[4, '`DashboardPanelProps`'], [9, '`UDashboardPanel`']])
+
+    const prefixed = migrate(`<script setup lang="ts">
+const Panel = resolveComponent('U$DashboardPanel')
+const Kebab = resolveComponent('u$-dashboard-panel')
+</script>
+`, 'app.vue', { prefix: 'U$' })
+    expect(prefixed.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
+
+    const kebab = run(`<script setup lang="ts">
+const Panel = resolveComponent('u-dashboard-panel')
+const Lazy = resolveComponent('LazyUDashboardPanel')
+const Own = resolveComponent('DashboardPanel')
+</script>
+`)
+    expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
   })
 })

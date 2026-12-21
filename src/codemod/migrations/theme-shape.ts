@@ -9,7 +9,7 @@ import { BOX } from './fields'
 const SECTION = 'theme-shape'
 
 /** Single-element components whose top-level `base` moves under `slots`. */
-const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'DashboardGroup', 'DashboardResizeHandle', 'DashboardSidebarCollapse', 'DashboardSidebarToggle', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PageColumns', 'PageGrid', 'PageList', 'PricingPlans', 'Skeleton', 'Toggle']
+const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PageColumns', 'PageGrid', 'PageList', 'PricingPlans', 'Skeleton', 'Toggle']
 /** Fields whose v4 `base`, the box, is the native element now. */
 const BOX_FIELDS = ['Input', 'Textarea', 'InputNumber', 'InputMenu']
 

@@ -136,20 +136,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'مەزمۇن'
     },
-    dashboardSearch: {
-      theme: 'تېما'
-    },
-    dashboardSearchButton: {
-      label: 'ئىزدەش…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'تارايتىش',
-      expand: 'كېڭەيتىش'
-    },
-    dashboardSidebarToggle: {
-      close: 'تاقاش',
-      open: 'ئېچىش'
-    },
     drawer: {
       close: 'تاقاش',
       pending: 'يۈكلىنىۋاتىدۇ',
@@ -225,6 +211,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'تاقاش',
       pending: 'يۈكلىنىۋاتىدۇ'
+    },
+    navbar: {
+      close: 'تاقاش',
+      open: 'ئېچىش'
     },
     pagination: {
       first: 'بىرىنچى بەت',

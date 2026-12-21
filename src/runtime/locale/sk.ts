@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na tejto stránke'
     },
-    dashboardSearch: {
-      theme: 'Farebný režim'
-    },
-    dashboardSearchButton: {
-      label: 'Hľadať…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Zbaliť bočný panel',
-      expand: 'Rozbaliť bočný panel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zatvoriť bočný panel',
-      open: 'Otvoriť bočný panel'
-    },
     drawer: {
       close: 'Zatvoriť',
       pending: 'Načítava sa',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zatvoriť',
       pending: 'Načítava sa'
+    },
+    navbar: {
+      close: 'Zatvoriť bočný panel',
+      open: 'Otvoriť bočný panel'
     },
     pagination: {
       first: 'Prvá stránka',

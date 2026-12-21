@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: '이 페이지에서'
     },
-    dashboardSearch: {
-      theme: '테마'
-    },
-    dashboardSearchButton: {
-      label: '검색…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: '사이드바 축소',
-      expand: '사이드바 확장'
-    },
-    dashboardSidebarToggle: {
-      close: '사이드바 닫기',
-      open: '사이드바 열기'
-    },
     drawer: {
       close: '닫기',
       pending: '로딩 중',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: '닫기',
       pending: '로딩 중'
+    },
+    navbar: {
+      close: '사이드바 닫기',
+      open: '사이드바 열기'
     },
     pagination: {
       first: '첫 페이지',

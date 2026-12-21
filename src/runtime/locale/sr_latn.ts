@@ -130,20 +130,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na ovoj stranici'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Pretraži…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Skupi bočnu traku',
-      expand: 'Proširi bočnu traku'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zatvori bočnu traku',
-      open: 'Otvori bočnu traku'
-    },
     drawer: {
       close: 'Zatvori',
       pending: 'Učitavanje',
@@ -219,6 +205,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zatvori',
       pending: 'Učitavanje'
+    },
+    navbar: {
+      close: 'Zatvori bočnu traku',
+      open: 'Otvori bočnu traku'
     },
     pagination: {
       first: 'Prva stranica',

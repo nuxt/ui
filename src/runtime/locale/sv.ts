@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'På denna sida'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Sök…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Minimera sidofältet',
-      expand: 'Expandera sidofältet'
-    },
-    dashboardSidebarToggle: {
-      close: 'Stäng sidofältet',
-      open: 'Öppna sidofältet'
-    },
     drawer: {
       close: 'Stäng',
       pending: 'Laddar',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Stäng',
       pending: 'Laddar'
+    },
+    navbar: {
+      close: 'Stäng sidofältet',
+      open: 'Öppna sidofältet'
     },
     pagination: {
       first: 'Första sidan',

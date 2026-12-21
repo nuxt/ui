@@ -59,7 +59,7 @@ function onSubmit() {
       />
     </USidebar>
 
-    <div class="flex-1 flex flex-col overflow-hidden lg:peer-data-[variant=floating]:my-4 peer-data-[variant=inset]:m-4 lg:peer-data-[variant=inset]:mx-0 peer-data-[variant=inset]:rounded-xl peer-data-[variant=inset]:shadow-sm peer-data-[variant=inset]:ring peer-data-[variant=inset]:ring-default bg-default">
+    <USidebarInset>
       <Navbar class="relative w-full">
         <USelect v-model="variant" :items="variants" />
 
@@ -84,7 +84,7 @@ function onSubmit() {
       <div class="flex-1 p-4 sm:px-6">
         <USkeleton class="size-full animate-pulse" />
       </div>
-    </div>
+    </USidebarInset>
 
     <USidebar
       v-model:open="openRight"

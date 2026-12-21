@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'En aquesta pàgina'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Cercar…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Contraure barra lateral',
-      expand: 'Expandir barra lateral'
-    },
-    dashboardSidebarToggle: {
-      close: 'Tancar barra lateral',
-      open: 'Obrir barra lateral'
-    },
     drawer: {
       close: 'Tancar',
       pending: 'Carregant',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Tancar',
       pending: 'Carregant'
+    },
+    navbar: {
+      close: 'Tancar barra lateral',
+      open: 'Obrir barra lateral'
     },
     pagination: {
       first: 'Primera pàgina',

@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Мазмұны'
     },
-    dashboardSearch: {
-      theme: 'Тақырып'
-    },
-    dashboardSearchButton: {
-      label: 'Іздеу…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Жию',
-      expand: 'Кеңейту'
-    },
-    dashboardSidebarToggle: {
-      close: 'Жабу',
-      open: 'Ашу'
-    },
     drawer: {
       close: 'Жабу',
       pending: 'Жүктелуде',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Жабу',
       pending: 'Жүктелуде'
+    },
+    navbar: {
+      close: 'Жабу',
+      open: 'Ашу'
     },
     pagination: {
       first: 'Бірінші бет',

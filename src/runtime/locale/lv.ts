@@ -130,20 +130,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Šajā lapā'
     },
-    dashboardSearch: {
-      theme: 'Tēma'
-    },
-    dashboardSearchButton: {
-      label: 'Meklēt…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sakļaut sānjoslu',
-      expand: 'Izvērst sānjoslu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Aizvērt sānjoslu',
-      open: 'Atvērt sānjoslu'
-    },
     drawer: {
       close: 'Aizvērt',
       pending: 'Ielādē',
@@ -219,6 +205,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Aizvērt',
       pending: 'Ielādē'
+    },
+    navbar: {
+      close: 'Aizvērt sānjoslu',
+      open: 'Atvērt sānjoslu'
     },
     pagination: {
       first: 'Pirmā lapa',

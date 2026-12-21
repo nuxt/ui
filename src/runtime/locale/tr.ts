@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Bu sayfada'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ara…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Kenar çubuğunu daralt',
-      expand: 'Kenar çubuğunu genişlet'
-    },
-    dashboardSidebarToggle: {
-      close: 'Kenar çubuğunu kapat',
-      open: 'Kenar çubuğunu aç'
-    },
     drawer: {
       close: 'Kapat',
       pending: 'Yükleniyor',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Kapat',
       pending: 'Yükleniyor'
+    },
+    navbar: {
+      close: 'Kenar çubuğunu kapat',
+      open: 'Kenar çubuğunu aç'
     },
     pagination: {
       first: 'İlk sayfa',

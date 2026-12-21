@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Энэ хуудсанд'
     },
-    dashboardSearch: {
-      theme: 'Загвар'
-    },
-    dashboardSearchButton: {
-      label: 'Хайх…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Хажуугийн самбарыг хураах',
-      expand: 'Хажуугийн самбарыг дэлгэх'
-    },
-    dashboardSidebarToggle: {
-      close: 'Хажуугийн самбарыг хаах',
-      open: 'Хажуугийн самбарыг нээх'
-    },
     drawer: {
       close: 'Хаах',
       pending: 'Ачаалж байна',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Хаах',
       pending: 'Ачаалж байна'
+    },
+    navbar: {
+      close: 'Хажуугийн самбарыг хаах',
+      open: 'Хажуугийн самбарыг нээх'
     },
     pagination: {
       first: 'Эхний хуудас',

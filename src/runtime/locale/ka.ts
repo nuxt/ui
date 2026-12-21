@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'ამ გვერდზე'
     },
-    dashboardSearch: {
-      theme: 'თემა'
-    },
-    dashboardSearchButton: {
-      label: 'ძიება…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'გვერდითი ზოლის ჩაკეცვა',
-      expand: 'გვერდითი ზოლის გაშლა'
-    },
-    dashboardSidebarToggle: {
-      close: 'გვერდითი ზოლის დახურვა',
-      open: 'გვერდითი ზოლის გახსნა'
-    },
     drawer: {
       close: 'დახურვა',
       pending: 'Იტვირთება',
@@ -226,6 +212,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'დახურვა',
       pending: 'Იტვირთება'
+    },
+    navbar: {
+      close: 'გვერდითი ზოლის დახურვა',
+      open: 'გვერდითი ზოლის გახსნა'
     },
     pagination: {
       first: 'პირველი გვერდი',

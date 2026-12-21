@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Мундариҷа'
     },
-    dashboardSearch: {
-      theme: 'Мавзӯъ'
-    },
-    dashboardSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Кам кардан',
-      expand: 'Васеъ кардан'
-    },
-    dashboardSidebarToggle: {
-      close: 'Пӯшидан',
-      open: 'Кушодан'
-    },
     drawer: {
       close: 'Бастан',
       pending: 'Боргирӣ',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Бастан',
       pending: 'Боргирӣ'
+    },
+    navbar: {
+      close: 'Пӯшидан',
+      open: 'Кушодан'
     },
     pagination: {
       first: 'Саҳифаи аввал',

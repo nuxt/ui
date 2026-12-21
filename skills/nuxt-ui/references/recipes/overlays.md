@@ -123,7 +123,7 @@ function onSave() {
 
 ## Command palette
 
-In a dashboard, use `UDashboardSearch`: it wraps `UCommand` in a dialog and opens with `Cmd+K`. Otherwise put `UCommand` in the `#content` slot of a `UDialog`. Items are flat, with `{ type: 'group' }` entries. An item `shortcut` runs while the list is in the page.
+Put `UCommand` in the `#content` slot of a `UDialog`, opened with `Cmd+K`. Items are flat, with `{ type: 'group' }` entries. An item `shortcut` runs while the list is in the page.
 
 ```vue
 <script setup lang="ts">

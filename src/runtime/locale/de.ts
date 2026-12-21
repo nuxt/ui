@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Auf dieser Seite'
     },
-    dashboardSearch: {
-      theme: 'Design'
-    },
-    dashboardSearchButton: {
-      label: 'Suchen…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Seitenleiste einklappen',
-      expand: 'Seitenleiste erweitern'
-    },
-    dashboardSidebarToggle: {
-      close: 'Seitenleiste schließen',
-      open: 'Seitenleiste öffnen'
-    },
     drawer: {
       close: 'Schließen',
       pending: 'Wird geladen',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Schließen',
       pending: 'Wird geladen'
+    },
+    navbar: {
+      close: 'Seitenleiste schließen',
+      open: 'Seitenleiste öffnen'
     },
     pagination: {
       first: 'Erste Seite',

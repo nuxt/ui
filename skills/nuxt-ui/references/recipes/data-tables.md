@@ -32,9 +32,15 @@ const columns: TableColumn<typeof data.value[number]>[] = [{
 
 ## With search and filters (dashboard)
 
+A page of the [dashboard layout](../layouts/dashboard.md), which defines `useDashboard` for the sidebar state:
+
 ```vue
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
+
+definePageMeta({ layout: 'dashboard' })
+
+const { isSidebarOpen } = useDashboard()
 
 const search = ref('')
 const roleFilter = ref('All')
@@ -62,21 +68,15 @@ const filteredRows = computed(() => {
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar title="Users" />
+  <div class="flex flex-col flex-1 min-w-0 min-h-0">
+    <UNavbar v-model:open="isSidebarOpen" title="Users" />
 
-      <UDashboardToolbar>
-        <template #start>
-          <UInput v-model="search" icon="i-lucide-search" placeholder="Search users..." />
-        </template>
-        <template #end>
-          <USelect v-model="roleFilter" :items="['All', 'Admin', 'Editor', 'Viewer']" />
-        </template>
-      </UDashboardToolbar>
-    </template>
+    <div class="shrink-0 flex items-center justify-between gap-1.5 overflow-x-auto min-h-12.25 px-4 sm:px-6 border-b border-default">
+      <UInput v-model="search" icon="i-lucide-search" placeholder="Search users..." />
+      <USelect v-model="roleFilter" :items="['All', 'Admin', 'Editor', 'Viewer']" />
+    </div>
 
-    <template #body>
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6">
       <UTable :data="filteredRows" :columns="columns">
         <template #status-cell="{ row }">
           <UBadge :color="row.original.status === 'Active' ? 'success' : 'neutral'" :label="row.original.status" variant="subtle" />
@@ -94,8 +94,8 @@ const filteredRows = computed(() => {
           </UMenu>
         </template>
       </UTable>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -255,5 +255,5 @@ The separate `virtualize` option limits rendered rows for large datasets. It doe
 - Alternatively, use the `h` function inside `header` and `cell` column properties for inline rendering
 - Row data in slots is accessed via `row.original` (not `row` directly)
 - Use `v-model:row-selection` for selection, `v-model:sorting` for sort state
-- Wrap tables in `UDashboardPanel` with `#header` toolbar for the dashboard pattern
+- In a dashboard, put the table in the scrolling body of the page, with its filters in a toolbar below the navbar
 - For empty states, use the `#empty` slot

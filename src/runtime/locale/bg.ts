@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Съдържание'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Търсене…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Свий страничната лента',
-      expand: 'Разгъни страничната лента'
-    },
-    dashboardSidebarToggle: {
-      close: 'Затвори страничната лента',
-      open: 'Отвори страничната лента'
-    },
     drawer: {
       close: 'Затвори',
       pending: 'Зареждане',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Затвори',
       pending: 'Зареждане'
+    },
+    navbar: {
+      close: 'Затвори страничната лента',
+      open: 'Отвори страничната лента'
     },
     pagination: {
       first: 'Първа страница',

@@ -136,20 +136,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'בדף זה'
     },
-    dashboardSearch: {
-      theme: 'ערכת נושא'
-    },
-    dashboardSearchButton: {
-      label: 'חיפוש…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'כווץ סרגל צד',
-      expand: 'הרחב סרגל צד'
-    },
-    dashboardSidebarToggle: {
-      close: 'סגור סרגל צד',
-      open: 'פתח סרגל צד'
-    },
     drawer: {
       close: 'סגור',
       pending: 'טוען',
@@ -225,6 +211,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'סגור',
       pending: 'טוען'
+    },
+    navbar: {
+      close: 'סגור סרגל צד',
+      open: 'פתח סרגל צד'
     },
     pagination: {
       first: 'עמוד ראשון',

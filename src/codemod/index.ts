@@ -92,6 +92,7 @@ import extractShortcutsUtility from './migrations/extractshortcuts-utility'
 import usePortalComposable from './migrations/useportal-composable'
 import useFilterComposable from './migrations/usefilter-composable'
 import itemUtilities from './migrations/item-utilities'
+import dashboardComponents from './migrations/dashboard-components'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 
@@ -203,6 +204,7 @@ export const migrations: Migration[] = [
   usePortalComposable,
   useFilterComposable,
   itemUtilities,
+  dashboardComponents,
   proseAttributes,
   proseCalloutsAndCodeBlocks
 ]

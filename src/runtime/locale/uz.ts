@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Ushbu sahifada'
     },
-    dashboardSearch: {
-      theme: 'Mavzu'
-    },
-    dashboardSearchButton: {
-      label: 'Qidirish…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Yon panelni yigʻish',
-      expand: 'Yon panelni kengaytirish'
-    },
-    dashboardSidebarToggle: {
-      close: 'Yon panelni yopish',
-      open: 'Yon panelni ochish'
-    },
     drawer: {
       close: 'Yopish',
       pending: 'Yuklanmoqda',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Yopish',
       pending: 'Yuklanmoqda'
+    },
+    navbar: {
+      close: 'Yon panelni yopish',
+      open: 'Yon panelni ochish'
     },
     pagination: {
       first: 'Birinchi sahifa',

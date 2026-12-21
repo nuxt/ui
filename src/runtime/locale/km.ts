@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'នៅលើទំព័រនេះ'
     },
-    dashboardSearch: {
-      theme: 'រូបរាង'
-    },
-    dashboardSearchButton: {
-      label: 'ស្វែងរក…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'បង្រួមបារចំហៀង',
-      expand: 'ពង្រីកបារចំហៀង'
-    },
-    dashboardSidebarToggle: {
-      close: 'បិទបារចំហៀង',
-      open: 'បើកបារចំហៀង'
-    },
     drawer: {
       close: 'បិទ',
       pending: 'កំពុងផ្ទុក',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'បិទ',
       pending: 'កំពុងផ្ទុក'
+    },
+    navbar: {
+      close: 'បិទបារចំហៀង',
+      open: 'បើកបារចំហៀង'
     },
     pagination: {
       first: 'ទំព័រដំបូង',

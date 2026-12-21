@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Այս էջում'
     },
-    dashboardSearch: {
-      theme: 'Թեմա'
-    },
-    dashboardSearchButton: {
-      label: 'Որոնել…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ծալել կողային վահանակը',
-      expand: 'Ընդլայնել կողային վահանակը'
-    },
-    dashboardSidebarToggle: {
-      close: 'Փակել կողային վահանակը',
-      open: 'Բացել կողային վահանակը'
-    },
     drawer: {
       close: 'Փակել',
       pending: 'Բեռնում',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Փակել',
       pending: 'Բեռնում'
+    },
+    navbar: {
+      close: 'Փակել կողային վահանակը',
+      open: 'Բացել կողային վահանակը'
     },
     pagination: {
       first: 'Առաջին էջ',

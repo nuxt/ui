@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Šiame puslapyje'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Ieškoti…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Suskleisti šoninę juostą',
-      expand: 'Išplėsti šoninę juostą'
-    },
-    dashboardSidebarToggle: {
-      close: 'Uždaryti šoninę juostą',
-      open: 'Atidaryti šoninę juostą'
-    },
     drawer: {
       close: 'Uždaryti',
       pending: 'Įkeliama',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Uždaryti',
       pending: 'Įkeliama'
+    },
+    navbar: {
+      close: 'Uždaryti šoninę juostą',
+      open: 'Atidaryti šoninę juostą'
     },
     pagination: {
       first: 'Pirmas puslapis',

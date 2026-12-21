@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Orri honetan'
     },
-    dashboardSearch: {
-      theme: 'Gaia'
-    },
-    dashboardSearchButton: {
-      label: 'Bilatu…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Alboko barra tolestu',
-      expand: 'Alboko barra zabaldu'
-    },
-    dashboardSidebarToggle: {
-      close: 'Alboko barra itxi',
-      open: 'Alboko barra zabaldu'
-    },
     drawer: {
       close: 'Itxi',
       pending: 'Kargatzen',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Itxi',
       pending: 'Kargatzen'
+    },
+    navbar: {
+      close: 'Alboko barra itxi',
+      open: 'Alboko barra zabaldu'
     },
     pagination: {
       first: 'Lehen orria',

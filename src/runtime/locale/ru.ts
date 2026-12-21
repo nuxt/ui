@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'На этой странице'
     },
-    dashboardSearch: {
-      theme: 'Тема'
-    },
-    dashboardSearchButton: {
-      label: 'Поиск…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Свернуть боковую панель',
-      expand: 'Развернуть боковую панель'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрыть боковую панель',
-      open: 'Открыть боковую панель'
-    },
     drawer: {
       close: 'Закрыть',
       pending: 'Загрузка',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Закрыть',
       pending: 'Загрузка'
+    },
+    navbar: {
+      close: 'Закрыть боковую панель',
+      open: 'Открыть боковую панель'
     },
     pagination: {
       first: 'Первая страница',

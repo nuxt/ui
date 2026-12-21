@@ -35,7 +35,7 @@ function migrateConfig(ctx: Context, config: Node) {
   }
 }
 
-/** `defineShortcuts` keys join with `+` and `meta` is `mod`. The `shortcut` of DashboardSearch and ContentSearch follows. */
+/** `defineShortcuts` keys join with `+` and `meta` is `mod`. The `shortcut` of ContentSearch follows. */
 function run(ctx: Context) {
   for (const script of ctx.scripts) {
     walk(script, (node) => {
@@ -47,7 +47,7 @@ function run(ctx: Context) {
     })
   }
   walkComponents(ctx, (element, component) => {
-    if (component !== 'DashboardSearch' && component !== 'ContentSearch') return
+    if (component !== 'ContentSearch') return
     const attribute = attributesOf(element).find(attribute => attribute.name === 'shortcut' && attribute.kind !== 'on')
     const node = attribute?.kind === 'bind' && isString(attribute.expression) ? attribute.expression : undefined
     const value = attribute?.kind === 'static' ? attribute.value?.value : node?.value

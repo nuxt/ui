@@ -29,8 +29,8 @@ Patterns for headers, sidebars, breadcrumbs, and tab navigation.
 
 ## Sidebar navigation (dashboard)
 
-See [dashboard layout](../layouts/dashboard.md) for the full sidebar pattern with `UDashboardSidebar` + `UNavigationMenu`. Key points:
-- Pass `:collapsed="collapsed"` to `UNavigationMenu` inside collapsible sidebars
+See [dashboard layout](../layouts/dashboard.md) for the full sidebar pattern with `USidebar` + `UNavigationMenu`. Key points:
+- Pass `:collapsed="state === 'collapsed'"` to `UNavigationMenu` inside collapsible sidebars
 - A menu takes one flat list: use `{ type: 'separator' }` and `{ type: 'group', label, items }` entries, or two menus for a top and a bottom block
 - A vertical `UNavigationMenu` opens the `children` of a link in a panel beside it. For children that expand inline, like a docs tree, use `UNavigationAccordion`
 - Use `#footer` slot for user menu with `UMenu`

@@ -21,12 +21,11 @@ const PROPS: Record<string, Record<string, ValueMap>> = {
   Slideover: { side: SIDE },
   Drawer: { side: SIDE },
   Sidebar: { side: SIDE },
-  DashboardSidebar: { side: SIDE, toggleSide: SIDE },
   ChatMessage: { side: SIDE },
-  DashboardSidebarToggle: { side: SIDE },
-  DashboardSidebarCollapse: { side: SIDE },
   Header: { toggleSide: SIDE },
-  DashboardNavbar: { toggleSide: SIDE }
+  // Renamed to Navbar and Sidebar by the Dashboard migration, after this one
+  DashboardNavbar: { toggleSide: SIDE },
+  DashboardSidebar: { side: SIDE }
 }
 
 /** Props and variants renamed before their values are mapped. */
@@ -54,7 +53,7 @@ const NESTED_RENAMED: Record<string, ValueMap> = {
 const QUIET_SPREADS = ['Avatar', 'User']
 
 /** Components whose `left` and `right` slots are now `start` and `end`. */
-const SLOTS = ['Header', 'Footer', 'Page', 'DashboardNavbar', 'DashboardToolbar', 'FooterColumns']
+const SLOTS = ['Header', 'Footer', 'Page', 'DashboardNavbar', 'FooterColumns']
 
 /** Components whose `left` and `right` theme slots are now `start` and `end`. */
 const THEME_SLOTS = [...SLOTS, 'Banner']

@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Në këtë faqe'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Kërko…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Palos panelin anësor',
-      expand: 'Zgjero panelin anësor'
-    },
-    dashboardSidebarToggle: {
-      close: 'Mbyll panelin anësor',
-      open: 'Hap panelin anësor'
-    },
     drawer: {
       close: 'Mbyll',
       pending: 'Po ngarkohet',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Mbyll',
       pending: 'Po ngarkohet'
+    },
+    navbar: {
+      close: 'Mbyll panelin anësor',
+      open: 'Hap panelin anësor'
     },
     pagination: {
       first: 'Faqja e parë',

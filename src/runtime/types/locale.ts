@@ -126,26 +126,6 @@ export type Messages = {
   pageToc: {
     title: string
   }
-  dashboardSearch: {
-    description?: string
-    theme: string
-    title?: string
-  }
-  dashboardSearchButton: {
-    label: string
-  }
-  dashboardSidebar?: {
-    description?: string
-    title?: string
-  }
-  dashboardSidebarCollapse: {
-    collapse: string
-    expand: string
-  }
-  dashboardSidebarToggle: {
-    close: string
-    open: string
-  }
   drawer: {
     close: string
     pending: string
@@ -223,6 +203,10 @@ export type Messages = {
   dialog: {
     close: string
     pending: string
+  }
+  navbar: {
+    close: string
+    open: string
   }
   pagination: {
     first: string

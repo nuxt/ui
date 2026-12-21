@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'このページ内'
     },
-    dashboardSearch: {
-      theme: 'テーマ'
-    },
-    dashboardSearchButton: {
-      label: '検索…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'サイドバーを折りたたむ',
-      expand: 'サイドバーを展開'
-    },
-    dashboardSidebarToggle: {
-      close: 'サイドバーを閉じる',
-      open: 'サイドバーを開く'
-    },
     drawer: {
       close: '閉じる',
       pending: '読み込み中',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: '閉じる',
       pending: '読み込み中'
+    },
+    navbar: {
+      close: 'サイドバーを閉じる',
+      open: 'サイドバーを開く'
     },
     pagination: {
       first: '最初のページ',

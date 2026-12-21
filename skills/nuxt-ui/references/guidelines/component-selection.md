@@ -18,7 +18,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 - Use `UAlertDialog` for destructive confirmations, with `:confirm="{ label: 'Delete', color: 'error', onClick }"`
 - Use `UDrawer side="end" size="sm" close` for detail views in dashboards (email preview, user profile)
 - Use `UDrawer` for mobile navigation or action sheets
-- `UDashboardSidebar` and `USidebar` open a drawer on mobile by default (`mode="drawer"`), `mode="dialog"` opens a dialog
+- `USidebar` opens a drawer on mobile by default (`mode="drawer"`), `mode="dialog"` opens a dialog
 - For programmatic overlays, use `useOverlay()` instead of `v-model:open`, or the `controller` of the overlay to open it from anywhere
 - Popups render in place, in the browser's top layer: no portal and no `z-index` to manage
 - Never put interactive content (buttons, links) inside `UTooltip`
@@ -40,7 +40,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 - Use `UNavigationAccordion` for long nested trees like a docs sidebar
 - Use `UTabs` when switching views that don't need their own URL
 - Use route-based navigation (`to` prop) when views should have shareable URLs
-- `UDashboardSearch` wraps `UCommand` in a dialog and opens with `Cmd+K` on its own
+- `UCommand` is typically opened via `Cmd+K` shortcut — use `defineShortcuts` to wire it up
 
 ## Inputs
 
@@ -131,4 +131,4 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 - Don't overuse `UCard` — plain content with spacing is often better than wrapping everything in cards
 - Use `UPageCard` instead of `UCard` when you need icon, badge, highlight, or links — it's designed for feature grids and landing pages
 - Use `UPageSection` for marketing/landing page sections, not for app UI
-- Use `UContainer` inside `UDashboardPanel` body for consistent content width
+- Use `UContainer` inside the scrolling body of a dashboard page for consistent content width

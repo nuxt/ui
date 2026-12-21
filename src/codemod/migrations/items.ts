@@ -21,7 +21,6 @@ const LISTS: Record<string, { prop: string, kind: Kind }> = {
   DropdownMenu: { prop: 'items', kind: 'menu' },
   ContextMenu: { prop: 'items', kind: 'menu' },
   CommandPalette: { prop: 'groups', kind: 'command' },
-  DashboardSearch: { prop: 'groups', kind: 'command' },
   ContentSearch: { prop: 'groups', kind: 'command' }
 }
 

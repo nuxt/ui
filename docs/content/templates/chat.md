@@ -97,14 +97,14 @@ Create the main CSS file to import Tailwind CSS and Nuxt UI:
 
 ### Setting up the app
 
-Render the pages in a [`UDashboardGroup`](/docs/components/dashboard-group), and add a [`UToaster`](/docs/components/toast) once to show the toasts sent with `useToast`:
+Render the pages in a full height row, and add a [`UToaster`](/docs/components/toast) once to show the toasts sent with `useToast`:
 
 ::code-tree-intersection
 ```vue [app/app.vue]
 <template>
-  <UDashboardGroup unit="rem">
+  <div class="flex h-svh overflow-hidden">
     <NuxtPage />
-  </UDashboardGroup>
+  </div>
 
   <UToaster />
 </template>
@@ -429,8 +429,8 @@ async function createChat() {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #body>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col justify-center gap-6 py-8">
         <h1 class="text-3xl sm:text-4xl text-strong font-bold">
           How can I help you today?
@@ -446,8 +446,8 @@ async function createChat() {
           <UChatPromptSubmit color="neutral" />
         </UChatPrompt>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -567,8 +567,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #body>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -612,8 +612,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -750,11 +750,11 @@ async function createChat() {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col justify-center gap-6 py-8">
         <h1 class="text-3xl sm:text-4xl text-strong font-bold">
           How can I help you today?
@@ -770,8 +770,8 @@ async function createChat() {
           <UChatPromptSubmit color="neutral" />
         </UChatPrompt>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -840,11 +840,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -888,8 +888,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1018,11 +1018,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1070,8 +1070,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1372,11 +1372,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1435,8 +1435,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1542,11 +1542,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1607,8 +1607,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 
@@ -1738,11 +1738,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel :ui="{ body: 'p-0 sm:p-0' }">
-    <template #header>
+  <div class="relative flex flex-col flex-1 min-w-0">
+    <header class="shrink-0">
       <ChatsHistory />
-    </template>
-    <template #body>
+    </header>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="min-h-dvh flex flex-col py-4 sm:py-6">
         <UChatMessages
           :messages="messages"
@@ -1822,8 +1822,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
 ```
 

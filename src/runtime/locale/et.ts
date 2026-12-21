@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Sellel lehel'
     },
-    dashboardSearch: {
-      theme: 'Teema'
-    },
-    dashboardSearchButton: {
-      label: 'Otsi…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Ahenda külgriba',
-      expand: 'Laienda külgriba'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sulge külgriba',
-      open: 'Ava külgriba'
-    },
     drawer: {
       close: 'Sulge',
       pending: 'Laadimine',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Sulge',
       pending: 'Laadimine'
+    },
+    navbar: {
+      close: 'Sulge külgriba',
+      open: 'Ava külgriba'
     },
     pagination: {
       first: 'Esimene lehekülg',

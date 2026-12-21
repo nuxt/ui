@@ -237,7 +237,7 @@ exports[`Sidebar > renders with collapsible icon correctly 1`] = `
 
 exports[`Sidebar > renders with collapsible none correctly 1`] = `
 "<!-- Non-collapsible: simple inline sidebar -->
-<aside data-slot="sidebar" data-variant="sidebar" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] h-full w-(--sidebar-width) border-e border-default">
+<aside data-slot="sidebar" data-variant="sidebar" data-side="start" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] h-full w-(--sidebar-width) border-e border-default">
   <div data-slot="sidebar-inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
     <!--v-if-->
     <div data-slot="sidebar-body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4"></div>

@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Pe această pagină'
     },
-    dashboardSearch: {
-      theme: 'Temă'
-    },
-    dashboardSearchButton: {
-      label: 'Caută…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Restrânge bara laterală',
-      expand: 'Extinde bara laterală'
-    },
-    dashboardSidebarToggle: {
-      close: 'Închide bara laterală',
-      open: 'Deschide bara laterală'
-    },
     drawer: {
       close: 'Închide',
       pending: 'Se încarcă',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Închide',
       pending: 'Se încarcă'
+    },
+    navbar: {
+      close: 'Închide bara laterală',
+      open: 'Deschide bara laterală'
     },
     pagination: {
       first: 'Prima pagină',

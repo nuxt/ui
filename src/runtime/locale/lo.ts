@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'ໃນໜ້ານີ້'
     },
-    dashboardSearch: {
-      theme: 'ທີມ'
-    },
-    dashboardSearchButton: {
-      label: 'ຄົ້ນຫາ…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'ຫຍໍ້ແຖບດ້ານຂ້າງ',
-      expand: 'ຂະຫຍາຍແຖບດ້ານຂ້າງ'
-    },
-    dashboardSidebarToggle: {
-      close: 'ປິດແຖບດ້ານຂ້າງ',
-      open: 'ເປີດແຖບດ້ານຂ້າງ'
-    },
     drawer: {
       close: 'ປິດ',
       pending: 'ກຳລັງໂຫຼດ',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'ປິດ',
       pending: 'ກຳລັງໂຫຼດ'
+    },
+    navbar: {
+      close: 'ປິດແຖບດ້ານຂ້າງ',
+      open: 'ເປີດແຖບດ້ານຂ້າງ'
     },
     pagination: {
       first: 'ໜ້າທຳອິດ',

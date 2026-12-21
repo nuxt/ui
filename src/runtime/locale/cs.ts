@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na této stránce'
     },
-    dashboardSearch: {
-      theme: 'Barevný režim'
-    },
-    dashboardSearchButton: {
-      label: 'Hledat…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Sbalit postranní panel',
-      expand: 'Rozbalit postranní panel'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zavřít postranní panel',
-      open: 'Otevřít postranní panel'
-    },
     drawer: {
       close: 'Zavřít',
       pending: 'Načítání',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zavřít',
       pending: 'Načítání'
+    },
+    navbar: {
+      close: 'Zavřít postranní panel',
+      open: 'Otevřít postranní panel'
     },
     pagination: {
       first: 'První stránka',

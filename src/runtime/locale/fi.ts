@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Tällä sivulla'
     },
-    dashboardSearch: {
-      theme: 'Teema'
-    },
-    dashboardSearchButton: {
-      label: 'Hae…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Supista sivupalkki',
-      expand: 'Laajenna sivupalkki'
-    },
-    dashboardSidebarToggle: {
-      close: 'Sulje sivupalkki',
-      open: 'Avaa sivupalkki'
-    },
     drawer: {
       close: 'Sulje',
       pending: 'Ladataan',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Sulje',
       pending: 'Ladataan'
+    },
+    navbar: {
+      close: 'Sulje sivupalkki',
+      open: 'Avaa sivupalkki'
     },
     pagination: {
       first: 'Ensimmäinen sivu',

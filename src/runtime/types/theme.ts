@@ -109,16 +109,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>
   pageToc?: Partial<ComponentTypes.PageTocProps>
-  dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
-  dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
-  dashboardPanel?: Partial<ComponentTypes.DashboardPanelProps>
-  dashboardResizeHandle?: Partial<ComponentTypes.DashboardResizeHandleProps>
-  dashboardSearch?: Partial<ComponentTypes.DashboardSearchProps>
-  dashboardSearchButton?: Partial<ComponentTypes.DashboardSearchButtonProps>
-  dashboardSidebar?: Partial<ComponentTypes.DashboardSidebarProps>
-  dashboardSidebarCollapse?: Partial<ComponentTypes.DashboardSidebarCollapseProps>
-  dashboardSidebarToggle?: Partial<ComponentTypes.DashboardSidebarToggleProps>
-  dashboardToolbar?: Partial<ComponentTypes.DashboardToolbarProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
@@ -151,6 +141,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   meter?: Partial<ComponentTypes.MeterProps>
   meterGroup?: Partial<ComponentTypes.MeterGroupProps>
   dialog?: Partial<ComponentTypes.DialogProps>
+  navbar?: Partial<ComponentTypes.NavbarProps>
   navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
@@ -214,6 +205,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   select?: Partial<ComponentTypes.SelectProps>
   separator?: Partial<ComponentTypes.SeparatorProps>
   sidebar?: Partial<ComponentTypes.SidebarProps>
+  sidebarInset?: Partial<ComponentTypes.SidebarInsetProps>
   skeleton?: Partial<ComponentTypes.SkeletonProps>
   slider?: Partial<ComponentTypes.SliderProps>
   stepper?: Partial<ComponentTypes.StepperProps>

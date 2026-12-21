@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'На гэтай старонцы'
     },
-    dashboardSearch: {
-      theme: 'Тэма'
-    },
-    dashboardSearchButton: {
-      label: 'Пошук…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Згарнуць бакавую панэль',
-      expand: 'Разгарнуць бакавую панэль'
-    },
-    dashboardSidebarToggle: {
-      close: 'Закрыць бакавую панэль',
-      open: 'Адкрыць бакавую панэль'
-    },
     drawer: {
       close: 'Закрыць',
       pending: 'Загрузка',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Закрыць',
       pending: 'Загрузка'
+    },
+    navbar: {
+      close: 'Закрыць бакавую панэль',
+      open: 'Адкрыць бакавую панэль'
     },
     pagination: {
       first: 'Першая старонка',

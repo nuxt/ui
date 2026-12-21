@@ -135,20 +135,6 @@ export default defineLocale<Messages>({
     pageToc: {
       title: 'Na tej strani'
     },
-    dashboardSearch: {
-      theme: 'Tema'
-    },
-    dashboardSearchButton: {
-      label: 'Išči…'
-    },
-    dashboardSidebarCollapse: {
-      collapse: 'Strni stransko vrstico',
-      expand: 'Razširi stransko vrstico'
-    },
-    dashboardSidebarToggle: {
-      close: 'Zapri stransko vrstico',
-      open: 'Odpri stransko vrstico'
-    },
     drawer: {
       close: 'Zapri',
       pending: 'Nalaganje',
@@ -224,6 +210,10 @@ export default defineLocale<Messages>({
     dialog: {
       close: 'Zapri',
       pending: 'Nalaganje'
+    },
+    navbar: {
+      close: 'Zapri stransko vrstico',
+      open: 'Odpri stransko vrstico'
     },
     pagination: {
       first: 'Prva stran',
