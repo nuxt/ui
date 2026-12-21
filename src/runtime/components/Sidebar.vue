@@ -237,7 +237,8 @@ const Menu = computed(() => ({
 })[props.mode as SidebarMode])
 
 const menuProps = toRef(() => defu(props.menu, {
-  title: props.title,
+  // The menu dialog needs a name, even when the sidebar has no title
+  title: props.title || t('dashboardSidebarToggle.open'),
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon

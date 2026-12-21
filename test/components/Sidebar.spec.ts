@@ -106,6 +106,18 @@ describe('Sidebar', () => {
     expect(kept.find('[role="dialog"]').exists()).toBe(true)
   })
 
+  it('names the mobile menu without a title', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', menu: { portal: false } } })
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+
+    const dialog = wrapper.find('[role="dialog"]')
+    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Open sidebar')
+
+    await wrapper.setProps({ title: 'Navigation' })
+    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Navigation')
+  })
+
   it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {
     const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas' } })
     expect(offcanvas.find('[data-slot="container"]').attributes('inert')).toBeDefined()
