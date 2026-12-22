@@ -20,10 +20,14 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps)
   // Without `v-model`, `modelValue` stays `undefined`, so we remember the last selected value ourselves.
   const lastValue = shallowRef(props.defaultValue)
 
+  // Without `valueKey`, the model value can be the item itself. Its own label is then more up to date than the cached one.
+  const hasLabel = (value: unknown) => !props.valueKey && get(value as Record<string, any>, props.labelKey as string) !== undefined
+
+  // The selected values that need `items` to find their label.
   const selectedValues = computed<unknown[]>(() => {
     const value = props.modelValue !== undefined ? props.modelValue : lastValue.value
 
-    return props.multiple && Array.isArray(value) ? [...value] : [value]
+    return (props.multiple && Array.isArray(value) ? value : [value]).filter(value => !hasLabel(value))
   })
 
   // Selected items that are not in the current `items`.
@@ -32,12 +36,10 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps)
 
   watch([items, selectedValues], ([newItems, values], [oldItems]) => {
     const find = (list: T[], value: unknown): T | undefined => findItem<any[], unknown>(list, value, { valueKey: props.valueKey as string | undefined, by: props.by })
-    // Without `valueKey`, the model value can be the item itself. Its own label is then more up to date than the cached one.
-    const hasLabel = (value: unknown) => !props.valueKey && get(value as Record<string, any>, props.labelKey as string) !== undefined
     const previousItems = [...oldItems, ...cachedItems.value]
 
     cachedItems.value = values
-      .filter(value => !hasLabel(value) && find(newItems, value) === undefined)
+      .filter(value => find(newItems, value) === undefined)
       .map(value => find(previousItems, value))
       .filter(item => item !== undefined) as T[]
   })

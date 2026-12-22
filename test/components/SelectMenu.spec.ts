@@ -754,6 +754,18 @@ describe('SelectMenu', () => {
       expect(wrapper.text()).toBe('Alicia')
     })
 
+    test('uses the label added in place to the model value', async () => {
+      const modelValue = ref<any>({ id: 1 })
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: 'id', modelValue: modelValue.value } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      modelValue.value.name = 'Alicia'
+      await flushPromises()
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
     test('keeps the label when the value and items change together', async () => {
       const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
 
