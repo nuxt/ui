@@ -327,6 +327,10 @@ export async function detectUsedComponents(
         detectedComponents.add(component)
       }
     }
+    // `:badge`, `:icon` and `:kbd` render the components themselves
+    for (const component of ['Badge', 'Icon', 'Kbd']) {
+      detectedComponents.add(component)
+    }
   }
 
   // The pattern also matches ordinary identifiers (`URL` -> `RL`, `UUID` ->
