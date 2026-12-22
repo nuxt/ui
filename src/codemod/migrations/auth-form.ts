@@ -38,7 +38,7 @@ function run(ctx: Context) {
   // The component from `#components` and its types from `@nuxt/ui`, imported or re-exported, aliases included
   const prefix = ctx.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const exported = new RegExp(`^(?:(?:Lazy)?${prefix}AuthForm|AuthForm(?:Props|Emits|Slots|Field|InputField|InputFieldType|SelectField|CheckboxField|OtpField))$`)
-  const renamed = (name: string) => name.endsWith('InputFieldType') ? `\`${name}\` is removed, use \`InputProps['type']\`` : `\`${name}\` is now \`${name.replace('AuthForm', 'AutoForm')}\``
+  const renamed = (name: string) => name.endsWith('InputFieldType') ? `\`${name}\` is removed, use \`Required<InputProps>['type']\`` : `\`${name}\` is now \`${name.replace('AuthForm', 'AutoForm')}\``
   const statements = ctx.scripts.flatMap(script => script.body.filter((statement: Node) => ['ImportDeclaration', 'ExportNamedDeclaration'].includes(statement.type) && /^(?:@nuxt\/ui|#components)$/.test(statement.source?.value)))
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
