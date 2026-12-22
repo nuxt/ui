@@ -216,7 +216,7 @@ const { t, dir } = useLocale()
 // Width in rem, `undefined` keeps the `--sidebar-width` of the theme
 const width = defineModel<number>('width')
 const widthStyle = computed(() => Number.isFinite(width.value) ? { '--sidebar-width': `${width.value}rem` } : undefined)
-const drag = ref<{ x: number, width: number, moved: boolean }>()
+const drag = ref<{ x: number, width: number, moved: boolean, held: boolean }>()
 
 // Resizing can become unavailable mid drag
 watch(() => !!props.resizable && props.collapsible !== 'none' && !isMobile.value, () => {
@@ -231,7 +231,7 @@ function onRailPointerDown({ button, clientX, pointerId, isPrimary, currentTarge
   const rail = currentTarget as HTMLElement
   rail.setPointerCapture?.(pointerId)
   // A closed offcanvas sidebar keeps its width off screen
-  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false }
+  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false, held: true }
 }
 
 function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
@@ -250,6 +250,15 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
   open.value = next >= min / 2
   if (next >= min / 2) {
     width.value = Math.min(max, Math.max(min, Math.round(next * 4) / 4))
+  } else {
+    endPeek()
+  }
+}
+
+// A touch drag ends without a click
+function onRailRelease() {
+  if (drag.value) {
+    drag.value.held = false
   }
 }
 
@@ -316,7 +325,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.sidebar || {}) }
   variant: props.variant,
   collapsible: props.collapsible,
   breakpoint: props.breakpoint,
-  transition: props.transition && !drag.value?.moved,
+  transition: props.transition && !(drag.value?.moved && drag.value.held),
   resizable: !!props.resizable,
   peek: peek.value !== undefined
 }))
@@ -453,6 +462,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             :class="ui.rail({ class: props.ui?.rail })"
             @pointerdown="onRailPointerDown"
             @pointermove="onRailPointerMove"
+            @lostpointercapture="onRailRelease"
             @pointercancel="$event.isPrimary && (drag = undefined)"
             @click="onRailClick"
           />

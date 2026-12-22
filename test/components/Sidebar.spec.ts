@@ -140,13 +140,14 @@ describe('Sidebar', () => {
     expect(wrapper.props('width')).toBe(20)
   })
 
-  it('resizes from its visible width while it peeks, and stays open', async () => {
+  it('resizes from its visible width while it peeks, and stays open or collapses', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
         'breakpoint': 'sm' as const,
         'open': false,
         'peek': true,
         'resizable': true,
+        'onUpdate:peek': (peek: boolean | undefined) => wrapper.setProps({ peek }),
         'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
         'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
       }
@@ -154,11 +155,34 @@ describe('Sidebar', () => {
     const rail = wrapper.find('[data-slot="rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
+    // Below half the minimum
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 40, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('open')).toBe(false)
+    expect(wrapper.props('peek')).toBe(false)
+
+    await wrapper.setProps({ peek: true })
     await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
     rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 320, pointerId: 1 }))
     await flushPromises()
     expect(wrapper.props('width')).toBe(20)
     expect(wrapper.props('open')).toBe(true)
+  })
+
+  it('brings the transition back after a drag that ends without a click', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { breakpoint: 'sm' as const, resizable: true } })
+    const rail = wrapper.find('[data-slot="rail"]')
+    const classes = () => wrapper.find('[data-slot="container"]').classes().join(' ')
+    const before = classes()
+
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 320, pointerId: 1 }))
+    await flushPromises()
+    expect(classes()).not.toBe(before)
+
+    await rail.trigger('lostpointercapture')
+    expect(classes()).toBe(before)
   })
 
   it('drops a drag when the rail goes away', async () => {
