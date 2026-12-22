@@ -2,7 +2,7 @@
 const route = useRoute()
 const { desktopLinks } = useHeader()
 const appConfig = useAppConfig()
-const searchOpen = useSearchOpen()
+const { open: searchOpen } = useSearch()
 const { open } = useChat()
 const { track } = useAnalytics()
 

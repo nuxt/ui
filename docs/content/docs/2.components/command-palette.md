@@ -1049,14 +1049,14 @@ props:
 This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Modal opens.
 ::
 
-### As a content search
+### With full-text search
 
 You can build a documentation search on top of [`@nuxt/content`](https://content.nuxt.com) with a CommandPalette inside a [Modal](/docs/components/modal). Its full-text search returns sections with highlighted snippets: render each snippet through a slot rather than `v-html`, so the page content stays text.
 
 ::component-example
 ---
 collapse: true
-name: 'command-palette-content-search-example'
+name: 'command-palette-full-text-search-example'
 ---
 ::
 
