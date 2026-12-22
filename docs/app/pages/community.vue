@@ -44,7 +44,7 @@ if (import.meta.server) {
             />
           </PageSectionHeading>
 
-          <UPageGrid class="gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <UPageCard
               v-for="item in page.items"
               :key="item.label"
@@ -73,7 +73,7 @@ if (import.meta.server) {
                 />
               </template>
             </UPageCard>
-          </UPageGrid>
+          </div>
         </UPageBody>
       </UPage>
     </UContainer>

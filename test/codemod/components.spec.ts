@@ -177,7 +177,7 @@ describe('theme', () => {
     container: {
       base: 'max-w-5xl'
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         base: 'gap-4'
       }
@@ -211,7 +211,7 @@ describe('theme', () => {
     container: {
       slots: { root: 'max-w-5xl' }
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         root: 'gap-4'
       }
@@ -1047,6 +1047,19 @@ const Palette = resolveComponent('u-chat-palette')
     ])
   })
 
+  it('gives the PageList advice in every report', () => {
+    const { reports } = run(`<script setup lang="ts">
+import * as Components from '#components'
+import { UPageList } from '#components'
+const { LazyUPageList } = Components
+const List = resolveComponent('u-page-list')
+const Grid = resolveComponent('UPageGrid')
+</script>
+`)
+    const messages = reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.includes('role="list"')])
+    expect(messages).toEqual([[3, true], [4, true], [5, true], [6, false]])
+  })
+
   it('reports removed components read from a namespace, destructured or not', () => {
     const { reports } = run(`<script setup lang="ts">
 import * as Components from '#components'
@@ -1071,6 +1084,69 @@ const Own = resolveComponent('ContentSearch')
 </script>
 `)
     expect(reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports kebab-case page-grids-and-lists names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-page-grid')
+const A1 = resolveComponent('u-page-columns')
+const A2 = resolveComponent('u-page-list')
+const Own = resolveComponent('PageGrid')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => report.line)).toEqual([2, 3, 4])
+  })
+
+  it('reports the removed page grids and lists', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { PageGridProps } from '@nuxt/ui'
+import { XPageList as List } from '#components'
+const Grid = resolveComponent('XPageGrid')
+</script>
+
+<template>
+  <XPageGrid class="gap-4" />
+  <XPageColumns />
+  <XPageCard />
+  <XTheme :ui="{ pageList: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-grid]]:gap-2 data-[slot=page-columns]:gap-2 [&_[data-slot=page-grids]]:gap-2" />
+  <div class="data-[slot='page-list']:gap-2" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(code).toContain('<XPageGrid class="gap-4" />')
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageGridProps`'],
+      [3, '`XPageList`'],
+      [4, '`XPageGrid`'],
+      [8, 'XPageGrid'],
+      [9, 'XPageColumns'],
+      [11, '`pageList`'],
+      [12, '`data-slot="page-grid"`'],
+      [12, '`data-slot="page-columns"`'],
+      [13, '`data-slot="page-list"`']
+    ])
+
+    const list = run(`<template>
+  <UPageList divide />
+</template>
+`)
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('each child in an `li`')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Grid = UI.PageGridProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UPageColumns" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`PageGridProps`'],
+      [9, '`UPageColumns`']
+    ])
   })
 
   it('reports the removed ContentSearch components, their composable and theme keys', () => {
