@@ -115,10 +115,10 @@ export interface SidebarSlots {
 </script>
 
 <script setup lang="ts" generic="T extends SidebarMode">
-import { computed, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onMounted, ref, toRef, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+import { createReusableTemplate, refDebounced, useEventListener, useMediaQuery } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -231,7 +231,7 @@ function onRailPointerDown({ button, clientX, pointerId, isPrimary, currentTarge
   const rail = currentTarget as HTMLElement
   rail.setPointerCapture?.(pointerId)
   // A closed offcanvas sidebar keeps its width off screen
-  drag.value = { x: clientX, width: !open.value && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false }
+  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false }
 }
 
 function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
@@ -263,13 +263,49 @@ function onRailClick() {
 
 const appConfig = useAppConfig() as Sidebar['AppConfig']
 
-const state = computed<SidebarState>(() => open.value ? 'expanded' : 'collapsed')
+// Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
+const peek = defineModel<boolean | undefined>('peek', { default: undefined })
+// Shows at once, the short delay to hide lets the pointer go from the button to the sidebar
+const settledPeek = refDebounced(peek, () => peek.value ? 0 : 100)
+const peeking = computed(() => !!settledPeek.value && !open.value && !isMobile.value)
+const container = useTemplateRef<HTMLElement>('container')
+
+// A menu opened from the sidebar renders outside of it and holds the peek
+let held = false
+
+function endPeek() {
+  held = false
+  if (peek.value) {
+    peek.value = false
+  }
+}
+
+function onLeave() {
+  held = !!container.value?.querySelector('[aria-haspopup][aria-expanded="true"]')
+  if (!held) {
+    endPeek()
+  }
+}
+
+// Closing that menu moves focus back or takes a click, with no `pointerleave`
+function onInteract() {
+  if (held && !container.value?.matches(':hover')) {
+    onLeave()
+  }
+}
+
+watch([open, isMobile], endPeek)
+useEventListener('click', onInteract)
+useEventListener('keydown', (event: KeyboardEvent) => event.key === 'Escape' && peeking.value && endPeek())
+
+const state = computed<SidebarState>(() => open.value || peeking.value ? 'expanded' : 'collapsed')
 
 // Close button only works when collapsible is not 'none'
 const canClose = computed(() => (props.close && props.collapsible !== 'none') || isMobile.value)
 
 function closeSidebar() {
   open.value = false
+  endPeek()
 }
 
 const hasHeader = computed(() => !!slots.header || props.title || !!slots.title || props.description || !!slots.description || !!slots.actions || canClose.value || !!slots.close)
@@ -281,7 +317,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.sidebar || {}) }
   collapsible: props.collapsible,
   breakpoint: props.breakpoint,
   transition: props.transition && !drag.value?.moved,
-  resizable: !!props.resizable
+  resizable: !!props.resizable,
+  peek: peek.value !== undefined
 }))
 
 const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
@@ -380,7 +417,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       data-slot="root"
       v-bind="$attrs"
       :data-state="state"
-      :data-collapsible="state === 'collapsed' ? props.collapsible : undefined"
+      :data-collapsible="open ? undefined : props.collapsible"
       :data-variant="props.variant"
       :data-side="props.side"
       :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -389,15 +426,20 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       <!-- Gap spacer: reserves layout space for the fixed sidebar -->
       <div
         data-slot="gap"
-        :data-state="state"
+        :data-state="open ? 'expanded' : 'collapsed'"
         :class="ui.gap({ class: props.ui?.gap })"
       />
 
       <!-- Fixed container: the actual visible sidebar -->
       <div
+        ref="container"
         data-slot="container"
         :data-state="state"
+        :data-peek="peeking || (peek !== undefined && !open && props.collapsible === 'offcanvas') || undefined"
         :class="ui.container({ class: props.ui?.container })"
+        @pointerenter="peeking && (peek = true)"
+        @pointerleave="onLeave"
+        @focusin="onInteract"
       >
         <ReuseInnerTemplate />
 

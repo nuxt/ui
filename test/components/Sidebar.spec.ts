@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
@@ -29,6 +30,7 @@ describe('Sidebar', () => {
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
     ['with resizable', { props: { resizable: true, collapsible: 'icon' as const } }],
     ['with width', { props: { resizable: true, width: 20 } }],
+    ['with peek', { props: { peek: true, open: false } }],
     ['with class', { props: { class: 'bg-elevated/50' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
     // Slots
@@ -138,6 +140,27 @@ describe('Sidebar', () => {
     expect(wrapper.props('width')).toBe(20)
   })
 
+  it('resizes from its visible width while it peeks, and stays open', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'breakpoint': 'sm' as const,
+        'open': false,
+        'peek': true,
+        'resizable': true,
+        'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 320, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(20)
+    expect(wrapper.props('open')).toBe(true)
+  })
+
   it('drops a drag when the rail goes away', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
@@ -215,6 +238,102 @@ describe('Sidebar', () => {
     // An unreadable saved width keeps the one of the theme
     await wrapper.setProps({ width: Number.NaN })
     expect(wrapper.find('[data-slot="root"]').attributes('style') ?? '').not.toContain('--sidebar-width')
+  })
+
+  it.each(['icon', 'offcanvas'] as const)('peeks over the page with collapsible %s', async (collapsible) => {
+    const open = ref(false)
+    const peek = ref(false)
+    const wrapper = await mountSuspended(defineComponent(() => () => h(Sidebar as any, {
+      'open': open.value,
+      'onUpdate:open': (value: boolean) => open.value = value,
+      'peek': peek.value,
+      'onUpdate:peek': (value: boolean) => peek.value = value,
+      collapsible,
+      'breakpoint': 'sm',
+      'close': true
+    }, {
+      default: ({ state }: { state: string }) => [state, h('button', { 'id': 'menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false' })]
+    })), { attachTo: document.body })
+    const container = wrapper.find('[data-slot="container"]')
+    const wait = () => new Promise(resolve => setTimeout(resolve, 150))
+    const expectPeek = async (value: boolean) => {
+      await wait()
+      expect(container.attributes('data-state')).toBe(value ? 'expanded' : 'collapsed')
+      expect(wrapper.find('[data-slot="body"]').text()).toBe(value ? 'expanded' : 'collapsed')
+      // The page doesn't move
+      expect(wrapper.find('[data-slot="gap"]').attributes('data-state')).toBe('collapsed')
+    }
+
+    // The collapsed sidebar doesn't start a peek itself
+    await container.trigger('pointerenter')
+    await expectPeek(false)
+
+    // From the button to the sidebar, then out
+    peek.value = true
+    await expectPeek(true)
+    expect(wrapper.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+    peek.value = false
+    await nextTick()
+    await container.trigger('pointerenter')
+    await expectPeek(true)
+    await container.trigger('pointerleave')
+    await expectPeek(false)
+
+    // Tabbing into it doesn't end it
+    peek.value = true
+    await expectPeek(true)
+    await wrapper.find('#menu').trigger('focusin')
+    await expectPeek(true)
+
+    // A menu opened from the sidebar holds it, until focus comes back from it
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'true')
+    await container.trigger('pointerleave')
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'false')
+    await wrapper.find('#menu').trigger('focusin')
+    await expectPeek(false)
+
+    // Or until a click outside closes it
+    peek.value = true
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'true')
+    await container.trigger('pointerleave')
+    document.body.click()
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'false')
+    document.body.click()
+    await expectPeek(false)
+
+    // Escape and the close button end it
+    peek.value = true
+    await expectPeek(true)
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await expectPeek(false)
+    peek.value = true
+    await expectPeek(true)
+    await wrapper.find('[data-slot="close"]').trigger('click')
+    await expectPeek(false)
+    expect(open.value).toBe(false)
+
+    // Opening ends it, closing doesn't bring it back
+    peek.value = true
+    await expectPeek(true)
+    open.value = true
+    await wait()
+    expect(peek.value).toBe(false)
+    open.value = false
+    await expectPeek(false)
+    wrapper.unmount()
+  })
+
+  it('leaves the peek unset when the app doesn\'t bind it', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: 'sm' as const } })
+    const container = wrapper.find('[data-slot="container"]')
+    await container.trigger('pointerenter')
+    await container.trigger('pointerleave')
+    await wrapper.setProps({ open: true })
+    expect(wrapper.emitted('update:peek')).toBeUndefined()
+    expect(container.attributes('data-peek')).toBeUndefined()
   })
 
   it('closes the mobile menu when the route changes', async () => {

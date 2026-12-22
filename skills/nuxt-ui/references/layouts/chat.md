@@ -12,16 +12,8 @@ Build AI chat interfaces with message streams, reasoning, tool calling, and Verc
 
 ### Install dependencies
 
-**Nuxt:**
-
 ```bash
-pnpm add ai @ai-sdk/vue @comark/nuxt
-```
-
-**Vue (Vite):**
-
-```bash
-pnpm add ai @ai-sdk/vue @comark/vue
+pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ### Register Comark module
@@ -32,18 +24,18 @@ pnpm add ai @ai-sdk/vue @comark/vue
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
-    '@comark/nuxt'
+    '@comark/vue'
   ]
 })
 ```
 
-**Vue (Vite):** No module registration needed, import directly from `@comark/vue`.
+**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue` and set `prose: true` in the `ui()` plugin options to enable Nuxt UI's prose components. `Markdown` has an async setup, so it needs a `<Suspense>` ancestor to render.
 
-> `@comark/nuxt` (or `@comark/vue` for Vue projects) provides the `Comark` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and automatically enables Nuxt UI's prose components.
+> `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive. In Nuxt, the module automatically enables Nuxt UI's prose components.
 
 ### Dark mode for syntax highlighting
 
-When using the `highlight` plugin, add the following CSS to your stylesheet:
+When using the `shiki` plugin, add the following CSS to your stylesheet:
 
 ```css [main.css]
 html.dark .shiki span {
@@ -104,7 +96,7 @@ export default defineEventHandler(async (event) => {
 UDashboardPanel
 ├── #header → UDashboardNavbar
 ├── #body → UContainer → UChatMessages
-│                         ├── #part → UChatReasoning, UChatTool, Comark
+│                         ├── #part → UChatReasoning, UChatTool, Markdown
 │                         └── #indicator (loading)
 └── #footer → UContainer → UChatPrompt
                             └── UChatPromptSubmit
@@ -117,9 +109,11 @@ UDashboardPanel
 import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
-import highlight from '@comark/nuxt/plugins/highlight'
+import shiki from '@comark/plugin-shiki'
 
 definePageMeta({ layout: 'dashboard' })
+
+const plugins = [shiki()]
 
 const input = ref('')
 
@@ -151,10 +145,10 @@ function onSubmit() {
               :text="part.text"
               :streaming="isPartStreaming(part, streaming)"
             >
-              <Comark
-                :markdown="part.text"
+              <Markdown
+                :value="part.text"
                 :streaming="isPartStreaming(part, streaming)"
-                :plugins="[highlight()]"
+                :plugins="plugins"
                 class="*:first:mt-0 *:last:mb-0"
               />
             </UChatReasoning>
@@ -166,11 +160,11 @@ function onSubmit() {
               :error="part.state === 'output-error'"
             />
 
-            <Comark
+            <Markdown
               v-else-if="isTextUIPart(part) && message.role === 'assistant'"
-              :markdown="part.text"
+              :value="part.text"
               :streaming="isPartStreaming(part, streaming)"
-              :plugins="[highlight()]"
+              :plugins="plugins"
               class="*:first:mt-0 *:last:mb-0"
             />
           </template>

@@ -221,6 +221,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 Pass an object to set the width range in rem, the default is `{ min: 12, max: 24 }`.
 ::
 
+### Peek :badge{label="Soon" class="align-text-top"}
+
+Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-peek-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+The sidebar peeks over the page with `z-30`. Place the button above it, with `z-40` here, so it stays in place and clickable. It only peeks on desktop, and an `offcanvas` sidebar fades in place instead of sliding.
+::
+
 ### Close
 
 Use the `close` prop to display a close button in the sidebar header. The close button is only rendered when `collapsible` is not `none`.
