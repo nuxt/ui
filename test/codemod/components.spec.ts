@@ -682,6 +682,7 @@ variants.tv({ extend: base })
 export const B = defineMarkdownComponent({ components: proseComponents })
 export const C = defineMarkdownDocumentComponent()
 export const D = defineMarkdownComponent(options)
+export const E = defineMarkdownComponent({ ...options, name: 'E' })
 `, 'Markdown.ts').reports
     expect(defined.map(report => [report.line, report.section])).toEqual([[1, 'prose-registration'], [3, 'prose-registration']])
     expect(config[0]!.message).toContain('`UBadge`')

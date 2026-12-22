@@ -1,5 +1,5 @@
 import type { Context, Node } from '../ast'
-import { configObjects, isObject, properties, property, report, walk, walkElements } from '../ast'
+import { configObjects, isObject, opaqueMembers, properties, property, report, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
 
@@ -28,7 +28,7 @@ function run(ctx: Context) {
     walk(script, (node) => {
       if (node.type !== 'CallExpression' || node.callee?.type !== 'Identifier' || !DEFINE.test(node.callee.name)) return
       const options = node.arguments[0]
-      if (options && (!isObject(options) || property(options, 'components'))) return
+      if (options && (!isObject(options) || property(options, 'components') || opaqueMembers(options).length)) return
       report(ctx, SECTION, node.start, 'Prose components aren\'t global anymore: pass `@nuxt/ui/components/prose` to `components`')
     })
   }
