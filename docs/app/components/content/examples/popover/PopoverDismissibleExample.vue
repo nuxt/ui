@@ -13,6 +13,7 @@
           variant="ghost"
           icon="i-lucide-x"
           aria-label="Close"
+          class="-my-2 -me-2"
           @click="close"
         />
       </div>
