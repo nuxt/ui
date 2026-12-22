@@ -678,6 +678,12 @@ variants.tv({ extend: base })
 </template>
 `).reports
     expect(theme.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration']])
+    const defined = run(`export const A = defineMarkdownComponent({ name: 'ChatMarkdown', plugins: [] })
+export const B = defineMarkdownComponent({ components: proseComponents })
+export const C = defineMarkdownDocumentComponent()
+export const D = defineMarkdownComponent(options)
+`, 'Markdown.ts').reports
+    expect(defined.map(report => [report.line, report.section])).toEqual([[1, 'prose-registration'], [3, 'prose-registration']])
     expect(config[0]!.message).toContain('`UBadge`')
   })
 
