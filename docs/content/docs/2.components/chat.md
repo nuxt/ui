@@ -31,7 +31,6 @@ Follow the **How to Build an AI Chatbot** guide to build a full app with chat hi
 | [ChatReasoning](/docs/components/chat-reasoning) | Collapsible block for AI reasoning / thinking process. |
 | [ChatTool](/docs/components/chat-tool) | Collapsible block for AI tool invocation status. |
 | [ChatShimmer](/docs/components/chat-shimmer) | Text shimmer animation for streaming states. |
-| [ChatPalette](/docs/components/chat-palette) | Layout wrapper for embedding chat in modals or drawers. |
 
 ## Installation
 
