@@ -256,8 +256,8 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
 }
 
 // A touch drag ends without a click
-function onRailRelease() {
-  if (!drag.value) return
+function onRailRelease({ isPrimary }: PointerEvent) {
+  if (!isPrimary || !drag.value) return
   drag.value.held = false
   // Collapsed by the drag, reopens at the width from before it
   if (drag.value.moved && !open.value) {
@@ -466,7 +466,6 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             @pointerdown="onRailPointerDown"
             @pointermove="onRailPointerMove"
             @lostpointercapture="onRailRelease"
-            @pointercancel="$event.isPrimary && (drag = undefined)"
             @click="onRailClick"
           />
         </slot>
