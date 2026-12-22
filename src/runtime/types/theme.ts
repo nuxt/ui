@@ -90,7 +90,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>
-  chatPalette?: Partial<ComponentTypes.ChatPaletteProps>
   chatPrompt?: Partial<ComponentTypes.ChatPromptProps>
   chatPromptSubmit?: Partial<ComponentTypes.ChatPromptSubmitProps>
   chatReasoning?: Partial<ComponentTypes.ChatReasoningProps>

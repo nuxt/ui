@@ -11,8 +11,7 @@ const { status, search, init } = useSearchCollection('docs', {
   ignoredTags: ['style']
 })
 
-const { links, groups, searchTerm } = useSearch()
-const open = useSearchOpen()
+const { open, links, groups, searchTerm } = useSearch()
 const { track } = useAnalytics()
 const appConfig = useAppConfig()
 const colorMode = useColorMode()

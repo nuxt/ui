@@ -206,7 +206,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `UChatShimmer` | Streaming text animation |
 | `UChatPrompt` | Enhanced textarea for prompts |
 | `UChatPromptSubmit` | Submit button with status |
-| `UChatPalette` | Chat layout for overlays |
 
 ## Editor
 
