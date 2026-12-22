@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 })
 ```
 
-**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue` and set `prose: true` in the `ui()` plugin options to enable Nuxt UI's prose components.
+**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue` and set `prose: true` in the `ui()` plugin options to enable Nuxt UI's prose components. `Markdown` has an async setup, so it needs a `<Suspense>` ancestor to render.
 
 > `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive. In Nuxt, the module automatically enables Nuxt UI's prose components.
 

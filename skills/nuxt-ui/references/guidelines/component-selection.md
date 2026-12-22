@@ -86,7 +86,7 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 
 ## Markdown
 
-When rendering Markdown (for instance with Comark), **prefer Prose components** — they are styled and tuned for Markdown contexts. Generic Nuxt UI components can also be used. `<Markdown>` (or `<MarkdownDocument>`) auto-resolves `ProseX` components when `@nuxt/ui` is installed. In Markdown, the `Prose` prefix can be omitted (`::callout`, `::steps`, etc.).
+When rendering Markdown (for instance with Comark), **prefer Prose components** — they are styled and tuned for Markdown contexts. Generic Nuxt UI components can also be used. `<Markdown>` (or `<MarkdownDocument>`) auto-resolves `ProseX` components when Nuxt UI registers them. In Nuxt, this is automatic with `@comark/vue`, `@nuxtjs/mdc` or `@nuxt/content` in your modules, otherwise set `ui.prose` to `true`. In Vue, set `prose: true` in the `ui()` plugin options. In Markdown, the `Prose` prefix can be omitted (`::callout`, `::steps`, etc.).
 
 | Need | Use | Not |
 |---|---|---|
