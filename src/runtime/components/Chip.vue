@@ -50,7 +50,6 @@ import { computed } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
-import { omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -80,7 +79,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 <template>
   <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'chip'" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <Slot v-bind="{ ...omitUnsafeAttrs($attrs), 'data-slot': undefined }">
+    <Slot v-bind="{ ...$attrs, 'data-slot': undefined }">
       <slot />
     </Slot>
 
