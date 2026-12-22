@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Δεν βρέθηκαν δεδομένα',
       results: 'Αποτελέσματα'
     },
-    contentSearch: {
-      links: 'Σύνδεσμοι',
-      search: 'Αποτελέσματα',
-      theme: 'Θέμα'
-    },
-    contentSearchButton: {
-      label: 'Αναζήτηση…'
-    },
     contentToc: {
       title: 'Σε αυτή τη σελίδα'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nema odgovarajućih podataka',
       results: 'Rezultati'
     },
-    contentSearch: {
-      links: 'Poveznice',
-      search: 'Rezultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Pretraživanje…'
-    },
     contentToc: {
       title: 'Na ovoj stranici'
     },

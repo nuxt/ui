@@ -31,6 +31,7 @@ const AUTO_IMPORTS: Record<string, string[]> = {
     'useMediaQuery',
     'useDebounceFn',
     'refDebounced',
+    'computedAsync',
     'createReusableTemplate'
   ]
 }

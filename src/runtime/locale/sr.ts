@@ -70,14 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'Нема одговарајућих података',
       results: 'Резултати'
     },
-    contentSearch: {
-      links: 'Линкови',
-      search: 'Резултати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Претражи…'
-    },
     contentToc: {
       title: 'На овој страници'
     },

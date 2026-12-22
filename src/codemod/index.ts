@@ -23,6 +23,8 @@ import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
 import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import dashboardComponents from './migrations/dashboard-components'
+import contentSearch from './migrations/content-search'
+import chatPalette from './migrations/chat-palette'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import accentColor from './migrations/accent-color'
@@ -101,6 +103,8 @@ export const migrations: Migration[] = [
   carouselBuiltOnRekaUi,
   useScrollShadowComposable,
   dashboardComponents,
+  contentSearch,
+  chatPalette,
   proseAttributes,
   proseCalloutsAndCodeBlocks
 ]

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Супадзенняў не знойдзена',
       results: 'Вынікі'
     },
-    contentSearch: {
-      links: 'Спасылкі',
-      search: 'Вынікі',
-      theme: 'Тэма'
-    },
-    contentSearchButton: {
-      label: 'Пошук…'
-    },
     contentToc: {
       title: 'На гэтай старонцы'
     },

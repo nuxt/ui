@@ -1049,6 +1049,38 @@ props:
 This example uses `useLazyFetch` with `immediate: false` to only fetch data when the Modal opens.
 ::
 
+### With full-text search
+
+You can build a documentation search on top of [`@nuxt/content`](https://content.nuxt.com) with a CommandPalette inside a [Modal](/docs/components/modal). Its full-text search returns sections with highlighted snippets: render each snippet through a slot rather than `v-html`, so the page content stays text.
+
+::component-example
+---
+collapse: true
+name: 'command-palette-full-text-search-example'
+---
+::
+
+::note
+This example uses [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) with `immediate: false` to only load the search index when the Modal opens. Any async function that returns the same results works, such as the `search` of `useNuxtContentWorker` on `@nuxt/content` v4.
+::
+
+::tip
+Open it from anywhere with a [`defineShortcuts`](/docs/composables/define-shortcuts) on `meta_k`, and keep `open` in a [`useState`](https://nuxt.com/docs/api/composables/use-state) when the button lives in another component:
+
+```ts
+const open = useState('search', () => false)
+
+defineShortcuts({
+  meta_k: {
+    usingInput: true,
+    handler: () => {
+      open.value = !open.value
+    }
+  }
+})
+```
+::
+
 ### Within a Drawer
 
 You can use the CommandPalette component inside a [Drawer](/docs/components/drawer)'s content.

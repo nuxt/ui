@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Pole vastavaid andmeid',
       results: 'Tulemused'
     },
-    contentSearch: {
-      links: 'Lingid',
-      search: 'Tulemused',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Otsi…'
-    },
     contentToc: {
       title: 'Sellel lehel'
     },

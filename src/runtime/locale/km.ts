@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'មិនមានទិន្នន័យដែលត្រូវគ្នាទេ',
       results: 'លទ្ធផល'
     },
-    contentSearch: {
-      links: 'តំណភ្ជាប់',
-      search: 'លទ្ធផល',
-      theme: 'រូបរាង'
-    },
-    contentSearchButton: {
-      label: 'ស្វែងរក…'
-    },
     contentToc: {
       title: 'នៅលើទំព័រនេះ'
     },

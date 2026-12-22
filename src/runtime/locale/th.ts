@@ -70,14 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
       results: 'ผลลัพธ์'
     },
-    contentSearch: {
-      links: 'ลิงก์',
-      search: 'ผลลัพธ์',
-      theme: 'ธีม'
-    },
-    contentSearchButton: {
-      label: 'ค้นหา…'
-    },
     contentToc: {
       title: 'ในหน้านี้'
     },

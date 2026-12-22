@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'Үр дүн'
     },
-    contentSearch: {
-      links: 'Холбоосууд',
-      search: 'Үр дүн',
-      theme: 'Загвар'
-    },
-    contentSearchButton: {
-      label: 'Хайх…'
-    },
     contentToc: {
       title: 'Энэ хуудсанд'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Không có kết quả phù hợp',
       results: 'Kết quả'
     },
-    contentSearch: {
-      links: 'Liên kết',
-      search: 'Kết quả',
-      theme: 'Chủ đề'
-    },
-    contentSearchButton: {
-      label: 'Tìm kiếm…'
-    },
     contentToc: {
       title: 'Trong trang này'
     },

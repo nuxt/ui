@@ -90,7 +90,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>
-  chatPalette?: Partial<ComponentTypes.ChatPaletteProps>
   chatPrompt?: Partial<ComponentTypes.ChatPromptProps>
   chatPromptSubmit?: Partial<ComponentTypes.ChatPromptSubmitProps>
   chatReasoning?: Partial<ComponentTypes.ChatReasoningProps>
@@ -104,8 +103,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
   contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
-  contentSearch?: Partial<ComponentTypes.ContentSearchProps>
-  contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
   contentToc?: Partial<ComponentTypes.ContentTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>

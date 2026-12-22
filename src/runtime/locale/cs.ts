@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Žádná shoda',
       results: 'Výsledky'
     },
-    contentSearch: {
-      links: 'Odkazy',
-      search: 'Výsledky',
-      theme: 'Barevný režim'
-    },
-    contentSearchButton: {
-      label: 'Hledat…'
-    },
     contentToc: {
       title: 'Na této stránce'
     },

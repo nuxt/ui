@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
 
       results: 'Resultados'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultados',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Pesquisar…'
-    },
     contentToc: {
       title: 'Nesta página'
     },

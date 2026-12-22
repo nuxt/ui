@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'कोई मेल खाता डेटा नहीं',
       results: 'परिणाम'
     },
-    contentSearch: {
-      links: 'लिंक्स',
-      search: 'परिणाम',
-      theme: 'थीम'
-    },
-    contentSearchButton: {
-      label: 'खोजें…'
-    },
     contentToc: {
       title: 'इस पृष्ठ पर'
     },

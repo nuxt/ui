@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nu există date corespunzătoare',
       results: 'Rezultate'
     },
-    contentSearch: {
-      links: 'Linkuri',
-      search: 'Rezultate',
-      theme: 'Temă'
-    },
-    contentSearchButton: {
-      label: 'Caută…'
-    },
     contentToc: {
       title: 'Pe această pagină'
     },

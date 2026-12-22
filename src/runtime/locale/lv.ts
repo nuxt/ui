@@ -70,14 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nav atbilstošu datu',
       results: 'Rezultāti'
     },
-    contentSearch: {
-      links: 'Saites',
-      search: 'Rezultāti',
-      theme: 'Tēma'
-    },
-    contentSearchButton: {
-      label: 'Meklēt…'
-    },
     contentToc: {
       title: 'Šajā lapā'
     },

@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Tidak ada data yang cocok',
       results: 'Hasil'
     },
-    contentSearch: {
-      links: 'Tautan',
-      search: 'Hasil',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cari…'
-    },
     contentToc: {
       title: 'Pada halaman ini'
     },

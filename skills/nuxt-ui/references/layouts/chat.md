@@ -196,22 +196,21 @@ function onSubmit() {
 - `UChatTool` — tool invocation status. Use `isToolStreaming(part, streaming)`. Variants: `'inline'` (default), `'card'`.
 - `UChatPrompt` — enhanced textarea for chat. Its typed API exposes a selected subset of `UTextarea` props, forwards additional attributes to the underlying textarea, and adds chat-specific props such as `error` and `submitOnEnter`.
 - `UChatPromptSubmit` — submit button with automatic status handling (send/stop/reload).
-- `UChatPalette` — layout wrapper for chat inside overlays.
 
 ## Chat in a modal
 
 ```vue
 <UModal v-model:open="isOpen">
   <template #content>
-    <UChatPalette>
-      <UChatMessages :messages="messages" :status="status" />
+    <div class="flex-1 flex flex-col min-h-0">
+      <div class="overflow-y-auto flex-1 py-3">
+        <UChatMessages compact :messages="messages" :status="status" />
+      </div>
 
-      <template #prompt>
-        <UChatPrompt v-model="input" @submit="onSubmit">
-          <UChatPromptSubmit :status="status" />
-        </UChatPrompt>
-      </template>
-    </UChatPalette>
+      <UChatPrompt v-model="input" class="rounded-t-none border-t border-default" @submit="onSubmit">
+        <UChatPromptSubmit :status="status" />
+      </UChatPrompt>
+    </div>
   </template>
 </UModal>
 ```
