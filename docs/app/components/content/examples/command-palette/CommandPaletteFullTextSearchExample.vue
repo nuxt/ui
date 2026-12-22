@@ -26,18 +26,35 @@ const results = computedAsync(async () => {
   return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } }).catch(() => [])
 }, [])
 
-const groups = computed<CommandPaletteGroup[]>(() => [{
-  id: 'results',
-  slot: 'result' as const,
-  ignoreFilter: true,
-  items: results.value.map(result => ({
-    label: result.title,
-    prefix: result.titles.length ? `${result.titles.join(' > ')} >` : undefined,
-    description: result.snippets?.content || result.content,
-    icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
-    to: result.id
-  }))
-}])
+// Before the first query, show where to start instead of an empty list
+const links: CommandPaletteGroup = {
+  id: 'links',
+  label: 'Go to',
+  items: [
+    { label: 'Getting started', icon: 'i-lucide-square-play', to: '/docs/getting-started' },
+    { label: 'Components', icon: 'i-lucide-square-code', to: '/docs/components' },
+    { label: 'Composables', icon: 'i-lucide-square-function', to: '/docs/composables' }
+  ]
+}
+
+const groups = computed<CommandPaletteGroup[]>(() => {
+  if (!term.value) {
+    return [links]
+  }
+
+  return [{
+    id: 'results',
+    slot: 'result' as const,
+    ignoreFilter: true,
+    items: results.value.map(result => ({
+      label: result.title,
+      prefix: result.titles.length ? `${result.titles.join(' > ')} >` : undefined,
+      description: result.snippets?.content || result.content,
+      icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
+      to: result.id
+    }))
+  }]
+})
 
 function onSelect() {
   open.value = false

@@ -63,8 +63,8 @@ function onClose(e: Event) {
             compact
             :messages="messages"
             :status="status"
-            :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
-            :assistant="{ icon: 'i-lucide-bot' }"
+            :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', size: '3xs', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
+            :assistant="{ icon: 'i-lucide-bot', ui: { leadingIcon: 'size-4' } }"
           >
             <template #part="{ part, message, streaming }">
               <Markdown
@@ -80,9 +80,9 @@ function onClose(e: Event) {
 
         <UChatPrompt
           v-model="input"
-          class="px-0 rounded-t-none border-t border-default"
+          class="m-1 w-auto"
           icon="i-lucide-search"
-          variant="naked"
+          variant="soft"
           :status="status"
           @submit="onSubmit"
           @close="onClose"
