@@ -16,6 +16,7 @@ describe('Header', () => {
     ['without toggle', { props: { toggle: false } }],
     ['with toggle', { props: { toggle: { color: 'primary', variant: 'solid' } } }],
     ['with toggleSide', { props: { toggleSide: 'start' } }],
+    ['with breakpoint', { props: { breakpoint: 'md' } }],
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'border-b-0' } }],
     ['with ui', { props: { ui: { container: 'gap-1.5' } } }],

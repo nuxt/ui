@@ -59,7 +59,7 @@ function onClose(e: Event) {
   <UModal open title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
     <template #content>
       <div v-if="ai" class="relative flex-1 flex flex-col min-h-0 min-w-0">
-        <div class="overflow-y-auto flex-1 flex flex-col py-3 px-0.5">
+        <div class="overflow-y-auto flex-1 flex flex-col py-3 px-0.5 text-sm">
           <UChatMessages
             compact
             :messages="messages"
