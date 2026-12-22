@@ -44,19 +44,19 @@ Install Nuxt UI and the AI-specific dependencies:
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @nuxt/ui tailwindcss @comark/nuxt @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
+pnpm add @nuxt/ui tailwindcss @comark/vue @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
 ```
 
 ```bash [yarn]
-yarn add @nuxt/ui tailwindcss @comark/nuxt @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
+yarn add @nuxt/ui tailwindcss @comark/vue @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
 ```
 
 ```bash [npm]
-npm install @nuxt/ui tailwindcss @comark/nuxt @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
+npm install @nuxt/ui tailwindcss @comark/vue @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
 ```
 
 ```bash [bun]
-bun add @nuxt/ui tailwindcss @comark/nuxt @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
+bun add @nuxt/ui tailwindcss @comark/vue @comark/plugin-shiki @shikijs/langs @nuxthub/core drizzle-orm drizzle-kit @libsql/client ai @ai-sdk/vue zod
 ```
 ::
 
@@ -69,7 +69,7 @@ Update your `nuxt.config.ts` to register the modules:
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
-    '@comark/nuxt',
+    '@comark/vue',
     '@nuxthub/core'
   ],
 
@@ -83,7 +83,7 @@ export default defineNuxtConfig({
 ::
 
 ::note{to="/docs/typography"}
-`@comark/nuxt` automatically enables Nuxt UI's [prose components](/docs/typography), so Markdown rendered by Comark is styled to match your theme.
+`@comark/vue` automatically enables Nuxt UI's [prose components](/docs/typography), so Markdown rendered by Comark is styled to match your theme.
 ::
 
 Create the main CSS file to import Tailwind CSS and Nuxt UI:
