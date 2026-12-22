@@ -292,12 +292,16 @@ export function isUnsafeAs(value: unknown): boolean {
   return isUnsafeComponent(value)
 }
 
+// DOM properties that turn a string into markup or replace an element's content
+const UNSAFE_ATTRS = new Set(['innerhtml', 'outerhtml', 'textcontent', 'innertext', 'srcdoc', 'formaction', 'dangerouslysetinnerhtml'])
+
 /**
  * Drops attributes holding a value `isUnsafeComponent` rejects (or an `as` that `isUnsafeAs`
- * rejects), for components forwarding `$attrs` to a Reka part that renders its `as`.
+ * rejects), and the ones that set an element's markup, for components forwarding `$attrs`
+ * they may get from an object prop, like an `avatar` bound from Markdown.
  */
 export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'as' ? !isUnsafeAs(value) : !isUnsafeComponent(value)))
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => !UNSAFE_ATTRS.has(key.toLowerCase()) && (key === 'as' ? !isUnsafeAs(value) : !isUnsafeComponent(value))))
 }
 
 /**
