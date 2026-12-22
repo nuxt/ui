@@ -215,27 +215,31 @@ const settledPeek = refDebounced(peek, () => peek.value ? 0 : 100)
 const peeking = computed(() => !!settledPeek.value && !open.value && !isMobile.value)
 const container = useTemplateRef<HTMLElement>('container')
 
+// A menu opened from the sidebar renders outside of it and holds the peek
+let held = false
+
 function endPeek() {
+  held = false
   if (peek.value) {
     peek.value = false
   }
 }
 
-// A menu opened from the sidebar renders outside of it
 function onLeave() {
-  if (!container.value?.querySelector('[aria-haspopup][aria-expanded="true"]')) {
+  held = !!container.value?.querySelector('[aria-haspopup][aria-expanded="true"]')
+  if (!held) {
     endPeek()
   }
 }
 
 // Closing that menu moves focus back or takes a click, with no `pointerleave`
 function onInteract() {
-  if (peeking.value && !container.value?.matches(':hover')) {
+  if (held && !container.value?.matches(':hover')) {
     onLeave()
   }
 }
 
-watch(open, endPeek)
+watch([open, isMobile], endPeek)
 useEventListener('click', onInteract)
 useEventListener('keydown', (event: KeyboardEvent) => event.key === 'Escape' && peeking.value && endPeek())
 

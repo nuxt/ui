@@ -122,9 +122,13 @@ describe('Sidebar', () => {
     await container.trigger('pointerleave')
     await expectPeek(false)
 
-    // A menu opened from the sidebar holds it, until focus comes back from it
+    // Tabbing into it doesn't end it
     peek.value = true
     await expectPeek(true)
+    await wrapper.find('#menu').trigger('focusin')
+    await expectPeek(true)
+
+    // A menu opened from the sidebar holds it, until focus comes back from it
     wrapper.find('#menu').element.setAttribute('aria-expanded', 'true')
     await container.trigger('pointerleave')
     await expectPeek(true)
