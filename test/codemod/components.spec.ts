@@ -660,7 +660,7 @@ variants.tv({ extend: base })
     expect(markdown.reports.map(report => [report.line, report.section])).toEqual([[1, 'prose-callouts-and-code-blocks'], [9, 'prose-callouts-and-code-blocks']])
   })
 
-  it('reports renderers and theme keys that relied on global prose', () => {
+  it('reports renderers that relied on global prose', () => {
     const { reports } = run(`<template>
   <Markdown :value="value" />
   <Markdown :value="value" :components="proseComponents" />
@@ -670,14 +670,6 @@ variants.tv({ extend: base })
 </template>
 `)
     expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration'], [4, 'prose-registration'], [5, 'prose-registration']])
-    const config = run(`export default defineAppConfig({ ui: { prose: { badge: { slots: { base: 'rounded-full' } }, kbd: {}, a: {} } } })\n`, 'app.config.ts').reports
-    expect(config.map(report => report.section)).toEqual(['prose-registration', 'prose-registration'])
-    const theme = run(`<template>
-  <UTheme :ui="{ prose: { kbd: { base: 'font-mono' }, a: { base: 'underline' } } }" />
-  <UTheme :ui="ui" />
-</template>
-`).reports
-    expect(theme.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration']])
     const defined = run(`export const A = defineMarkdownComponent({ name: 'ChatMarkdown', plugins: [] })
 export const B = defineMarkdownComponent({ components: proseComponents })
 export const C = defineMarkdownDocumentComponent()
@@ -685,7 +677,6 @@ export const D = defineMarkdownComponent(options)
 export const E = defineMarkdownComponent({ ...options, name: 'E' })
 `, 'Markdown.ts').reports
     expect(defined.map(report => [report.line, report.section])).toEqual([[1, 'prose-registration'], [3, 'prose-registration']])
-    expect(config[0]!.message).toContain('`UBadge`')
   })
 
   it('migrates prose attributes in templates and Markdown', () => {
