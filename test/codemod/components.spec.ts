@@ -1047,6 +1047,19 @@ const Palette = resolveComponent('u-chat-palette')
     ])
   })
 
+  it('gives the PageList advice in every report', () => {
+    const { reports } = run(`<script setup lang="ts">
+import * as Components from '#components'
+import { UPageList } from '#components'
+const { LazyUPageList } = Components
+const List = resolveComponent('u-page-list')
+const Grid = resolveComponent('UPageGrid')
+</script>
+`)
+    const messages = reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.includes('role="list"')])
+    expect(messages).toEqual([[3, true], [4, true], [5, true], [6, false]])
+  })
+
   it('reports removed components read from a namespace, destructured or not', () => {
     const { reports } = run(`<script setup lang="ts">
 import * as Components from '#components'
