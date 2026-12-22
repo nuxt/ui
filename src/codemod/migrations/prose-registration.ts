@@ -1,7 +1,7 @@
 import type { Context, Node } from '../ast'
 import { configObjects, properties, property, report, walkElements } from '../ast'
 import type { Migration } from '..'
-import { attributesOf } from '../components'
+import { attributesOf, walkComponents } from '../components'
 
 const SECTION = 'prose-registration'
 
@@ -22,13 +22,21 @@ function run(ctx: Context) {
       }
     })
   }
-  for (const ui of configObjects(ctx)) {
-    const prose = property(ui, 'prose')
-    if (!prose) continue
+
+  const themeKeys = (ui: Node | undefined) => {
+    const prose = ui && property(ui, 'prose')
+    if (!prose) return
     for (const [key, node] of properties(prose) as [string, Node][]) {
       if (REMOVED.includes(key)) report(ctx, SECTION, node.start, `\`prose.${key}\` is removed: markdown renders \`U${key[0]!.toUpperCase()}${key.slice(1)}\`, set it on \`${key}\``)
     }
   }
+  walkComponents(ctx, (element, component) => {
+    if (component !== 'Theme') return
+    for (const attribute of attributesOf(element)) {
+      if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
+    }
+  })
+  for (const ui of configObjects(ctx)) themeKeys(ui)
 }
 
 export default {
