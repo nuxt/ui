@@ -6,9 +6,9 @@ export default defineTheme({
     leading: 'relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-lg bg-soft text-muted',
     leadingIcon: 'absolute shrink-0',
     image: 'size-full object-cover',
-    wrapper: 'grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1',
+    wrapper: 'min-w-0 flex-1',
     name: 'block truncate font-medium text-strong',
-    description: 'block truncate row-start-2 text-xs text-muted',
+    description: 'block truncate text-xs text-muted',
     remove: 'shrink-0'
   },
   variants: {
@@ -46,14 +46,15 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'items-center min-w-40 pe-2.5',
-        remove: 'col-start-2 row-start-1 -my-(--ui-control-py) ms-1'
+        remove: '-my-(--ui-control-py) -me-(--ui-control-py)'
       },
       vertical: {
         root: 'flex-col',
         leading: 'w-full',
         leadingIcon: 'size-6',
         wrapper: 'px-1',
-        remove: 'absolute top-3 inset-e-3 rounded-full bg-default/75 backdrop-blur-xs'
+        // Without insets it starts at the padding, over the corner of the leading
+        remove: 'absolute self-end m-1 rounded-full bg-default/75 backdrop-blur-xs'
       }
     },
     variant: {

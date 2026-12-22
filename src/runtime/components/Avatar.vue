@@ -47,7 +47,7 @@ import { Primitive, Slot } from 'reka-ui'
 import ImageComponent from '#build/ui-image-component'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
-import { resolveAs } from '../utils'
+import { omitUnsafeAttrs, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 import UChip from './Chip.vue'
@@ -114,13 +114,13 @@ function onError() {
       :alt="props.alt"
       :width="sizePx"
       :height="sizePx"
-      v-bind="$attrs"
+      v-bind="omitUnsafeAttrs($attrs)"
       data-slot="avatar-image"
       :class="ui.image({ class: props.ui?.image })"
       @error="onError"
     />
 
-    <Slot v-else v-bind="{ ...$attrs, 'data-slot': undefined }">
+    <Slot v-else v-bind="{ ...omitUnsafeAttrs($attrs), 'data-slot': undefined }">
       <slot>
         <UIcon v-if="props.icon" :name="props.icon" data-slot="avatar-icon" :class="ui.icon({ class: props.ui?.icon })" />
         <span v-else data-slot="avatar-fallback" :class="ui.fallback({ class: props.ui?.fallback })">{{ fallback || '&nbsp;' }}</span>

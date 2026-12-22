@@ -17,7 +17,7 @@ describe('Pre', () => {
       props: { filename: 'nuxt.config.ts', code: 'export default {}' },
       slots: { default: () => 'export default {}' }
     })
-    expect(wrapper.find('button').classes()).toEqual(expect.arrayContaining(['top-2', 'inset-e-2']))
+    expect(wrapper.find('button').classes()).toEqual(expect.arrayContaining(['top-2', 'inset-e-3']))
     expect(wrapper.find('pre').classes()).toEqual(expect.arrayContaining(['pe-10', '**:[.line.highlight]:-mx-4', '**:[.line.highlight]:-me-10', '**:[.line.highlight]:pe-10']))
   })
 
