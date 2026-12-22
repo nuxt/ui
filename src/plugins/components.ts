@@ -8,6 +8,8 @@ import type { NuxtUIOptions } from '../unplugin'
 import { runtimeDir } from '../unplugin'
 import { resolveRouterMode } from '../utils/router'
 
+const PROSE_ALIASES = ['ProseBadge', 'ProseIcon', 'ProseKbd']
+
 interface ComponentSource {
   has: (name: string) => boolean
   resolve: (name: string) => { name: string, from: string } | undefined
@@ -94,7 +96,7 @@ export default function ComponentImportPlugin(options: NuxtUIOptions & { prefix:
       }
 
       // A relative import that lands in the components directory resolves by its path there, so that
-      // `./Icon.vue` from the prose barrel stays `prose/Icon.vue` instead of matching `Icon.vue`.
+      // `./Card.vue` from the prose barrel stays `prose/Card.vue` instead of matching `Card.vue`.
       const resolvedId = resolve(dirname(normalize(importer).split('?')[0]!), id)
       if (resolvedId.startsWith(componentsDir)) {
         const relativePath = resolvedId.slice(componentsDir.length)
@@ -148,6 +150,10 @@ export default function ComponentImportPlugin(options: NuxtUIOptions & { prefix:
     ],
     resolvers: [
       (componentName) => {
+        // `ProseBadge`, `ProseIcon` and `ProseKbd` are the components themselves
+        if (PROSE_ALIASES.includes(componentName)) {
+          componentName = componentName.replace(/^Prose/, options.prefix)
+        }
         for (const source of filteredSources) {
           const resolved = source.resolve(componentName)
           if (resolved) return resolved
