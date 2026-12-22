@@ -175,7 +175,7 @@ export default defineNuxtConfig({
     '/raw/docs/components/dashboard-search-button.md': { redirect: { to: '/raw/docs/components/sidebar.md', statusCode: 301 }, prerender: false },
     '/docs/components/content-search': { redirect: { to: '/docs/components/command-palette#with-full-text-search', statusCode: 301 }, prerender: false },
     '/docs/components/content-search-button': { redirect: { to: '/docs/components/command-palette#with-full-text-search', statusCode: 301 }, prerender: false },
-    '/docs/components/chat-palette': { redirect: { to: '/docs/components/chat-messages#within-a-modal', statusCode: 301 }, prerender: false },
+    '/docs/components/chat-palette': { redirect: { to: '/docs/components/chat-messages#within-a-search', statusCode: 301 }, prerender: false },
     '/raw/docs/components/chat-palette.md': { redirect: { to: '/raw/docs/components/chat-messages.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-search.md': { redirect: { to: '/raw/docs/components/command-palette.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-search-button.md': { redirect: { to: '/raw/docs/components/command-palette.md', statusCode: 301 }, prerender: false },

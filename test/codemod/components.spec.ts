@@ -1062,6 +1062,22 @@ const Palette = resolveComponent('u-chat-palette')
     ])
   })
 
+  it('reports removed components read from a namespace, destructured or not', () => {
+    const { reports } = run(`<script setup lang="ts">
+import * as Components from '#components'
+const { UChatPalette: Palette, UContentSearch, UDashboardPanel, UButton } = Components
+const Search = Components.UContentSearchButton
+</script>
+`)
+    expect(reports.map(report => [report.line, report.section, report.message.split(' ')[0]])).toEqual(expect.arrayContaining([
+      [3, 'chat-palette', '`UChatPalette`'],
+      [3, 'content-search', '`UContentSearch`'],
+      [3, 'dashboard-components', '`UDashboardPanel`'],
+      [4, 'content-search', '`UContentSearchButton`']
+    ]))
+    expect(reports.some(report => report.message.includes('UButton'))).toBe(false)
+  })
+
   it('reports kebab-case content-search names in strings', () => {
     const { reports } = run(`<script setup lang="ts">
 const A0 = resolveComponent('u-content-search')
