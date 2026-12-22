@@ -14,6 +14,14 @@ const CLASSES: Record<string, string> = {
 const COMPONENTS = Object.keys(CLASSES)
 const THEME_KEYS = COMPONENTS.map(component => component[0]!.toLowerCase() + component.slice(1))
 
+/** What replaces the component `name` refers to: `PageList` in `UPageList` and `PageListProps`. */
+function advice(name: string): string {
+  const component = COMPONENTS.find(component => name.includes(component))!
+  return component === 'PageList'
+    ? `the list \`as\` picked, a \`ul\` by default, with \`role="list"\`, \`${CLASSES[component]}\` and each child in an \`li\`, plus the separator classes from the migration guide when \`divide\` is set`
+    : `the element \`as\` picked, a \`div\` by default, with \`${CLASSES[component]}\``
+}
+
 /**
  * `PageGrid`, `PageColumns` and `PageList` are removed. Their classes would have to be merged
  * with the ones the app passes, which a rewrite can't do safely, so each use is reported.
@@ -31,10 +39,7 @@ function run(ctx: Context) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
     } else if (COMPONENTS.includes(component)) {
-      const advice = component === 'PageList'
-        ? `the list \`as\` picked, a \`ul\` by default, with \`role="list"\`, \`${CLASSES[component]}\` and each child in an \`li\`, plus the separator classes from the migration guide when \`divide\` is set`
-        : `the element \`as\` picked, a \`div\` by default, with \`${CLASSES[component]}\``
-      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use ${advice}`)
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, use ${advice(component)}`)
     }
   })
 
@@ -47,7 +52,7 @@ function run(ctx: Context) {
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
-      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, use a \`div\` with its classes`)
+      if (name && exported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed with its component, use ${advice(name)}`)
     }
   }
   // `import type * as UI from '@nuxt/ui'` then `UI.PageGridProps`, or `:is="UI.UPageGrid"` in the template
@@ -56,7 +61,7 @@ function run(ctx: Context) {
     for (const expression of expressions(ctx)) {
       walk(expression, (node: Node) => {
         for (const [name, target] of namespaceNames(node, namespaces)) {
-          if (exported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed with its component, use a \`div\` with its classes`)
+          if (exported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed with its component, use ${advice(name)}`)
         }
       })
     }
@@ -73,7 +78,7 @@ function run(ctx: Context) {
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (isString(node) && isComponent(node.value)) {
-        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, use a \`div\` with its classes`)
+        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, use ${advice(componentName(node.value, ctx.prefix) ?? node.value)}`)
       }
     })
   }
