@@ -1024,6 +1024,29 @@ const Own = resolveComponent('DashboardPanel')
     expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
   })
 
+  it('reports the removed ChatPalette, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { ChatPaletteProps, ChatMessagesProps } from '@nuxt/ui'
+const Palette = resolveComponent('u-chat-palette')
+</script>
+
+<template>
+  <UChatPalette>
+    <UChatMessages />
+  </UChatPalette>
+  <UTheme :ui="{ chatPalette: { content: 'py-2' } }" />
+  <div class="[&_[data-slot=chat-palette-prompt]]:border-0 [&_[data-slot=chat-palettes]]:border-0" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'chat-palette').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`ChatPaletteProps`'],
+      [3, '`u-chat-palette`'],
+      [7, 'UChatPalette'],
+      [10, '`chatPalette`'],
+      [11, '`data-slot="chat-palette-prompt"`']
+    ])
+  })
+
   it('reports kebab-case content-search names in strings', () => {
     const { reports } = run(`<script setup lang="ts">
 const A0 = resolveComponent('u-content-search')
