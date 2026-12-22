@@ -4,7 +4,7 @@ export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem]',
     gap: 'relative w-(--sidebar-width) bg-transparent',
-    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 data-peek:top-(--ui-header-height) data-peek:bottom-2 data-peek:h-auto data-peek:border-y data-peek:bg-default data-peek:shadow-lg',
+    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30',
     inner: 'flex size-full flex-col overflow-hidden divide-y divide-default',
     header: 'flex items-center gap-1.5 overflow-hidden px-4 min-h-(--ui-header-height)',
     wrapper: 'min-w-0 flex-1',
@@ -47,11 +47,11 @@ export default (options: Required<ModuleOptions>) => ({
     },
     side: {
       left: {
-        container: 'start-0 border-e border-default data-peek:rounded-e-lg',
+        container: 'start-0 border-e border-default',
         rail: 'end-0 translate-x-1/2 rtl:-translate-x-1/2'
       },
       right: {
-        container: 'end-0 border-s border-default data-peek:rounded-s-lg',
+        container: 'end-0 border-s border-default',
         rail: '-start-px -translate-x-1/2 rtl:translate-x-1/2'
       }
     },
@@ -72,14 +72,16 @@ export default (options: Required<ModuleOptions>) => ({
       }
     },
     variant: {
-      sidebar: {},
+      sidebar: {
+        container: 'data-peek:bg-default data-peek:shadow-lg'
+      },
       floating: {
-        container: 'p-4 border-transparent',
+        container: 'p-4 border-transparent data-peek:*:data-[slot=inner]:bg-default',
         inner: 'rounded-lg ring ring-default shadow-lg',
         rail: 'inset-y-4'
       },
       inset: {
-        container: 'py-4 border-transparent',
+        container: 'py-4 border-transparent data-peek:border-default data-peek:bg-default data-peek:shadow-lg',
         inner: 'divide-transparent',
         rail: 'inset-y-4'
       }

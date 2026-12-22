@@ -204,7 +204,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 ::
 
 ::note
-The sidebar peeks below the `--ui-header-height` so the button stays clickable. It only peeks on desktop, never on touch.
+The sidebar peeks over the page at full height, with `z-30`. Place the button above it, with `z-40` here, so it stays in place and clickable. It only peeks on desktop, never on touch.
 ::
 
 ### Close
