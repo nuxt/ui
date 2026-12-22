@@ -1,8 +1,10 @@
 export function useSearch() {
+  // Whether the docs search is open, shared by the header button, the shortcuts and the modal
+  const open = useState('search-open', () => false)
   const route = useRoute()
   const { frameworks } = useFrameworks()
   const { track } = useAnalytics()
-  const { open, ask } = useChat()
+  const { open: chatOpen, ask } = useChat()
   // the ⌘K link glyphs follow the applied icon pack
   const studioIcons = useStudioIcons()
 
@@ -14,7 +16,7 @@ export function useSearch() {
     if (searchTerm.value) {
       ask(searchTerm.value)
     } else {
-      open.value = true
+      chatOpen.value = true
     }
   }
 
@@ -133,6 +135,7 @@ export function useSearch() {
   }])
 
   return {
+    open,
     links,
     groups,
     searchTerm

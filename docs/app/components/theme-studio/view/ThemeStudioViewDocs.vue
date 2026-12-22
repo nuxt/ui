@@ -197,7 +197,7 @@ export default defineAppConfig({
         </div>
       </template>
 
-      <!-- UContentSearchButton opens the content search modal: fake the expanded look. -->
+      <!-- Static: a search button that doesn't open the docs search. -->
       <UButton
         :icon="appConfig.ui.icons.search"
         label="Search documentation..."

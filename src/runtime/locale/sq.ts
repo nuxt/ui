@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nuk ka të dhëna që përputhen',
       results: 'Rezultatet'
     },
-    contentSearch: {
-      links: 'Lidhje',
-      search: 'Rezultatet',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Kërko…'
-    },
     contentToc: {
       title: 'Në këtë faqe'
     },

@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       results: 'نەتىجىلەر'
     },
-    contentSearch: {
-      links: 'ئۇلانمىلار',
-      search: 'نەتىجىلەر',
-      theme: 'تېما'
-    },
-    contentSearchButton: {
-      label: 'ئىزدەش…'
-    },
     contentToc: {
       title: 'مەزمۇن'
     },

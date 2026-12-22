@@ -197,8 +197,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `UContentNavigation` | Sidebar navigation from content |
 | `UContentToc` | Table of contents |
 | `UContentSurround` | Prev/next navigation |
-| `UContentSearch` | Search command palette |
-| `UContentSearchButton` | Trigger for content search |
 
 ## Chat (AI)
 
@@ -211,7 +209,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `UChatShimmer` | Streaming text animation |
 | `UChatPrompt` | Enhanced textarea for prompts |
 | `UChatPromptSubmit` | Submit button with status |
-| `UChatPalette` | Chat layout for overlays |
 
 ## Editor
 

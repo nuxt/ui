@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Uyğun məlumat tapılmadı',
       results: 'Nəticələr'
     },
-    contentSearch: {
-      links: 'Bağlantılar',
-      search: 'Nəticələr',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Axtar…'
-    },
     contentToc: {
       title: 'Bu səhifədə'
     },

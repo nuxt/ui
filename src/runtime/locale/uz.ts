@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Mos keluvchi natija topilmadi',
       results: 'Natijalar'
     },
-    contentSearch: {
-      links: 'Havolalar',
-      search: 'Natijalar',
-      theme: 'Mavzu'
-    },
-    contentSearchButton: {
-      label: 'Qidirish…'
-    },
     contentToc: {
       title: 'Ushbu sahifada'
     },

@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'داده‌ای یافت نشد',
       results: 'نتایج'
     },
-    contentSearch: {
-      links: 'پیوندها',
-      search: 'نتایج',
-      theme: 'تم'
-    },
-    contentSearchButton: {
-      label: 'جستجو…'
-    },
     contentToc: {
       title: 'در این صفحه'
     },

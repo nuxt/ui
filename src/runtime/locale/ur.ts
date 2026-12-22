@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'کوئی ملتا جلتا ڈیٹا نہیں ملا',
       results: 'نتائج'
     },
-    contentSearch: {
-      links: 'لنکس',
-      search: 'نتائج',
-      theme: 'تھیم'
-    },
-    contentSearchButton: {
-      label: 'تلاش کریں…'
-    },
     contentToc: {
       title: 'اس صفحے پر'
     },

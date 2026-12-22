@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Keng entspriechend Donnéeën',
       results: 'Resultater'
     },
-    contentSearch: {
-      links: 'Linken',
-      search: 'Resultater',
-      theme: 'Thema'
-    },
-    contentSearchButton: {
-      label: 'Sichen…'
-    },
     contentToc: {
       title: 'Op dëser Säit'
     },

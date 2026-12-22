@@ -75,14 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Збігів не знайдено',
       results: 'Результати'
     },
-    contentSearch: {
-      links: 'Посилання',
-      search: 'Результати',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Пошук…'
-    },
     contentToc: {
       title: 'На цій сторінці'
     },

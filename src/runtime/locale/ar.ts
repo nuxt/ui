@@ -76,14 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'لا توجد نتائج مطابقة',
       results: 'النتائج'
     },
-    contentSearch: {
-      links: 'الروابط',
-      search: 'النتائج',
-      theme: 'السمة'
-    },
-    contentSearchButton: {
-      label: 'بحث…'
-    },
     contentToc: {
       title: 'في هذه الصفحة'
     },
