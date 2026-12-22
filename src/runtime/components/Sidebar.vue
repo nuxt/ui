@@ -219,7 +219,7 @@ const widthStyle = computed(() => Number.isFinite(width.value) ? { '--sidebar-wi
 const drag = ref<{ x: number, width: number, moved: boolean }>()
 
 // Resizing can become unavailable mid drag
-watch(() => !!props.resizable && props.collapsible !== 'none', () => {
+watch(() => !!props.resizable && props.collapsible !== 'none' && !isMobile.value, () => {
   drag.value = undefined
 })
 
