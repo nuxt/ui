@@ -102,6 +102,7 @@ describe('Sidebar', () => {
       await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
       rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
       rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
+      await rail.trigger('lostpointercapture')
       await rail.trigger('click')
       await flushPromises()
     }

@@ -251,16 +251,17 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
   if (next >= min / 2) {
     width.value = Math.min(max, Math.max(min, Math.round(next * 4) / 4))
   } else {
-    // Reopens at the width from before the drag
-    width.value = drag.value.saved
     endPeek()
   }
 }
 
 // A touch drag ends without a click
 function onRailRelease() {
-  if (drag.value) {
-    drag.value.held = false
+  if (!drag.value) return
+  drag.value.held = false
+  // Collapsed by the drag, reopens at the width from before it
+  if (drag.value.moved && !open.value) {
+    width.value = drag.value.saved
   }
 }
 
