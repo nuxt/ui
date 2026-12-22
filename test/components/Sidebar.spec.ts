@@ -97,8 +97,8 @@ describe('Sidebar', () => {
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     async function drag(to: number) {
-      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
       rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await rail.trigger('click')
       await flushPromises()
@@ -116,7 +116,7 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(false)
 
     // A click without a drag toggles
-    await rail.trigger('pointerdown', { clientX: 10, button: 0 })
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 10, button: 0 })
     await rail.trigger('click')
     expect(wrapper.props('open')).toBe(true)
   })
@@ -132,8 +132,8 @@ describe('Sidebar', () => {
     const rail = wrapper.find('[data-slot="rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
-    await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-    rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: 192, pointerId: 1 }))
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 192, pointerId: 1 }))
     await flushPromises()
     expect(wrapper.props('width')).toBe(20)
   })
@@ -148,8 +148,8 @@ describe('Sidebar', () => {
     const drag = async (to: number) => {
       const rail = wrapper.find('[data-slot="rail"]')
       vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
-      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
       await flushPromises()
     }
 
@@ -159,6 +159,23 @@ describe('Sidebar', () => {
     await wrapper.setProps({ resizable: true })
     await drag(400)
     expect(wrapper.props('width')).toBe(24)
+
+    // A drag that goes on after the rail stops resizing does nothing
+    await wrapper.setProps({ rail: true })
+    await drag(300)
+    await wrapper.setProps({ resizable: false, width: 16 })
+    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 400, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(16)
+    await wrapper.setProps({ resizable: true, rail: undefined })
+
+    // Neither does a second finger
+    await drag(300)
+    const width = wrapper.props('width')
+    await wrapper.find('[data-slot="rail"]').trigger('pointerdown', { isPrimary: false, clientX: 0, button: 0, pointerId: 2 })
+    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: false, buttons: 1, clientX: 400, pointerId: 2 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(width)
 
     // Same for `collapsible: 'none'`
     await drag(300)
@@ -170,7 +187,7 @@ describe('Sidebar', () => {
     // A plain press after a drag without a click toggles again
     await wrapper.setProps({ resizable: false, rail: true })
     const rail = wrapper.find('[data-slot="rail"]')
-    await rail.trigger('pointerdown', { button: 0, pointerId: 1 })
+    await rail.trigger('pointerdown', { isPrimary: true, button: 0, pointerId: 1 })
     await rail.trigger('click')
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
   })
@@ -187,8 +204,8 @@ describe('Sidebar', () => {
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     for (const to of [1000, 0]) {
-      await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
       rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await flushPromises()
       expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)

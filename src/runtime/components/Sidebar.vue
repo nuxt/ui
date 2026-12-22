@@ -218,7 +218,14 @@ const width = defineModel<number>('width')
 const widthStyle = computed(() => Number.isFinite(width.value) ? { '--sidebar-width': `${width.value}rem` } : undefined)
 const drag = ref<{ x: number, width: number, moved: boolean }>()
 
-function onRailPointerDown({ button, clientX, pointerId, currentTarget }: PointerEvent) {
+// Resizing can become unavailable mid drag
+watch(() => !!props.resizable && props.collapsible !== 'none', () => {
+  drag.value = undefined
+})
+
+function onRailPointerDown({ button, clientX, pointerId, isPrimary, currentTarget }: PointerEvent) {
+  // A second finger doesn't take over the drag
+  if (!isPrimary) return
   drag.value = undefined
   if (!props.resizable || button !== 0) return
   const rail = currentTarget as HTMLElement
@@ -227,7 +234,8 @@ function onRailPointerDown({ button, clientX, pointerId, currentTarget }: Pointe
   drag.value = { x: clientX, width: !open.value && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false }
 }
 
-function onRailPointerMove({ buttons, clientX }: PointerEvent) {
+function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
+  if (!isPrimary) return
   // Released without a click
   if (!buttons) drag.value = undefined
   if (!drag.value) return
@@ -403,7 +411,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             :class="ui.rail({ class: props.ui?.rail })"
             @pointerdown="onRailPointerDown"
             @pointermove="onRailPointerMove"
-            @pointercancel="drag = undefined"
+            @pointercancel="$event.isPrimary && (drag = undefined)"
             @click="onRailClick"
           />
         </slot>
