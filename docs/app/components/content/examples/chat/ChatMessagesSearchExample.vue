@@ -78,14 +78,16 @@ function onClose(e: Event) {
           </UChatMessages>
         </div>
 
-        <UChatPrompt
+        <UInput
           v-model="input"
-          class="m-1 w-auto"
           icon="i-lucide-search"
-          variant="soft"
-          :status="status"
-          @submit="onSubmit"
-          @close="onClose"
+          placeholder="Type your message here..."
+          variant="none"
+          autofocus
+          :loading="status === 'submitted' || status === 'streaming'"
+          class="mx-1 mb-1 bg-tint"
+          @keydown.enter="onSubmit"
+          @keydown.esc="onClose"
         />
       </div>
 
