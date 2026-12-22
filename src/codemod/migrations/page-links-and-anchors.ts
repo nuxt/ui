@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
-import { importedName, localNames, namespaceMember } from '../imports'
+import { importedName, localNames, namespaceNames } from '../imports'
 
 const SECTION = 'page-links-and-anchors'
 
@@ -48,8 +48,9 @@ function run(ctx: Context) {
   if (namespaces.size) {
     for (const expression of expressions(ctx)) {
       walk(expression, (node: Node) => {
-        const name = namespaceMember(node, namespaces)
-        if (name && exported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed with its component, ${TYPE_ADVICE}`)
+        for (const [name, target] of namespaceNames(node, namespaces)) {
+          if (exported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed with its component, ${TYPE_ADVICE}`)
+        }
       })
     }
   }
