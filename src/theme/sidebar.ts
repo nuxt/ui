@@ -123,12 +123,14 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     side: 'left',
     collapsible: ['offcanvas', 'icon'],
+    resizable: false,
     class: {
       rail: 'cursor-w-resize rtl:cursor-e-resize data-[state=collapsed]:cursor-e-resize data-[state=collapsed]:rtl:cursor-w-resize'
     }
   }, {
     side: 'right',
     collapsible: ['offcanvas', 'icon'],
+    resizable: false,
     class: {
       rail: 'cursor-e-resize rtl:cursor-w-resize data-[state=collapsed]:cursor-w-resize data-[state=collapsed]:rtl:cursor-e-resize'
     }

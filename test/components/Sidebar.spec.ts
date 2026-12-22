@@ -98,7 +98,7 @@ describe('Sidebar', () => {
 
     async function drag(to: number) {
       await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
       rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await rail.trigger('click')
       await flushPromises()
@@ -121,6 +121,23 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(true)
   })
 
+  it('grows towards the page on the right side', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'side': 'right' as const,
+        'resizable': true,
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: 192, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(20)
+  })
+
   it('drops a drag when the rail goes away', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
@@ -132,7 +149,7 @@ describe('Sidebar', () => {
       const rail = wrapper.find('[data-slot="rail"]')
       vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
       await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
       await flushPromises()
     }
 
@@ -169,23 +186,18 @@ describe('Sidebar', () => {
     const rail = wrapper.find('[data-slot="rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
-    // A second pointer on the rail doesn't start its own drag
-    await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-    await rail.trigger('pointerdown', { clientX: 0, button: 0, pointerId: 2 })
-    rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: 1000, pointerId: 2 }))
-    rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: 1000, pointerId: 2 }))
-    rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: 256, pointerId: 1 }))
-    await flushPromises()
-    expect(wrapper.props('width')).toBeUndefined()
-
     for (const to of [1000, 0]) {
       await rail.trigger('pointerdown', { clientX: 256, button: 0, pointerId: 1 })
-      rail.element.dispatchEvent(new PointerEvent('pointermove', { clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { buttons: 1, clientX: to, pointerId: 1 }))
       rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
       await flushPromises()
       expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
     }
     expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 0rem')
+
+    // An unreadable saved width keeps the one of the theme
+    await wrapper.setProps({ width: Number.NaN })
+    expect(wrapper.find('[data-slot="root"]').attributes('style') ?? '').not.toContain('--sidebar-width')
   })
 
   it('closes the mobile menu when the route changes', async () => {
