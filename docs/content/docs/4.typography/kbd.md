@@ -11,7 +11,7 @@ links:
 
 ## Usage
 
-Use the `kbd` component to display a [Kbd](/docs/components/kbd) in your content. It renders the `Kbd` component, so its [props](/docs/components/kbd#api) work, except the ones that take an object.
+Use the `kbd` component to display a [Kbd](/docs/components/kbd) in your content.
 
 ::code-preview{class="[&>div]:*:my-0"}
 :kbd{value="meta"} :kbd{value="K"}
@@ -23,3 +23,21 @@ Use the `kbd` component to display a [Kbd](/docs/components/kbd) in your content
 ```
 
 ::
+
+## API
+
+### Props
+
+:component-props{prose}
+
+### Slots
+
+:component-slots{prose}
+
+## Theme
+
+:component-theme{prose}
+
+## Changelog
+
+:component-changelog{prefix="prose"}
