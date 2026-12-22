@@ -90,6 +90,7 @@ onScopeDispose(() => {
           size="xs"
           icon="i-lucide-x"
           :aria-label="`Remove ${file.name}`"
+          class="-my-1.25 -me-1.25"
           @click.stop.prevent="removeFile(index)"
         />
       </div>
