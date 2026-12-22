@@ -228,7 +228,15 @@ function onLeave() {
   }
 }
 
+// Closing that menu moves focus back or takes a click, with no `pointerleave`
+function onInteract() {
+  if (peeking.value && !container.value?.matches(':hover')) {
+    onLeave()
+  }
+}
+
 watch(open, endPeek)
+useEventListener('click', onInteract)
 useEventListener('keydown', (event: KeyboardEvent) => event.key === 'Escape' && peeking.value && endPeek())
 
 const state = computed<SidebarState>(() => open.value || peeking.value ? 'expanded' : 'collapsed')
@@ -369,7 +377,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
         :class="ui.container({ class: props.ui?.container })"
         @pointerenter="peeking && (peek = true)"
         @pointerleave="onLeave"
-        @focusin="!container?.matches(':hover') && onLeave()"
+        @focusin="onInteract"
       >
         <ReuseInnerTemplate />
 

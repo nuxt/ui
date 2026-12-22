@@ -132,6 +132,17 @@ describe('Sidebar', () => {
     await wrapper.find('#menu').trigger('focusin')
     await expectPeek(false)
 
+    // Or until a click outside closes it
+    peek.value = true
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'true')
+    await container.trigger('pointerleave')
+    document.body.click()
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'false')
+    document.body.click()
+    await expectPeek(false)
+
     // Escape and the close button end it
     peek.value = true
     await expectPeek(true)
