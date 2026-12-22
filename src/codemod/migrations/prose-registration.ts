@@ -1,11 +1,12 @@
 import type { Context, Node } from '../ast'
-import { configObjects, properties, property, report, walkElements } from '../ast'
+import { configObjects, isObject, opaqueMembers, properties, property, report, walk, walkElements } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, walkComponents } from '../components'
 
 const SECTION = 'prose-registration'
 
 const COMARK = /^(?:Lazy)?Markdown(?:Document)?$|^(?:lazy-)?markdown(?:-document)?$/
+const DEFINE = /^define(?:Markdown|MarkdownDocument)Component$/
 const MDC = /^(?:Lazy)?MDC(?:Renderer)?$|^(?:lazy-)?mdc(?:-renderer)?$/
 
 const REMOVED = ['badge', 'kbd', 'icon']
@@ -20,6 +21,15 @@ function run(ctx: Context) {
       } else if (MDC.test(element.tag)) {
         report(ctx, SECTION, element.loc.start.offset, '`@nuxtjs/mdc` only resolves global components and no longer renders Nuxt UI prose: use `@nuxt/content` v4 or Comark')
       }
+    })
+  }
+
+  for (const script of ctx.scripts) {
+    walk(script, (node) => {
+      if (node.type !== 'CallExpression' || node.callee?.type !== 'Identifier' || !DEFINE.test(node.callee.name)) return
+      const options = node.arguments[0]
+      if (options && (!isObject(options) || property(options, 'components') || opaqueMembers(options).length)) return
+      report(ctx, SECTION, node.start, 'Prose components aren\'t global anymore: pass `@nuxt/ui/components/prose` to `components`')
     })
   }
 
