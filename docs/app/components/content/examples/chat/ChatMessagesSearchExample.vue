@@ -58,36 +58,38 @@ function onClose(e: Event) {
 <template>
   <UModal open title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
     <template #content>
-      <UChatPalette v-if="ai">
-        <UChatMessages
-          :messages="messages"
-          :status="status"
-          :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
-          :assistant="{ icon: 'i-lucide-bot' }"
-        >
-          <template #part="{ part, message, streaming }">
-            <Markdown
-              v-if="isTextUIPart(part) && message.role === 'assistant'"
-              :value="part.text"
-              :components="proseComponents"
-              :streaming="isPartStreaming(part, streaming)"
-              :plugins="plugins"
-              class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
-            />
-          </template>
-        </UChatMessages>
-
-        <template #prompt>
-          <UChatPrompt
-            v-model="input"
-            icon="i-lucide-search"
-            variant="naked"
+      <div v-if="ai" class="relative flex-1 flex flex-col min-h-0 min-w-0">
+        <div class="overflow-y-auto flex-1 flex flex-col py-3">
+          <UChatMessages
+            compact
+            :messages="messages"
             :status="status"
-            @submit="onSubmit"
-            @close="onClose"
-          />
-        </template>
-      </UChatPalette>
+            :user="{ side: 'start', variant: 'naked', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const }, ui: { text: 'leading-6' } }"
+            :assistant="{ icon: 'i-lucide-bot' }"
+          >
+            <template #part="{ part, message, streaming }">
+              <Markdown
+                v-if="isTextUIPart(part) && message.role === 'assistant'"
+                :value="part.text"
+                :components="proseComponents"
+                :streaming="isPartStreaming(part, streaming)"
+                :plugins="plugins"
+                class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
+              />
+            </template>
+          </UChatMessages>
+        </div>
+
+        <UChatPrompt
+          v-model="input"
+          class="px-0 rounded-t-none border-t border-default"
+          icon="i-lucide-search"
+          variant="naked"
+          :status="status"
+          @submit="onSubmit"
+          @close="onClose"
+        />
+      </div>
 
       <UCommandPalette v-else v-model:search-term="searchTerm" :groups="groups" />
     </template>

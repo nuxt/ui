@@ -435,6 +435,36 @@ collapse: true
 ---
 ::
 
+### Within a Modal
+
+Put ChatMessages in a scrolling container and a [ChatPrompt](/docs/components/chat-prompt) below it, inside a [Modal](/docs/components/modal)'s content. Use the `compact` prop to fit the messages in the smaller space.
+
+::component-example
+---
+collapse: true
+iframe:
+  height: 500px;
+iframeMobile: true
+overflowHidden: true
+name: 'chat-messages-modal-example'
+---
+::
+
+### Within a search
+
+You can swap a [CommandPalette](/docs/components/command-palette) for the chat inside the same [Modal](/docs/components/modal) to answer a question when a user selects an item.
+
+::component-example
+---
+collapse: true
+iframe:
+  height: 500px;
+iframeMobile: true
+overflowHidden: true
+name: 'chat-messages-search-example'
+---
+::
+
 ## API
 
 ### Props
