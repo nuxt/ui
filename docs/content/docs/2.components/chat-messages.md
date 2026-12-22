@@ -437,7 +437,7 @@ collapse: true
 
 ### Within a search
 
-Put ChatMessages in a scrolling container and an [Input](/docs/components/input) below it, and swap them for a [CommandPalette](/docs/components/command-palette) inside the same [Modal](/docs/components/modal) to answer a question when a user selects an item. Use the `compact` prop to fit the messages in the smaller space.
+Put ChatMessages in a scrolling container and a [ChatPrompt](/docs/components/chat-prompt) below it, and swap them for a [CommandPalette](/docs/components/command-palette) inside the same [Modal](/docs/components/modal) to answer a question when a user selects an item. Use the `compact` prop to fit the messages in the smaller space.
 
 ::component-example
 ---
