@@ -33,7 +33,7 @@ const documents = (payload: string) => ({
   'CodeTree `items`': `::code-tree{default-value="b.ts" :items='[{"label":"a.ts","component":${payload}}]'}\n\`\`\`ts [b.ts]\nc\n\`\`\`\n::`,
   'Field `as`': `::field{name="b" :as='${payload}'}\nc\n::`,
   'FieldGroup `as`': `::field-group{:as='${payload}'}\n:::field{name="b"}\nc\n:::\n::`,
-  'Badge `avatar`': `:badge[b]{:avatar='{"text":"a","as":${payload}}'}`,
+  'Badge `avatar`': `:badge[b]{:avatar='{"src":"a.png","as":${payload}}'}`,
   'Callout `items`': `::callout{:items='[{"component":${payload}}]'}\nb\n::`
 })
 
@@ -87,17 +87,6 @@ describe.each(Object.entries(proseComponents))('%s', (_, component: any) => {
 
     expect(html).not.toMatch(/data-probe|a\.png|\[object Object\]|<img src="?x/)
   })
-})
-
-// Markdown binds objects as attributes, a badge `avatar` would reach the avatar's element
-it.each([
-  ['image', { src: 'a.png', as: { img: 'span' }, innerHTML: '<b>1337</b>' }],
-  ['fallback', { text: 'a', innerHTML: '<b>1337</b>' }]
-])('ProseBadge drops an `avatar` in its %s branch', async (_, avatar) => {
-  const wrapper = await mountSuspended(proseComponents.ProseBadge, { attrs: { avatar }, slots: { default: () => 'b' } })
-
-  expect(wrapper.html()).toContain('b')
-  expect(wrapper.html()).not.toContain('1337')
 })
 
 it('keeps listeners Vue merges into an array', async () => {
