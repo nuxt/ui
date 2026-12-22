@@ -111,7 +111,7 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 | Marketing page section | `UPageSection` | Full-width section with headline, title, features |
 | Page hero | `UPageHero` | Title + description + links + optional media |
 | Call to action | `UPageCTA` | Highlighted section with action links |
-| Feature grid | `UPageGrid` + `UPageCard` | Multi-column card grid |
+| Feature grid | `UPageCard` in a `grid` element | Multi-column card grid |
 | Centered content wrapper | `UContainer` | Max-width container |
 | Collapsible section | `UCollapsible` | Animated expand/collapse |
 | Accordion (multiple collapsibles) | `UAccordion` | FAQ, grouped collapsible content |

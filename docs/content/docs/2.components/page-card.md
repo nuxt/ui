@@ -28,7 +28,7 @@ class: 'w-96'
 ::
 
 ::tip
-Use the [PageGrid](/docs/components/page-grid), [PageColumns](/docs/components/page-columns) or [PageList](/docs/components/page-list) components to display multiple PageCard.
+To display multiple PageCard, wrap them in an element with Tailwind's `grid` or `columns` utilities.
 ::
 
 ### Title
@@ -276,10 +276,6 @@ Use the [User](/docs/components/user) component in the `header` or `footer` slot
 ---
 name: 'page-card-testimonial-example'
 ---
-::
-
-::tip{to="/docs/components/page-columns"}
-You can use the `PageColumns` component to display multiple PageCard in a multi-column layout.
 ::
 
 ## API
