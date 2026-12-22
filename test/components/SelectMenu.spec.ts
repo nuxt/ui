@@ -683,6 +683,133 @@ describe('SelectMenu', () => {
     })
   })
 
+  describe('selected items missing from items', () => {
+    const users = [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }, { id: 3, name: 'Carol' }]
+    const baseProps = { items: users, valueKey: 'id', labelKey: 'name', ignoreFilter: true } as any
+
+    test('keeps the label with valueKey', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the labels with multiple', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, multiple: true, modelValue: [1, 2] } })
+
+      await wrapper.setProps({ items: [users[2]] })
+      expect(wrapper.text()).toBe('Alice, Bob')
+
+      await wrapper.setProps({ modelValue: [1, 2, 3] })
+      expect(wrapper.text()).toBe('Alice, Bob, Carol')
+
+      await wrapper.setProps({ items: [], modelValue: [2, 3] })
+      expect(wrapper.text()).toBe('Bob, Carol')
+    })
+
+    test('keeps the label with groups', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items: [[users[0]], [users[1]]], modelValue: 2 } })
+
+      await wrapper.setProps({ items: [[users[0]]] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test.each([
+      ['string', 'id'],
+      ['function', (a: any, b: any) => a.id === b.id]
+    ])('keeps the label with by as a %s', async (_, by) => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by, modelValue: { id: 1 } } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label with valueKey and by', async () => {
+      const items = [{ name: 'Alice', ref: { id: 1, rev: 1 } }, { name: 'Bob', ref: { id: 2, rev: 1 } }]
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items, valueKey: 'ref', by: 'id', modelValue: { id: 1, rev: 2 } } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [items[1]] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label of an item with a null value', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items: [{ id: null, name: 'None' }, ...users], modelValue: null } })
+      expect(wrapper.text()).toBe('None')
+
+      await wrapper.setProps({ items: users })
+      expect(wrapper.text()).toBe('None')
+    })
+
+    test('uses the label of the model value over the remembered item', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: 'id', modelValue: users[0] } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      await wrapper.setProps({ modelValue: { id: 1, name: 'Alicia' } })
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('keeps the label when the value and items change together', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ modelValue: 2, items: [] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test('keeps the label when uncontrolled', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, defaultValue: 1 } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', 2)
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test('forgets the value when a controlled model is reset', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: undefined, placeholder: 'Pick' } })
+
+      await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', 1)
+      await wrapper.setProps({ modelValue: 1 })
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ modelValue: undefined })
+      expect(wrapper.text()).toBe('Pick')
+    })
+
+    test('keeps the item slot prop', async () => {
+      const wrapper = mount(SelectMenu, {
+        props: { ...baseProps, modelValue: 1 },
+        slots: { default: ({ item }: any) => item?.name ?? 'none' }
+      })
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('prefers the current items', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ items: [] })
+      await wrapper.setProps({ items: [{ id: 1, name: 'Alicia' }] })
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('does not add the selected item to the list', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1, open: true, portal: false } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Bob'])
+    })
+  })
+
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({

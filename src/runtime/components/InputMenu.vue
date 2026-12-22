@@ -264,6 +264,7 @@ import { useFormField } from '../composables/useFormField'
 import { useFilter } from '../composables/useFilter'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
+import { useSelectedItemsCache } from '../composables/useSelectedItemsCache'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
@@ -400,7 +401,7 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
     return (props.multiple ? [] : undefined) as GetSelectedItem<T, M, ExcludeItem>
   }
 
-  return getSelectedItem(items.value, value, {
+  return getSelectedItem(lookupItems.value, value, {
     valueKey: props.valueKey,
     by: props.by,
     multiple: isMultiple.value
@@ -408,7 +409,7 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
 }
 
 function displayValue(value: GetItemValue<T, VK, ExcludeItem>): string {
-  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(items.value, value, {
+  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(lookupItems.value, value, {
     labelKey: props.labelKey,
     valueKey: props.valueKey,
     by: props.by
@@ -422,6 +423,8 @@ const groups = computed<InputMenuItem[][]>(() =>
       : [props.items]
     : []
 )
+
+const { lookupItems, onUpdate: cacheSelection } = useSelectedItemsCache(items, props)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {
@@ -486,6 +489,8 @@ watch(() => props.modelValue, (newValue) => {
 })
 
 function onUpdate(value: any) {
+  cacheSelection(value)
+
   if (toRaw(props.modelValue) === value) {
     return
   }

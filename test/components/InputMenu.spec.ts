@@ -486,6 +486,67 @@ describe('InputMenu', () => {
     })
   })
 
+  describe('selected items missing from items', () => {
+    const users = [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }, { id: 3, name: 'Carol' }]
+    const baseProps = { items: users, valueKey: 'id', labelKey: 'name', ignoreFilter: true } as any
+    const tags = (wrapper: any) => wrapper.findAll('[data-slot="tagsItemText"]').map((tag: any) => tag.text())
+
+    test('keeps the tag labels with multiple', async () => {
+      const wrapper = mount(InputMenu, { props: { ...baseProps, multiple: true, modelValue: [1, 2] } })
+      expect(tags(wrapper)).toEqual(['Alice', 'Bob'])
+
+      await wrapper.setProps({ items: [users[2]] })
+      expect(tags(wrapper)).toEqual(['Alice', 'Bob'])
+
+      await wrapper.setProps({ items: [], modelValue: [2, 3] })
+      expect(tags(wrapper)).toEqual(['Bob', 'Carol'])
+    })
+
+    test('uses the label of the model value over the remembered item', async () => {
+      const wrapper = mount(InputMenu, { props: { ...baseProps, valueKey: undefined, by: 'id', multiple: true, modelValue: [users[0]] } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      await wrapper.setProps({ modelValue: [{ id: 1, name: 'Alicia' }] })
+      expect(tags(wrapper)).toEqual(['Alicia'])
+    })
+
+    test('keeps the tag labels when uncontrolled', async () => {
+      const wrapper = mount(InputMenu, { props: { ...baseProps, multiple: true, defaultValue: [1] } })
+
+      await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', [1, 2])
+      await wrapper.setProps({ items: [] })
+      expect(tags(wrapper)).toEqual(['Alice', 'Bob'])
+    })
+
+    test('keeps the item slot prop', async () => {
+      const wrapper = mount(InputMenu, {
+        props: { ...baseProps, modelValue: 1 },
+        slots: { leading: ({ item }: any) => item?.name ?? 'none' }
+      })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('does not track the typed text in autocomplete mode', async () => {
+      const wrapper = mount(InputMenu, {
+        props: { ...baseProps, items: ['Apple', 'Banana'], valueKey: undefined, labelKey: undefined, mode: 'autocomplete', modelValue: 'Apple' },
+        slots: { leading: ({ item }: any) => String(item ?? 'none') }
+      })
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('none')
+    })
+
+    test('does not add the selected item to the list', async () => {
+      const wrapper = mount(InputMenu, { props: { ...baseProps, modelValue: 1, open: true, portal: false } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Bob'])
+    })
+  })
+
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({

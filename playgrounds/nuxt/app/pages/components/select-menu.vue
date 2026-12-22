@@ -62,6 +62,9 @@ const valueMultiple = ref([fruits[0]!, vegetables[0]!])
 
 const statusKey = ref('todo')
 const statusKeys = ref(['todo', 'done'])
+
+const statusSearchTerm = ref('')
+const searchedStatuses = computed(() => statuses.filter(status => status.label.toLowerCase().includes(statusSearchTerm.value.toLowerCase())))
 </script>
 
 <template>
@@ -143,5 +146,15 @@ const statusKeys = ref(['todo', 'done'])
         {{ item.map(i => i.label).join(' + ') }}
       </template>
     </USelectMenu>
+    <USelectMenu
+      v-model="statusKeys"
+      v-model:search-term="statusSearchTerm"
+      :items="searchedStatuses"
+      value-key="value"
+      multiple
+      ignore-filter
+      :reset-search-term-on-select="false"
+      v-bind="props"
+    />
   </Matrix>
 </template>
