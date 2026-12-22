@@ -23,6 +23,11 @@ export default (options: Required<ModuleOptions>) => ({
         container: 'transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none'
       }
     },
+    peek: {
+      true: {
+        gap: 'transition-none'
+      }
+    },
     breakpoint: {
       'sm': {
         container: 'sm:flex',
@@ -152,6 +157,14 @@ export default (options: Required<ModuleOptions>) => ({
     collapsible: 'offcanvas',
     class: {
       container: 'data-[state=collapsed]:-end-(--sidebar-width)'
+    }
+  }, {
+    // Fades in place, only out of the way once it's gone
+    collapsible: 'offcanvas',
+    peek: true,
+    transition: true,
+    class: {
+      container: 'data-[state=collapsed]:opacity-0 transition-[opacity,inset] duration-100 ease-[ease-out,step-start] data-[state=collapsed]:ease-[ease-out,step-end]'
     }
   }, {
     variant: 'floating',

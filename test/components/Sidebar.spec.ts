@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { h } from 'vue'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
@@ -28,7 +28,7 @@ describe('Sidebar', () => {
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
-    ['with peek', { props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon' as const } }],
+    ['with peek', { props: { peek: true, open: false } }],
     ['with class', { props: { class: 'bg-elevated/50' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
     // Slots
@@ -83,181 +83,85 @@ describe('Sidebar', () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 
-  it('keeps a peeked offcanvas sidebar usable', async () => {
-    // A first button that controls the sidebar too, Escape returns focus to the one that peeked
-    const other = document.createElement('button')
-    other.setAttribute('aria-controls', 'sidebar')
-    const toggle = document.createElement('button')
-    toggle.setAttribute('aria-controls', 'sidebar')
-    document.body.append(other, toggle)
+  it.each(['icon', 'offcanvas'] as const)('peeks over the page with collapsible %s', async (collapsible) => {
+    const open = ref(false)
+    const peek = ref(false)
+    const wrapper = await mountSuspended(defineComponent(() => () => h(Sidebar as any, {
+      'open': open.value,
+      'onUpdate:open': (value: boolean) => open.value = value,
+      'peek': peek.value,
+      'onUpdate:peek': (value: boolean) => peek.value = value,
+      collapsible,
+      'breakpoint': 'sm',
+      'close': true
+    }, {
+      default: ({ state }: { state: string }) => [state, h('button', { 'id': 'menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false' })]
+    })), { attachTo: document.body })
+    const container = wrapper.find('[data-slot="container"]')
+    const wait = () => new Promise(resolve => setTimeout(resolve, 150))
+    const expectPeek = async (value: boolean) => {
+      await wait()
+      expect(container.attributes('data-state')).toBe(value ? 'expanded' : 'collapsed')
+      expect(wrapper.find('[data-slot="body"]').text()).toBe(value ? 'expanded' : 'collapsed')
+      // The page doesn't move
+      expect(wrapper.find('[data-slot="gap"]').attributes('data-state')).toBe('collapsed')
+    }
 
-    const wrapper = await mountSuspended(Sidebar, {
-      props: { peek: true, id: 'sidebar', open: false, collapsible: 'offcanvas', breakpoint: 'sm' },
-      slots: { default: () => h('button', { id: 'inside' }, 'Inside') },
-      attachTo: document.body
-    })
-    const inner = () => wrapper.find('[data-slot="inner"]')
-    expect(inner().attributes('inert')).toBeDefined()
+    // The collapsed sidebar doesn't start a peek itself
+    await container.trigger('pointerenter')
+    await expectPeek(false)
 
-    toggle.focus()
-    await new Promise(resolve => setTimeout(resolve, 10))
-    expect(wrapper.find('[data-slot="container"]').attributes('data-peek')).toBe('true')
-    expect(inner().attributes('inert')).toBeUndefined()
+    // From the button to the sidebar, then out
+    peek.value = true
+    await expectPeek(true)
+    expect(wrapper.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+    peek.value = false
+    await nextTick()
+    await container.trigger('pointerenter')
+    await expectPeek(true)
+    await container.trigger('pointerleave')
+    await expectPeek(false)
 
-    // Escape from inside hands focus back to the button and ends the peek
-    document.querySelector<HTMLElement>('#inside')!.focus()
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await new Promise(resolve => setTimeout(resolve, 10))
-    expect(document.activeElement).toBe(toggle)
-    expect(wrapper.find('[data-slot="container"]').attributes('data-peek')).toBeUndefined()
-    expect(inner().attributes('inert')).toBeDefined()
+    // A menu opened from the sidebar holds it, until focus comes back from it
+    peek.value = true
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'true')
+    await container.trigger('pointerleave')
+    await expectPeek(true)
+    wrapper.find('#menu').element.setAttribute('aria-expanded', 'false')
+    await wrapper.find('#menu').trigger('focusin')
+    await expectPeek(false)
 
+    // Escape and the close button end it
+    peek.value = true
+    await expectPeek(true)
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await expectPeek(false)
+    peek.value = true
+    await expectPeek(true)
+    await wrapper.find('[data-slot="close"]').trigger('click')
+    await expectPeek(false)
+    expect(open.value).toBe(false)
+
+    // Opening ends it, closing doesn't bring it back
+    peek.value = true
+    await expectPeek(true)
+    open.value = true
+    await wait()
+    expect(peek.value).toBe(false)
+    open.value = false
+    await expectPeek(false)
     wrapper.unmount()
-    other.remove()
-    toggle.remove()
   })
 
-  it('peeks while a button that controls it is hovered or focused', async () => {
-    const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
-    const toggle = document.createElement('button')
-    toggle.setAttribute('aria-controls', 'sidebar')
-    const outside = document.createElement('div')
-    document.body.append(toggle, outside)
-    const over = (target: Element) => target.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
-
-    const wrapper = await mountSuspended(Sidebar, {
-      props: { peek: true, id: 'sidebar', open: false, collapsible: 'icon', breakpoint: 'sm', close: true },
-      attachTo: document.body
-    })
-    const container = () => wrapper.find('[data-slot="container"]')
-
-    // Hovering the collapsed sidebar doesn't start a peek
-    over(container().element)
-    await wait(200)
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    over(toggle)
-    await wait(200)
-    expect(container().attributes('data-peek')).toBe('true')
-    expect(container().attributes('data-state')).toBe('expanded')
-    expect(wrapper.emitted('update:open')).toBeUndefined()
-
-    // Moving into the sidebar keeps it, leaving it closes it
-    over(container().element)
-    await wait(300)
-    expect(container().attributes('data-peek')).toBe('true')
-    over(outside)
-    await wait(300)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    expect(container().attributes('data-state')).toBe('collapsed')
-
-    // Leaving the window closes it
-    over(toggle)
-    await wait(200)
-    toggle.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget: null }))
-    await wait(300)
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    // Focus peeks at once, Escape closes it
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBe('true')
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    // Escape during the hover delay cancels the peek
-    over(toggle)
-    await wait(50)
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await wait(200)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    over(outside)
-
-    // Focus during the hover delay shows it at once
-    over(toggle)
-    await wait(50)
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBe('true')
-    over(outside)
-    await wait(300)
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    // A sidebar that lost its `id` during the hover delay doesn't peek
-    over(toggle)
-    await wait(50)
-    await wrapper.setProps({ id: undefined } as any)
-    await wait(200)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    await wrapper.setProps({ id: 'sidebar' } as any)
-
-    // Touch doesn't peek
-    toggle.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
-    await wait(200)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    // Nor does the focus a tap leaves
-    toggle.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
-
-    // An id list in `aria-controls` peeks, and focus lost to nowhere ends it
-    over(outside)
-    toggle.setAttribute('aria-controls', 'sidebar details')
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBe('true')
-    toggle.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    toggle.setAttribute('aria-controls', 'sidebar')
-
-    // A tap that moves focus elsewhere ends a keyboard peek
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBe('true')
-    outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
-    outside.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }))
-
-    // A new `id` during the hover delay drops the old controller's peek
-    over(toggle)
-    await wait(50)
-    await wrapper.setProps({ id: 'other' } as any)
-    await wait(200)
-    expect(container().attributes('data-peek')).toBeUndefined()
-    await wrapper.setProps({ id: 'sidebar' } as any)
-    over(outside)
-
-    // The close button ends a peek
-    over(toggle)
-    await wait(200)
-    await wrapper.find('[data-slot="close"]').trigger('click')
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    // Opening ends a peek
-    over(toggle)
-    await wait(200)
+  it('leaves the peek unset when the app doesn\'t bind it', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: 'sm' as const } })
+    const container = wrapper.find('[data-slot="container"]')
+    await container.trigger('pointerenter')
+    await container.trigger('pointerleave')
     await wrapper.setProps({ open: true })
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    // A pointer hold from before collapsing doesn't keep a keyboard peek
-    over(container().element)
-    await wrapper.setProps({ open: false })
-    toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBe('true')
-    toggle.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
-    await wait(10)
-    expect(container().attributes('data-peek')).toBeUndefined()
-
-    wrapper.unmount()
-    toggle.remove()
-    outside.remove()
+    expect(wrapper.emitted('update:peek')).toBeUndefined()
+    expect(container.attributes('data-peek')).toBeUndefined()
   })
 
   it('closes the mobile menu when the route changes', async () => {

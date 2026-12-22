@@ -2,6 +2,7 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const open = ref(false)
+const peek = ref(false)
 
 const items: NavigationMenuItem[] = [{
   label: 'Home',
@@ -23,23 +24,22 @@ const items: NavigationMenuItem[] = [{
       icon="i-lucide-panel-left"
       color="neutral"
       variant="ghost"
-      aria-controls="sidebar-peek"
       :aria-expanded="open"
       :aria-label="open ? 'Close sidebar' : 'Open sidebar'"
       class="fixed top-4 start-4 z-40"
       @click="open = !open"
+      @pointerenter="peek = true"
+      @pointerleave="peek = false"
     />
 
     <USidebar
-      id="sidebar-peek"
       v-model:open="open"
+      v-model:peek="peek"
       title="Navigation"
       collapsible="offcanvas"
-      peek
       :ui="{
         container: 'h-full',
-        header: 'lg:ps-14',
-        title: 'transition-opacity duration-150 delay-150 motion-reduce:transition-none group-data-[state=collapsed]/sidebar:opacity-0 group-data-[state=collapsed]/sidebar:transition-none'
+        header: 'lg:ps-14'
       }"
     >
       <UNavigationMenu

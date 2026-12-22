@@ -426,13 +426,13 @@ exports[`Sidebar > renders with mode slideover correctly 1`] = `
 exports[`Sidebar > renders with peek correctly 1`] = `
 "<!-- Non-collapsible: simple inline sidebar -->
 <!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
-<aside data-slot="root" id="sidebar" data-state="collapsed" data-collapsible="icon" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block">
+<aside data-slot="root" data-state="expanded" data-collapsible="offcanvas" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block">
   <!-- Gap spacer: reserves layout space for the fixed sidebar -->
-  <div data-slot="gap" data-state="collapsed" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-(--sidebar-width-icon)"></div><!-- Fixed container: the actual visible sidebar -->
-  <div data-slot="container" data-state="collapsed" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none lg:flex start-0 border-e border-default data-[state=collapsed]:w-(--sidebar-width-icon) data-peek:bg-default data-peek:shadow-lg">
+  <div data-slot="gap" data-state="collapsed" class="relative w-(--sidebar-width) bg-transparent duration-200 ease-out motion-reduce:transition-none transition-none data-[state=collapsed]:w-0"></div><!-- Fixed container: the actual visible sidebar -->
+  <div data-slot="container" data-state="expanded" data-peek="true" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 motion-reduce:transition-none lg:flex start-0 border-e border-default data-peek:bg-default data-peek:shadow-lg data-[state=collapsed]:-start-(--sidebar-width) data-[state=collapsed]:opacity-0 transition-[opacity,inset] duration-100 ease-[ease-out,step-start] data-[state=collapsed]:ease-[ease-out,step-end]">
     <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
       <!--v-if-->
-      <div data-slot="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 group-data-[state=collapsed]/sidebar:overflow-hidden"></div>
+      <div data-slot="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4"></div>
       <!--v-if-->
     </div>
     <!--v-if-->

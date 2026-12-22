@@ -191,7 +191,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 
 ### Peek :badge{label="Soon" class="align-text-top"}
 
-Use the `peek` prop to show the collapsed sidebar over the page while the button that toggles it is hovered or focused. Give the sidebar an `id` and point the button to it with `aria-controls`. Clicking the button keeps the sidebar open.
+Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open.
 
 ::component-example
 ---
@@ -204,7 +204,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 ::
 
 ::note
-The sidebar peeks over the page at full height, with `z-30`. Place the button above it, with `z-40` here, so it stays in place and clickable. It only peeks on desktop, never on touch.
+The sidebar peeks over the page with `z-30`. Place the button above it, with `z-40` here, so it stays in place and clickable. It only peeks on desktop, and an `offcanvas` sidebar fades in place instead of sliding.
 ::
 
 ### Close
