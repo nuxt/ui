@@ -74,7 +74,7 @@ export default defineNuxtConfig({
 ```
 
 ::::note
-[`@comark/nuxt`](https://comark.dev/rendering/nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause. It also automatically enables Nuxt UI's [prose components](/docs/typography) so your content is styled to match your theme.
+[`@comark/nuxt`](https://comark.dev/rendering/nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause.<br><br>Pass Nuxt UI's [prose components](/docs/typography) to its `components` prop to style the Markdown.
 ::::
 
 :::
@@ -313,9 +313,11 @@ For reusable Comark configuration (plugins, class, etc.), use [`defineMarkdownCo
 :::div{class="*:my-0"}
 ```ts [components/chat/Markdown.ts]
 import shiki from '@comark/nuxt/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',
+  components: proseComponents,
   plugins: [shiki()],
   class: '*:first:mt-0 *:last:mb-0'
 })
@@ -327,9 +329,11 @@ export default defineMarkdownComponent({
 ```ts [components/chat/Markdown.ts]
 import { defineMarkdownComponent } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',
+  components: proseComponents,
   plugins: [shiki()],
   class: '*:first:mt-0 *:last:mb-0'
 })
