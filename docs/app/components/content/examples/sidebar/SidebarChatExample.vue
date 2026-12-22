@@ -6,6 +6,7 @@ import { isPartStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const plugins = [shiki(), security({ blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form'] })]
 
@@ -56,6 +57,7 @@ function onSubmit() {
           <Markdown
             v-if="isTextUIPart(part) && message.role === 'assistant'"
             :value="part.text"
+            :components="proseComponents"
             :streaming="isPartStreaming(part, streaming)"
             :plugins="plugins"
             class="text-sm [--ui-prose-flow:0.5rem] [--ui-prose-leading:1.7] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"

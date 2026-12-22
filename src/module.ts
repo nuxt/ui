@@ -50,15 +50,7 @@ export interface ModuleOptions {
   tailwindPrefix?: string
 
   /**
-   * Force the import of prose components even if `@nuxtjs/mdc` or `@nuxt/content` are not installed
-   * Set to `false` to skip them even when one of these modules is installed
-   * @defaultValue undefined
-   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#prose
-   */
-  prose?: boolean
-
-  /**
-   * Force the import of content & prose components (unless `prose` is `false`) even if `@nuxt/content` is not installed
+   * Force the import of content components even if `@nuxt/content` is not installed
    * @defaultValue false
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#content
    */
@@ -147,48 +139,6 @@ export default defineNuxtModule<ModuleOptions>({
           defaults: {
             classSuffix: '',
             disableTransition: true
-          }
-        }
-      },
-      '@nuxtjs/mdc': {
-        optional: true,
-        defaults: {
-          highlight: {
-            theme: {
-              light: 'material-theme-lighter',
-              default: 'material-theme',
-              dark: 'material-theme-palenight'
-            }
-          },
-          ...userUiOptions.prose !== false && {
-            components: {
-              map: {
-                'accordion': 'ProseAccordion',
-                'accordion-item': 'ProseAccordionItem',
-                'badge': 'ProseBadge',
-                'callout': 'ProseCallout',
-                'card': 'ProseCard',
-                'card-group': 'ProseCardGroup',
-                'caution': 'ProseCaution',
-                'code-collapse': 'ProseCodeCollapse',
-                'code-group': 'ProseCodeGroup',
-                'code-icon': 'ProseCodeIcon',
-                'code-preview': 'ProseCodePreview',
-                'code-tree': 'ProseCodeTree',
-                'collapsible': 'ProseCollapsible',
-                'field': 'ProseField',
-                'field-group': 'ProseFieldGroup',
-                'icon': 'ProseIcon',
-                'kbd': 'ProseKbd',
-                'note': 'ProseNote',
-                'prompt': 'ProsePrompt',
-                'steps': 'ProseSteps',
-                'tabs': 'ProseTabs',
-                'tabs-item': 'ProseTabsItem',
-                'tip': 'ProseTip',
-                'warning': 'ProseWarning'
-              }
-            }
           }
         }
       }
@@ -295,16 +245,13 @@ export default defineNuxtPlugin({
       })
     }
 
-    if (options.prose !== false && (options.prose || options.content || hasNuxtModule('@nuxtjs/mdc') || hasNuxtModule('@nuxt/content'))) {
-      addComponentsDir({
-        path: resolve('./runtime/components/prose'),
-        pathPrefix: false,
-        prefix: 'Prose',
-        // Skip the `index` barrel
-        extensions: ['vue'],
-        global: true
-      })
-    }
+    addComponentsDir({
+      path: resolve('./runtime/components/prose'),
+      pathPrefix: false,
+      prefix: 'Prose',
+      // Skip the `index` barrel
+      extensions: ['vue']
+    })
 
     if (options.content || hasNuxtModule('@nuxt/content')) {
       addComponentsDir({

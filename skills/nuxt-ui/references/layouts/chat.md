@@ -29,9 +29,11 @@ export default defineNuxtConfig({
 })
 ```
 
-**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue` and set `prose: true` in the `ui()` plugin options to enable Nuxt UI's prose components. `Markdown` has an async setup, so it needs a `<Suspense>` ancestor to render.
+**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue`.
 
-> `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive. In Nuxt, the module automatically enables Nuxt UI's prose components.
+> `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
+>
+> `Markdown` is an async component. Nuxt pages already render inside `<Suspense>`, in a Vue app wrap it yourself: `<Suspense><Markdown :value="part.text" /></Suspense>`.
 
 ### Dark mode for syntax highlighting
 
@@ -110,6 +112,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import shiki from '@comark/plugin-shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -149,6 +152,7 @@ function onSubmit() {
                 :value="part.text"
                 :streaming="isPartStreaming(part, streaming)"
                 :plugins="plugins"
+                :components="proseComponents"
                 class="*:first:mt-0 *:last:mb-0"
               />
             </UChatReasoning>
@@ -165,6 +169,7 @@ function onSubmit() {
               :value="part.text"
               :streaming="isPartStreaming(part, streaming)"
               :plugins="plugins"
+              :components="proseComponents"
               class="*:first:mt-0 *:last:mb-0"
             />
           </template>

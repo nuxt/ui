@@ -7,6 +7,9 @@ const runtimeDir = join(process.cwd(), 'src/runtime')
 // `src/unplugin` resolves `runtimeDir` from `import.meta.url`, which is not a file url under happy-dom.
 vi.mock('../../src/unplugin', () => ({ runtimeDir: join(process.cwd(), 'src/runtime') }))
 
+const autoImport = vi.hoisted(() => ({ options: undefined as any }))
+vi.mock('unplugin-vue-components', () => ({ default: { raw: (options: any) => (autoImport.options = options, {}) } }))
+
 function resolveId(id: string, importer?: string, options: Record<string, any> = {}) {
   const [plugin] = ComponentImportPlugin({ prefix: 'U', components: false, ...options } as any, { framework: 'vite' } as any)
   return (plugin!.resolveId as any).call({}, id, importer)
@@ -38,5 +41,13 @@ describe('nuxt:ui:components', () => {
   it('leaves other package imports alone', () => {
     expect(resolveId('@nuxt/ui/components/Button.vue', '/app/src/App.tsx')).toBeUndefined()
     expect(resolveId('@nuxt/ui/components/prose/Icon.vue', '/app/src/App.tsx')).toBeUndefined()
+  })
+
+  it('auto-imports prose components', () => {
+    ComponentImportPlugin({ prefix: 'U' } as any, { framework: 'vite' } as any)
+    const [resolve] = autoImport.options.resolvers
+
+    expect(resolve('ProseBadge')).toEqual({ name: 'default', from: join(runtimeDir, 'components/prose/Badge.vue') })
+    expect(resolve('ProseCard')).toEqual({ name: 'default', from: join(runtimeDir, 'components/prose/Card.vue') })
   })
 })

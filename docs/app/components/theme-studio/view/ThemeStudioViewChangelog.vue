@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/plugin-shiki'
 
 // Replicates the official Nuxt UI Changelog template (nuxt-ui-templates/changelog)
@@ -280,7 +281,7 @@ onMounted(() => {
               }"
             >
               <template #body>
-                <Markdown :value="version.body" :plugins="plugins" class="*:first:mt-0 *:last:mb-0" />
+                <Markdown :value="version.body" :components="proseComponents" :plugins="plugins" class="*:first:mt-0 *:last:mb-0" />
               </template>
             </UChangelogVersion>
           </UChangelogVersions>

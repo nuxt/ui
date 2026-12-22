@@ -60,12 +60,25 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
+          theme: {
+            light: 'material-theme-lighter',
+            default: 'material-theme',
+            dark: 'material-theme-palenight'
+          },
           langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge']
         }
       }
     },
     experimental: {
       sqliteConnector: 'native'
+    }
+  },
+
+  // `@nuxt/content` v3 renders through `@nuxtjs/mdc`, which resolves `::callout` to
+  // `ProseCallout` only through this map. Remove once the docs move to `@nuxt/content` v4.
+  mdc: {
+    components: {
+      map: Object.fromEntries(['accordion', 'accordion-item', 'badge', 'callout', 'card', 'card-group', 'caution', 'code-collapse', 'code-group', 'code-icon', 'code-preview', 'code-tree', 'collapsible', 'field', 'field-group', 'icon', 'kbd', 'note', 'prompt', 'steps', 'tabs', 'tabs-item', 'tip', 'warning'].map(tag => [tag, `Prose${tag.replace(/(?:^|-)(\w)/g, (_, char: string) => char.toUpperCase())}`]))
     }
   },
 

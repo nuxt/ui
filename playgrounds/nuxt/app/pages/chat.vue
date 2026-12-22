@@ -4,6 +4,7 @@ import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming, isToolApprovalPending, toFileUIParts } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/plugin-shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const toast = useToast()
 
@@ -165,6 +166,7 @@ function generateMessages() {
         >
           <Markdown
             :value="part.text"
+            :components="proseComponents"
             :streaming="isPartStreaming(part, streaming)"
             :plugins="[shiki()]"
             class="*:first:mt-0 *:last:mb-0"
@@ -174,6 +176,7 @@ function generateMessages() {
         <Markdown
           v-else-if="isTextUIPart(part) && message.role === 'assistant'"
           :value="part.text"
+          :components="proseComponents"
           :streaming="isPartStreaming(part, streaming)"
           :plugins="[shiki()]"
           class="*:first:mt-0 *:last:mb-0"

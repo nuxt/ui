@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/plugin-shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const markdown = ref(`
 # Typography
@@ -390,6 +391,6 @@ Callouts add eye catching context to your content.
 
 <template>
   <div class="p-8 max-w-2xl mx-auto">
-    <Markdown :value="markdown" :plugins="[shiki()]" />
+    <Markdown :value="markdown" :components="proseComponents" :plugins="[shiki()]" />
   </div>
 </template>

@@ -22,7 +22,6 @@ export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:i
 export function getTemplates(options: ModuleOptions, uiConfig: Record<string, any>, nuxt: Nuxt | undefined, resolve: Resolver['resolve'], vue?: { detectedComponents?: Set<string>, dev?: boolean }) {
   const templates: NuxtTemplate[] = []
 
-  let hasProse = false
   let hasContent = false
   let previousDetectedComponents: Set<string> | undefined
 
@@ -44,20 +43,14 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     }
   }
 
-  if (options.prose !== false && (options.prose || options.content || (!!nuxt && (hasNuxtModule('@nuxtjs/mdc') || hasNuxtModule('@nuxt/content'))))) {
-    hasProse = true
+  writeThemeTemplate(themeProse, 'prose')
 
-    const path = 'prose'
-
-    writeThemeTemplate(themeProse, path)
-
-    templates.push({
-      filename: `ui/${path}/index.ts`,
-      write: true,
-      dependsOn: [],
-      getContents: () => Object.keys(themeProse).map(component => `export { default as ${component} } from './${kebabCase(component)}'`).join('\n')
-    })
-  }
+  templates.push({
+    filename: 'ui/prose/index.ts',
+    write: true,
+    dependsOn: [],
+    getContents: () => Object.keys(themeProse).map(component => `export { default as ${component} } from './${kebabCase(component)}'`).join('\n')
+  })
 
   if (options.content || (!!nuxt && hasNuxtModule('@nuxt/content'))) {
     hasContent = true
@@ -96,7 +89,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     packageDirs ??= resolveExtraScanDirs(nuxt!.options.rootDir, options.scanPackages)
 
     // Markdown content lives next to each layer's app dir, in `content/`
-    const contentDirs = hasProse ? getLayerDirectories(nuxt!).map(layer => `${layer.root}content`).filter(dir => existsSync(dir)) : []
+    const contentDirs = getLayerDirectories(nuxt!).map(layer => `${layer.root}content`).filter(dir => existsSync(dir))
 
     // Components, pages and layouts registered from outside the layers, by
     // another `components.dirs` entry, a module or a package, render components
@@ -119,7 +112,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
       options.prefix!,
       resolve('./runtime/components'),
       Array.isArray(options.componentDetection) ? options.componentDetection : undefined,
-      { prose: hasProse, files, packages: packageDirs, components }
+      { prose: hasNuxtModule('@nuxt/content', nuxt), files, packages: packageDirs, components }
     )
 
     if (detectedComponents && detectedComponents.size > 0) {
@@ -177,6 +170,8 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     const detectedComponents = await getDetectedComponents(app)
 
     const themes: Record<string, any>[] = []
+    // Detection brings every prose component as soon as one is used
+    const hasProse = !detectedComponents?.size || [...detectedComponents].some(component => component.startsWith('Prose'))
 
     if (detectedComponents?.size) {
       if (hasProse) {
@@ -193,7 +188,7 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
         }
       }
     } else {
-      themes.push(...Object.values(theme), ...(hasContent ? Object.values(themeContent) : []), ...(hasProse ? Object.values(themeProse) : []))
+      themes.push(...Object.values(theme), ...(hasContent ? Object.values(themeContent) : []), ...Object.values(themeProse))
     }
 
     // Scanning the theme files can't narrow them to the detected components: a
@@ -314,7 +309,7 @@ export default detected as Set<string> | null
     getContents: () => [
       ...Object.keys(theme).map(component => `export { default as ${component} } from './${kebabCase(component)}'`),
       ...(hasContent ? Object.keys(themeContent).map(component => `export { default as ${component} } from './content/${kebabCase(component)}'`) : []),
-      ...(hasProse ? [`export * as prose from './prose'`] : [])
+      `export * as prose from './prose'`
     ].join('\n')
   })
 

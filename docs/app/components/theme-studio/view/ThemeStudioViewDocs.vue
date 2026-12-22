@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/plugin-shiki'
 import type { ContentNavigationLink, ContentSurroundLink, PageLink } from '@nuxt/ui'
 
@@ -242,7 +243,7 @@ export default defineAppConfig({
           />
 
           <UPageBody>
-            <Markdown :value="content" :plugins="plugins" />
+            <Markdown :value="content" :components="proseComponents" :plugins="plugins" />
 
             <USeparator />
 

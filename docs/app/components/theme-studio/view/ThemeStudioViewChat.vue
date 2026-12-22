@@ -4,6 +4,7 @@ import type { UIMessage } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
 import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
@@ -241,6 +242,7 @@ const activeModel = computed(() => models.find(m => m.value === model.value))
                   v-if="isTextUIPart(part) && message.role === 'assistant'"
                   :value="part.text"
                   :streaming="isPartStreaming(part, streaming)"
+                  :components="proseComponents"
                   :plugins="plugins"
                   class="[--ui-prose-flow:0.5rem] [--ui-prose-leading:1.5] [--ui-prose-scale-ratio:1.1] *:first:mt-0 *:last:mb-0"
                 />

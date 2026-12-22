@@ -10,7 +10,7 @@ export interface ProseH4Props {
   id?: string
   /**
    * Wrap the heading in an anchor link when an `id` is present.
-   * `@nuxt/content` and `@nuxtjs/mdc` enable this for H2–H4 by default.
+   * `@nuxt/content` enables this for H2–H4 by default.
    * @defaultValue false
    */
   anchor?: boolean
@@ -39,7 +39,7 @@ defineSlots<ProseH4Slots>()
 const props = useComponentProps('prose.h4', _props, theme)
 
 const overrides = useComponentOverrides((ui: ProseH4['AppConfig']['ui']) => ui.prose?.h4)
-// NOTE: the `mdc.headings.anchorLinks` fallback is deprecated, remove in v5 in favor of the `anchor` prop.
+// `@nuxt/content` sets `mdc.headings.anchorLinks` from its `renderer.anchorLinks`
 const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
