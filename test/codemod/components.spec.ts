@@ -672,6 +672,12 @@ variants.tv({ extend: base })
     expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration'], [4, 'prose-registration'], [5, 'prose-registration']])
     const config = run(`export default defineAppConfig({ ui: { prose: { badge: { slots: { base: 'rounded-full' } }, kbd: {}, a: {} } } })\n`, 'app.config.ts').reports
     expect(config.map(report => report.section)).toEqual(['prose-registration', 'prose-registration'])
+    const theme = run(`<template>
+  <UTheme :ui="{ prose: { kbd: { base: 'font-mono' }, a: { base: 'underline' } } }" />
+  <UTheme :ui="ui" />
+</template>
+`).reports
+    expect(theme.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration']])
     expect(config[0]!.message).toContain('`UBadge`')
   })
 
