@@ -216,7 +216,7 @@ const { t, dir } = useLocale()
 // Width in rem, `undefined` keeps the `--sidebar-width` of the theme
 const width = defineModel<number>('width')
 const widthStyle = computed(() => Number.isFinite(width.value) ? { '--sidebar-width': `${width.value}rem` } : undefined)
-const drag = ref<{ x: number, width: number, moved: boolean, held: boolean }>()
+const drag = ref<{ x: number, width: number, saved?: number, moved: boolean, held: boolean }>()
 
 // Resizing can become unavailable mid drag
 watch(() => !!props.resizable && props.collapsible !== 'none' && !isMobile.value, () => {
@@ -231,7 +231,7 @@ function onRailPointerDown({ button, clientX, pointerId, isPrimary, currentTarge
   const rail = currentTarget as HTMLElement
   rail.setPointerCapture?.(pointerId)
   // A closed offcanvas sidebar keeps its width off screen
-  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, moved: false, held: true }
+  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, saved: width.value, moved: false, held: true }
 }
 
 function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
@@ -245,12 +245,14 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
   if (!drag.value.moved && Math.abs(delta) < 3) return
   drag.value.moved = true
 
-  const { min = 12, max = 24 } = typeof props.resizable === 'object' ? props.resizable : {}
+  const { min = 12, max = Math.max(24, min) } = typeof props.resizable === 'object' ? props.resizable : {}
   const next = (drag.value.width + delta) / Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
   open.value = next >= min / 2
   if (next >= min / 2) {
     width.value = Math.min(max, Math.max(min, Math.round(next * 4) / 4))
   } else {
+    // Reopens at the width from before the drag
+    width.value = drag.value.saved
     endPeek()
   }
 }

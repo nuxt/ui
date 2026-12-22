@@ -114,8 +114,10 @@ describe('Sidebar', () => {
     await drag(1000)
     expect(wrapper.props('width')).toBe(24)
 
+    // Collapsing keeps the width from before the drag
     await drag(40)
     expect(wrapper.props('open')).toBe(false)
+    expect(wrapper.props('width')).toBe(24)
 
     // A click without a drag toggles
     await rail.trigger('pointerdown', { isPrimary: true, clientX: 10, button: 0 })
@@ -258,6 +260,13 @@ describe('Sidebar', () => {
       expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
     }
     expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 0rem')
+
+    // A `min` above the default maximum
+    await wrapper.setProps({ resizable: { min: 26 } })
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 300, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(26)
 
     // An unreadable saved width keeps the one of the theme
     await wrapper.setProps({ width: Number.NaN })

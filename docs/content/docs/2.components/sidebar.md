@@ -207,6 +207,10 @@ props:
   collapsible: icon
   title: Navigation
   ui.container: h-full
+items:
+  resizable:
+    - true
+    - false
 slots:
   default: |
 
@@ -223,7 +227,7 @@ Pass an object to set the width range in rem, the default is `{ min: 12, max: 24
 
 ### Peek :badge{label="Soon" class="align-text-top"}
 
-Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open.
+Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open. It's also `resizable` here, so dragging its edge while it peeks keeps it open at that width.
 
 ::component-example
 ---
@@ -470,7 +474,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 The `--ui-header-height` variable defaults to `4rem` and is used by the Header. Adjust it if your navbar uses a different height.
 ::
 
-### With AI chat
+### With chat
 
 Use the sidebar on the right side with [ChatMessages](/docs/components/chat-messages) and [ChatPrompt](/docs/components/chat-prompt) to create an AI chat panel.
 
