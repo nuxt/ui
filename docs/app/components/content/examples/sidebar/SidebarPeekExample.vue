@@ -38,7 +38,8 @@ const items: NavigationMenuItem[] = [{
       peek
       :ui="{
         container: 'h-full',
-        header: 'lg:ps-14'
+        header: 'lg:ps-14',
+        title: 'transition-opacity duration-150 delay-150 motion-reduce:transition-none group-data-[state=collapsed]/sidebar:opacity-0 group-data-[state=collapsed]/sidebar:transition-none'
       }"
     >
       <UNavigationMenu
