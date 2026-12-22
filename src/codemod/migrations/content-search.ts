@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { componentName, configObjects, expressions, isString, properties, report, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, localeMessages, walkComponents } from '../components'
-import { importedName, localNames, namespaceMember } from '../imports'
+import { importedName, localNames, namespaceNames } from '../imports'
 
 const SECTION = 'content-search'
 
@@ -70,8 +70,9 @@ function run(ctx: Context) {
       if (text && locale.test(text)) {
         report(ctx, SECTION, node.start, `\`${text}\` is removed with its component, the labels of the search that replaces it are the app's own`)
       }
-      const name = namespaces.size ? namespaceMember(node, namespaces) : undefined
-      if (name && imported.test(name)) report(ctx, SECTION, node.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+      for (const [name, target] of namespaceNames(node, namespaces)) {
+        if (imported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+      }
     })
   }
 
