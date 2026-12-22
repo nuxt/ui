@@ -58,7 +58,7 @@ function onClose(e: Event) {
   <UModal open title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
     <template #content>
       <div v-if="ai" class="relative flex-1 flex flex-col min-h-0 min-w-0">
-        <div class="overflow-y-auto flex-1 flex flex-col py-3 px-3.5">
+        <div class="overflow-y-auto flex-1 flex flex-col py-3 px-0.5">
           <UChatMessages
             compact
             :messages="messages"
@@ -80,10 +80,11 @@ function onClose(e: Event) {
 
         <UChatPrompt
           v-model="input"
-          class="m-1 w-auto"
           icon="i-lucide-search"
-          variant="soft"
+          variant="naked"
           :status="status"
+          class="mx-1 mb-1 w-auto p-0 gap-0 rounded-md bg-tint"
+          :ui="{ body: 'gap-0 [--ui-control-text-step:0px] [--ui-control-px:var(--ui-control-py-md)]', base: 'ps-(--ui-control-gap) pe-(--ui-control-px)' }"
           @submit="onSubmit"
           @close="onClose"
         />
