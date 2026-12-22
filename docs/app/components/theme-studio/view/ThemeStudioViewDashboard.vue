@@ -674,7 +674,7 @@ const pageTitles: Record<Page, string> = {
               :icon="appConfig.ui.icons.close"
               color="neutral"
               variant="ghost"
-              class="-ms-1.5"
+              class="-ms-(--ui-control-py)"
               aria-label="Close mail"
               @click="selectedMail = null"
             />
