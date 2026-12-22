@@ -11,7 +11,6 @@
         <UButton
           color="neutral"
           variant="ghost"
-          size="sm"
           icon="i-lucide-x"
           aria-label="Close"
           @click="close"

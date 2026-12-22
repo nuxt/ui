@@ -51,7 +51,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
    * Display a close button to collapse the sidebar.
    * Only renders when `collapsible` is not `none`.
-   * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
+   * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue false
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>

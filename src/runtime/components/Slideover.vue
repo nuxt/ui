@@ -43,7 +43,7 @@ export interface SlideoverProps extends DialogRootProps {
   portal?: boolean | string | HTMLElement
   /**
    * Display a close button to dismiss the slideover.
-   * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
+   * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue true
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -211,7 +211,6 @@ const ui = computed(() => tv(theme, overrides.value)({
                         :icon="props.closeIcon || appConfig.ui.icons.close"
                         color="neutral"
                         variant="ghost"
-                        size="sm"
                         :aria-label="t('slideover.close')"
                         v-bind="(typeof props.close === 'object' ? props.close : {})"
                         data-slot="slideover-close"
