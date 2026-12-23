@@ -89,10 +89,11 @@ describe('ChatMessages', () => {
   })
 
   it('lets a message override the props of its role', async () => {
-    const messages = [{ id: '1', role: 'user', avatar: { alt: 'Ada Lovelace' }, parts: [{ type: 'text', text: 'Hi' }] }]
+    const messages = [{ id: '1', role: 'user', as: 'section', avatar: { alt: 'Ada Lovelace' }, parts: [{ type: 'text', text: 'Hi' }] }]
     const wrapper = await mountSuspended(ChatMessages, { props: { messages, user: { avatar: { alt: 'Grace Hopper' } } } })
 
     expect(wrapper.find('[data-slot="chat-message-leading-avatar"]').text()).toBe('AL')
+    expect(wrapper.find('[data-slot="chat-message"]').element.tagName).toBe('SECTION')
   })
 
   it('sets aria-label on the auto scroll button', async () => {

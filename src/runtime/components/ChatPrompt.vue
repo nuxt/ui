@@ -303,6 +303,12 @@ function getQueuedFileParts(item: T) {
   return queued.files ? [] : (queued.parts ?? []).flatMap(part => isFilePart(part) ? [part] : [])
 }
 
+// Editing only takes back the text and the `File`s, any other part would be lost
+function hasOnlyText(item: T) {
+  const queued = item as QueuedMessage
+  return !!queued.files || !queued.parts?.some(part => part.type !== 'text')
+}
+
 function getQueuedLabel(item: T) {
   return getQueuedText(item).trim()
     || getQueuedFiles(item)?.map(file => file.name).join(', ')
@@ -317,7 +323,7 @@ const sendQueuedDisabled = computed(() => props.disabled || (Boolean(props.error
 // Without `v-model:files`, or past the `multiple` limit, a queued message with files can't go back to the prompt as a whole
 function canEditQueued(item: T) {
   const queuedFiles = getQueuedFiles(item)
-  return !queueDisabled.value && !getQueuedFileParts(item).length && (!queuedFiles?.length || (files.value !== undefined && (props.multiple || queuedFiles.length + files.value.length <= 1)))
+  return !queueDisabled.value && hasOnlyText(item) && (!queuedFiles?.length || (files.value !== undefined && (props.multiple || queuedFiles.length + files.value.length <= 1)))
 }
 
 // Moves a queued message to the front, the app stops the current response and sends it

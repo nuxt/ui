@@ -14,12 +14,16 @@ function uiMessageName(ctx: Context): string | undefined {
   return [...localNames(ctx, /^ai$/, ['UIMessage']).named.keys()][0]
 }
 
-/** Whether the file declares or imports a `UIMessage` of its own. */
-function takesName(ctx: Context): boolean {
-  return ctx.scripts.some(script => script.body.some((statement: Node) => {
-    const declaration = statement.type.startsWith('Export') ? statement.declaration ?? statement : statement
-    return declaration.id?.name === 'UIMessage' || (statement.type === 'ImportDeclaration' && statement.specifiers.some((specifier: Node) => specifier.local.name === 'UIMessage'))
-  }))
+/** Whether the file declares a `name` of its own, type parameters included, or imports it from elsewhere than the AI SDK. */
+function takesName(ctx: Context, name: string): boolean {
+  let taken = importsFrom(ctx, /^(?!ai$)/).some(statement => statement.specifiers.some((specifier: Node) => specifier.local.name === name))
+  for (const expression of expressions(ctx)) {
+    walk(expression, (node: Node) => {
+      if (node.type === 'TSTypeParameter') taken ||= (node.name?.name ?? node.name) === name
+      else if (node.type.endsWith('Declaration')) taken ||= node.id?.name === name
+    })
+  }
+  return taken
 }
 
 /** `ChatMessageProps` and `ChatMessageSlots` take the message type: `<M, D, T>` becomes `<UIMessage<M, D, T>>`. */
@@ -54,7 +58,7 @@ function run(ctx: Context) {
   })
   if (!pending.length) return
 
-  if (!local && takesName(ctx)) {
+  if (takesName(ctx, local ?? 'UIMessage')) {
     for (const node of pending) report(ctx, SECTION, node.start, 'This type takes the message type now, wrap its arguments in the `UIMessage` of the AI SDK')
     return
   }

@@ -125,7 +125,7 @@ function isMessageStreaming(message: ChatMessage) {
 }
 
 // A message can hold its own `avatar` or `side`, the rest of what a library puts on it (like a `createdAt`) isn't an attribute of the element
-const messageKeys = ['id', 'role', 'parts', 'metadata', 'content', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'class', 'ui']
+const messageKeys = ['id', 'role', 'parts', 'metadata', 'as', 'content', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'class', 'ui']
 
 function getMessageProps(message: ChatMessage) {
   return {

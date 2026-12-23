@@ -12,7 +12,8 @@ type ChatMessage = ComponentConfig<typeof theme, AppConfig, 'chatMessage'>
 
 type MessageData<T extends Message> = Pick<T, 'id' | 'role' | 'parts' | 'metadata'>
 
-type FilePart<T extends ChatMessagePart> = string extends T['type'] ? T : Extract<T, { type: 'file' | 'image' | 'audio' | 'video' | 'document' }>
+// The parts whose `type` can be one of a file, `string` and unions like `'text' | 'image'` included
+type FilePart<T extends ChatMessagePart> = T extends unknown ? [T['type'] & ('file' | 'image' | 'audio' | 'video' | 'document')] extends [never] ? never : T : never
 
 export interface ChatMessageProps<T extends Message = Message> {
   /**

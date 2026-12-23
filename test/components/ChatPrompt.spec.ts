@@ -279,8 +279,9 @@ describe('ChatPrompt', () => {
 
     it.each([
       ['the AI SDK', { type: 'file', mediaType: 'image/png', filename: 'a.png', url: 'data:image/png;base64,' }, 'a.png'],
-      ['TanStack AI', { type: 'image', source: { type: 'data', value: '', mimeType: 'image/png' } }, 'image/png']
-    ])('does not edit a message with file parts of %s', async (_, part, label) => {
+      ['TanStack AI', { type: 'image', source: { type: 'data', value: '', mimeType: 'image/png' } }, 'image/png'],
+      ['a custom type', { type: 'location', city: 'Paris' }, '']
+    ])('does not edit a message with parts of %s', async (_, part, label) => {
       const wrapper = await mountSuspended(ChatPrompt, {
         props: { files: [], queue: [{ id: '1', role: 'user', parts: [part] }] }
       })
