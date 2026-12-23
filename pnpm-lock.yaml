@@ -293,10 +293,10 @@ catalogs:
       version: 1.5.1
     '@tanstack/table-core':
       specifier: ^9.3.1
-      version: 9.3.6
+      version: 9.3.1
     '@tanstack/vue-table':
       specifier: ^9.3.1
-      version: 9.3.6
+      version: 9.3.1
     '@tanstack/vue-virtual':
       specifier: ^3.14.4
       version: 3.14.4
@@ -722,10 +722,10 @@ importers:
         version: 1.5.1(vue@3.5.48(typescript@6.0.3))
       '@tanstack/table-core':
         specifier: 'catalog:'
-        version: 9.3.6
+        version: 9.3.1
       '@tanstack/vue-table':
         specifier: 'catalog:'
-        version: 9.3.6(vue@3.5.48(typescript@6.0.3))
+        version: 9.3.1(vue@3.5.48(typescript@6.0.3))
       '@tiptap/core':
         specifier: 'catalog:'
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -881,7 +881,7 @@ importers:
         version: 1.5.1(vue@3.5.48(typescript@6.0.3))
       '@tanstack/vue-table':
         specifier: 'catalog:'
-        version: 9.3.6(vue@3.5.48(typescript@6.0.3))
+        version: 9.3.1(vue@3.5.48(typescript@6.0.3))
       '@tiptap/core':
         specifier: 'catalog:'
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -1071,7 +1071,7 @@ importers:
         version: 1.5.1(vue@3.5.48(typescript@6.0.3))
       '@tanstack/vue-table':
         specifier: 'catalog:'
-        version: 9.3.6(vue@3.5.48(typescript@6.0.3))
+        version: 9.3.1(vue@3.5.48(typescript@6.0.3))
       '@tiptap/core':
         specifier: 'catalog:'
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -1184,7 +1184,7 @@ importers:
         version: 1.5.1(vue@3.5.48(typescript@6.0.3))
       '@tanstack/vue-table':
         specifier: 'catalog:'
-        version: 9.3.6(vue@3.5.48(typescript@6.0.3))
+        version: 9.3.1(vue@3.5.48(typescript@6.0.3))
       '@tiptap/core':
         specifier: 'catalog:'
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -3903,15 +3903,15 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/table-core@9.3.6':
-    resolution: {integrity: sha512-s9KpU6okFquRMq/c6J3shXaESyTzInKRESP6OZA3Kka6ywEOGk0rSa1NFyEikLidouSZ8FWGLcCO4cbPfC7k9A==}
+  '@tanstack/table-core@9.3.1':
+    resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
   '@tanstack/virtual-core@3.22.2':
     resolution: {integrity: sha512-z/4l0ofpCPSTQPOlKp7BEzCr0ojvKwjJ1RYadtgILUqhTM15hsRPJ5nCKCWRiphZzqT9tBJjBD+Ol81FgK+PCg==}
 
-  '@tanstack/vue-table@9.3.6':
-    resolution: {integrity: sha512-iYWlk5pchevVBhXW7Sfzv+3Da/cT55MUBiBnpUuIM3h7CAa5gx5ebRwtRC5Y5BN8LwYABV+iMvzXZzvGHHQrqQ==}
+  '@tanstack/vue-table@9.3.1':
+    resolution: {integrity: sha512-7z7nS4UP91rLZ01suGxQBT611ogfBrs7/E+lsKeYS9XdHSRUAzclFvQ4B10F0bC/Q8BrzgXiNH3QzumK7b0Tow==}
     engines: {node: '>=20'}
     peerDependencies:
       vue: '>=3.2'
@@ -12983,16 +12983,16 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/table-core@9.3.6':
+  '@tanstack/table-core@9.3.1':
     dependencies:
       '@tanstack/store': 0.11.3
 
   '@tanstack/virtual-core@3.22.2': {}
 
-  '@tanstack/vue-table@9.3.6(vue@3.5.48(typescript@6.0.3))':
+  '@tanstack/vue-table@9.3.1(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@tanstack/store': 0.11.3
-      '@tanstack/table-core': 9.3.6
+      '@tanstack/table-core': 9.3.1
       vue: 3.5.48(typescript@6.0.3)
 
   '@tanstack/vue-virtual@3.14.4(vue@3.5.48(typescript@6.0.3))':

@@ -93,7 +93,7 @@ export default defineTheme({
         container: 'data-peek:bg-default data-peek:shadow-lg'
       },
       floating: {
-        container: 'p-4 border-transparent data-peek:*:data-[slot=inner]:bg-default',
+        container: 'p-4 border-transparent data-peek:*:data-[slot=sidebar-inner]:bg-default',
         inner: 'rounded-lg ring ring-default shadow-lg',
         rail: 'inset-y-4'
       },

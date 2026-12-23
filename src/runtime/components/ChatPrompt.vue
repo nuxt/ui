@@ -413,7 +413,7 @@ defineExpose({
     @submit.prevent="submit"
     @paste="onPaste"
   >
-    <div v-if="queue?.length" ref="queueRef" data-slot="queue" :class="ui.queue({ class: props.ui?.queue })">
+    <div v-if="queue?.length" ref="queueRef" data-slot="chat-prompt-queue" :class="ui.queue({ class: props.ui?.queue })">
       <slot name="queue" :queue="queue" :send="sendQueued" :edit="editQueued" :remove="removeQueued">
         <button
           type="button"
@@ -471,11 +471,11 @@ defineExpose({
       </slot>
     </div>
 
-    <div v-if="!!slots.header" data-slot="header" :class="ui.header({ class: props.ui?.header })">
+    <div v-if="!!slots.header" data-slot="chat-prompt-header" :class="ui.header({ class: props.ui?.header })">
       <slot name="header" />
     </div>
 
-    <div v-if="files?.length" data-slot="files" :class="ui.files({ class: props.ui?.files })">
+    <div v-if="files?.length" data-slot="chat-prompt-files" :class="ui.files({ class: props.ui?.files })">
       <slot name="files" :files="files" :remove="removeFile">
         <UChatAttachment
           v-for="(file, index) in files"

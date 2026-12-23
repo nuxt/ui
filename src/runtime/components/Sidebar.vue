@@ -241,7 +241,7 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
   if (!drag.value) return
 
   // Dragging away from the page grows the sidebar: right for a left sidebar in LTR
-  const delta = (clientX - drag.value.x) * ((props.side === 'right') === (dir.value === 'rtl') ? 1 : -1)
+  const delta = (clientX - drag.value.x) * ((props.side === 'end') === (dir.value === 'rtl') ? 1 : -1)
   if (!drag.value.moved && Math.abs(delta) < 3) return
   drag.value.moved = true
 
@@ -346,7 +346,7 @@ const Menu = computed(() => ({
 
 const menuProps = toRef(() => defu(props.menu, {
   // The menu dialog needs a name, even when the sidebar has no title
-  title: props.title || t('dashboardSidebarToggle.open'),
+  title: props.title || t('navbar.open'),
   description: props.description,
   close: props.close,
   closeIcon: props.closeIcon
@@ -407,7 +407,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
   </DefineContentTemplate>
 
   <DefineInnerTemplate>
-    <div data-slot="inner" :inert="state === 'collapsed' && props.collapsible === 'offcanvas'" :class="ui.inner({ class: props.ui?.inner })">
+    <div data-slot="sidebar-inner" :inert="state === 'collapsed' && props.collapsible === 'offcanvas'" :class="ui.inner({ class: props.ui?.inner })">
       <ReuseContentTemplate />
     </div>
   </DefineInnerTemplate>
@@ -441,7 +441,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     >
       <!-- Gap spacer: reserves layout space for the fixed sidebar -->
       <div
-        data-slot="gap"
+        data-slot="sidebar-gap"
         :data-state="open ? 'expanded' : 'collapsed'"
         :class="ui.gap({ class: props.ui?.gap })"
       />
@@ -449,7 +449,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       <!-- Fixed container: the actual visible sidebar -->
       <div
         ref="container"
-        data-slot="container"
+        data-slot="sidebar-container"
         :data-state="state"
         :data-peek="peeking || (peek !== undefined && !open && props.collapsible === 'offcanvas') || undefined"
         :class="ui.container({ class: props.ui?.container })"

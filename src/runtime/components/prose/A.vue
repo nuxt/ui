@@ -24,9 +24,6 @@ import { useComponentProps, useComponentOverrides } from '../../composables/useC
 import { isUnsafeLink, omit, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
-import { isUnsafeLink, omit } from '../../utils'
-
-defineOptions({ inheritAttrs: false })
 
 defineOptions({ inheritAttrs: false })
 

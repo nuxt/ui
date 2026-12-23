@@ -26,7 +26,7 @@ const items: NavigationMenuItem[] = [{
       variant="ghost"
       :aria-expanded="open"
       :aria-label="open ? 'Close sidebar' : 'Open sidebar'"
-      class="fixed top-4 start-4 z-40"
+      class="fixed top-4 inset-s-4 z-40"
       @click="open = !open"
       @pointerenter="peek = true"
       @pointerleave="peek = false"
