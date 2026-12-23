@@ -1,52 +1,22 @@
 import type { Component } from 'vue'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import { TooltipProvider } from 'reka-ui'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import Switch from '../../src/runtime/components/Switch.vue'
-
-const TooltipWrapper = defineComponent({
-  components: {
-    TooltipProvider,
-    UTooltip: Tooltip
-  },
-  inheritAttrs: false,
-  template: `<TooltipProvider>
-  <UTooltip v-bind="$attrs">
-    <template v-for="(_, name) in $slots" #[name]="slotData">
-      <slot :name="name" v-bind="slotData" />
-    </template>
-  </UTooltip>
-</TooltipProvider>`
-})
-
-const TooltipProviderContentWrapper = defineComponent({
-  components: {
-    TooltipProvider,
-    UTooltip: Tooltip
-  },
-  inheritAttrs: false,
-  template: `<TooltipProvider :content="{ side: 'right', sideOffset: 12 }">
-  <UTooltip v-bind="$attrs">
-    <template v-for="(_, name) in $slots" #[name]="slotData">
-      <slot :name="name" v-bind="slotData" />
-    </template>
-  </UTooltip>
-</TooltipProvider>`
-})
+import Button from '../../src/runtime/components/Button.vue'
 
 describe('Tooltip', () => {
-  const props = { text: 'Tooltip', open: true, portal: false }
+  const props = { text: 'Tooltip', open: true }
 
-  renderEach(TooltipWrapper, [
+  renderEach(Tooltip, [
     // Props
     ['with text', { props }],
     ['with arrow', { props: { ...props, arrow: true } }],
-    ['with kbds', { props: { ...props, kbds: ['meta', 'K'] } }],
+    ['with kbds', { props: { ...props, kbds: ['mod', 'K'] } }],
     ['with class', { props: { ...props, class: 'text-sm' } }],
     ['with ui', { props: { ...props, ui: { content: 'text-sm' } } }],
     // Slots
@@ -54,57 +24,106 @@ describe('Tooltip', () => {
     ['with content slot', { props, slots: { content: () => 'Content slot' } }]
   ])
 
-  it('respects provider content defaults', async () => {
-    const wrapper = await mountSuspended(TooltipProviderContentWrapper, {
-      props: { text: 'Tooltip', open: true, portal: false }
+  it('labels the trigger with the text and gives it the kbds as shortcut', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: { ...props, kbds: ['mod', 'K'] },
+      slots: { default: () => h('button', { type: 'button' }) }
     })
 
-    const content = wrapper.find('[data-slot="tooltip-content"]')
-    expect(content.attributes('data-side')).toBe('right')
-  })
-
-  it('allows per-tooltip content to override provider defaults', async () => {
-    const wrapper = await mountSuspended(TooltipProviderContentWrapper, {
-      props: { text: 'Tooltip', open: true, portal: false, content: { side: 'top' } }
-    })
-
-    const content = wrapper.find('[data-slot="tooltip-content"]')
-    expect(content.attributes('data-side')).toBe('top')
-  })
-
-  it('labels the tooltip with the text and resolved kbds', async () => {
-    const wrapper = await mountSuspended(TooltipWrapper, {
-      props: { ...props, kbds: ['meta', 'K'] }
-    })
-
-    expect(wrapper.find('[role="tooltip"]').text()).toBe('Tooltip Ctrl K')
+    const trigger = wrapper.find('button')
+    expect(trigger.attributes('aria-keyshortcuts')).toBeTruthy()
+    expect(wrapper.find('[role="tooltip"] [data-slot="tooltip-text"]').text()).toBe('Tooltip')
   })
 
   it.each([
     ['Checkbox', Checkbox],
     ['Switch', Switch]
-  ])('opens when hovering the %s label', async (name, component) => {
+  ])('opens when hovering the %s label', async (_name, component) => {
     const wrapper = await mountSuspended(defineComponent({
-      setup: () => () => h(TooltipProvider, { delayDuration: 0 }, {
-        default: () => h(Tooltip, { text: 'Help', portal: false }, {
-          default: () => h(component as Component, { label: 'Accept terms' })
-        })
+      setup: () => () => h(Tooltip, { text: 'Help', delay: 0 }, {
+        default: () => h(component as Component, { label: 'Accept terms' })
       })
     }), { attachTo: document.body })
 
-    await wrapper.find(`[data-slot="${name.toLowerCase()}-label"]`).trigger('pointermove', { pointerType: 'mouse' })
+    await wrapper.find('[data-slot="field-label"]').trigger('pointermove', { pointerType: 'mouse' })
 
     await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(true))
     wrapper.unmount()
   })
 
+  it('keeps the trigger\'s own description next to the tooltip\'s', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Tooltip, { ...props, 'aria-describedby': 'caller' }, {
+        default: () => h(Button, { 'label': 'Save', 'aria-describedby': 'own' })
+      })
+    }))
+
+    const tooltip = wrapper.find('[role="tooltip"]').attributes('id')
+    expect(tooltip).toBeTruthy()
+    expect(wrapper.find('button').attributes('aria-describedby')).toBe(`own caller ${tooltip}`)
+  })
+
+  it('shows a shortcut string and gives it to the trigger', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: { text: 'Save', shortcut: 'mod+s', open: true },
+      slots: { default: () => h('button', { type: 'button' }, 'Save') }
+    })
+
+    expect(wrapper.find('button').attributes('aria-keyshortcuts')).toBeTruthy()
+    expect(wrapper.find('[data-slot="tooltip-shortcut"]').text()).not.toBe('')
+  })
+
+  it('renders a shared tooltip with the payload of the trigger that opened it', async () => {
+    const { createTooltipController, TooltipTrigger } = await import('@ui-sdk/vue/tooltip')
+    const controller = createTooltipController()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => [
+        h(TooltipTrigger, { 'controller': controller, 'payload': 'Bold', 'aria-label': 'Bold' }),
+        h(Tooltip, { controller }, { content: ({ state }: { state: { payload?: unknown } }) => String(state.payload ?? '') })
+      ]
+    }))
+
+    controller.open({ payload: 'Bold' })
+    await nextTick()
+
+    expect(wrapper.find('[role="tooltip"]').text()).toBe('Bold')
+  })
+
+  it('opens on the top side by default', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props,
+      slots: { default: () => h('button', { type: 'button' }, 'Save') },
+      attachTo: document.body
+    })
+
+    await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').attributes('data-side')).toBe('top'))
+    wrapper.unmount()
+  })
+
+  it('exposes its controller', async () => {
+    const wrapper = await mountSuspended(Tooltip, {
+      props: { text: 'Save' },
+      slots: { default: () => h('button', { type: 'button' }, 'Save') }
+    })
+
+    const { controller } = wrapper.vm as unknown as { controller: { open: () => void, isOpen: () => boolean } }
+    expect(controller.isOpen()).toBe(false)
+
+    controller.open()
+    await nextTick()
+
+    expect(controller.isOpen()).toBe(true)
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([true])
+  })
+
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(TooltipWrapper, {
+    const wrapper = await mountSuspended(Tooltip, {
       props: {
         ...props,
         arrow: true,
-        kbds: ['meta', 'K']
-      }
+        kbds: ['mod', 'K']
+      },
+      slots: { default: () => h('button', { type: 'button' }) }
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })

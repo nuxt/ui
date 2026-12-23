@@ -16,7 +16,9 @@ exports[`ChatMessages > renders with assistant correctly 1`] = `
   <article data-role="assistant" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
     <!--v-if-->
     <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-      <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6"><span data-slot="chat-message-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><span class="iconify i-lucide:bot shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span></div>
+      <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6"><span data-slot="chat-message-leading-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:bot shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+        <!--v-if--></span>
+      </div>
       <div data-slot="chat-message-body" class="min-w-0 w-full">
         <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">I am fine, thank you!</span></div>
         <!--v-if-->
@@ -24,7 +26,7 @@ exports[`ChatMessages > renders with assistant correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -52,7 +54,7 @@ exports[`ChatMessages > renders with class correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -80,7 +82,7 @@ exports[`ChatMessages > renders with compact correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -108,7 +110,7 @@ exports[`ChatMessages > renders with content slot correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -116,7 +118,7 @@ exports[`ChatMessages > renders with default slot correctly 1`] = `
 "<div role="log" data-slot="chat-messages" class="w-full flex flex-col gap-1 flex-1 px-2.5 [&amp;>article]:last-of-type:min-h-(--last-message-height)" style="--last-message-height: 0px;">
   <!---->Default slot
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -144,7 +146,7 @@ exports[`ChatMessages > renders with files slot correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -174,7 +176,7 @@ exports[`ChatMessages > renders with footer slot correctly 1`] = `
   <!--v-if-->
   <div aria-live="off" data-slot="chat-messages-footer" class="sticky bottom-0 z-10 mt-auto">
     <!-- Anchored to the footer, out of the flow so it doesn't add a gap while it shows -->
-    <!---->Footer slot
+    <!--v-if-->Footer slot
   </div>
 </div>"
 `;
@@ -212,7 +214,7 @@ exports[`ChatMessages > renders with indicator slot correctly 1`] = `
       </div>
     </div>
   </article>
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -240,7 +242,7 @@ exports[`ChatMessages > renders with messages correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -268,7 +270,7 @@ exports[`ChatMessages > renders with status error correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -296,7 +298,7 @@ exports[`ChatMessages > renders with status ready correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -324,7 +326,7 @@ exports[`ChatMessages > renders with status streaming correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -363,7 +365,7 @@ exports[`ChatMessages > renders with status submitted correctly 1`] = `
       </div>
     </div>
   </article>
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -391,7 +393,7 @@ exports[`ChatMessages > renders with ui correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -401,7 +403,9 @@ exports[`ChatMessages > renders with user correctly 1`] = `
   <article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
     <!--v-if-->
     <div data-slot="chat-message-container" class="relative flex items-start justify-end ms-auto max-w-[75%] gap-3 pb-8">
-      <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6 mt-2"><span data-slot="chat-message-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span></div>
+      <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6 mt-2"><span data-slot="chat-message-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+        <!--v-if--></span>
+      </div>
       <div data-slot="chat-message-body" class="min-w-0">
         <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
         <!--v-if-->
@@ -419,7 +423,7 @@ exports[`ChatMessages > renders with user correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;
 
@@ -447,6 +451,6 @@ exports[`ChatMessages > renders with viewport slot correctly 1`] = `
     </div>
   </article>
   <!--v-if-->
-  <!---->
+  <!--v-if-->
 </div>"
 `;

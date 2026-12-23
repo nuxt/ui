@@ -6,20 +6,20 @@ export interface ThemeProps {
   /**
    * Per-component prop defaults that flow through `useComponentProps` to
    * every descendant. Each key maps to a partial of that component's props.
-   * @example `{ button: { color: 'warning' }, tooltip: { delayDuration: 0 } }`
+   * @example `{ button: { color: 'warning' }, tooltip: { delay: 0 } }`
    */
   props?: ThemeDefaults
   /**
    * Per-component slot classes (the `slots` of `app.config.ui.<name>`, or
    * `:props.<name>.ui`), applied over the app config and any `<UTheme>` above.
-   * @example `{ button: { base: 'rounded-full' } }`
+   * @example `{ button: { root: 'rounded-full' } }`
    */
   ui?: ThemeUI
   /**
    * Per-component variant values (the `variants` of `app.config.ui.<name>`),
    * applied over the app config and any `<UTheme>` above. Changes the classes
    * of a variant value, or adds one.
-   * @example `{ button: { variant: { soft: { base: 'rounded-full' } } } }`
+   * @example `{ button: { variant: { soft: { root: 'rounded-full' } } } }`
    */
   variants?: ThemeVariants
   /**

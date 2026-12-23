@@ -4,20 +4,20 @@ Theme files define component styling using the variants engine in `src/runtime/u
 
 ## File Location
 
-Themes live in `src/runtime/theme/` with kebab-case naming (e.g., `button.ts`, `input-menu.ts`).
+Themes live in `src/runtime/theme/` with kebab-case naming (e.g., `button.ts`, `button-group.ts`).
 
 ## Shape
 
-A theme is `slots`, `variants`, `compoundVariants` and `defaultVariants`. Every component declares its elements under `slots`, including the ones made of a single element, which declare one `root` slot (`base` for a control or a prose component, see the table below).
+A theme is `slots`, `variants`, `compoundVariants` and `defaultVariants`. Every component declares its elements under `slots`, including the ones made of a single element, which declare one `root` slot.
 
 Classes in `variants` and `compoundVariants` are always given per slot, as an object keyed by slot name. A bare string or array targets no slot: the engine ignores it and warns in development. An empty string is fine for a value that only exists to be matched in `compoundVariants` (`solid: ''`).
 
-`test/utils/theme-slots.spec.ts` checks every theme for this and names the theme and the key. `v4` writes classes bare, where they meant the `base` slot, so they come back with a sync.
+`test/utils/theme-slots.spec.ts` checks every theme for this and names the theme and the key. `v4` writes classes bare, where they meant the `base` slot (`root` here), so they come back with a sync.
 
 ```ts
 variants: {
   size: {
-    md: { base: 'text-sm', leadingIcon: 'size-5' }
+    md: { root: 'text-sm', leadingIcon: 'size-5' }
   }
 },
 compoundVariants: [{
@@ -29,22 +29,22 @@ compoundVariants: [{
 
 ## Control tokens
 
-A control, a Button, a Badge or a field, does not write the padding, gap and icon size of a `size` as classes. The size sets four variables on the outermost slot, `root` where the theme has one and `base` otherwise, and plain classes read them:
+A control, a Button, a Badge or a field, does not write the padding, gap and icon size of a `size` as classes. The size sets four variables on the outermost slot, `root`, or `group` for an Input and a Textarea, and plain classes read them:
 
 ```ts
 slots: {
-  base: 'inline-flex items-center',
+  root: 'inline-flex items-center',
   leadingIcon: 'shrink-0'
 },
 variants: {
   size: {
     md: {
-      base: '[--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-sm',
+      root: '[--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-sm',
       leadingIcon: 'size-(--ui-control-icon-size)'
     }
   },
   square: {
-    true: { base: 'px-(--ui-control-py)' }
+    true: { root: 'px-(--ui-control-py)' }
   }
 }
 ```
@@ -69,13 +69,13 @@ Write the default in the unit of the Tailwind scale it replaces, so an app that 
 
 ## Fields
 
-The box of a field is its outermost element, and what it holds is in its flow. A `div` at the root is `root` and a native element is `base`. Nothing floats over the input, so a theme never reserves a padding for an icon: the `leading` and the `trailing` take the room of their content.
+What the box of a field holds is in its flow. Nothing floats over the input, so a theme never reserves a padding for an icon: the `leading` and the `trailing` take the room of their content.
 
-- Input, Textarea, InputNumber, InputMenu and InputTags wrap a native element. `root` is the box and has no padding. `base` is the native element with the padding of the size, and the `leading` and the `trailing` bring their own. Next to one of them, the padding of the input on that side is the gap. This way the input covers the box wherever there is no `leading` or `trailing`, and a click or a text selection starts on it.
-- The box follows the state of its direct child: `has-[>:focus-visible]`, `has-[>:disabled]`. A button in the `leading` or the `trailing` is one level down and doesn't light it. InputTags and InputMenu use `has-[input:focus-visible]:` instead, since their input can be two levels down.
-- Select, SelectMenu, InputDate and InputTime are the box themselves, with the padding and the gap of the size. On Select and SelectMenu the box is a `<button>`, so it is `base`. On InputDate and InputTime it is a `div` around the segments, so it is `root`. Each has its own theme: SelectMenu extends Select and InputTime extends InputDate.
+- Input, Textarea, NumberInput, Combobox and Autocomplete wrap a native element. The box has no padding: it is `group` on the first three and `root` on the last two. The native element has the padding of the size: `root` on Input and Textarea, `control` on NumberInput and `input` on Combobox and Autocomplete. The `leading` and the `trailing` bring their own. Next to one of them, the padding of the input on that side is the gap. This way the input covers the box wherever there is no `leading` or `trailing`, and a click or a text selection starts on it.
+- The box follows the state of its direct child: `has-[>:focus-visible]`, `has-[>:disabled]`. A button in the `leading` or the `trailing` is one level down and doesn't light it. Combobox uses `has-[input:focus-visible]:` instead, since its input can be two levels down.
+- Select, DateInput and TimeInput are the box themselves, with the padding and the gap of the size. On Select the box is a `<button>`, the `trigger`, and `root` holds the clear button and the content next to it. On DateInput and TimeInput it is a `div` around the segments, `root`. TimeInput extends DateInput.
 - The `leading` comes after the native element in the DOM and is placed with `order-first`, so the input keeps the first tab stop. It starts with an invisible character (`before:content-['x'] before:w-0 before:invisible`): an inline box sits on a line of text by its first item, and this gives the `leading` the baseline of the text instead of the bottom of an icon.
-- A field whose content wraps (InputTags, InputMenu with `multiple`) puts it in a `tags` container, which takes the padding of the size in place of the input, so the `leading` and the `trailing` stay centered on the box.
+- A field whose content wraps (Combobox with `multiple`) puts it in a `chips` container, which takes the padding of the size in place of the input, so the `leading` and the `trailing` stay centered on the box.
 
 ## Static Theme
 
@@ -116,22 +116,22 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    base: 'font-medium inline-flex items-center transition-colors',
+    root: 'font-medium inline-flex items-center transition-colors',
     label: 'truncate',
     leadingIcon: 'shrink-0',
     trailingIcon: 'shrink-0'
   },
   variants: {
-    // Sets `--ui-accent` on `base` for each color
-    color: colorVariant({ base: '' }),
+    // Sets `--ui-accent` on `root` for each color
+    color: colorVariant({ root: '' }),
     variant: {
-      solid: { base: 'text-accent-contrast bg-accent hover:bg-accent-hover' },
-      outline: { base: 'ring ring-inset ring-accent-strong text-accent-default bg-default' },
-      soft: { base: 'text-accent-default bg-accent-soft' }
+      solid: { root: 'text-accent-contrast bg-accent hover:bg-accent-hover' },
+      outline: { root: 'ring ring-inset ring-accent-strong text-accent-default bg-default' },
+      soft: { root: 'text-accent-default bg-accent-soft' }
     },
     size: {
-      xs: { base: 'text-xs' },
-      md: { base: 'text-sm' }
+      xs: { root: 'text-xs' },
+      md: { root: 'text-sm' }
     }
   },
   defaultVariants: {
@@ -142,9 +142,9 @@ export default defineTheme({
 })
 ```
 
-Scope the root slot, so a `[--ui-accent:…]` class on the component reaches all of it, and don't scope a slot inside it again. Scope an inner slot only when its color differs from the root's: a per-item color, a slot rendered as another component with its own color, like Timeline's indicator, which is an Avatar, a part rendered in a portal, or the one colored part of a component that wraps your content, like the dot of a Chip. A theme that extends another and drops its `root` slot scopes its own outer slot, as Select does with `color: () => colorVariant({ base: '' })`. `neutral` needs no entry of its own: it sets the accent roles to the surface tokens, so the same classes render the neutral look.
+Scope the root slot, so a `[--ui-accent:…]` class on the component reaches all of it, and don't scope a slot inside it again. Scope an inner slot only when its color differs from the root's: a per-item color, a slot rendered as another component with its own color, like Timeline's indicator, which is an Avatar, or the one colored part of a component that wraps your content, like the dot of a Chip. A theme whose box is another slot scopes that one, as Input does with `group`. `neutral` needs no entry of its own: it sets the accent roles to the surface tokens, so the same classes render the neutral look.
 
-Every slot passed to `colorVariant` gets the scope, so put the classes the colors share in `slots`. A component whose neutral is a different design, not a neutral version of the colored one, overrides the `neutral` entry, which replaces those classes and the scope, so its own classes can't read `accent`: `{ ...colorVariant({ base: '' }), neutral: { base: '...', icon: '...' } }`.
+Every slot passed to `colorVariant` gets the scope, so put the classes the colors share in `slots`. A component whose neutral is a different design, not a neutral version of the colored one, overrides the `neutral` entry, which replaces those classes and the scope, so its own classes can't read `accent`: `{ ...colorVariant({ root: '' }), neutral: { root: '...', icon: '...' } }`.
 
 For a second color on the same element, use `highlightColorVariant` (sets `--ui-highlight`) or `spotlightColorVariant` (sets `--spotlight-color`). A compound that still has to match colors lists them with `colors` from the same file, never with a template string: `color: colors.filter(color => color !== 'neutral')`.
 
@@ -153,13 +153,13 @@ For a second color on the same element, use `highlightColorVariant` (sets `--ui-
 Import shared variants from other themes:
 
 ```ts
-import { fieldGroupVariant } from './field-group'
+import { buttonGroupVariant } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: { ... },
   variants: {
-    ...fieldGroupVariant,
+    ...buttonGroupVariant,
     // Additional variants
   }
 })
@@ -179,7 +179,7 @@ Always use semantic colors, never Tailwind palette colors:
 ### Background Colors
 - `bg-default` - The page
 - `bg-tint` - The lightest fill: hovered items, code blocks, table heads
-- `bg-backdrop` - The layer behind a Modal, a Slideover and a Drawer
+- `bg-backdrop` - The layer behind a Dialog, an AlertDialog and a Drawer
 - `bg-soft` - Soft fill (neutral soft variants, raised areas)
 - `bg-strong` - Strong fill (tracks, hover of `bg-soft`)
 - `bg-neutral` / `bg-neutral-hover` - The neutral solid and its hover
@@ -202,7 +202,7 @@ The full list with values is in `src/runtime/css/tokens.css` and the [CSS Variab
 
 ## Logical Properties (RTL)
 
-Components must work in RTL by default. Reka's `dir` is already wired through `UApp`, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
+Components must work in RTL by default. `provideLocale` writes `dir` on `<html>`, where UI SDK reads it, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.
 
 | Physical (avoid) | Logical (use) |
 |---|---|
@@ -222,18 +222,14 @@ Some things logical properties don't cover, handle them explicitly:
 - **Transitions** must name the logical property they animate (`transition-[inset-inline-start,inset-inline-end,width]`, not `transition-[left,right,width]`).
 - An **`absolute`** element needs an explicit `start-*`/`end-*` anchor, don't rely on its static position (unreliable in RTL).
 
-Keep physical only when the class is tied to a physical prop **value** (`side`, `direction`, `position` = `left`/`right`), or when positioning is driven by a Reka `offsetLeft`-based CSS variable (which already tracks correctly in RTL).
+Keep physical only when the class is tied to a physical prop **value** (`side`, `direction`, `position` = `left`/`right`), or when UI SDK places the element with an inline `left` or `top`, like the arrow of a popup.
 
 ## Animations
 
-Common animation classes:
+Enter and exit animations are transitions on UI SDK's `data-starting-style` and `data-ending-style`. UI SDK keeps the element mounted until the transition ends. Gate the movement with `motion-safe:`, so reduced motion keeps the fade:
 ```ts
-// Accordion expand/collapse
-content: 'data-[state=open]:animate-[accordion-down_200ms_var(--ease-out)] data-[state=closed]:animate-[accordion-up_200ms_var(--ease-out)]'
-
-// Modal fade/scale
-overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]'
-content: 'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)]'
+// Popover fade/scale
+content: 'transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95'
 
 // Loading spinner
 leadingIcon: 'animate-spin'
@@ -249,7 +245,7 @@ compoundVariants: [
   {
     color: 'primary',
     variant: 'solid',
-    class: { base: 'bg-primary text-contrast' }
+    class: { root: 'bg-primary text-contrast' }
   },
   
   // Variant + boolean
@@ -272,7 +268,7 @@ compoundVariants: [
   {
     color: 'neutral',
     variant: ['outline', 'subtle'],
-    class: { base: 'focus-visible:ring-2 focus-visible:ring-neutral' }
+    class: { root: 'focus-visible:ring-2 focus-visible:ring-neutral' }
   }
 ]
 ```
@@ -281,8 +277,9 @@ compoundVariants: [
 
 | Slot | Usage |
 |------|-------|
-| `root` | Outermost element, or the wrapper around `base` when there is one |
-| `base` | The element the component stands for: the box of a control (anything that can sit in a `FieldGroup`: Button, Badge, the `<input>` of Input, the trigger of Select) or the HTML element of a prose component (`<p>`, `<h1>`, `<pre>`). Wrapped in a `root` when it needs one, outermost otherwise. Not used on other components |
+| `root` | Outermost element, or the native element of an Input and a Textarea |
+| `group` | The box around the native element of an Input, a Textarea and a NumberInput |
+| `trigger` | The element that opens a popup, the box of a Select |
 | `leading` / `trailing` | Icon/content containers |
 | `leadingIcon` / `trailingIcon` | Icon elements |
 | `label` | Text label |

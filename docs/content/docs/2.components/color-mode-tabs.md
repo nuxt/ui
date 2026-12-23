@@ -15,6 +15,8 @@ links:
 
 The ColorModeTabs component extends the [Tabs](/docs/components/tabs) component, so you can pass any property, like `color`, `variant` or `size`.
 
+Screen readers name the list of tabs `Color mode`, from the `colorMode.label` locale key. Pass an `aria-label` to name it yourself.
+
 :component-code{prefix="color-mode"}
 
 ::note

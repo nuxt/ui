@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, useTemplateRef } from 'vue'
-import { UFormField, UInput, UForm } from '#components'
+import { UField, UInput, UForm } from '#components'
 
 const state = reactive<any>({})
 const form = useTemplateRef('form')
@@ -8,8 +8,8 @@ const form = useTemplateRef('form')
 
 <template>
   <UForm id="42" ref="form" :state="state">
-    <UFormField id="field" name="value">
+    <UField id="field" name="value">
       <UInput id="input" v-model="state.value" />
-    </UFormField>
+    </UField>
   </UForm>
 </template>

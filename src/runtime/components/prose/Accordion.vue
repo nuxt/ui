@@ -8,7 +8,11 @@ import type { ComponentConfig } from '../../types/tv'
 type ProseAccordion = ComponentConfig<typeof theme, AppConfig, 'accordion', 'ui.prose'>
 
 export interface ProseAccordionProps {
-  type?: 'single' | 'multiple'
+  /**
+   * Whether several items can be open at the same time.
+   * @defaultValue true
+   */
+  multiple?: boolean
   /**
    * The item or items open by default.
    * @example ['0']
@@ -33,13 +37,16 @@ import UAccordion from '../Accordion.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ProseAccordionProps>(), {
-  type: 'multiple'
+  multiple: true
 })
 const slots = defineSlots<ProseAccordionSlots>()
 
 const props = useComponentProps('prose.accordion', _props, theme)
 
-const model = defineModel<string | string[]>()
+const model = defineModel<string[]>()
+
+// The accordion takes a list, markdown may give one value
+const openByDefault = computed(() => props.defaultValue === undefined ? undefined : [props.defaultValue].flat())
 
 const overrides = useComponentOverrides((ui: ProseAccordion['AppConfig']['ui']) => ui.prose?.accordion)
 
@@ -79,15 +86,15 @@ onBeforeUpdate(() => rerenderCount.value++)
 <template>
   <UAccordion
     v-model="model"
-    :type="props.type"
-    :default-value="props.defaultValue"
+    :multiple="props.multiple"
+    :default-value="openByDefault"
     :items="items"
-    :unmount-on-hide="false"
+    keep-mounted
     :class="props.class"
     :ui="transformUI(ui(), props.ui)"
     v-bind="omitObjectAttrs(omit($attrs, ['items']))"
   >
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <component :is="item.component" />
     </template>
   </UAccordion>

@@ -3,8 +3,8 @@ title: LocaleSelect
 description: 'A Select to switch between locales.'
 category: i18n
 links:
-  - label: SelectMenu
-    to: /docs/components/select-menu
+  - label: Select
+    to: /docs/components/select
     icon: i-simple-icons-nuxtdotjs
   - label: GitHub
     icon: i-simple-icons-github
@@ -13,7 +13,9 @@ links:
 
 ## Usage
 
-The LocaleSelect component extends the [SelectMenu](/docs/components/select-menu) component, so you can pass any property, like `color`, `variant` or `size`.
+The LocaleSelect component extends the [Select](/docs/components/select) component, so you can pass any property, like `color`, `variant` or `size`.
+
+Screen readers name the select `Language`, from the `localeSelect.label` locale key. Inside a [Field](/docs/components/field), its label names it. Pass an `aria-label` to name it yourself.
 
 ::framework-only
 #nuxt
@@ -90,15 +92,11 @@ You can use it with Vue i18n:
 import { useI18n } from 'vue-i18n'
 import { de, en } from '@nuxt/ui/locale'
 
-const { locale, setLocale } = useI18n()
+const { locale } = useI18n()
 </script>
 
 <template>
-  <ULocaleSelect
-    :model-value="locale"
-    :locales="[de, en]"
-    @update:model-value="setLocale($event)"
-  />
+  <ULocaleSelect v-model="locale" :locales="[de, en]" />
 </template>
 ```
 

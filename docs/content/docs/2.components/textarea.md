@@ -4,6 +4,9 @@ category: form
 keywords:
   - multiline
 links:
+  - label: Textarea
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/textarea
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Textarea.vue
@@ -21,6 +24,17 @@ external:
   - modelValue
 props:
   modelValue: ''
+---
+::
+
+Use the `default-value` prop to set the initial value when you do not need to control its state. A form reset restores it.
+
+::component-code
+---
+ignore:
+  - defaultValue
+props:
+  defaultValue: 'Nuxt UI'
 ---
 ::
 
@@ -46,9 +60,9 @@ props:
 ---
 ::
 
-### Autoresize
+### Auto Resize
 
-Use the `autoresize` prop to enable autoresizing the height of the Textarea.
+Use the `auto-resize` prop to grow and shrink the Textarea with its text. It never gets shorter than `rows`.
 
 ::component-code
 ---
@@ -57,12 +71,12 @@ ignore:
 external:
   - modelValue
 props:
-  modelValue: 'This is a long text that will autoresize the height of the Textarea.'
-  autoresize: true
+  modelValue: 'This is a long text that will resize the height of the Textarea.'
+  autoResize: true
 ---
 ::
 
-Use the `maxrows` prop to set the maximum number of rows when autoresizing. If set to `0`, the Textarea will grow indefinitely.
+Use the `maxrows` prop to set the maximum number of rows. Past it, the Textarea scrolls.
 
 ::component-code
 ---
@@ -71,9 +85,19 @@ ignore:
 external:
   - modelValue
 props:
-  modelValue: 'This is a long text that will autoresize the height of the Textarea with a maximum of 4 rows.'
+  modelValue: 'This is a long text that will resize the height of the Textarea with a maximum of 4 rows.'
   maxrows: 4
-  autoresize: true
+  autoResize: true
+---
+::
+
+### Submit Shortcut
+
+Use the `submit-shortcut` prop to submit with the keyboard: `enter`, with :kbd{value="shift"} :kbd{value="enter"} for a new line, or `mod+enter`. The `@submit` listener receives the text. Without a listener, the shortcut submits the form the Textarea is in.
+
+::component-example
+---
+name: 'textarea-submit-shortcut-example'
 ---
 ::
 
@@ -238,6 +262,75 @@ props:
 ---
 ::
 
+### Read-only
+
+Use the `read-only` prop to make the Textarea read-only. It can still be focused, selected and submitted.
+
+::component-code
+---
+ignore:
+  - defaultValue
+props:
+  readOnly: true
+  defaultValue: 'This text can be selected but not changed.'
+---
+::
+
+## Examples
+
+### Within a Field
+
+You can use the Textarea within a [Field](/docs/components/field) component to display a label, help text or a required indicator. The Field labels and describes the Textarea. Set `required` on the Textarea: the Field reads it from there.
+
+::component-example
+---
+name: 'textarea-field-example'
+---
+::
+
+### Control the value
+
+Use the `v-model` directive or the `model-value` prop to control the value. The `value-change` event receives the new text and its `details`, with the `reason` of the change. Call `details.cancel()` to keep the current text. Here `maxlength` caps the text and a count shows what's left.
+
+::component-example
+---
+name: 'textarea-value-change-example'
+---
+::
+
+### With a controller
+
+Every Textarea has a controller, exposed through a template ref, to change or focus it from other controls. `setValue()` sets the text as if the user typed it and `clear()` empties it. You can also pass your own `createInputController()` to the `controller` prop, here to empty the Textarea once the form is sent.
+
+::component-example
+---
+collapse: true
+name: 'textarea-controller-example'
+---
+::
+
+Inside a [Form](/docs/components/form), a value set through the controller, by your code or by an agent, is validated right away.
+
+## Parts
+
+To arrange the DOM yourself, import the parts of the Textarea from `@nuxt/ui/textarea`. Each one comes with the classes of the Textarea theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/textarea) of the same name.
+
+::component-example
+---
+name: 'textarea-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `TextareaGroup`{lang="ts-type"} | The box, UI SDK's `InputGroup`. A press on its text or icons focuses the textarea. Takes the variants of the theme, `ui` and `class`. |
+| `Textarea`{lang="ts-type"} | The native `textarea`. Give it the accessible name. |
+| `TextareaLeading`{lang="ts-type"}, `TextareaTrailing`{lang="ts-type"} | A `span` before or after the textarea in the box. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
 ## API
 
 ### Props
@@ -256,14 +349,16 @@ This component also supports all native `<textarea>` HTML attributes.
 
 :component-emits
 
+The `value-change` event receives the text and its `details`: the `reason` (`input-change`, `reset` or `imperative`), the DOM `event` and a `cancel()` function.
+
 ### Expose
 
 When accessing the component through a template ref, you can use the following:
 
 | Name | Type |
 | ---- | ---- |
-| `textareaRef`{lang="ts-type"} | `Ref<HTMLTextAreaElement \| null>`{lang="ts-type"} |
-| `autoResize`{lang="ts-type"} | `() => void`{lang="ts-type"} |
+| `textareaRef`{lang="ts-type"} | `Ref<HTMLTextAreaElement \| undefined>`{lang="ts-type"} |
+| `controller`{lang="ts-type"} | `InputController`{lang="ts-type"}, with `getValue()`, `setValue(value)`, `clear()` and `focus()` |
 
 ## Theme
 

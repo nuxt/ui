@@ -13,10 +13,7 @@ function showToast() {
       icon: 'i-lucide-refresh-cw',
       label: 'Retry',
       color: 'neutral',
-      variant: 'outline',
-      onClick: (e) => {
-        e?.stopPropagation()
-      }
+      variant: 'outline'
     }]
   })
 }

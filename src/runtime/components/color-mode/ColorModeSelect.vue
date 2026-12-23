@@ -1,29 +1,30 @@
 <script lang="ts">
-import type { SelectMenuProps, SelectMenuItem } from '../SelectMenu.vue'
+import type { SelectProps, SelectItemObject } from '../Select.vue'
 
-export interface ColorModeSelectProps extends Omit<SelectMenuProps<SelectMenuItem[]>, 'icon' | 'items' | 'modelValue'> {
+export interface ColorModeSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'icon' | 'items' | 'modelValue' | 'defaultValue' | 'multiple' | 'itemToValue' | 'itemToLabel' | 'isItemEqualToValue'> {
 }
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useForwardProps } from 'reka-ui'
+import { computed, inject } from 'vue'
+import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../composables/useLocale'
-import USelectMenu from '../SelectMenu.vue'
+import { formFieldInjectionKey } from '../../composables/useFormField'
+import USelect from '../Select.vue'
 import { useThemeConfig } from '../../composables/useComponentProps'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<ColorModeSelectProps>(), {
-  filter: false
-})
+const props = defineProps<ColorModeSelectProps>()
 
 const { t } = useLocale()
+// Named after the color mode, unless a Field around names it with its label
+const inField = !!inject(formFieldInjectionKey, undefined)
 const colorMode = useColorMode()
 const appConfig = useThemeConfig()
 
-const selectMenuProps = useForwardProps(props)
+const selectProps = useForwardAssignedProps(props)
 
 const items = computed(() => [
   { label: t('colorMode.system'), value: 'system', icon: appConfig.ui.icons.system },
@@ -33,28 +34,32 @@ const items = computed(() => [
 
 const preference = computed({
   get() {
-    return items.value.find(option => option.value === colorMode.preference) || items.value[0]!
+    return items.value.some(option => option.value === colorMode.preference) ? colorMode.preference : 'system'
   },
-  set(option) {
-    colorMode.preference = option!.value
+  set(value: string | null) {
+    if (value) {
+      colorMode.preference = value
+    }
   }
 })
+
+const icon = computed(() => items.value.find(option => option.value === preference.value)?.icon)
 </script>
 
 <template>
   <ClientOnly v-if="!colorMode?.forced">
-    <USelectMenu
+    <USelect
       v-model="preference"
-      :icon="preference?.icon"
-      v-bind="{ ...(selectMenuProps as any), ...$attrs }"
+      :icon="icon"
+      v-bind="{ 'aria-label': inField ? undefined : t('colorMode.label'), ...(selectProps as any), ...$attrs }"
       :items="items"
     />
 
     <template #fallback>
-      <USelectMenu
+      <USelect
         :icon="items[0]?.icon"
-        :model-value="items[0]"
-        v-bind="{ ...(selectMenuProps as any), ...$attrs }"
+        :model-value="items[0]?.value"
+        v-bind="{ 'aria-label': inField ? undefined : t('colorMode.label'), ...(selectProps as any), ...$attrs }"
         :items="items"
         disabled
       />

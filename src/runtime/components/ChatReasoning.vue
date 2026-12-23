@@ -1,7 +1,8 @@
 <script lang="ts">
-import type { CollapsibleRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { CollapsibleOptions, CollapsiblePanelProps, CollapsibleOpenChangeReason, CollapsibleState } from '@ui-sdk/vue/collapsible'
 import theme from '../theme/chat-reasoning'
 import type { IconProps } from './Icon.vue'
 import type { ChatShimmerProps } from './ChatShimmer.vue'
@@ -9,7 +10,12 @@ import type { ComponentConfig } from '../types/tv'
 
 type ChatReasoning = ComponentConfig<typeof theme, AppConfig, 'chatReasoning'>
 
-export interface ChatReasoningProps extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'> {
+export interface ChatReasoningProps extends Pick<CollapsibleOptions, 'defaultOpen' | 'open' | 'disabled' | 'controller' | 'debug'>, CollapsiblePanelProps {
+  /**
+   * Keep the closed panel in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. Set `false` to unmount it.
+   * @defaultValue true
+   */
+  hiddenUntilFound?: boolean
   /**
    * The reasoning text content to display.
    */
@@ -60,7 +66,11 @@ export interface ChatReasoningProps extends Pick<CollapsibleRootProps, 'defaultO
 }
 
 export interface ChatReasoningEmits {
-  'update:open': [value: boolean]
+  'update:open': [open: boolean]
+  /** Runs when the panel wants to open or close, before `update:open`. `details.reason` says why, and `details.cancel()` stops it. */
+  'openChange': [open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>]
+  /** Runs once the panel has finished opening or closing, after any animation. */
+  'openChangeComplete': [open: boolean]
 }
 
 export interface ChatReasoningSlots {
@@ -70,10 +80,13 @@ export interface ChatReasoningSlots {
 
 <script setup lang="ts">
 import { ref, computed, watch, onUnmounted, nextTick, useTemplateRef } from 'vue'
-import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
+import { collapsible } from '@ui-sdk/core/collapsible'
+import { Collapsible, CollapsibleTrigger, CollapsiblePanel, createCollapsibleController } from '@ui-sdk/vue/collapsible'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
 import { omitUnsafeAttrs } from '../utils'
 import { useLocale } from '../composables/useLocale'
+import { usePartClasses } from '../utils/parts'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 import UChatShimmer from './ChatShimmer.vue'
@@ -81,12 +94,11 @@ import UChatShimmer from './ChatShimmer.vue'
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ChatReasoningProps>(), {
-  open: undefined,
   streaming: false,
   chevron: 'trailing',
-  unmountOnHide: false,
   autoOpen: true,
-  autoCloseDelay: 500
+  autoCloseDelay: 500,
+  hiddenUntilFound: true
 })
 const emits = defineEmits<ChatReasoningEmits>()
 
@@ -103,39 +115,64 @@ const ui = computed(() => tv(theme, overrides.value)({
   chevron: props.chevron
 }))
 
-const isControlled = computed(() => props.open !== undefined)
-const internalOpen = ref(props.defaultOpen ?? (props.streaming && props.autoOpen))
+// The parts keep the classes bound below and take none from a Collapsible around
+usePartClasses([collapsible], () => ({}))
+
+const rootProps = useForwardProps(props, ['open', 'disabled', 'debug'])
+const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
+
+// Opens and closes the panel while streaming, through the collapsible so the change reaches `@open-change` like any other, the caller's controller or our own
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createCollapsibleController()
+const controller = computed(() => props.controller ?? ownController)
+const rootRef = useTemplateRef('rootRef')
+
 const startTime = ref<number | null>(props.streaming ? Date.now() : null)
 const internalDuration = ref<number | undefined>(undefined)
-const autoCloseTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
+let autoCloseTimeout: ReturnType<typeof setTimeout> | undefined
 // Set when the user toggles while streaming, so auto-close doesn't override their choice
-const userToggled = ref(false)
+let userToggled = false
 
-watch(() => props.streaming, (streaming, wasStreaming) => {
+function clearAutoClose() {
+  clearTimeout(autoCloseTimeout)
+  autoCloseTimeout = undefined
+}
+
+watch(() => props.streaming, (streaming) => {
+  clearAutoClose()
+
   if (streaming) {
-    if (autoCloseTimeout.value) {
-      clearTimeout(autoCloseTimeout.value)
-      autoCloseTimeout.value = null
+    userToggled = false
+    startTime.value = Date.now()
+    // Before the first render, `default-open` opens it
+    if (props.autoOpen && rootRef.value) {
+      controller.value.open()
     }
-    if (!wasStreaming) {
-      userToggled.value = false
-      if (props.autoOpen) {
-        setOpen(true)
-      }
-      startTime.value = Date.now()
-    }
-  } else if (wasStreaming) {
-    if (startTime.value !== null) {
-      internalDuration.value = Math.ceil((Date.now() - startTime.value) / 1000)
-      startTime.value = null
-    }
-    if (props.autoCloseDelay > 0 && !userToggled.value) {
-      autoCloseTimeout.value = setTimeout(() => {
-        setOpen(false)
-      }, props.autoCloseDelay)
-    }
+    return
   }
-}, { immediate: true })
+
+  if (startTime.value !== null) {
+    internalDuration.value = Math.ceil((Date.now() - startTime.value) / 1000)
+    startTime.value = null
+  }
+  if (props.autoCloseDelay > 0 && !userToggled) {
+    autoCloseTimeout = setTimeout(() => controller.value.close(), props.autoCloseDelay)
+  }
+})
+
+function onOpenChange(open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>) {
+  emits('openChange', open, details)
+  if (details.canceled) {
+    return
+  }
+
+  clearAutoClose()
+  if (props.streaming && details.reason === 'trigger-press') {
+    userToggled = true
+  }
+}
+
+onUnmounted(clearAutoClose)
 
 const actualDuration = computed(() => props.duration ?? internalDuration.value)
 
@@ -153,30 +190,6 @@ const thinkingText = computed(() => {
   const duration = new Intl.NumberFormat(code.value, { style: 'unit', unit, unitDisplay: 'long' }).format(value)
 
   return t('chatReasoning.thoughtFor', { duration })
-})
-
-const resolvedOpen = computed(() => isControlled.value ? props.open : internalOpen.value)
-
-function setOpen(value: boolean) {
-  if (autoCloseTimeout.value) {
-    clearTimeout(autoCloseTimeout.value)
-    autoCloseTimeout.value = null
-  }
-  internalOpen.value = value
-  emits('update:open', value)
-}
-
-function onUpdateOpen(value: boolean) {
-  if (props.streaming) {
-    userToggled.value = true
-  }
-  setOpen(value)
-}
-
-onUnmounted(() => {
-  if (autoCloseTimeout.value) {
-    clearTimeout(autoCloseTimeout.value)
-  }
 })
 
 const hasContent = computed(() => !!props.text || props.streaming)
@@ -197,59 +210,59 @@ watch(() => props.text, () => {
     })
   }
 })
+
+defineExpose({
+  /** The controller of the collapsible: `open()`, `close()`, `toggle()`, `setOpen()`, `isOpen()` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
-  <CollapsibleRoot
+  <Collapsible
     v-if="hasContent"
-    v-slot="{ open: isOpen }"
-    :open="resolvedOpen"
-    :disabled="props.disabled"
-    :unmount-on-hide="props.unmountOnHide"
-    data-slot="chat-reasoning"
+    ref="rootRef"
+    v-slot="{ state }: { state: CollapsibleState }"
+    v-bind="{ ...omitUnsafeAttrs($attrs), ...rootProps }"
+    :default-open="props.defaultOpen ?? (props.streaming && props.autoOpen)"
+    :controller="controller"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    v-bind="omitUnsafeAttrs($attrs)"
-    @update:open="onUpdateOpen"
+    @update:open="emits('update:open', $event)"
+    @open-change="onOpenChange"
+    @open-change-complete="emits('openChangeComplete', $event)"
   >
-    <CollapsibleTrigger as-child :disabled="!hasContent">
-      <button
-        type="button"
-        data-slot="chat-reasoning-trigger"
-        :class="ui.trigger({ class: props.ui?.trigger })"
-      >
-        <span v-if="props.icon || (hasContent && props.chevron === 'leading')" data-slot="chat-reasoning-leading" :class="ui.leading({ class: props.ui?.leading })">
-          <UIcon
-            v-if="props.icon"
-            :name="props.icon"
-            data-slot="chat-reasoning-leading-icon"
-            :class="ui.leadingIcon({ class: props.ui?.leadingIcon, alone: !(hasContent && props.chevron === 'leading') })"
-          />
-          <UIcon
-            v-if="hasContent && props.chevron === 'leading'"
-            :name="chevronIconName"
-            data-slot="chat-reasoning-chevron-icon"
-            :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !props.icon })"
-          />
-        </span>
-
-        <UChatShimmer v-if="props.streaming" :text="thinkingText" v-bind="props.shimmer" data-slot="chat-reasoning-label" :class="ui.label({ class: props.ui?.label })" />
-        <span v-else data-slot="chat-reasoning-label" :class="ui.label({ class: props.ui?.label })">{{ thinkingText }}</span>
-
+    <CollapsibleTrigger :class="ui.trigger({ class: props.ui?.trigger })">
+      <span v-if="props.icon || props.chevron === 'leading'" data-slot="chat-reasoning-leading" :class="ui.leading({ class: props.ui?.leading })">
         <UIcon
-          v-if="hasContent && props.chevron === 'trailing'"
-          :name="chevronIconName"
-          data-slot="chat-reasoning-trailing-icon"
-          :class="ui.trailingIcon({ class: props.ui?.trailingIcon })"
+          v-if="props.icon"
+          :name="props.icon"
+          data-slot="chat-reasoning-leading-icon"
+          :class="ui.leadingIcon({ class: props.ui?.leadingIcon, alone: props.chevron !== 'leading' })"
         />
-      </button>
+        <UIcon
+          v-if="props.chevron === 'leading'"
+          :name="chevronIconName"
+          data-slot="chat-reasoning-chevron-icon"
+          :class="ui.chevronIcon({ class: props.ui?.chevronIcon, alone: !props.icon })"
+        />
+      </span>
+
+      <UChatShimmer v-if="props.streaming" :text="thinkingText" v-bind="props.shimmer" data-slot="chat-reasoning-label" :class="ui.label({ class: props.ui?.label })" />
+      <span v-else data-slot="chat-reasoning-label" :class="ui.label({ class: props.ui?.label })">{{ thinkingText }}</span>
+
+      <UIcon
+        v-if="props.chevron === 'trailing'"
+        :name="chevronIconName"
+        data-slot="chat-reasoning-trailing-icon"
+        :class="ui.trailingIcon({ class: props.ui?.trailingIcon })"
+      />
     </CollapsibleTrigger>
 
-    <CollapsibleContent data-slot="chat-reasoning-content" :class="ui.content({ class: props.ui?.content })">
+    <CollapsiblePanel v-bind="panelProps" :class="ui.panel({ class: props.ui?.panel })">
       <div ref="bodyRef" data-slot="chat-reasoning-body" :class="ui.body({ class: props.ui?.body })">
-        <slot :open="isOpen">
+        <slot :open="state.open">
           {{ props.text }}
         </slot>
       </div>
-    </CollapsibleContent>
-  </CollapsibleRoot>
+    </CollapsiblePanel>
+  </Collapsible>
 </template>

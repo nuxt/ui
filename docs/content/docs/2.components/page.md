@@ -1,5 +1,5 @@
 ---
-description: 'A grid layout for your pages with left and right columns.'
+description: 'A grid layout for your pages with start and end columns.'
 category: page
 links:
   - label: GitHub
@@ -9,7 +9,7 @@ links:
 
 ## Usage
 
-The Page component helps you create layouts with optional left and right columns. Use it for documentation sites and other content pages.
+The Page component helps you create layouts with optional start and end columns. Use it for documentation sites and other content pages.
 
 ```vue {2,6}
 <template>
@@ -35,9 +35,10 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 Use the Page component in a layout with the `start` slot to display a navigation:
 
-```vue [layouts/docs.vue] {9-13}
+```vue [layouts/docs.vue] {10-14}
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/ui'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -46,7 +47,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UNavigationAccordion :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 

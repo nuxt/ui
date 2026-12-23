@@ -11,17 +11,17 @@ provide('components', components)
 </script>
 
 <template>
-  <UApp>
-    <div class="flex h-svh overflow-hidden">
-      <PlaygroundSidebar :items="items" :components="components" />
+  <div class="flex h-svh overflow-hidden">
+    <PlaygroundSidebar :items="items" :components="components" />
 
-      <div class="relative flex flex-col flex-1 min-w-0">
-        <PlaygroundNavbar class="border-b-0" />
+    <div class="relative flex flex-col flex-1 min-w-0">
+      <PlaygroundNavbar class="border-b-0" />
 
-        <UError :error="error" />
-      </div>
-
-      <PlaygroundSearch :groups="groups" />
+      <UError :error="error" />
     </div>
-  </UApp>
+
+    <PlaygroundSearch :groups="groups" />
+  </div>
+
+  <UToaster />
 </template>

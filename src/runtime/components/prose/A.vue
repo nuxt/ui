@@ -44,7 +44,7 @@ const ui = computed(() => tv(theme, overrides.value)())
     :href="isUnsafeLink(props.href) ? undefined : props.href"
     :target="props.target"
     :to="typeof $attrs.to === 'string' && !isUnsafeLink($attrs.to) ? $attrs.to : undefined"
-    :class="ui.base({ class: [props.ui?.base, props.class] })"
+    :class="ui.root({ class: [props.ui?.root, props.class] })"
     raw
     v-bind="omitObjectAttrs(omit($attrs, ['to']))"
   >

@@ -1,0 +1,496 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AlertDialog > renders with actions slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <div data-slot="alert-dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start">Actions slot</div>
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with as correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h3 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h3>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with body slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <div data-slot="alert-dialog-body" class="flex-1 p-(--ui-gutter) overflow-y-auto">Body slot</div>
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with cancel correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Keep</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with cancel slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-close" type="button">Cancel slot</button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with class correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg bg-soft" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with confirm correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-error)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Delete</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with confirm slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-close" type="button">Confirm slot</button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with content correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with content inline correctly 1`] = `
+"<!--v-if-->
+<div class="inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 absolute" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 absolute max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with content slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-0-0-description">
+  <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+  <p class="mt-1 text-muted text-sm sr-only" data-slot="alert-dialog-description" id="ui-sdk-v-0-0-0-description">Description</p>Content slot
+</div>"
+`;
+
+exports[`AlertDialog > renders with default slot correctly 1`] = `
+"<button data-slot="alert-dialog-trigger" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-controls="ui-sdk-v-0-0-0-content" data-open="" type="button">Default slot</button>
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with description correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="alert-dialog-description" id="ui-sdk-v-0-0-0-description">Description</p>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with description slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="alert-dialog-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with footer slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4">Footer slot</div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with header slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">Header slot</div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with open correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with title slot correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title slot</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with trigger correctly 1`] = `
+"<button data-slot="alert-dialog-trigger" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-controls="ui-sdk-v-0-0-0-content" data-open="" type="button" disabled="" data-disabled="" aria-keyshortcuts="Control+J">Open</button>
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders with ui correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center gap-1.5 px-(--ui-gutter) py-4 justify-between"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders without backdrop correctly 1`] = `
+"<!--v-if-->
+<!--v-if-->
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;
+
+exports[`AlertDialog > renders without cancel correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4">
+    <!--v-if--><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button>
+  </div>
+</div>"
+`;
+
+exports[`AlertDialog > renders without confirm correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`AlertDialog > renders without transition correctly 1`] = `
+"<!--v-if-->
+<div class="fixed inset-0 bg-backdrop" data-slot="alert-dialog-backdrop" role="presentation" data-open=""></div>
+<div data-slot="alert-dialog-content" class="fixed inset-0 m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] flex flex-col bg-overlay divide-y divide-default overflow-hidden rounded-lg shadow-lg ring ring-default focus:outline-none max-w-lg" role="alertdialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" style="--dialog-stack: 0;">
+  <div data-slot="alert-dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="alert-dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="alert-dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+  <div data-slot="alert-dialog-footer" class="flex items-center justify-end gap-1.5 px-(--ui-gutter) py-4"><button data-slot="alert-dialog-cancel" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] ring ring-inset ring-accent-strong text-accent-default bg-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-default focus-visible:ring-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Cancel</span>
+      <!--v-if-->
+    </button><button data-slot="alert-dialog-confirm" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" type="button">
+      <!--v-if--><span data-slot="button-label" class="truncate">Continue</span>
+      <!--v-if-->
+    </button></div>
+</div>"
+`;

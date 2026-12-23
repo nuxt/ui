@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sluiten'
     },
+    alertDialog: {
+      cancel: 'Annuleren',
+      confirm: 'Doorgaan',
+      pending: 'Laden'
+    },
     authForm: {
-      hidePassword: 'Wachtwoord verbergen',
-      showPassword: 'Wachtwoord tonen',
       submit: 'Doorgaan'
+    },
+    autocomplete: {
+      clear: 'Wissen',
+      loading: 'Laden',
+      noData: 'Geen gegevens',
+      noMatch: 'Geen overeenkomende gegevens',
+      results: '{count} resultaten',
+      trigger: 'Opties tonen'
     },
     banner: {
       close: 'Sluiten'
     },
+    blogPost: {
+      link: 'Link naar bericht'
+    },
     breadcrumb: {
       label: 'kruimelpad'
     },
+    button: {
+      pending: 'Laden'
+    },
     calendar: {
-      label: 'Evenementdatum',
       monthPicker: 'Maandkiezer',
       nextMonth: 'Volgende maand',
       nextYear: 'Volgend jaar',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carrousel',
       slide: 'dia',
       slideLabel: '{slide} van {total}'
+    },
+    changelogVersion: {
+      link: 'Link naar versie'
+    },
+    chart: {
+      label: 'Grafiek'
     },
     chatAttachment: {
       uploading: 'Uploaden',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Nagedacht',
       thoughtFor: '{duration} nagedacht'
     },
+    checkboxGroup: {
+      selectAll: 'Alles selecteren'
+    },
     colorMode: {
       dark: 'Donker',
+      label: 'Kleurmodus',
       light: 'Licht',
       switchToDark: 'Overschakelen naar donkere modus',
       switchToLight: 'Overschakelen naar lichte modus',
       system: 'Systeem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blauw',
+      brightness: 'Helderheid',
+      chroma: 'Chroma',
+      chromaLightness: 'Chroma en lichtheid',
+      green: 'Groen',
+      hue: 'Tint',
+      lightness: 'Lichtheid',
+      red: 'Rood',
+      redGreen: 'Rood en groen',
+      saturation: 'Verzadiging',
+      saturationBrightness: 'Verzadiging en helderheid',
+      saturationLightness: 'Verzadiging en lichtheid'
+    },
+    command: {
       back: 'Terug',
       close: 'Sluiten',
       filterPlaceholder: 'Typ een commando of zoek…',
+      loading: 'Laden',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
-      results: 'Resultaten'
+      pending: 'Laden',
+      results: '{count} resultaten'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Zoeken…',
-      noMatch: 'Geen overeenkomende gegevens'
+    pageCard: {
+      link: 'Link naar kaart'
+    },
+    pageFeature: {
+      link: 'Link naar functie'
     },
     drawer: {
-      close: 'Sluiten'
+      close: 'Sluiten',
+      pending: 'Laden',
+      resize: 'Formaat wijzigen'
+    },
+    editorDragHandle: {
+      label: 'Sleep om te verplaatsen'
     },
     editorEmojiMenu: {
       label: 'Emoji\'s'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Terug naar home'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} verwijderen'
     },
     header: {
       close: 'Menu sluiten',
       open: 'Menu openen'
     },
-    inputDate: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Leeg',
-      era: 'tijdperk',
-      hour: 'uur',
-      minute: 'minuut',
-      month: 'maand',
-      second: 'seconde',
-      timeZoneName: 'tijdzone',
-      year: 'jaar'
+    datePicker: {
+      clear: 'Datum wissen',
+      trigger: 'Datum kiezen',
+      triggerRange: 'Datums kiezen'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Wissen',
       create: '"{label}" creëren',
+      filterPlaceholder: 'Zoeken…',
+      loading: 'Laden',
       noData: 'Geen gegevens',
       noMatch: 'Geen overeenkomende gegevens',
+      remove: '{label} verwijderen',
+      removed: '{label} verwijderd',
+      results: '{count} resultaten',
+      selectAll: 'Alles selecteren',
       trigger: 'Opties tonen'
     },
-    inputNumber: {
+    input: {
+      clear: 'Wissen'
+    },
+    numberInput: {
       decrement: 'Verlagen',
       increment: 'Verhogen',
       roledescription: 'getalveld'
     },
-    inputRating: {
-      rate: 'Beoordeel met {value} van {length}'
+    rating: {
+      rate: 'Beoordeel met {value} van {length}',
+      rated: 'Beoordeeld met {value} van {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'uur',
-      minute: 'minuut',
-      second: 'seconde',
-      timeZoneName: 'tijdzone'
+    resizable: {
+      resize: 'Formaat wijzigen'
+    },
+    menu: {
+      pending: 'Laden'
+    },
+    navigationMenu: {
+      more: 'Meer pagina\'s over {label}'
     },
     listbox: {
-      filterPlaceholder: 'Zoeken…',
-      noData: 'Geen gegevens',
-      noMatch: 'Geen overeenkomende gegevens'
+      noData: 'Geen gegevens'
     },
-    modal: {
-      close: 'Sluiten'
+    localeSelect: {
+      label: 'Taal'
+    },
+    dialog: {
+      close: 'Sluiten',
+      pending: 'Laden'
     },
     navbar: {
       close: 'Zijbalk sluiten',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Vorige pagina'
     },
-    pinInput: {
-      input: 'pincode, teken {index} van {length}'
+    passwordInput: {
+      show: 'Wachtwoord tonen'
     },
     pricingTable: {
-      caption: 'Prijsplanvergelijking'
+      caption: 'Prijsplanvergelijking',
+      included: 'Inbegrepen',
+      notIncluded: 'Niet inbegrepen'
     },
     prose: {
+      card: {
+        link: 'Link naar kaart'
+      },
       codeCollapse: {
         closeText: 'invouwen',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'Eigenschappen',
         openText: 'tonen'
       },
+      field: {
+        required: 'verplicht'
+      },
       pre: {
         copy: 'Code naar klembord kopiëren'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sluiten',
+      title: 'Navigatie',
       toggle: 'Schakelen'
     },
-    selectMenu: {
-      create: '"{label}" creëren',
+    select: {
+      clear: 'Wissen',
       filterPlaceholder: 'Zoeken…',
+      loading: 'Laden',
+      more: 'nog {count}',
       noData: 'Geen gegevens',
-      noMatch: 'Geen overeenkomende gegevens'
+      noMatch: 'Geen overeenkomende gegevens',
+      results: '{count} resultaten',
+      selectAll: 'Alles selecteren'
     },
     skeleton: {
       label: 'laden'
-    },
-    slideover: {
-      close: 'Sluiten'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Waarde {index} van {total}'
     },
     stepper: {
-      announcement: 'Stap {step} van {total}',
       label: 'voortgang'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Sluiten'
     },
     toaster: {
-      label: 'Melding',
+      region: 'Meldingen',
       viewport: 'Meldingen ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Ingevouwen',
+      expanded: 'Uitgevouwen',
+      loadFailed: '{label} kon niet worden geladen.',
+      loading: 'Laden',
+      pending: 'Laden'
+    },
+    triggerMenu: {
+      loading: 'Laden',
+      noMatch: 'Geen overeenkomende gegevens',
+      pending: 'Laden',
+      results: '{count} resultaten'
     }
   }
 })

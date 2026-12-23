@@ -47,6 +47,8 @@ Use the `items` prop as an array of objects with the following properties:
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, link?: ClassNameValue, linkLeadingIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLabel?: ClassNameValue, separator?: ClassNameValue, separatorIcon?: ClassNameValue }`{lang="ts-type"}
 
+The `aria-*` and `data-*` attributes of an item, like `data-testid`, go to the element its `class` goes to.
+
 You can pass any property from the [Link](/docs/components/link#props) component, like `to` or `target`.
 
 ::component-code
@@ -77,7 +79,7 @@ A `span` is rendered instead of a link when the `to` property is not defined.
 
 ### Separator Icon
 
-Use the `separator-icon` prop to customize the [Icon](/docs/components/icon) between each item. Defaults to `i-lucide-chevron-right`.
+Use the `separator-icon` prop to customize the [Icon](/docs/components/icon) between each item. Defaults to `i-lucide-chevron-right`. It flips in right-to-left text.
 
 ::component-code
 ---
@@ -165,6 +167,29 @@ You have access to the following slots:
 ::tip{to="#slots"}
 You can also use the `#item`, `#item-leading`, `#item-label` and `#item-trailing` slots to customize all items.
 ::
+
+## Parts
+
+The Breadcrumb renders its links from `items`. To arrange the DOM yourself, import its parts from `@nuxt/ui/breadcrumb`. Each one comes with the classes of the Breadcrumb theme.
+
+::component-example
+---
+collapse: true
+name: 'breadcrumb-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Breadcrumb`{lang="ts-type"} | A `nav`. Takes `color`, `ui`, `class` and `as`. Give it an `aria-label`. |
+| `BreadcrumbList`{lang="ts-type"} | An `ol`. |
+| `BreadcrumbItem`{lang="ts-type"} | A `li`. |
+| `BreadcrumbLink`{lang="ts-type"} | A [Link](/docs/components/link) without its own classes, or a `span` without `to`. `to`, `active` and `disabled` pick its classes, and `active` sets `aria-current="page"`. |
+| `BreadcrumbLinkLeadingIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `BreadcrumbLinkLeadingAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `BreadcrumbLinkLabel`{lang="ts-type"} | A `span`. |
+| `BreadcrumbSeparator`{lang="ts-type"} | A `li` with `role="presentation"` and `aria-hidden="true"`, like the separators of `UBreadcrumb`. |
+| `BreadcrumbSeparatorIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
 
 ## API
 

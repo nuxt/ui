@@ -22,7 +22,7 @@ exports[`PricingPlan > renders with as correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -53,7 +53,7 @@ exports[`PricingPlan > renders with as object correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -115,7 +115,7 @@ exports[`PricingPlan > renders with badge slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -188,7 +188,7 @@ exports[`PricingPlan > renders with billing slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -203,7 +203,7 @@ exports[`PricingPlan > renders with body slot correctly 1`] = `
   <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">Body slot</div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -226,7 +226,7 @@ exports[`PricingPlan > renders with button correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <!--v-if-->
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -284,7 +284,7 @@ exports[`PricingPlan > renders with class correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -331,7 +331,7 @@ exports[`PricingPlan > renders with description slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -382,7 +382,7 @@ exports[`PricingPlan > renders with discount slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -449,7 +449,7 @@ exports[`PricingPlan > renders with features slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -504,7 +504,7 @@ exports[`PricingPlan > renders with header slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -535,7 +535,7 @@ exports[`PricingPlan > renders with highlight correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -566,7 +566,7 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
       <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
       <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
-    </div><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    </div><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -597,7 +597,7 @@ exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -648,7 +648,7 @@ exports[`PricingPlan > renders with price slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -679,7 +679,7 @@ exports[`PricingPlan > renders with scale correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -731,7 +731,7 @@ exports[`PricingPlan > renders with tagline slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline slot</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -783,7 +783,7 @@ exports[`PricingPlan > renders with terms slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -830,7 +830,7 @@ exports[`PricingPlan > renders with title slot correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -861,131 +861,7 @@ exports[`PricingPlan > renders with ui correctly 1`] = `
   </div>
   <div data-slot="pricing-plan-footer" class="flex flex-col items-center justify-end gap-12">
     <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
-      <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
-      <!--v-if-->
-    </button>
-    <div data-slot="pricing-plan-terms" class="text-xs/5 text-muted text-center text-balance">Terms</div>
-  </div>
-</div>"
-`;
-
-exports[`PricingPlan > renders with variant outline correctly 1`] = `
-"<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
-  <!--v-if-->
-  <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
-      <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-      <!--v-if--></span>
-    </div>
-    <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
-      <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
-      <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
-    </div>
-    <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
-    </ul>
-  </div>
-  <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
-    <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
-      <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
-      <!--v-if-->
-    </button>
-    <div data-slot="pricing-plan-terms" class="text-xs/5 text-muted text-center text-balance">Terms</div>
-  </div>
-</div>"
-`;
-
-exports[`PricingPlan > renders with variant soft correctly 1`] = `
-"<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-tint">
-  <!--v-if-->
-  <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
-      <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-      <!--v-if--></span>
-    </div>
-    <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
-      <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
-      <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
-    </div>
-    <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
-    </ul>
-  </div>
-  <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
-    <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
-      <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
-      <!--v-if-->
-    </button>
-    <div data-slot="pricing-plan-terms" class="text-xs/5 text-muted text-center text-balance">Terms</div>
-  </div>
-</div>"
-`;
-
-exports[`PricingPlan > renders with variant solid correctly 1`] = `
-"<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-neutral text-contrast">
-  <!--v-if-->
-  <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
-      <div data-slot="pricing-plan-title" class="truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) text-contrast">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-      <!--v-if--></span>
-    </div>
-    <div data-slot="pricing-plan-description" class="text-base text-pretty mt-2 text-faint">Description</div>
-    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
-      <div data-slot="pricing-plan-discount" class="line-through text-xl sm:text-2xl text-faint">$249</div>
-      <div data-slot="pricing-plan-price" class="text-3xl sm:text-4xl font-semibold text-contrast">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="truncate text-xs font-medium text-faint">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="truncate text-xs font-medium text-faint">/month</span></div>
-    </div>
-    <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-sm truncate text-faint">Feature 3</span></li>
-    </ul>
-  </div>
-  <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
-    <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-contrast">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
-      <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
-      <!--v-if-->
-    </button>
-    <div data-slot="pricing-plan-terms" class="text-xs/5 text-center text-balance text-faint">Terms</div>
-  </div>
-</div>"
-`;
-
-exports[`PricingPlan > renders with variant subtle correctly 1`] = `
-"<div data-slot="pricing-plan" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-tint ring ring-default">
-  <!--v-if-->
-  <div data-slot="pricing-plan-body" class="flex flex-col min-w-0">
-    <div data-slot="pricing-plan-title-wrapper" class="flex items-center gap-3">
-      <div data-slot="pricing-plan-title" class="text-strong truncate text-2xl sm:text-3xl text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))">Title</div><span data-slot="pricing-plan-badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-      <!--v-if--></span>
-    </div>
-    <div data-slot="pricing-plan-description" class="text-muted text-base text-pretty mt-2">Description</div>
-    <div data-slot="pricing-plan-price-wrapper" class="flex items-center gap-1 mt-6">
-      <div data-slot="pricing-plan-discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
-      <div data-slot="pricing-plan-price" class="text-strong text-3xl sm:text-4xl font-semibold">$199</div>
-      <div data-slot="pricing-plan-billing" class="flex flex-col justify-between min-w-0"><span data-slot="pricing-plan-billing-period" class="text-default truncate text-xs font-medium">billed annually</span><span data-slot="pricing-plan-billing-cycle" class="text-muted truncate text-xs font-medium">/month</span></div>
-    </div>
-    <ul data-slot="pricing-plan-features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 1</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 2</span></li>
-      <li data-slot="pricing-plan-feature" class="flex items-center gap-2 min-w-0"><span class="iconify i-lucide:circle-check size-4 shrink-0 text-primary" aria-hidden="true" data-slot="pricing-plan-feature-icon"></span><span data-slot="pricing-plan-feature-title" class="text-muted text-sm truncate">Feature 3</span></li>
-    </ul>
-  </div>
-  <div data-slot="pricing-plan-footer" class="flex flex-col gap-6 items-center justify-end">
-    <div data-slot="pricing-plan-tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center">
+    <!--v-if--><button data-slot="pricing-plan-button" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-lg)] [--ui-control-py:var(--ui-control-py-lg)] [--ui-control-gap:var(--ui-control-gap-lg)] [--ui-control-icon-size:var(--ui-control-icon-size-lg)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-lg)/(--ui-control-text-lg--line-height) w-full justify-center" type="button">
       <!--v-if--><span data-slot="button-label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>

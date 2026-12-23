@@ -1,5 +1,14 @@
 import type { VNode } from 'vue'
-import type { AcceptableValue as _AcceptableValue } from 'reka-ui'
+
+// UI SDK's types that several components share, re-exported so an app never needs `@ui-sdk/*` as a dependency of its own.
+// Each component re-exports its own reason, details, state and option types next to its props.
+export type { ActionDetails, ChangeDetails, ChangeOptions, ChangeReason, ChangeSource, CommitDetails, DismissAttemptDetails, DismissAttemptReason, DismissReason, ListFilter, ListHighlightDetails, TextChangeDetails } from '@ui-sdk/core'
+export type { ListAnnouncement, SearchFilter } from '@ui-sdk/vue/autocomplete'
+export type { MatchSegment } from '@ui-sdk/vue/text-match'
+export type { NumberFormat } from '@ui-sdk/vue/number'
+export type { DateMatcher, DateMatchers } from '@ui-sdk/vue/calendar'
+export type { HourCycle } from '@ui-sdk/vue/time-input'
+export type { InputValueChangeReason } from '@ui-sdk/vue/input'
 
 export type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P] | undefined
@@ -32,7 +41,7 @@ export type GetObjectField<MaybeObject, Key extends string> = MaybeObject extend
 
 // NOTE: `Boolean` could potentially cause casting issues, but have been safe so far.
 // https://vuejs.org/guide/components/props.html#boolean-casting
-export type AcceptableValue = Exclude<_AcceptableValue, Record<string, any>> | boolean
+export type AcceptableValue = string | number | bigint | boolean | null
 export type ArrayOrNested<T> = T[] | T[][]
 export type NestedItem<T> = T extends Array<infer I> ? NestedItem<I> : T
 type AllKeys<T> = T extends any ? keyof T : never
@@ -148,3 +157,18 @@ type _NonUnion<T, U> = U extends any
       ? unknown
       : never
   : never
+
+/** Any `aria-*` and `data-*` attribute, like the ones an item passes to the element of its row. */
+export type AriaDataAttributes = {
+  [key: `aria-${string}`]: unknown
+  [key: `data-${string}`]: unknown
+}
+
+/**
+ * An item type without its `aria-*` and `data-*` index signatures.
+ * An `interface` has no index signature, so an item typed by one fits this and not the item type itself.
+ */
+export type WithoutAttributes<T> = { [K in keyof T as `aria-${string}` extends K ? never : `data-${string}` extends K ? never : K]: T[K] }
+
+/** An item type, or the same item typed by an `interface`. Spreads over a union: strings stay as they are. */
+export type LooseItem<T> = T extends object ? T | WithoutAttributes<T> : T

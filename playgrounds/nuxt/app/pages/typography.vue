@@ -12,9 +12,9 @@ Every prose component rendered through comark. Use it to check spacing, colors a
 
 ### Paragraphs
 
-Nuxt UI ships **125+ components** built on *Reka UI* and Tailwind CSS. Read the [installation guide](https://ui.nuxt.com/docs/getting-started/installation/nuxt) or run \`npx nuxi module add ui\` to get started.
+Nuxt UI ships **125+ components** built on *UI SDK* and Tailwind CSS. Read the [installation guide](https://ui.nuxt.com/docs/getting-started/installation/nuxt) or run \`npx nuxi module add ui\` to get started.
 
-Inline components sit in the flow of a paragraph: press :kbd{value="meta"} :kbd{value="K"} to open the command palette, the latest release is :badge[v4.0.0] and :icon{name="i-simple-icons-nuxtdotjs"} renders as an icon.
+Inline components sit in the flow of a paragraph: press :kbd{value="mod"} :kbd{value="K"} to open the command palette, the latest release is :badge[v4.0.0] and :icon{name="i-simple-icons-nuxtdotjs"} renders as an icon.
 
 ### Blockquote
 
@@ -128,12 +128,12 @@ bun add @nuxt/ui
 ### Code preview
 
 ::code-preview
-:kbd{value="meta"} :kbd{value="K"}
+:kbd{value="mod"} :kbd{value="K"}
 
 #code
 
 \`\`\`md
-:kbd{value="meta"} :kbd{value="K"}
+:kbd{value="mod"} :kbd{value="K"}
 \`\`\`
 ::
 
@@ -319,7 +319,7 @@ Defaults to \`false\`. Enables a SQL database to store your data.
 
 ### Kbd
 
-Press :kbd{value="meta"} :kbd{value="K"} to open the command palette.
+Press :kbd{value="mod"} :kbd{value="K"} to open the command palette.
 
 ### Prompt
 

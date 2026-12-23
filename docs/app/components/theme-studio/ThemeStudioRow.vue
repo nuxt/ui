@@ -130,7 +130,7 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
 </script>
 
 <template>
-  <UFormField
+  <UField
     :label="showTextLabel ? label : undefined"
     orientation="horizontal"
     size="xs"
@@ -172,11 +172,11 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
         size="xs"
         color="neutral"
         variant="none"
-        :content="{ bodyLock: false, disableOutsidePointerEvents: false }"
+        :modal="false"
         class="w-10 shrink-0"
         :ui="{
           /* bare until hovered, when a ring says it's editable */
-          base: 'px-1 text-xs justify-end font-mono text-faint focus:text-default focus:ring-1 ring-inset transition-all focus:ring-default hover:ring-1 ring-default',
+          trigger: 'px-1 text-xs justify-end font-mono text-faint focus:text-default focus:ring-1 ring-inset transition-all focus:ring-default hover:ring-1 ring-default',
           value: 'truncate',
           trailing: 'hidden',
           /* the menu would inherit the readout's 10-wide trigger */
@@ -197,8 +197,8 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
         size="xs"
         class="w-10 shrink-0"
         :ui="{
-          root: 'has-[>:focus]:ring-1 ring-inset transition-all has-[>:focus]:ring-default hover:ring-1 ring-default',
-          base: 'px-1 text-xs text-right font-mono text-faint focus:text-default'
+          group: 'has-[>:focus]:ring-1 ring-inset transition-all has-[>:focus]:ring-default hover:ring-1 ring-default',
+          root: 'px-1 text-xs text-right font-mono text-faint focus:text-default'
         }"
         :aria-label="`${label ?? 'Value'} (arrow keys to adjust, Shift for ×10)`"
         @keydown="onReadoutKeydown"
@@ -232,7 +232,7 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
       size="sm"
       color="neutral"
       variant="subtle"
-      :content="{ bodyLock: false, disableOutsidePointerEvents: false }"
+      :modal="false"
       :aria-label="ariaLabel ?? label"
       class="flex-1 group"
     >
@@ -250,5 +250,5 @@ const showTextLabel = computed(() => !props.icon && !chipLabel.value)
     </USelect>
 
     <slot v-else />
-  </UFormField>
+  </UField>
 </template>

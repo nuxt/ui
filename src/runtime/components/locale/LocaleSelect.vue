@@ -1,28 +1,33 @@
 <script lang="ts">
-import type { SelectMenuProps } from '../SelectMenu.vue'
+import type { SelectProps, SelectItemObject } from '../Select.vue'
 import type { Locale } from '../../types/locale'
 
-export interface LocaleSelectProps extends Omit<SelectMenuProps<Locale<any>[], 'code', false>, 'items' | 'modelValue'> {
+export interface LocaleSelectProps extends Omit<SelectProps<SelectItemObject[]>, 'items' | 'modelValue' | 'defaultValue' | 'multiple' | 'itemToValue' | 'itemToLabel' | 'isItemEqualToValue'> {
   locales?: Locale<any>[]
 }
 </script>
 
 <script setup lang="ts">
-import { useForwardProps } from 'reka-ui'
+import { computed, inject } from 'vue'
+import { useForwardAssignedProps } from '../../composables/useForwardProps'
 import { reactiveOmit } from '@vueuse/core'
-import USelectMenu from '../SelectMenu.vue'
+import { useLocale } from '../../composables/useLocale'
+import { formFieldInjectionKey } from '../../composables/useFormField'
+import USelect from '../Select.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<LocaleSelectProps>(), {
-  filter: false,
-  valueKey: 'code',
-  labelKey: 'name'
-})
+const props = defineProps<LocaleSelectProps>()
 
-const selectMenuProps = useForwardProps(reactiveOmit(props, 'locales'))
+const { t } = useLocale()
+// Named after the language, unless a Field around names it with its label
+const inField = !!inject(formFieldInjectionKey, undefined)
+
+const selectProps = useForwardAssignedProps(reactiveOmit(props, 'locales'))
 
 const modelValue = defineModel<string>({ required: true })
+
+const items = computed(() => (props.locales ?? []).map(locale => ({ value: locale.code, label: locale.name })))
 
 function getEmojiFlag(locale: string): string {
   const languageToCountry: Record<string, string> = {
@@ -88,21 +93,22 @@ function getEmojiFlag(locale: string): string {
 </script>
 
 <template>
-  <USelectMenu
-    v-model="modelValue"
-    v-bind="{ ...selectMenuProps, ...$attrs }"
-    :items="locales"
+  <USelect
+    :model-value="modelValue"
+    v-bind="{ 'aria-label': inField ? undefined : t('localeSelect.label'), ...selectProps, ...$attrs }"
+    :items="items"
+    @update:model-value="value => value && (modelValue = value)"
   >
     <template #leading>
-      <span v-if="modelValue" class="size-(--ui-control-icon-size) text-center">
+      <span v-if="modelValue" class="size-(--ui-control-icon-size) text-center" aria-hidden="true">
         {{ getEmojiFlag(modelValue) }}
       </span>
     </template>
 
     <template #item-leading="{ item }">
-      <span class="size-(--ui-control-icon-size) text-center">
-        {{ getEmojiFlag(item.code) }}
+      <span class="size-(--ui-control-icon-size) text-center" aria-hidden="true">
+        {{ getEmojiFlag(item.value) }}
       </span>
     </template>
-  </USelectMenu>
+  </USelect>
 </template>

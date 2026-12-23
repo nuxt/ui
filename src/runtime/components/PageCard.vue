@@ -71,8 +71,9 @@ export interface PageCardSlots {
 
 <script setup lang="ts">
 import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { useSpotlight } from '../composables/useSpotlight'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -89,6 +90,8 @@ const _props = withDefaults(defineProps<PageCardProps>(), {
 const slots = defineSlots<PageCardSlots>()
 
 const props = useComponentProps('pageCard', _props, theme)
+
+const { t } = useLocale()
 
 const cardRef = ref<HTMLElement>()
 
@@ -150,7 +153,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Card link').trim()
+  return (slotText || props.title || t('pageCard.link')).trim()
 })
 </script>
 
@@ -158,7 +161,7 @@ const ariaLabel = computed(() => {
   <Primitive
     ref="cardRef"
     :as="as.root"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'page-card'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -212,5 +215,12 @@ const ariaLabel = computed(() => {
     >
       <span :class="prefix('absolute inset-0')" aria-hidden="true" />
     </ULink>
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none peer absolute inset-0')"
+    />
   </Primitive>
 </template>

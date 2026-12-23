@@ -4,28 +4,26 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import Sidebar from '../../src/runtime/components/Sidebar.vue'
-import Slideover from '../../src/runtime/components/Slideover.vue'
+import Drawer from '../../src/runtime/components/Drawer.vue'
 import { renderEach } from '../component-render'
 import theme from '#build/ui/sidebar'
 
 describe('Sidebar', () => {
-  const variants = Object.keys(theme.variants.variant) as any
   const collapsibles = Object.keys(theme.variants.collapsible) as any
   const sides = Object.keys(theme.variants.side) as any
   const breakpoints = Object.keys(theme.variants.breakpoint) as any
 
   renderEach(Sidebar, [
     // Props
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant } }]),
     ...collapsibles.map((collapsible: string) => [`with collapsible ${collapsible}`, { props: { collapsible } }]),
     ...sides.map((side: string) => [`with side ${side}`, { props: { side } }]),
     ...breakpoints.map((breakpoint: string) => [`with breakpoint ${breakpoint}`, { props: { breakpoint } }]),
     ['with title', { props: { title: 'Sidebar Title' } }],
     ['with description', { props: { title: 'Sidebar Title', description: 'Sidebar Description' } }],
     ['with close', { props: { title: 'Sidebar Title', close: true, collapsible: 'icon' as const } }],
-    ['with mode modal', { props: { mode: 'modal' as const, menu: { portal: false } } }],
-    ['with mode slideover', { props: { mode: 'slideover' as const, menu: { portal: false } } }],
-    ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
+    ['with mode dialog', { props: { mode: 'dialog' as const } }],
+    ['with mode drawer from the bottom', { props: { mode: 'drawer' as const, menu: { side: 'bottom' as const } } }],
+    ['with mode drawer', { props: { mode: 'drawer' as const } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
     ['with resizable', { props: { resizable: true, collapsible: 'icon' as const } }],
@@ -42,9 +40,9 @@ describe('Sidebar', () => {
   ])
 
   it('mounts the mobile menu once opened', async () => {
-    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', menu: { portal: false } }, slots: { default: () => 'Default slot' } })
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl' }, slots: { default: () => 'Default slot' } })
 
-    expect(wrapper.findComponent(Slideover).exists()).toBe(false)
+    expect(wrapper.findComponent(Drawer).exists()).toBe(false)
 
     await wrapper.setProps({ open: true })
     await vi.dynamicImportSettled()
@@ -52,8 +50,8 @@ describe('Sidebar', () => {
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
   })
 
-  it('mounts the mobile menu before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(Sidebar, { props: { breakpoint: '2xl', menu: { portal: false, unmountOnHide: false } }, slots: { default: () => 'Default slot' } })
+  it('mounts the mobile menu before opening with `content.keepMounted`', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { breakpoint: '2xl', menu: { content: { keepMounted: true } } }, slots: { default: () => 'Default slot' } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
@@ -64,7 +62,6 @@ describe('Sidebar', () => {
       props: {
         'open': false,
         'breakpoint': 'sm' as const,
-        'menu': { portal: false },
         'onUpdate:open': (open: boolean) => wrapper.setProps({ open })
       },
       slots: { default: () => 'Default slot' }
@@ -372,7 +369,7 @@ describe('Sidebar', () => {
 
   it('closes the mobile menu when the route changes', async () => {
     const mount = (autoClose?: boolean) => mountSuspended(Sidebar, {
-      props: { open: false, breakpoint: '2xl', menu: { portal: false }, autoClose },
+      props: { open: false, breakpoint: '2xl', autoClose },
       slots: { default: () => 'Default slot' }
     })
 
@@ -395,16 +392,20 @@ describe('Sidebar', () => {
     expect(kept.find('[role="dialog"]').exists()).toBe(true)
   })
 
-  it('names the mobile menu without a title', async () => {
-    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', menu: { portal: false } } })
+  it.each([
+    ['without a title', {}, 'Navigation'],
+    ['with a title', { title: 'Settings' }, 'Settings'],
+    ['with a menu title', { title: 'Settings', menu: { title: 'Account' } }, 'Account']
+  ])('names the mobile menu %s', async (_, props, name) => {
+    const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: '2xl', ...props }, slots: { default: () => 'Default slot' } })
+
     await wrapper.setProps({ open: true })
     await vi.dynamicImportSettled()
 
     const dialog = wrapper.find('[role="dialog"]')
-    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Open sidebar')
-
-    await wrapper.setProps({ title: 'Navigation' })
-    expect(wrapper.find(`#${dialog.attributes('aria-labelledby')}`).text()).toBe('Navigation')
+    const labelledby = dialog.attributes('aria-labelledby')
+    expect(labelledby).toBeTruthy()
+    expect(dialog.find(`[id="${labelledby}"]`).text()).toBe(name)
   })
 
   it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {

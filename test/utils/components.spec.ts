@@ -51,12 +51,19 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     expect(detected!.size).toBeLessThan(10)
   })
 
+  it('resolves the themes a component styles itself with', async () => {
+    // CheckboxGroup styles its items with the `checkbox` theme and renders no Checkbox
+    const detected = await detectUsedComponents([fixtureUsing('<UCheckboxGroup :items="[]" />')], 'U', componentDir)
+
+    expect(detected).toContain('CheckboxGroup')
+    expect(detected).toContain('Checkbox')
+  })
+
   it('resolves the lazy loaded overlays of menu components', async () => {
     for (const component of ['Header', 'Sidebar']) {
       const detected = await detectUsedComponents([fixtureUsing(`<U${component} />`)], 'U', componentDir)
 
-      expect(detected).toContain('Modal')
-      expect(detected).toContain('Slideover')
+      expect(detected).toContain('Dialog')
       expect(detected).toContain('Drawer')
     }
   })
@@ -80,9 +87,9 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
   })
 
   it('always includes components from includeComponents', async () => {
-    const detected = await detectUsedComponents([fixtureUsing('<div>no nuxt ui here</div>')], 'U', componentDir, ['Modal'])
+    const detected = await detectUsedComponents([fixtureUsing('<div>no nuxt ui here</div>')], 'U', componentDir, ['Dialog'])
 
-    expect(detected).toContain('Modal')
+    expect(detected).toContain('Dialog')
     expect(detected).toContain('Button')
   })
 
@@ -297,7 +304,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       '<script setup lang="ts">',
       'import Button from \'@nuxt/ui/components/Button.vue\'',
       'import Calendar from \'@nuxt/ui/runtime/components/Calendar.vue\'',
-      'const Modal = defineAsyncComponent(() => import(\'#ui/components/Modal.vue\'))',
+      'const Dialog = defineAsyncComponent(() => import(\'#ui/components/Dialog.vue\'))',
       'import ColorModeSwitch from \'@nuxt/ui/components/color-mode/ColorModeSwitch.vue\'',
       'import LocaleSelect from \'#ui/components/locale/LocaleSelect.vue\'',
       '</script>'
@@ -306,12 +313,12 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
     expect(detected).toContain('Calendar')
-    expect(detected).toContain('Modal')
+    expect(detected).toContain('Dialog')
     // from a subdirectory, with what they render
     expect(detected).toContain('ColorModeSwitch')
     expect(detected).toContain('Switch')
     expect(detected).toContain('LocaleSelect')
-    expect(detected).toContain('SelectMenu')
+    expect(detected).toContain('Select')
   })
 
   it('detects kebab-case names given as a string', async () => {
@@ -335,7 +342,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     writeFileSync(join(dir, 'MyButton.vue'), [
       '<script setup lang="ts">',
       'import button from \'#build/ui/button\'',
-      'import inputMenu from \'#ui/theme/input-menu\'',
+      'import combobox from \'#ui/theme/combobox\'',
       'import pageToc from \'@nuxt/ui/runtime/theme/page-toc\'',
       'import pageCTA from \'#build/ui/page-cta\'',
       '</script>'
@@ -343,9 +350,28 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
 
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
-    expect(detected).toContain('InputMenu')
+    expect(detected).toContain('Combobox')
     expect(detected).toContain('PageToc')
     expect(detected).toContain('PageCTA')
+  })
+
+  it('detects the parts of a component imported to arrange its DOM', async () => {
+    const dir = fixtureRoot()
+    writeFileSync(join(dir, 'FileTabs.vue'), [
+      '<script setup lang="ts">',
+      'import { Tabs, TabsList } from \'@nuxt/ui/tabs\'',
+      'import { Accordion } from \'#ui/parts/accordion\'',
+      'import ui from \'@nuxt/ui/vite\'',
+      'import { tv } from \'@nuxt/ui/utils\'',
+      '</script>'
+    ].join('\n'))
+
+    const detected = await detectUsedComponents([dir], 'U', componentDir)
+    expect(detected).toContain('Tabs')
+    expect(detected).toContain('Accordion')
+    // The other paths of the package aren't components
+    expect(detected).not.toContain('Vite')
+    expect(detected).not.toContain('Utils')
   })
 
   it('detects components in HTML files', async () => {

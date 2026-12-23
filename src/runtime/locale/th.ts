@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'ปิด'
     },
+    alertDialog: {
+      cancel: 'ยกเลิก',
+      confirm: 'ดำเนินการต่อ',
+      pending: 'กำลังโหลด'
+    },
     authForm: {
-      hidePassword: 'ซ่อนรหัสผ่าน',
-      showPassword: 'แสดงรหัสผ่าน',
       submit: 'ดำเนินการต่อ'
+    },
+    autocomplete: {
+      clear: 'ล้าง',
+      loading: 'กำลังโหลด',
+      noData: 'ไม่มีข้อมูล',
+      noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      results: '{count} ผลลัพธ์',
+      trigger: 'แสดงตัวเลือก'
     },
     banner: {
       close: 'ปิด'
     },
+    blogPost: {
+      link: 'ลิงก์โพสต์'
+    },
     breadcrumb: {
       label: 'เส้นทางนำทาง'
     },
+    button: {
+      pending: 'กำลังโหลด'
+    },
     calendar: {
-      label: 'วันที่ของกิจกรรม',
       monthPicker: 'ตัวเลือกเดือน',
       nextMonth: 'เดือนถัดไป',
       nextYear: 'ปีถัดไป',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ภาพหมุนเวียน',
       slide: 'สไลด์',
       slideLabel: '{slide} จาก {total}'
+    },
+    changelogVersion: {
+      link: 'ลิงก์เวอร์ชัน'
+    },
+    chart: {
+      label: 'แผนภูมิ'
     },
     chatAttachment: {
       uploading: 'กำลังอัปโหลด',
@@ -55,27 +77,55 @@ export default defineLocale<Messages>({
       reload: 'ลองอีกครั้ง',
       stop: 'หยุดการสร้าง'
     },
+    checkboxGroup: {
+      selectAll: 'เลือกทั้งหมด'
+    },
     colorMode: {
       dark: 'มืด',
+      label: 'โหมดสี',
       light: 'สว่าง',
       switchToDark: 'เปลี่ยนเป็นโหมดมืด',
       switchToLight: 'เปลี่ยนเป็นโหมดสว่าง',
       system: 'ระบบ'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'อัลฟา',
+      blue: 'สีน้ำเงิน',
+      brightness: 'ความสว่างจ้า',
+      chroma: 'โครมา',
+      chromaLightness: 'โครมาและความสว่าง',
+      green: 'สีเขียว',
+      hue: 'เฉดสี',
+      lightness: 'ความสว่าง',
+      red: 'สีแดง',
+      redGreen: 'สีแดงและสีเขียว',
+      saturation: 'ความอิ่มตัว',
+      saturationBrightness: 'ความอิ่มตัวและความสว่างจ้า',
+      saturationLightness: 'ความอิ่มตัวและความสว่าง'
+    },
+    command: {
       back: 'ย้อนกลับ',
       close: 'ปิด',
       filterPlaceholder: 'พิมพ์คำสั่งหรือค้นหา…',
+      loading: 'กำลังโหลด',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
-      results: 'ผลลัพธ์'
+      pending: 'กำลังโหลด',
+      results: '{count} ผลลัพธ์'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ค้นหา…',
-      noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
+    pageCard: {
+      link: 'ลิงก์การ์ด'
+    },
+    pageFeature: {
+      link: 'ลิงก์ฟีเจอร์'
     },
     drawer: {
-      close: 'ปิด'
+      close: 'ปิด',
+      pending: 'กำลังโหลด',
+      resize: 'ปรับขนาด'
+    },
+    editorDragHandle: {
+      label: 'ลากเพื่อย้าย'
     },
     editorEmojiMenu: {
       label: 'อีโมจิ'
@@ -89,53 +139,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'กลับไปยังหน้าหลัก'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'ลบ {filename}'
     },
     header: {
       close: 'ปิดเมนู',
       open: 'เปิดเมนู'
     },
-    inputDate: {
-      day: 'วัน',
-      dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
-      empty: 'ว่าง',
-      era: 'สมัย',
-      hour: 'ชั่วโมง',
-      minute: 'นาที',
-      month: 'เดือน',
-      second: 'วินาที',
-      timeZoneName: 'เขตเวลา',
-      year: 'ปี'
+    datePicker: {
+      clear: 'ล้างวันที่',
+      trigger: 'เลือกวันที่',
+      triggerRange: 'เลือกช่วงวันที่'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'ล้าง',
       create: 'สร้าง "{label}"',
+      filterPlaceholder: 'ค้นหา…',
+      loading: 'กำลังโหลด',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      remove: 'ลบ {label}',
+      removed: 'ลบ {label} แล้ว',
+      results: '{count} ผลลัพธ์',
+      selectAll: 'เลือกทั้งหมด',
       trigger: 'แสดงตัวเลือก'
     },
-    inputNumber: {
+    input: {
+      clear: 'ล้าง'
+    },
+    numberInput: {
       decrement: 'ลด',
       increment: 'เพิ่ม',
       roledescription: 'ช่องตัวเลข'
     },
-    inputRating: {
-      rate: 'ให้คะแนน {value} จาก {length}'
+    rating: {
+      rate: 'ให้คะแนน {value} จาก {length}',
+      rated: 'ได้คะแนน {value} จาก {length}'
     },
-    inputTime: {
-      dayPeriod: 'ก่อนเที่ยง/หลังเที่ยง',
-      hour: 'ชั่วโมง',
-      minute: 'นาที',
-      second: 'วินาที',
-      timeZoneName: 'เขตเวลา'
+    resizable: {
+      resize: 'ปรับขนาด'
+    },
+    menu: {
+      pending: 'กำลังโหลด'
+    },
+    navigationMenu: {
+      more: 'หน้า {label} เพิ่มเติม'
     },
     listbox: {
-      filterPlaceholder: 'ค้นหา…',
-      noData: 'ไม่มีข้อมูล',
-      noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
+      noData: 'ไม่มีข้อมูล'
     },
-    modal: {
-      close: 'ปิด'
+    localeSelect: {
+      label: 'ภาษา'
+    },
+    dialog: {
+      close: 'ปิด',
+      pending: 'กำลังโหลด'
     },
     navbar: {
       close: 'ปิดแถบด้านข้าง',
@@ -152,13 +210,18 @@ export default defineLocale<Messages>({
       page: 'หน้า {page}',
       prev: 'หน้าที่แล้ว'
     },
-    pinInput: {
-      input: 'รหัส PIN ตัวที่ {index} จาก {length}'
+    passwordInput: {
+      show: 'แสดงรหัสผ่าน'
     },
     pricingTable: {
-      caption: 'การเปรียบเทียบราคา'
+      caption: 'การเปรียบเทียบราคา',
+      included: 'รวมอยู่',
+      notIncluded: 'ไม่รวม'
     },
     prose: {
+      card: {
+        link: 'ลิงก์การ์ด'
+      },
       codeCollapse: {
         closeText: 'ย่อ',
         label: '{text} {name}',
@@ -170,6 +233,9 @@ export default defineLocale<Messages>({
         label: '{text} {name}',
         name: 'คุณสมบัติ',
         openText: 'แสดง'
+      },
+      field: {
+        required: 'จำเป็น'
       },
       pre: {
         copy: 'คัดลอกโค้ดไปยังคลิปบอร์ด'
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'ปิด',
+      title: 'การนำทาง',
       toggle: 'สลับ'
     },
-    selectMenu: {
-      create: 'สร้าง "{label}"',
+    select: {
+      clear: 'ล้าง',
       filterPlaceholder: 'ค้นหา…',
+      loading: 'กำลังโหลด',
+      more: 'อีก {count} รายการ',
       noData: 'ไม่มีข้อมูล',
-      noMatch: 'ไม่พบข้อมูลที่ตรงกัน'
+      noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      results: '{count} ผลลัพธ์',
+      selectAll: 'เลือกทั้งหมด'
     },
     skeleton: {
       label: 'กำลังโหลด'
-    },
-    slideover: {
-      close: 'ปิด'
     },
     slider: {
       max: 'สูงสุด',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'ค่าที่ {index} จาก {total}'
     },
     stepper: {
-      announcement: 'ขั้นตอนที่ {step} จาก {total}',
       label: 'ความคืบหน้า'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'ปิด'
     },
     toaster: {
-      label: 'การแจ้งเตือน',
+      region: 'การแจ้งเตือน',
       viewport: 'การแจ้งเตือน ({hotkey})'
+    },
+    tree: {
+      collapsed: 'ย่อแล้ว',
+      expanded: 'ขยายแล้ว',
+      loadFailed: 'ไม่สามารถโหลด {label} ได้',
+      loading: 'กำลังโหลด',
+      pending: 'กำลังโหลด'
+    },
+    triggerMenu: {
+      loading: 'กำลังโหลด',
+      noMatch: 'ไม่พบข้อมูลที่ตรงกัน',
+      pending: 'กำลังโหลด',
+      results: '{count} ผลลัพธ์'
     }
   }
 })

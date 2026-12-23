@@ -85,9 +85,9 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
   }
   const mode = attributes.find(attribute => attribute.name === 'mode')
   const modeValue = mode && valueSource(ctx, mode)
-  // A bound `mode` can be `modal` at runtime
+  // A bound `mode` can be `modal` at runtime. A static one is already `dialog` in the output, the AST is the original source
   if (mode && (modeValue?.replace(/['"]/g, '') === 'modal' || (mode.kind === 'bind' && !/^(['"])\w+\1$/.test(modeValue ?? '')))) {
-    report(ctx, SECTION, mode.prop.loc.start.offset, '`mode="modal"` is no longer fullscreen without a transition, merge `fullscreen: true` and `transition: false` into `menu` to keep it')
+    report(ctx, SECTION, mode.prop.loc.start.offset, '`mode="modal"` is `dialog` now and no longer fullscreen without a transition, merge `fullscreen: true` and `transition: false` into `menu` to keep it')
   }
   // `v-bind="{ collapsible: true }"` can hold any of the props above
   for (const prop of element.props) {

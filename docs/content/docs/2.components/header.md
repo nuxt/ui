@@ -115,7 +115,7 @@ slots:
 
 ### Mode
 
-Use the `mode` prop to change the mode of the header menu. Defaults to `modal`.
+Use the `mode` prop to change the mode of the header menu. Defaults to `dialog`.
 
 Use the `body` slot to fill the menu body (under the header) or the `content` slot to fill the entire menu.
 
@@ -136,8 +136,7 @@ options:
     label: 'mode'
     default: 'drawer'
     items:
-      - modal
-      - slideover
+      - dialog
       - drawer
 props:
   class: 'w-full'
@@ -213,7 +212,7 @@ props:
 
 Use the Header component in your `app.vue` or in a layout:
 
-```vue [app.vue]{28-51}
+```vue [app.vue]{26-49}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
@@ -239,40 +238,38 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #title>
-        <Logo class="h-6 w-auto" />
-      </template>
+  <UHeader>
+    <template #title>
+      <Logo class="h-6 w-auto" />
+    </template>
 
-      <UNavigationMenu :items="items" />
+    <UNavigationMenu :items="items" />
 
-      <template #end>
-        <UColorModeButton />
+    <template #end>
+      <UColorModeButton />
 
-        <UButton
-          color="neutral"
-          variant="ghost"
-          to="https://github.com/nuxt/ui"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-        />
-      </template>
+      <UButton
+        color="neutral"
+        variant="ghost"
+        to="https://github.com/nuxt/ui"
+        target="_blank"
+        icon="i-simple-icons-github"
+        aria-label="GitHub"
+      />
+    </template>
 
-      <template #body>
-        <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
-      </template>
-    </UHeader>
+    <template #body>
+      <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
+    </template>
+  </UHeader>
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <UFooter />
-  </UApp>
+  <UFooter />
 </template>
 ```
 

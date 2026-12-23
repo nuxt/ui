@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Resizable parts > renders the DOM the app arranges 1`] = `
+"<div class="size-full overflow-hidden" data-slot="resizable" data-orientation="horizontal" style="display: flex; flex-direction: row;">
+  <div class="flex overflow-hidden" id="files" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 0; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 30%);">Files</div>
+  <div class="group relative outline-focus focus-visible:outline-(length:--ui-focus-width) before:absolute before:inset-0 before:transition-colors data-hovering:before:bg-primary data-dragging:before:bg-primary data-disabled:before:bg-transparent motion-reduce:before:transition-none" aria-label="Resize files" data-slot="resizable-handle" role="separator" aria-orientation="vertical" data-orientation="horizontal" style="touch-action: none; user-select: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto;"></div>
+  <div class="flex overflow-hidden" id="editor" data-slot="resizable-panel" data-orientation="horizontal" style="min-width: 0; min-height: 0; flex-grow: 1; flex-shrink: 1; flex-basis: var(--resizable-panel-size, 0px);">Editor</div>
+</div>"
+`;

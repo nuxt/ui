@@ -176,7 +176,7 @@ props:
       icon: 'i-lucide-square-play'
       color: 'neutral'
     - label: 'Explore components'
-      to: '/docs/components/app'
+      to: '/docs/components'
       color: 'neutral'
       variant: 'subtle'
       trailingIcon: 'i-lucide-arrow-right'
@@ -222,7 +222,7 @@ props:
       to: '/docs/getting-started/integrations/color-mode'
   links:
     - label: 'Explore components'
-      to: '/docs/components/app'
+      to: '/docs/components'
       color: 'neutral'
       variant: 'subtle'
       trailingIcon: 'i-lucide-arrow-right'
@@ -275,7 +275,7 @@ props:
       to: '/docs/getting-started/integrations/color-mode'
   links:
     - label: 'Explore components'
-      to: '/docs/components/app'
+      to: '/docs/components'
       color: 'neutral'
       variant: 'subtle'
       trailingIcon: 'i-lucide-arrow-right'

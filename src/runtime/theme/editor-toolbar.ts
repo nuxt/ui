@@ -1,11 +1,12 @@
 import { defineTheme } from '../utils/theme'
 
+// The toolbar's own classes are Toolbar's: these slots add to them
 export default defineTheme({
   slots: {
-    root: 'flex items-stretch gap-1.5',
+    root: '',
     menu: 'focus:outline-none',
-    group: 'flex items-center gap-0.5',
-    separator: 'w-px self-stretch bg-border'
+    group: '',
+    separator: ''
   },
   variants: {
     layout: {

@@ -43,8 +43,9 @@ export interface PageFeatureSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { getSlotChildrenText, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -59,6 +60,8 @@ const _props = withDefaults(defineProps<PageFeatureProps>(), {
 const slots = defineSlots<PageFeatureSlots>()
 
 const props = useComponentProps('pageFeature', _props, theme)
+
+const { t } = useLocale()
 
 const overrides = useComponentOverrides((ui: PageFeature['AppConfig']['ui']) => ui.pageFeature)
 const prefix = usePrefix()
@@ -75,14 +78,14 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Feature link').trim()
+  return (slotText || props.title || t('pageFeature.link')).trim()
 })
 </script>
 
 <template>
   <Primitive
     :as="as.root"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'page-feature'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -104,6 +107,13 @@ const ariaLabel = computed(() => {
       >
         <span :class="prefix('absolute inset-0')" aria-hidden="true" />
       </ULink>
+      <button
+        v-else-if="props.onClick"
+        type="button"
+        :aria-label="ariaLabel"
+        v-bind="{ ...$attrs, 'data-slot': undefined }"
+        :class="prefix('focus:outline-none peer absolute inset-0')"
+      />
 
       <slot>
         <Primitive v-if="props.title || !!slots.title" :as="as.title" data-slot="page-feature-title" :class="ui.title({ class: props.ui?.title })">

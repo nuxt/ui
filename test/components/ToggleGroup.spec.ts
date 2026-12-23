@@ -2,6 +2,8 @@ import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ToggleGroup from '../../src/runtime/components/ToggleGroup.vue'
+import type { ToggleGroupItem } from '../../src/runtime/components/ToggleGroup.vue'
+import { createToggleGroupController } from '../../src/runtime/composables/controllers'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import { renderForm } from '../utils/form'
@@ -29,23 +31,22 @@ describe('ToggleGroup', () => {
     // Props
     ['with items', { props }],
     ['with labels', { props: { items: [{ label: 'Day' }, { label: 'Week' }, { label: 'Month' }] } }],
-    ['with defaultValue', { props: { ...props, defaultValue: 'center' } }],
-    ['with modelValue', { props: { ...props, modelValue: 'center' } }],
-    ['with type multiple', { props: { ...props, type: 'multiple', modelValue: ['left', 'center'] } }],
+    ['with defaultValue', { props: { ...props, defaultValue: ['center'] } }],
+    ['with modelValue', { props: { ...props, modelValue: ['center'] } }],
+    ['with multiple', { props: { ...props, multiple: true, modelValue: ['left', 'center'] } }],
     ['with disabled', { props: { ...props, disabled: true } }],
     ['with orientation vertical', { props: { ...props, orientation: 'vertical' } }],
     ['with attached', { props: { ...props, attached: true, variant: 'outline' } }],
     ['with attached vertical', { props: { ...props, attached: true, variant: 'outline', orientation: 'vertical' } }],
     ['with color', { props: { ...props, color: 'primary' } }],
     ['with variant', { props: { ...props, variant: 'outline' } }],
-    ['with activeColor', { props: { ...props, modelValue: 'center', activeColor: 'neutral' } }],
-    ['with activeVariant', { props: { ...props, modelValue: 'center', activeVariant: 'solid' } }],
+    ['with activeColor', { props: { ...props, modelValue: ['center'], activeColor: 'neutral' } }],
+    ['with activeVariant', { props: { ...props, modelValue: ['center'], activeVariant: 'solid' } }],
     ['with size', { props: { ...props, size: 'xl' } }],
-    ['with valueKey', { props: { items: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], valueKey: 'id', modelValue: 'b' } }],
-    ['with labelKey', { props: { items: [{ value: 'a', name: 'A' }, { value: 'b', name: 'B' }], labelKey: 'name' } }],
+    ['without values', { props: { items: [{ label: 'A' }, { label: 'B' }], modelValue: ['1'] } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'gap-2' } }],
-    ['with ui', { props: { ...props, ui: { root: 'gap-2', item: 'rounded-full' } } }],
+    ['with ui', { props: { ...props, ui: { root: 'gap-2', toggle: 'rounded-full' } } }],
     // Slots
     ['with leading slot', { props, slots: { leading: () => 'Leading slot' } }],
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
@@ -58,12 +59,65 @@ describe('ToggleGroup', () => {
 
     await buttons[0]!.trigger('click')
     await buttons[1]!.trigger('click')
-    expect(wrapper.emitted('update:modelValue')).toEqual([['left'], ['center']])
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['left']], [['center']]])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'item-press' })
     expect(buttons.map(button => button.attributes('aria-pressed'))).toEqual(['false', 'true', 'false'])
   })
 
-  it('presses several items with type multiple', async () => {
-    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, type: 'multiple' } })
+  it('unpresses the pressed item unless deselectable is false', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: ['left'] } })
+    await wrapper.findAll('button')[0]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+
+    const locked = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: ['left'], deselectable: false } })
+    await locked.findAll('button')[0]!.trigger('click')
+    expect(locked.emitted('update:modelValue')).toBeUndefined()
+    expect(locked.findAll('button')[0]!.attributes('aria-pressed')).toBe('true')
+  })
+
+  it('skips a disabled item', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props })
+    const disabled = wrapper.findAll('button')[2]!
+
+    expect(disabled.attributes('aria-disabled')).toBe('true')
+    await disabled.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('gives an item without a value its index', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items: [{ label: 'A' }, { label: 'B' }] } })
+
+    await wrapper.findAll('button')[1]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['1']]])
+  })
+
+  it('keeps its value when the change is canceled', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, onValueChange: (_: string[], details: { cancel: () => void }) => details.cancel() } })
+
+    await wrapper.findAll('button')[0]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.findAll('button')[0]!.attributes('aria-pressed')).toBe('false')
+  })
+
+  it('is changed from a controller', async () => {
+    const controller = createToggleGroupController()
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, multiple: true, controller } })
+
+    controller.setValue(['left', 'center'])
+    await flushPromises()
+    expect(controller.getValue()).toEqual(['left', 'center'])
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['left', 'center']]])
+    expect(wrapper.vm.controller).toBe(controller)
+  })
+
+  it('passes the pressed state to the slots', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: ['center'] }, slots: { default: ({ item, pressed }: any) => `${item.value}:${pressed}` } })
+
+    expect(wrapper.findAll('button').map(button => button.text())).toEqual(['left:false', 'center:true', 'right:false'])
+  })
+
+  it('presses several items with multiple', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, multiple: true } })
     const buttons = wrapper.findAll('button')
 
     await buttons[0]!.trigger('click')
@@ -72,8 +126,17 @@ describe('ToggleGroup', () => {
     expect(buttons.map(button => button.attributes('aria-pressed'))).toEqual(['true', 'true', 'false'])
   })
 
+  it('keeps the custom fields of an item off the element', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items: [{ 'label': 'Bold', 'shortcut': 'B', 'aria-describedby': 'hint', 'data-id': '1' }] as ToggleGroupItem<{ shortcut: string }>[] } })
+    const toggle = wrapper.find('[data-slot="toggle"]')
+
+    expect(toggle.attributes('shortcut')).toBeUndefined()
+    expect(toggle.attributes('aria-describedby')).toBe('hint')
+    expect(toggle.attributes('data-id')).toBe('1')
+  })
+
   it('passes accessibility tests', async () => {
-    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: 'center' } })
+    const wrapper = await mountSuspended(ToggleGroup, { props: { ...props, defaultValue: ['center'] } })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
@@ -85,16 +148,16 @@ describe('ToggleGroup', () => {
           validateOn,
           validateOnInputDelay: 0,
           async validate(state: any) {
-            if (state.value !== 'center')
+            if (state.value?.[0] !== 'center')
               return [{ name: 'value', message: 'Error message' }]
             return []
           }
         },
         slotVars: { items },
         slotTemplate: `
-        <UFormField name="value" label="Alignment">
+        <UField name="value" label="Alignment">
           <UToggleGroup v-model="state.value" :items="items" />
-        </UFormField>
+        </UField>
         `
       })
       return { wrapper, buttons: wrapper.findAll('button') }
@@ -125,7 +188,7 @@ describe('ToggleGroup', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
 
-    test('labels the group with the FormField label', async () => {
+    test('labels the group with the Field label', async () => {
       const { wrapper } = await createForm()
       const label = wrapper.find('label')
 

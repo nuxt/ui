@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: '닫기'
     },
+    alertDialog: {
+      cancel: '취소',
+      confirm: '계속',
+      pending: '로딩 중'
+    },
     authForm: {
-      hidePassword: '비밀번호 숨기기',
-      showPassword: '비밀번호 표시',
       submit: '계속'
+    },
+    autocomplete: {
+      clear: '지우기',
+      loading: '로딩 중',
+      noData: '데이터가 없습니다.',
+      noMatch: '일치하는 데이터가 없습니다.',
+      results: '결과 {count}개',
+      trigger: '옵션 표시'
     },
     banner: {
       close: '닫기'
     },
+    blogPost: {
+      link: '게시물 링크'
+    },
     breadcrumb: {
       label: '탐색 경로'
     },
+    button: {
+      pending: '로딩 중'
+    },
     calendar: {
-      label: '이벤트 날짜',
       monthPicker: '월 선택',
       nextMonth: '다음 달',
       nextYear: '다음 해',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: '캐러셀',
       slide: '슬라이드',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: '버전 링크'
+    },
+    chart: {
+      label: '차트'
     },
     chatAttachment: {
       uploading: '업로드 중',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: '생각했습니다',
       thoughtFor: '{duration} 동안 생각했습니다'
     },
+    checkboxGroup: {
+      selectAll: '모두 선택'
+    },
     colorMode: {
       dark: '다크',
+      label: '색상 모드',
       light: '라이트',
       switchToDark: '다크 모드로 전환',
       switchToLight: '라이트 모드로 전환',
       system: '시스템'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: '알파',
+      blue: '파랑',
+      brightness: '밝기',
+      chroma: '크로마',
+      chromaLightness: '크로마와 명도',
+      green: '초록',
+      hue: '색조',
+      lightness: '명도',
+      red: '빨강',
+      redGreen: '빨강과 초록',
+      saturation: '채도',
+      saturationBrightness: '채도와 밝기',
+      saturationLightness: '채도와 명도'
+    },
+    command: {
       back: '뒤로',
       close: '닫기',
       filterPlaceholder: '명령을 입력하거나 검색…',
+      loading: '로딩 중',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
-      results: '결과'
+      pending: '로딩 중',
+      results: '결과 {count}개'
     },
-    dropdownMenu: {
-      filterPlaceholder: '검색…',
-      noMatch: '일치하는 데이터가 없습니다.'
+    pageCard: {
+      link: '카드 링크'
+    },
+    pageFeature: {
+      link: '기능 링크'
     },
     drawer: {
-      close: '닫기'
+      close: '닫기',
+      pending: '로딩 중',
+      resize: '크기 조정'
+    },
+    editorDragHandle: {
+      label: '드래그하여 이동'
     },
     editorEmojiMenu: {
       label: '이모지'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: '홈으로 돌아가기'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} 제거'
     },
     header: {
       close: '메뉴 닫기',
       open: '메뉴 열기'
     },
-    inputDate: {
-      day: '일',
-      dayPeriod: '오전/오후',
-      empty: '비어 있음',
-      era: '연호',
-      hour: '시',
-      minute: '분',
-      month: '월',
-      second: '초',
-      timeZoneName: '시간대',
-      year: '연도'
+    datePicker: {
+      clear: '날짜 지우기',
+      trigger: '날짜 선택',
+      triggerRange: '기간 선택'
     },
-    inputMenu: {
+    combobox: {
+      clear: '지우기',
       create: '"{label}" 생성',
+      filterPlaceholder: '검색…',
+      loading: '로딩 중',
       noData: '데이터가 없습니다.',
       noMatch: '일치하는 데이터가 없습니다.',
+      remove: '{label} 제거',
+      removed: '{label} 제거됨',
+      results: '결과 {count}개',
+      selectAll: '모두 선택',
       trigger: '옵션 표시'
     },
-    inputNumber: {
+    input: {
+      clear: '지우기'
+    },
+    numberInput: {
       decrement: '감소',
       increment: '증가',
       roledescription: '숫자 필드'
     },
-    inputRating: {
-      rate: '{length}점 중 {value}점으로 평가'
+    rating: {
+      rate: '{length}점 중 {value}점으로 평가',
+      rated: '{length}점 중 {value}점'
     },
-    inputTime: {
-      dayPeriod: '오전/오후',
-      hour: '시',
-      minute: '분',
-      second: '초',
-      timeZoneName: '시간대'
+    resizable: {
+      resize: '크기 조정'
+    },
+    menu: {
+      pending: '로딩 중'
+    },
+    navigationMenu: {
+      more: '{label} 페이지 더 보기'
     },
     listbox: {
-      filterPlaceholder: '검색…',
-      noData: '데이터가 없습니다.',
-      noMatch: '일치하는 데이터가 없습니다.'
+      noData: '데이터가 없습니다.'
     },
-    modal: {
-      close: '닫기'
+    localeSelect: {
+      label: '언어'
+    },
+    dialog: {
+      close: '닫기',
+      pending: '로딩 중'
     },
     navbar: {
       close: '사이드바 닫기',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: '{page} 페이지',
       prev: '이전 페이지'
     },
-    pinInput: {
-      input: 'PIN 코드, {length}자 중 {index}번째 문자'
+    passwordInput: {
+      show: '비밀번호 표시'
     },
     pricingTable: {
-      caption: '가격 플랜 비교'
+      caption: '가격 플랜 비교',
+      included: '포함',
+      notIncluded: '포함되지 않음'
     },
     prose: {
+      card: {
+        link: '카드 링크'
+      },
       codeCollapse: {
         closeText: '접기',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: '속성',
         openText: '보기'
       },
+      field: {
+        required: '필수'
+      },
       pre: {
         copy: '코드를 클립보드에 복사'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: '닫기',
+      title: '내비게이션',
       toggle: '토글'
     },
-    selectMenu: {
-      create: '"{label}" 생성',
+    select: {
+      clear: '지우기',
       filterPlaceholder: '검색…',
+      loading: '로딩 중',
+      more: '{count}개 더',
       noData: '데이터가 없습니다.',
-      noMatch: '일치하는 데이터가 없습니다.'
+      noMatch: '일치하는 데이터가 없습니다.',
+      results: '결과 {count}개',
+      selectAll: '모두 선택'
     },
     skeleton: {
       label: '로딩 중'
-    },
-    slideover: {
-      close: '닫기'
     },
     slider: {
       max: '최대',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{total}개 중 {index}번째 값'
     },
     stepper: {
-      announcement: '{total}단계 중 {step}단계',
       label: '진행 상황'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: '닫기'
     },
     toaster: {
-      label: '알림',
+      region: '알림',
       viewport: '알림 ({hotkey})'
+    },
+    tree: {
+      collapsed: '접힘',
+      expanded: '펼쳐짐',
+      loadFailed: '{label}을(를) 불러오지 못했습니다.',
+      loading: '로딩 중',
+      pending: '로딩 중'
+    },
+    triggerMenu: {
+      loading: '로딩 중',
+      noMatch: '일치하는 데이터가 없습니다.',
+      pending: '로딩 중',
+      results: '결과 {count}개'
     }
   }
 })

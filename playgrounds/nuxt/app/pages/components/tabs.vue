@@ -45,7 +45,7 @@ const items = [{
     <UTabs
       :orientation="orientation"
       :items="[{ label: 'Monthly' }, { label: 'Yearly' }]"
-      :content="false"
+      :panel="false"
       v-bind="props"
     />
 

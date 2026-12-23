@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Checkbox parts > renders the DOM the app arranges 1`] = `
+"<div class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]" data-slot="field">
+  <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)"><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Notifications</label>
+    <p class="text-muted data-disabled:cursor-not-allowed" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Get an email for each reply.</p>
+  </div>
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" id="ui-sdk-v-0-0-0-control" aria-labelledby="ui-sdk-v-0-0-0-label" aria-describedby="ui-sdk-v-0-0-0-description">
+      <!---->
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
+</div>"
+`;

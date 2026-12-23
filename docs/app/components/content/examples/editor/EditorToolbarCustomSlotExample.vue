@@ -6,17 +6,19 @@ const value = ref(`Select text and click the link button to add a link with the 
 
 You can also edit existing links like [this one](https://ui.nuxt.com).`)
 
-const toolbarItems = [[{
+const toolbarItems = [{
   kind: 'mark',
   mark: 'bold',
-  icon: 'i-lucide-bold'
+  icon: 'i-lucide-bold',
+  tooltip: { text: 'Bold' }
 }, {
   kind: 'mark',
   mark: 'italic',
-  icon: 'i-lucide-italic'
+  icon: 'i-lucide-italic',
+  tooltip: { text: 'Italic' }
 }, {
   slot: 'link' as const
-}]] satisfies EditorToolbarItem[][]
+}] satisfies EditorToolbarItem[]
 </script>
 
 <template>

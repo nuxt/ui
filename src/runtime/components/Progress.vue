@@ -1,22 +1,30 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { ProgressRootProps, ProgressRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ProgressOptions, ProgressState, ProgressValueState } from '@ui-sdk/vue/progress'
 import theme from '../theme/progress'
 import type { ComponentConfig } from '../types/tv'
+import type { PartTag } from '../utils/parts'
 
 type Progress = ComponentConfig<typeof theme, AppConfig, 'progress'>
 
-export interface ProgressProps extends Pick<ProgressRootProps, 'getValueLabel' | 'getValueText' | 'modelValue'> {
+export type { GaugeLabelDetails, ProgressStatus, ProgressState, ProgressValueState } from '@ui-sdk/vue/progress'
+
+export interface ProgressProps extends Omit<ProgressOptions, 'max'> {
   /**
-   * The element or component this component should render as.
+   * The element the root should render as.
    * @defaultValue 'div'
    */
-  as?: any
-  /** The maximum progress value. */
+  as?: PartTag
+  /**
+   * The highest value. An array is a list of steps: the value is the index of the current one, and each is shown under the bar.
+   * @defaultValue 100
+   */
   max?: number | Array<any>
-  /** Display the current progress value. */
+  /** The visible name of the progress bar. Without it, name the bar with `aria-label`. */
+  label?: string
+  /** Display the formatted value. */
   status?: boolean
   /** Whether the progress is visually inverted. */
   inverted?: boolean
@@ -43,120 +51,54 @@ export interface ProgressProps extends Pick<ProgressRootProps, 'getValueLabel' |
   ui?: Progress['slots']
 }
 
-export interface ProgressEmits extends ProgressRootEmits {}
-
 export type ProgressSlots = {
-  status?(props: { percent?: number }): VNode[]
+  label?(props: ProgressState): VNode[]
+  value?(props: ProgressValueState): VNode[]
 } & {
-  [key: string]: (props: { step: number }) => VNode[]
+  [key: `step-${number}`]: (props: { step: any }) => VNode[]
 }
 
 </script>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive, ProgressRoot, ProgressIndicator } from 'reka-ui'
+import { progress } from '@ui-sdk/core/progress'
+import { Progress as Root, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from '@ui-sdk/vue/progress'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
+import { useProgressParts } from '../parts/progress'
 
 const _props = withDefaults(defineProps<ProgressProps>(), {
-  inverted: false,
-  modelValue: null,
   orientation: 'horizontal'
 })
-const emits = defineEmits<ProgressEmits>()
 const slots = defineSlots<ProgressSlots>()
 
 const props = useComponentProps('progress', _props, theme)
 
-const { dir } = useLocale()
+const { code } = useLocale()
 const overrides = useComponentOverrides((ui: Progress['AppConfig']['ui']) => ui.progress)
 
-const rootProps = useForwardProps(props, ['getValueLabel', 'getValueText', 'modelValue'], emits)
+const rootProps = useForwardProps(props, ['value', 'min', 'format', 'getValueLabel', 'debug'])
 
-const isIndeterminate = computed(() => rootProps.value.modelValue === null)
-const hasSteps = computed(() => Array.isArray(props.max))
+// The parts whose element `as` can change, ready-made for their own element
+const { root: ProgressRoot } = usePartsAs(progress, () => props.as, { root: ['div', Root] })
 
-const realMax = computed(() => {
-  if (isIndeterminate.value || !props.max) {
-    return undefined
+// A list of steps is a range from its first index to its last
+const steps = computed(() => Array.isArray(props.max) ? props.max : undefined)
+// eslint-disable-next-line vue/no-dupe-keys
+const max = computed(() => steps.value ? steps.value.length - 1 : props.max as number | undefined)
+
+const isIndeterminate = computed(() => props.value === undefined || props.value === null)
+
+function stepVariant(index: number) {
+  if (index !== Number(props.value)) {
+    return 'other'
   }
 
-  if (Array.isArray(props.max)) {
-    return props.max.length - 1
-  }
-
-  return Number(props.max)
-})
-
-const percent = computed(() => {
-  if (isIndeterminate.value) {
-    return undefined
-  }
-
-  switch (true) {
-    case rootProps.value.modelValue! < 0: return 0
-    case rootProps.value.modelValue! > (realMax.value ?? 100): return 100
-    default: return Math.round((rootProps.value.modelValue! / (realMax.value ?? 100)) * 100)
-  }
-})
-
-const indicatorStyle = computed(() => {
-  if (percent.value === undefined) {
-    return
-  }
-
-  if (props.orientation === 'vertical') {
-    return {
-      transform: `translateY(${props.inverted ? '' : '-'}${100 - percent.value}%)`
-    }
-  } else {
-    if (dir.value === 'rtl') {
-      return {
-        transform: `translateX(${props.inverted ? '-' : ''}${100 - percent.value}%)`
-      }
-    } else {
-      return {
-        transform: `translateX(${props.inverted ? '' : '-'}${100 - percent.value}%)`
-      }
-    }
-  }
-})
-
-// The theme reads the size off `--percent` so `ui.status` can override it, an inline
-// `width` would win over the class.
-const statusStyle = computed(() => ({ '--percent': `${Math.max(percent.value ?? 0, 0)}%` }))
-
-function isActive(index: number) {
-  return index === Number(props.modelValue)
-}
-
-function isFirst(index: number) {
-  return index === 0
-}
-
-function isLast(index: number) {
-  return index === realMax.value
-}
-
-function stepVariant(index: number | string) {
-  index = Number(index)
-
-  if (isActive(index) && !isFirst(index)) {
-    return 'active'
-  }
-
-  if (isFirst(index) && isActive(index)) {
-    return 'first'
-  }
-
-  if (isLast(index) && isActive(index)) {
-    return 'last'
-  }
-
-  return 'other'
+  return index === 0 ? 'first' : index === max.value ? 'last' : 'active'
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -168,6 +110,9 @@ const ui = computed(() => tv(theme, overrides.value)({
   inverted: props.inverted
 }))
 
+// The parts take the classes of their theme slot from here
+useProgressParts(ui, () => props.ui)
+
 // `tv` skips a color it doesn't know, so a value outside the theme palette adds no class
 // and is applied inline instead.
 // The colors the theme knows, with the ones the app config and each `<UTheme>` add
@@ -177,23 +122,35 @@ const customColor = computed(() => props.color && !themeColors.value.includes(pr
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="progress" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div v-if="!isIndeterminate && (props.status || !!slots.status)" data-slot="progress-status" :class="ui.status({ class: props.ui?.status })" :style="statusStyle">
-      <slot name="status" :percent="percent">
-        {{ percent }}%
+  <ProgressRoot
+    v-bind="rootProps"
+    :max="max"
+    :locale="props.locale ?? code"
+    :data-orientation="props.orientation"
+    :class="props.class"
+  >
+    <ProgressLabel v-if="props.label || !!slots.label" v-slot="{ state }: { state: ProgressState }">
+      <slot name="label" v-bind="state">
+        {{ props.label }}
       </slot>
-    </div>
+    </ProgressLabel>
 
-    <ProgressRoot v-bind="rootProps" :max="realMax" data-slot="progress-base" :class="ui.base({ class: props.ui?.base })" style="transform: translateZ(0)">
-      <ProgressIndicator data-slot="progress-indicator" :class="ui.indicator({ class: props.ui?.indicator })" :style="[indicatorStyle, customColor ? { backgroundColor: customColor } : undefined]" />
-    </ProgressRoot>
+    <ProgressValue v-if="!isIndeterminate && (props.status || !!slots.value)" v-slot="{ state }: { state: ProgressValueState }">
+      <slot name="value" v-bind="state">
+        {{ state.text }}
+      </slot>
+    </ProgressValue>
 
-    <div v-if="hasSteps" data-slot="progress-steps" :class="ui.steps({ class: props.ui?.steps })" :style="customColor ? { color: customColor } : undefined">
-      <div v-for="(step, index) in props.max" :key="index" data-slot="progress-step" :class="ui.step({ class: props.ui?.step, step: stepVariant(index) })">
-        <slot :name="`step-${index}`" :step="step">
+    <ProgressTrack style="transform: translateZ(0)">
+      <ProgressIndicator :style="customColor ? { backgroundColor: customColor } : undefined" />
+    </ProgressTrack>
+
+    <div v-if="steps" data-slot="progress-steps" :class="ui.steps({ class: props.ui?.steps })" :style="customColor ? { color: customColor } : undefined">
+      <div v-for="(step, index) in steps" :key="index" data-slot="progress-step" :class="ui.step({ class: props.ui?.step, step: stepVariant(index) })">
+        <slot :name="(`step-${index}` as const)" :step="step">
           {{ step }}
         </slot>
       </div>
     </div>
-  </Primitive>
+  </ProgressRoot>
 </template>

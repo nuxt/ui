@@ -65,7 +65,7 @@ const features = computed(() => [{
   icon: studioIcons.palette
 }, {
   title: 'Accessible by default',
-  description: 'Built on Reka UI for robust accessibility. WCAG compliant components that work for everyone.',
+  description: 'Built on UI SDK for robust accessibility. WCAG compliant components that work for everyone.',
   icon: studioIcons.a11y
 }, {
   title: 'Developer experience',
@@ -414,11 +414,11 @@ onMounted(() => {
         <UTabs
           v-model="billingCycle"
           :items="billingCycleItems"
-          :content="false"
+          :panel="false"
           color="neutral"
           size="sm"
           class="w-48"
-          :ui="{ list: 'ring ring-strong rounded-full', indicator: 'rounded-full', trigger: 'w-1/2' }"
+          :ui="{ list: 'ring ring-strong rounded-full', indicator: 'rounded-full', tab: 'w-1/2' }"
         />
       </template>
 
@@ -435,9 +435,9 @@ onMounted(() => {
     <UPageSection title="Frequently Asked Questions">
       <UAccordion
         :items="faqItems"
-        type="multiple"
+        multiple
         :default-value="['0']"
-        :unmount-on-hide="false"
+        keep-mounted
         class="max-w-3xl mx-auto"
         :ui="{ trigger: 'text-base text-strong', body: 'text-base text-muted' }"
       />
@@ -505,13 +505,13 @@ onMounted(() => {
         <UContainer>
           <UFooterColumns :columns="footerColumns">
             <template #end>
-              <UFormField name="email" label="Subscribe to our newsletter" size="lg">
+              <UField name="email" label="Subscribe to our newsletter" size="lg">
                 <UInput v-model="email" type="email" placeholder="Enter your email" class="w-full">
                   <template #trailing>
                     <UButton size="xs" color="neutral" label="Subscribe" />
                   </template>
                 </UInput>
-              </UFormField>
+              </UField>
             </template>
           </UFooterColumns>
         </UContainer>

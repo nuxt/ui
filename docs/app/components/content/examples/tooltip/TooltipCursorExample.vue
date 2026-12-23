@@ -19,8 +19,7 @@ const reference = computed(() => ({
 <template>
   <UTooltip
     :open="open"
-    :reference="reference"
-    :content="{ side: 'top', sideOffset: 16, updatePositionStrategy: 'always' }"
+    :content="{ sideOffset: 16, anchor: reference }"
   >
     <div
       class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { LazyUseOverlayModalExample } from '#components'
+import { LazyUseOverlayDialogExample } from '#components'
 
 const overlay = useOverlay()
 
-const modal = overlay.create(LazyUseOverlayModalExample)
+const modal = overlay.create(LazyUseOverlayDialogExample)
 </script>
 
 <template>

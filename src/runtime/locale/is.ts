@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Loka'
     },
+    alertDialog: {
+      cancel: 'Hætta við',
+      confirm: 'Áfram',
+      pending: 'Hleður'
+    },
     authForm: {
-      hidePassword: 'Fela lykilorð',
-      showPassword: 'Sýna lykilorð',
       submit: 'Áfram'
+    },
+    autocomplete: {
+      clear: 'Hreinsa',
+      loading: 'Hleður',
+      noData: 'Engin gögn',
+      noMatch: 'Engin gögn fundust',
+      results: 'Niðurstöður: {count}',
+      trigger: 'Sýna valkosti'
     },
     banner: {
       close: 'Loka'
     },
+    blogPost: {
+      link: 'Tengill á færslu'
+    },
     breadcrumb: {
       label: 'brauðmolaslóð'
     },
+    button: {
+      pending: 'Hleður'
+    },
     calendar: {
-      label: 'Dagsetning viðburðar',
       monthPicker: 'Mánaðaval',
       nextMonth: 'Næsti mánuður',
       nextYear: 'Næsta ár',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'hringekja',
       slide: 'mynd',
       slideLabel: '{slide} af {total}'
+    },
+    changelogVersion: {
+      link: 'Tengill á útgáfu'
+    },
+    chart: {
+      label: 'Graf'
     },
     chatAttachment: {
       uploading: 'Hleður upp',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Hugsaði',
       thoughtFor: 'Hugsaði í {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Velja allt'
+    },
     colorMode: {
       dark: 'Dökkt',
+      label: 'Litastilling',
       light: 'Ljóst',
       switchToDark: 'Skipta yfir í dökkan ham',
       switchToLight: 'Skipta yfir í ljósan ham',
       system: 'Kerfi'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blár',
+      brightness: 'Birtustig',
+      chroma: 'Króma',
+      chromaLightness: 'Króma og ljósleiki',
+      green: 'Grænn',
+      hue: 'Litblær',
+      lightness: 'Ljósleiki',
+      red: 'Rauður',
+      redGreen: 'Rauður og grænn',
+      saturation: 'Litmettun',
+      saturationBrightness: 'Litmettun og birtustig',
+      saturationLightness: 'Litmettun og ljósleiki'
+    },
+    command: {
       back: 'Til baka',
       close: 'Loka',
       filterPlaceholder: 'Sláðu inn skipun eða leitaðu…',
+      loading: 'Hleður',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
-      results: 'Niðurstöður'
+      pending: 'Hleður',
+      results: 'Niðurstöður: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Leita…',
-      noMatch: 'Engin gögn fundust'
+    pageCard: {
+      link: 'Tengill á spjald'
+    },
+    pageFeature: {
+      link: 'Tengill á eiginleika'
     },
     drawer: {
-      close: 'Loka'
+      close: 'Loka',
+      pending: 'Hleður',
+      resize: 'Breyta stærð'
+    },
+    editorDragHandle: {
+      label: 'Dragðu til að færa'
     },
     editorEmojiMenu: {
       label: 'Tjáknmyndir'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Til baka heim'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Fjarlægja {filename}'
     },
     header: {
       close: 'Loka valmynd',
       open: 'Opna valmynd'
     },
-    inputDate: {
-      day: 'dagur',
-      dayPeriod: 'AM/PM',
-      empty: 'Tómt',
-      era: 'tímabil',
-      hour: 'klukkustund',
-      minute: 'mínúta',
-      month: 'mánuður',
-      second: 'sekúnda',
-      timeZoneName: 'tímabelti',
-      year: 'ár'
+    datePicker: {
+      clear: 'Hreinsa dagsetningu',
+      trigger: 'Velja dagsetningu',
+      triggerRange: 'Velja dagsetningar'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Hreinsa',
       create: 'Búa til "{label}"',
+      filterPlaceholder: 'Leita…',
+      loading: 'Hleður',
       noData: 'Engin gögn',
       noMatch: 'Engin gögn fundust',
+      remove: 'Fjarlægja {label}',
+      removed: '{label} fjarlægt',
+      results: 'Niðurstöður: {count}',
+      selectAll: 'Velja allt',
       trigger: 'Sýna valkosti'
     },
-    inputNumber: {
+    input: {
+      clear: 'Hreinsa'
+    },
+    numberInput: {
       decrement: 'Minnka',
       increment: 'Auka',
       roledescription: 'talnareitur'
     },
-    inputRating: {
-      rate: 'Gefa einkunnina {value} af {length}'
+    rating: {
+      rate: 'Gefa einkunnina {value} af {length}',
+      rated: 'Fékk einkunnina {value} af {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'klukkustund',
-      minute: 'mínúta',
-      second: 'sekúnda',
-      timeZoneName: 'tímabelti'
+    resizable: {
+      resize: 'Breyta stærð'
+    },
+    menu: {
+      pending: 'Hleður'
+    },
+    navigationMenu: {
+      more: 'Fleiri síður: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Leita…',
-      noData: 'Engin gögn',
-      noMatch: 'Engin gögn fundust'
+      noData: 'Engin gögn'
     },
-    modal: {
-      close: 'Loka'
+    localeSelect: {
+      label: 'Tungumál'
+    },
+    dialog: {
+      close: 'Loka',
+      pending: 'Hleður'
     },
     navbar: {
       close: 'Loka hliðarstiku',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Síða {page}',
       prev: 'Fyrri síða'
     },
-    pinInput: {
-      input: 'PIN-númer, stafur {index} af {length}'
+    passwordInput: {
+      show: 'Sýna lykilorð'
     },
     pricingTable: {
-      caption: 'Samanburður verðflokka'
+      caption: 'Samanburður verðflokka',
+      included: 'Innifalið',
+      notIncluded: 'Ekki innifalið'
     },
     prose: {
+      card: {
+        link: 'Tengill á spjald'
+      },
       codeCollapse: {
         closeText: 'Fella saman',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'eiginleika',
         openText: 'Sýna'
       },
+      field: {
+        required: 'nauðsynlegt'
+      },
       pre: {
         copy: 'Afrita kóða á klippiborð'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Loka',
+      title: 'Leiðsögn',
       toggle: 'Skipta'
     },
-    selectMenu: {
-      create: 'Búa til "{label}"',
+    select: {
+      clear: 'Hreinsa',
       filterPlaceholder: 'Leita…',
+      loading: 'Hleður',
+      more: '{count} í viðbót',
       noData: 'Engin gögn',
-      noMatch: 'Engin gögn fundust'
+      noMatch: 'Engin gögn fundust',
+      results: 'Niðurstöður: {count}',
+      selectAll: 'Velja allt'
     },
     skeleton: {
       label: 'hleður'
-    },
-    slideover: {
-      close: 'Loka'
     },
     slider: {
       max: 'Hámark',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Gildi {index} af {total}'
     },
     stepper: {
-      announcement: 'Skref {step} af {total}',
       label: 'framvinda'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Loka'
     },
     toaster: {
-      label: 'Tilkynning',
+      region: 'Tilkynningar',
       viewport: 'Tilkynningar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Fellt saman',
+      expanded: 'Stækkað',
+      loadFailed: 'Ekki tókst að hlaða {label}.',
+      loading: 'Hleður',
+      pending: 'Hleður'
+    },
+    triggerMenu: {
+      loading: 'Hleður',
+      noMatch: 'Engin gögn fundust',
+      pending: 'Hleður',
+      results: 'Niðurstöður: {count}'
     }
   }
 })

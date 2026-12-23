@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Закрити'
     },
+    alertDialog: {
+      cancel: 'Скасувати',
+      confirm: 'Продовжити',
+      pending: 'Завантаження'
+    },
     authForm: {
-      hidePassword: 'Приховати пароль',
-      showPassword: 'Показати пароль',
       submit: 'Продовжити'
+    },
+    autocomplete: {
+      clear: 'Очистити',
+      loading: 'Завантаження',
+      noData: 'Немає даних',
+      noMatch: 'Збігів не знайдено',
+      results: 'Результатів: {count}',
+      trigger: 'Показати варіанти'
     },
     banner: {
       close: 'Закрити'
     },
+    blogPost: {
+      link: 'Посилання на допис'
+    },
     breadcrumb: {
       label: 'навігаційний ланцюжок'
     },
+    button: {
+      pending: 'Завантаження'
+    },
     calendar: {
-      label: 'Дата події',
       monthPicker: 'Вибір місяця',
       nextMonth: 'Наступний місяць',
       nextYear: 'Наступний рік',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} з {total}'
+    },
+    changelogVersion: {
+      link: 'Посилання на версію'
+    },
+    chart: {
+      label: 'Діаграма'
     },
     chatAttachment: {
       uploading: 'Завантаження',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Подумав',
       thoughtFor: 'Думав {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Вибрати все'
+    },
     colorMode: {
       dark: 'Темна',
+      label: 'Колірна схема',
       light: 'Світла',
       switchToDark: 'Перейти до темного режиму',
       switchToLight: 'Перейти до світлого режиму',
       system: 'Системна'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Синій',
+      brightness: 'Яскравість',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома і світлість',
+      green: 'Зелений',
+      hue: 'Відтінок',
+      lightness: 'Світлість',
+      red: 'Червоний',
+      redGreen: 'Червоний і зелений',
+      saturation: 'Насиченість',
+      saturationBrightness: 'Насиченість і яскравість',
+      saturationLightness: 'Насиченість і світлість'
+    },
+    command: {
       back: 'Назад',
       close: 'Закрити',
       filterPlaceholder: 'Введіть команду або шукайте…',
+      loading: 'Завантаження',
       noData: 'Немає даних',
       noMatch: 'Збігів не знайдено',
-      results: 'Результати'
+      pending: 'Завантаження',
+      results: 'Результатів: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Пошук…',
-      noMatch: 'Збігів не знайдено'
+    pageCard: {
+      link: 'Посилання на картку'
+    },
+    pageFeature: {
+      link: 'Посилання на функцію'
     },
     drawer: {
-      close: 'Закрити'
+      close: 'Закрити',
+      pending: 'Завантаження',
+      resize: 'Змінити розмір'
+    },
+    editorDragHandle: {
+      label: 'Перетягніть, щоб перемістити'
     },
     editorEmojiMenu: {
       label: 'Емодзі'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Повернутися на головну'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Видалити {filename}'
     },
     header: {
       close: 'Закрити меню',
       open: 'Відкрити меню'
     },
-    inputDate: {
-      day: 'день',
-      dayPeriod: 'AM/PM',
-      empty: 'Порожньо',
-      era: 'ера',
-      hour: 'година',
-      minute: 'хвилина',
-      month: 'місяць',
-      second: 'секунда',
-      timeZoneName: 'часовий пояс',
-      year: 'рік'
+    datePicker: {
+      clear: 'Очистити дату',
+      trigger: 'Вибрати дату',
+      triggerRange: 'Вибрати дати'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Очистити',
       create: 'Створити "{label}"',
+      filterPlaceholder: 'Пошук…',
+      loading: 'Завантаження',
       noData: 'Немає даних',
       noMatch: 'Збігів не знайдено',
+      remove: 'Видалити {label}',
+      removed: 'Видалено: {label}',
+      results: 'Результатів: {count}',
+      selectAll: 'Вибрати все',
       trigger: 'Показати варіанти'
     },
-    inputNumber: {
+    input: {
+      clear: 'Очистити'
+    },
+    numberInput: {
       decrement: 'Зменшити',
       increment: 'Збільшити',
       roledescription: 'числове поле'
     },
-    inputRating: {
-      rate: 'Оцінити на {value} з {length}'
+    rating: {
+      rate: 'Оцінити на {value} з {length}',
+      rated: 'Оцінено на {value} з {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'година',
-      minute: 'хвилина',
-      second: 'секунда',
-      timeZoneName: 'часовий пояс'
+    resizable: {
+      resize: 'Змінити розмір'
+    },
+    menu: {
+      pending: 'Завантаження'
+    },
+    navigationMenu: {
+      more: 'Більше сторінок розділу {label}'
     },
     listbox: {
-      filterPlaceholder: 'Пошук…',
-      noData: 'Немає даних',
-      noMatch: 'Збігів не знайдено'
+      noData: 'Немає даних'
     },
-    modal: {
-      close: 'Закрити'
+    localeSelect: {
+      label: 'Мова'
+    },
+    dialog: {
+      close: 'Закрити',
+      pending: 'Завантаження'
     },
     navbar: {
       close: 'Закрити бічну панель',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Сторінка {page}',
       prev: 'Попередня сторінка'
     },
-    pinInput: {
-      input: 'PIN-код, символ {index} з {length}'
+    passwordInput: {
+      show: 'Показати пароль'
     },
     pricingTable: {
-      caption: 'Порівняння тарифних планів'
+      caption: 'Порівняння тарифних планів',
+      included: 'Включено',
+      notIncluded: 'Не включено'
     },
     prose: {
+      card: {
+        link: 'Посилання на картку'
+      },
       codeCollapse: {
         closeText: 'Згорнути',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'властивості',
         openText: 'Показати'
       },
+      field: {
+        required: 'обовʼязково'
+      },
       pre: {
         copy: 'Копіювати код у буфер обміну'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Закрити',
+      title: 'Навігація',
       toggle: 'Перемкнути'
     },
-    selectMenu: {
-      create: 'Створити "{label}"',
+    select: {
+      clear: 'Очистити',
       filterPlaceholder: 'Пошук…',
+      loading: 'Завантаження',
+      more: 'Ще {count}',
       noData: 'Немає даних',
-      noMatch: 'Збігів не знайдено'
+      noMatch: 'Збігів не знайдено',
+      results: 'Результатів: {count}',
+      selectAll: 'Вибрати все'
     },
     skeleton: {
       label: 'завантаження'
-    },
-    slideover: {
-      close: 'Закрити'
     },
     slider: {
       max: 'Максимум',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Значення {index} з {total}'
     },
     stepper: {
-      announcement: 'Крок {step} з {total}',
       label: 'прогрес'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Закрити'
     },
     toaster: {
-      label: 'Сповіщення',
+      region: 'Сповіщення',
       viewport: 'Сповіщення ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Згорнуто',
+      expanded: 'Розгорнуто',
+      loadFailed: 'Не вдалося завантажити {label}.',
+      loading: 'Завантаження',
+      pending: 'Завантаження'
+    },
+    triggerMenu: {
+      loading: 'Завантаження',
+      noMatch: 'Збігів не знайдено',
+      pending: 'Завантаження',
+      results: 'Результатів: {count}'
     }
   }
 })

@@ -10,8 +10,8 @@ function validate() {
 
 <template>
   <UForm ref="form" :state="state" :validate="validate">
-    <UFormField id="emailField" :error-pattern="/(email)\..*/">
+    <UField id="emailField" :error-pattern="/(email)\..*/">
       <UInput id="email" v-model="state.email" />
-    </UFormField>
+    </UField>
   </UForm>
 </template>

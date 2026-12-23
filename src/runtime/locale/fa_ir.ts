@@ -9,19 +9,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بستن'
     },
+    alertDialog: {
+      cancel: 'لغو',
+      confirm: 'ادامه',
+      pending: 'در حال بارگذاری'
+    },
     authForm: {
-      hidePassword: 'پنهان کردن رمز عبور',
-      showPassword: 'نمایش رمز عبور',
       submit: 'ادامه'
+    },
+    autocomplete: {
+      clear: 'پاک کردن',
+      loading: 'در حال بارگذاری',
+      noData: 'داده‌ای موجود نیست',
+      noMatch: 'داده‌ای یافت نشد',
+      results: '{count} نتیجه',
+      trigger: 'نمایش گزینه‌ها'
     },
     banner: {
       close: 'بستن'
     },
+    blogPost: {
+      link: 'پیوند پست'
+    },
     breadcrumb: {
       label: 'مسیر ناوبری'
     },
+    button: {
+      pending: 'در حال بارگذاری'
+    },
     calendar: {
-      label: 'تاریخ رویداد',
       monthPicker: 'انتخابگر ماه',
       nextMonth: 'ماه آینده',
       nextYear: 'سال آینده',
@@ -36,6 +52,12 @@ export default defineLocale<Messages>({
       roledescription: 'کاروسل',
       slide: 'اسلاید',
       slideLabel: '{slide} از {total}'
+    },
+    changelogVersion: {
+      link: 'پیوند نسخه'
+    },
+    chart: {
+      label: 'نمودار'
     },
     chatAttachment: {
       uploading: 'در حال بارگذاری',
@@ -61,27 +83,55 @@ export default defineLocale<Messages>({
       thought: 'فکر کرد',
       thoughtFor: 'به مدت {duration} فکر کرد'
     },
+    checkboxGroup: {
+      selectAll: 'انتخاب همه'
+    },
     colorMode: {
       dark: 'تیره',
+      label: 'حالت رنگ',
       light: 'روشن',
       switchToDark: 'تغییر به حالت تیره',
       switchToLight: 'تغییر به حالت روشن',
       system: 'سیستم'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'آلفا',
+      blue: 'آبی',
+      brightness: 'درخشندگی',
+      chroma: 'کروما',
+      chromaLightness: 'کروما و روشنایی',
+      green: 'سبز',
+      hue: 'فام',
+      lightness: 'روشنایی',
+      red: 'قرمز',
+      redGreen: 'قرمز و سبز',
+      saturation: 'اشباع',
+      saturationBrightness: 'اشباع و درخشندگی',
+      saturationLightness: 'اشباع و روشنایی'
+    },
+    command: {
       back: 'بازگشت',
       close: 'بستن',
       filterPlaceholder: 'یک دستور وارد کنید یا جستجو کنید…',
+      loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
-      results: 'نتایج'
+      pending: 'در حال بارگذاری',
+      results: '{count} نتیجه'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'جستجو…',
-      noMatch: 'داده‌ای یافت نشد'
+    pageCard: {
+      link: 'پیوند کارت'
+    },
+    pageFeature: {
+      link: 'پیوند ویژگی'
     },
     drawer: {
-      close: 'بستن'
+      close: 'بستن',
+      pending: 'در حال بارگذاری',
+      resize: 'تغییر اندازه'
+    },
+    editorDragHandle: {
+      label: 'برای جابه‌جایی بکشید'
     },
     editorEmojiMenu: {
       label: 'ایموجی‌ها'
@@ -95,53 +145,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'بازگشت به صفحه اصلی'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'حذف {filename}'
     },
     header: {
       close: 'بستن منو',
       open: 'باز کردن منو'
     },
-    inputDate: {
-      day: 'روز',
-      dayPeriod: 'ق.ظ/ب.ظ',
-      empty: 'خالی',
-      era: 'دوره',
-      hour: 'ساعت',
-      minute: 'دقیقه',
-      month: 'ماه',
-      second: 'ثانیه',
-      timeZoneName: 'منطقه زمانی',
-      year: 'سال'
+    datePicker: {
+      clear: 'پاک کردن تاریخ',
+      trigger: 'انتخاب تاریخ',
+      triggerRange: 'انتخاب تاریخ‌ها'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'پاک کردن',
       create: 'ایجاد "{label}"',
+      filterPlaceholder: 'جستجو…',
+      loading: 'در حال بارگذاری',
       noData: 'داده‌ای موجود نیست',
       noMatch: 'داده‌ای یافت نشد',
+      remove: 'حذف {label}',
+      removed: '{label} حذف شد',
+      results: '{count} نتیجه',
+      selectAll: 'انتخاب همه',
       trigger: 'نمایش گزینه‌ها'
     },
-    inputNumber: {
+    input: {
+      clear: 'پاک کردن'
+    },
+    numberInput: {
       decrement: 'کاهش',
       increment: 'افزایش',
       roledescription: 'فیلد عددی'
     },
-    inputRating: {
-      rate: 'امتیاز {value} از {length}'
+    rating: {
+      rate: 'امتیاز {value} از {length}',
+      rated: 'امتیاز داده شده {value} از {length}'
     },
-    inputTime: {
-      dayPeriod: 'ق.ظ/ب.ظ',
-      hour: 'ساعت',
-      minute: 'دقیقه',
-      second: 'ثانیه',
-      timeZoneName: 'منطقه زمانی'
+    resizable: {
+      resize: 'تغییر اندازه'
+    },
+    menu: {
+      pending: 'در حال بارگذاری'
+    },
+    navigationMenu: {
+      more: 'صفحه‌های بیشتر {label}'
     },
     listbox: {
-      filterPlaceholder: 'جستجو…',
-      noData: 'داده‌ای موجود نیست',
-      noMatch: 'داده‌ای یافت نشد'
+      noData: 'داده‌ای موجود نیست'
     },
-    modal: {
-      close: 'بستن'
+    localeSelect: {
+      label: 'زبان'
+    },
+    dialog: {
+      close: 'بستن',
+      pending: 'در حال بارگذاری'
     },
     navbar: {
       close: 'بستن نوار کناری',
@@ -158,13 +216,18 @@ export default defineLocale<Messages>({
       page: 'صفحه‌ی {page}',
       prev: 'صفحه‌ی قبلی'
     },
-    pinInput: {
-      input: 'کد PIN، نویسه {index} از {length}'
+    passwordInput: {
+      show: 'نمایش رمز عبور'
     },
     pricingTable: {
-      caption: 'مقایسه طرح قیمت'
+      caption: 'مقایسه طرح قیمت',
+      included: 'شامل',
+      notIncluded: 'شامل نیست'
     },
     prose: {
+      card: {
+        link: 'پیوند کارت'
+      },
       codeCollapse: {
         closeText: 'جمع کردن',
         label: '{text} {name}',
@@ -177,6 +240,9 @@ export default defineLocale<Messages>({
         name: 'ویژگی‌ها',
         openText: 'نمایش'
       },
+      field: {
+        required: 'الزامی'
+      },
       pre: {
         copy: 'کپی کد در کلیپ‌بورد'
       },
@@ -187,19 +253,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'بستن',
+      title: 'ناوبری',
       toggle: 'تغییر وضعیت'
     },
-    selectMenu: {
-      create: 'ایجاد "{label}"',
+    select: {
+      clear: 'پاک کردن',
       filterPlaceholder: 'جستجو…',
+      loading: 'در حال بارگذاری',
+      more: '{count} مورد دیگر',
       noData: 'داده‌ای موجود نیست',
-      noMatch: 'داده‌ای یافت نشد'
+      noMatch: 'داده‌ای یافت نشد',
+      results: '{count} نتیجه',
+      selectAll: 'انتخاب همه'
     },
     skeleton: {
       label: 'در حال بارگذاری'
-    },
-    slideover: {
-      close: 'بستن'
     },
     slider: {
       max: 'حداکثر',
@@ -208,7 +276,6 @@ export default defineLocale<Messages>({
       value: 'مقدار {index} از {total}'
     },
     stepper: {
-      announcement: 'مرحله‌ی {step} از {total}',
       label: 'پیشرفت'
     },
     table: {
@@ -218,8 +285,21 @@ export default defineLocale<Messages>({
       close: 'بستن'
     },
     toaster: {
-      label: 'اعلان',
+      region: 'اعلان‌ها',
       viewport: 'اعلان‌ها ({hotkey})'
+    },
+    tree: {
+      collapsed: 'جمع‌شده',
+      expanded: 'گسترش‌یافته',
+      loadFailed: 'بارگذاری {label} ناموفق بود.',
+      loading: 'در حال بارگذاری',
+      pending: 'در حال بارگذاری'
+    },
+    triggerMenu: {
+      loading: 'در حال بارگذاری',
+      noMatch: 'داده‌ای یافت نشد',
+      pending: 'در حال بارگذاری',
+      results: '{count} نتیجه'
     }
   }
 })

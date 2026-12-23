@@ -17,21 +17,21 @@ const description = 'Make changes to your profile here. Click save when you\'re 
 <template>
   <DefineFormTemplate>
     <UForm :state="state" class="space-y-4">
-      <UFormField label="Email" name="email" required>
+      <UField label="Email" name="email">
         <UInput v-model="state.email" placeholder="you@example.com" required />
-      </UFormField>
+      </UField>
 
       <UButton label="Save changes" type="submit" />
     </UForm>
   </DefineFormTemplate>
 
-  <UModal v-if="isDesktop" v-model:open="open" :title="title" :description="description">
+  <UDialog v-if="isDesktop" v-model:open="open" :title="title" :description="description">
     <UButton label="Edit profile" color="neutral" variant="outline" />
 
     <template #body>
       <ReuseFormTemplate />
     </template>
-  </UModal>
+  </UDialog>
 
   <UDrawer v-else v-model:open="open" :title="title" :description="description">
     <UButton label="Edit profile" color="neutral" variant="outline" />

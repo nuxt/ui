@@ -60,7 +60,8 @@ export interface BlogPostSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive, useDateFormatter } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
+import { dateFormatter } from '@ui-sdk/vue/date'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
@@ -82,9 +83,8 @@ const slots = defineSlots<BlogPostSlots>()
 
 const props = useComponentProps('blogPost', _props, theme)
 
-const { locale } = useLocale()
+const { locale, t } = useLocale()
 const overrides = useComponentOverrides((ui: BlogPost['AppConfig']['ui']) => ui.blogPost)
-const formatter = useDateFormatter(locale.value.code)
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -105,7 +105,7 @@ const date = computed(() => {
   }
 
   try {
-    return formatter.custom(new Date(props.date), { dateStyle: 'medium', timeZone: 'UTC' })
+    return dateFormatter(locale.value.code, { dateStyle: 'medium' }).format(new Date(props.date))
   } catch {
     return props.date
   }
@@ -123,14 +123,14 @@ const datetime = computed(() => {
 })
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Post link').trim()
+  return (slotText || props.title || t('blogPost.link')).trim()
 })
 </script>
 
 <template>
   <Primitive
     :as="as.root"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'blog-post'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -142,6 +142,13 @@ const ariaLabel = computed(() => {
       v-bind="{ 'to': props.to, 'target': props.target, ...$attrs, 'data-slot': undefined }"
       :class="prefix('focus:outline-none absolute inset-0')"
       raw
+    />
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none absolute inset-0')"
     />
 
     <div v-if="props.image || !!slots.header" data-slot="blog-post-header" :class="ui.header({ class: props.ui?.header })">
@@ -201,7 +208,7 @@ const ariaLabel = computed(() => {
                   :class="ui.avatar({ class: props.ui?.avatar, to: !!author.to })"
                   raw
                 >
-                  <UAvatar v-bind="author.avatar" />
+                  <UAvatar :alt="author.name" v-bind="author.avatar" />
                 </ULink>
               </UAvatarGroup>
               <UUser v-else v-bind="props.authors[0]" />

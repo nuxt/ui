@@ -1,379 +1,199 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Checkbox > renders with ariaLabel correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button aria-label="Aria label" data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" aria-label="Aria label" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with as correctly 1`] = `
-"<section data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<section data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </section>"
 `;
 
 exports[`Checkbox > renders with class correctly 1`] = `
-"<div data-slot="checkbox" class="relative items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] inline-flex">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] inline-flex">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
-exports[`Checkbox > renders with defaultValue correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+exports[`Checkbox > renders with defaultChecked correctly 1`] = `
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked=""><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with description correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" aria-labelledby="ui-sdk-v-0-0-0-label" aria-describedby="ui-sdk-v-0-0-0-description">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
-    <!--v-if--><label for="v-0-0" data-slot="checkbox-label" class="block font-medium text-default">Label</label>
-    <p data-slot="checkbox-description" class="text-muted">Description</p>
+    <!--v-if--><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Label</label>
+    <p class="text-muted data-disabled:cursor-not-allowed" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Description</p>
   </div>
 </div>"
 `;
 
 exports[`Checkbox > renders with description slot correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" aria-describedby="ui-sdk-v-0-0-0-description">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
-    <!--v-if--><label for="v-0-0" data-slot="checkbox-label" class="block font-medium text-default">Description slot</label>
     <!--v-if-->
+    <!--v-if-->
+    <p class="text-muted data-disabled:cursor-not-allowed" data-slot="field-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
   </div>
 </div>"
 `;
 
 exports[`Checkbox > renders with disabled correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] opacity-(--ui-disabled-opacity)">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) cursor-not-allowed outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" aria-disabled="true" data-disabled="" disabled="">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]" data-disabled="">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" aria-disabled="true" disabled="" data-unchecked="" data-disabled="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with icon correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
-      <!---->
-    </button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked=""><span class="iconify i-lucide:heart shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with id correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="id" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="id" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with indeterminate correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="mixed" aria-required="false" data-state="indeterminate"><span data-state="indeterminate" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:minus shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="mixed" data-indeterminate=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-indeterminate=""><span class="iconify i-lucide:minus shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with indeterminateIcon correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="mixed" aria-required="false" data-state="indeterminate"><span data-state="indeterminate" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="mixed" data-indeterminate=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-indeterminate=""><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with indicator end correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row-reverse [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row-reverse [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked=""><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with indicator hidden correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-disabled:has-focus-visible:border-accent has-focus-visible:z-[1]">
-  <div data-slot="checkbox-container" class="flex items-center h-auto"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none sr-only size-(--ui-control-box)" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-data-disabled:has-focus-visible:border-accent has-focus-visible:z-[1]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-auto"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none data-disabled:cursor-not-allowed sr-only size-(--ui-control-box)" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked="">
+      <!--v-if-->
+    </button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with indicator start correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked=""><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with label correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" aria-labelledby="ui-sdk-v-0-0-0-label">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
-    <!--v-if--><label for="v-0-0" data-slot="checkbox-label" class="block font-medium text-default">Label</label>
+    <!--v-if--><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Label</label>
     <!--v-if-->
   </div>
 </div>"
 `;
 
 exports[`Checkbox > renders with label slot correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="" aria-labelledby="ui-sdk-v-0-0-0-label">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
-    <!--v-if--><label for="v-0-0" data-slot="checkbox-label" class="block font-medium text-default">Label slot</label>
+    <!--v-if--><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control">Label slot</label>
     <!--v-if-->
   </div>
 </div>"
 `;
 
 exports[`Checkbox > renders with modelValue correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" data-checked=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked=""><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with name correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
-exports[`Checkbox > renders with neutral variant card correctly 1`] = `
-"<label data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-neutral)] px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-disabled:has-focus-visible:border-accent has-focus-visible:z-[1] has-data-[state=checked]:border-accent-strong has-data-[state=checked]:bg-accent-soft flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-strong">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none size-(--ui-control-box)" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</label>"
-`;
-
-exports[`Checkbox > renders with neutral variant card highlight correctly 1`] = `
-"<label data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-neutral)] px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-disabled:has-focus-visible:border-accent has-focus-visible:z-[1] has-data-[state=checked]:border-accent-strong has-data-[state=checked]:bg-accent-soft flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset overflow-hidden focus-visible:outline-none size-(--ui-control-box) ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</label>"
-`;
-
-exports[`Checkbox > renders with neutral variant list correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-neutral)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with neutral variant list highlight correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-neutral)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset overflow-hidden size-(--ui-control-box) ring-accent outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with primary variant card correctly 1`] = `
-"<label data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-disabled:has-focus-visible:border-accent has-focus-visible:z-[1] has-data-[state=checked]:border-accent-strong has-data-[state=checked]:bg-accent-soft flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))] hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-strong">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden focus-visible:outline-none size-(--ui-control-box)" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</label>"
-`;
-
-exports[`Checkbox > renders with primary variant card highlight correctly 1`] = `
-"<label data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors outline-accent-focus has-focus-visible:outline-(length:--ui-focus-width) not-has-disabled:has-focus-visible:border-accent has-focus-visible:z-[1] has-data-[state=checked]:border-accent-strong has-data-[state=checked]:bg-accent-soft flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset overflow-hidden focus-visible:outline-none size-(--ui-control-box) ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</label>"
-`;
-
-exports[`Checkbox > renders with primary variant list correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with primary variant list highlight correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset overflow-hidden size-(--ui-control-box) ring-accent outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
+exports[`Checkbox > renders with readOnly correctly 1`] = `
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="true" aria-readonly="true" data-checked="" data-readonly=""><span class="flex items-center justify-center size-full text-accent-contrast bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none" data-slot="checkbox-indicator" data-checked="" data-readonly=""><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button><input data-slot="checkbox-input" type="checkbox" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with required correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="true" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]" data-required="">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" aria-required="true" data-unchecked="" data-required="" aria-labelledby="ui-sdk-v-0-0-0-label">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <div data-slot="checkbox-wrapper" class="w-full ms-2 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">
-    <!--v-if--><label for="v-0-0" data-slot="checkbox-label" class="block font-medium text-default after:content-['*'] after:ms-0.5 after:text-error">Label</label>
+    <!--v-if--><label class="block font-medium text-default data-disabled:cursor-not-allowed after:content-['*'/''] after:ms-0.5 after:text-error" data-slot="field-label" id="ui-sdk-v-0-0-0-label" for="ui-sdk-v-0-0-0-control" data-required="">Label</label>
     <!--v-if-->
   </div>
-</div>"
-`;
-
-exports[`Checkbox > renders with size lg correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-lg)] [--ui-control-px:--spacing(4)] [--ui-control-py:--spacing(4)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-lg--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with size md correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with size sm correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-sm)] [--ui-control-px:--spacing(3)] [--ui-control-py:--spacing(3)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-sm--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with size xl correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-xl)] [--ui-control-px:--spacing(4.5)] [--ui-control-py:--spacing(4.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-xl--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with size xs correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-xs)] [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(2.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-xs--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with trueValue/falseValue as number correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with trueValue/falseValue as string correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="true" aria-required="false" data-state="checked"><span data-state="checked" style="pointer-events: none;" data-slot="checkbox-indicator" class="flex items-center justify-center size-full text-accent-contrast bg-accent"><span class="iconify i-lucide:check shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="checkbox-icon"></span></span></button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Checkbox > renders with trueValue/falseValue unchecked correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
-      <!---->
-    </button>
-    <!--v-if-->
-  </div>
-  <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with ui correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="on"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Checkbox > renders with value correctly 1`] = `
-"<div data-slot="checkbox" class="relative flex items-start [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
-  <div data-slot="checkbox-container" class="flex items-center h-(--ui-control-text-md--leading)"><button data-slot="checkbox-base" class="rounded-sm ring ring-inset ring-strong overflow-hidden size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="v-0-0" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked">
+"<div data-slot="field" class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed [--ui-accent:var(--ui-primary)] flex-row [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:calc(var(--ui-control-box)-(--spacing(0.5)))]">
+  <div data-slot="checkbox-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-sm ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" id="ui-sdk-v-0-0-0-control" data-slot="checkbox" role="checkbox" type="button" aria-checked="false" data-unchecked="">
       <!---->
-    </button>
-    <!--v-if-->
-  </div>
+    </button><input data-slot="checkbox-input" type="checkbox" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="value"></div>
   <!--v-if-->
 </div>"
 `;

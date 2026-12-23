@@ -5,7 +5,7 @@ const value = ref(`Click the plus button to open the suggestion menu and add new
 
 The button appears when hovering over blocks.`)
 
-const suggestionItems: EditorSuggestionMenuItem[][] = [[{
+const suggestionItems: EditorSuggestionMenuItem[] = [{
   kind: 'heading',
   level: 1,
   label: 'Heading 1',
@@ -23,7 +23,7 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [[{
   kind: 'blockquote',
   label: 'Blockquote',
   icon: 'i-lucide-text-quote'
-}]]
+}]
 </script>
 
 <template>
@@ -39,6 +39,7 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [[{
     <UEditorDragHandle v-slot="{ ui, onClick }" :editor="editor">
       <UButton
         icon="i-lucide-plus"
+        aria-label="Insert block"
         color="neutral"
         variant="ghost"
         size="sm"
@@ -53,6 +54,7 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [[{
 
       <UButton
         icon="i-lucide-grip-vertical"
+        aria-label="Drag block"
         color="neutral"
         variant="ghost"
         size="sm"

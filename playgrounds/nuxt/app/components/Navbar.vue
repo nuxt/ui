@@ -36,7 +36,7 @@ defineShortcuts({
     class="absolute top-0 inset-x-0 z-5 bg-default"
   >
     <template #leading>
-      <UFieldGroup size="sm">
+      <UButtonGroup size="sm">
         <UButton
           icon="i-lucide-chevron-left"
           color="neutral"
@@ -55,7 +55,7 @@ defineShortcuts({
           aria-label="Next component"
           @click="navigate(index + 1)"
         />
-      </UFieldGroup>
+      </UButtonGroup>
     </template>
 
     <template #trailing>

@@ -76,7 +76,9 @@ provide('scrolled', scrolled)
       </UPageHeader>
 
       <UPageBody>
-        <ContentRenderer v-if="page.body" :value="page" />
+        <UTheme :props="{ prose: { h2: { anchor: true }, h3: { anchor: true }, h4: { anchor: true } } }">
+          <ContentRenderer v-if="page.body" :value="page" />
+        </UTheme>
       </UPageBody>
 
       <template #end>
@@ -92,7 +94,7 @@ provide('scrolled', scrolled)
               :model-value="activePath"
               class="lg:h-full my-0 rounded-none border-y-0 border-r-0 border-default"
               expand-all
-              :ui="{ list: 'border-default', content: '[&>div>pre]:bg-tint/50 [&>div>pre]:border-default [&>div>pre]:rounded-none' }"
+              :ui="{ tree: 'border-default', content: '[&>div>pre]:bg-tint/50 [&>div>pre]:border-default [&>div>pre]:rounded-none' }"
             >
               <component :is="component" v-for="(component, label) in tree" :key="label" />
             </ProseCodeTree>

@@ -85,7 +85,7 @@ name: 'banner-example'
 ::
 
 ::note
-When closed, `banner-${id}` will be stored in the local storage to prevent it from being displayed again. :br For the example above, `banner-example` will be stored in the local storage.
+When closed, `banner-${id}` will be stored in the local storage to prevent it from being displayed again. :br For the example above, `banner-example` will be stored in the local storage. Banners with the same `id` close together, in other browser tabs too.
 ::
 
 ::caution
@@ -183,7 +183,7 @@ props:
 ::
 
 ::note
-The `NuxtLink` component inherits all other attributes you pass to the `User` component.
+The `NuxtLink` component inherits all other attributes you pass to the `Banner` component.
 ::
 
 ## Examples
@@ -194,19 +194,17 @@ Use the Banner component in your `app.vue` or in a layout:
 
 ```vue [app.vue]{3}
 <template>
-  <UApp>
-    <UBanner icon="i-lucide-construction" title="Nuxt UI v4 has been released!" />
+  <UBanner icon="i-lucide-construction" title="Nuxt UI v4 has been released!" />
 
-    <UHeader />
+  <UHeader />
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <UFooter />
-  </UApp>
+  <UFooter />
 </template>
 ```
 

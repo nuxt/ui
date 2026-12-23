@@ -1,36 +1,36 @@
 # Overlays
 
-Patterns for modals, slideovers, drawers, and command palettes.
+Patterns for dialogs, alert dialogs, drawers, and the command palette.
+
+Overlays render in the browser's top layer: no portal, no provider and no `z-index`. Put the trigger in the default slot, or control them with `v-model:open`.
 
 ## Confirmation dialog
 
+`UAlertDialog` asks a question and answers with a Cancel and a confirm button. A Promise returned by `onClick` keeps it open, with a loading button, until it resolves.
+
 ```vue
 <script setup lang="ts">
-const isOpen = ref(false)
-
-function confirmDelete() {
-  // perform delete
-  isOpen.value = false
+async function deleteItem() {
+  await $fetch('/api/items/1', { method: 'DELETE' })
 }
 </script>
 
 <template>
-  <UButton label="Delete" color="error" variant="soft" @click="isOpen = true" />
-
-  <UModal v-model:open="isOpen" title="Delete item" description="This action cannot be undone. Are you sure?" :ui="{ footer: 'justify-end' }">
-    <template #footer="{ close }">
-      <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
-      <UButton label="Delete" color="error" @click="confirmDelete" />
-    </template>
-  </UModal>
+  <UAlertDialog
+    title="Delete item"
+    description="This action cannot be undone. Are you sure?"
+    :confirm="{ label: 'Delete', color: 'error', onClick: deleteItem }"
+  >
+    <UButton label="Delete" color="error" variant="soft" />
+  </UAlertDialog>
 </template>
 ```
 
 ## Programmatic confirmation (useOverlay)
 
-Reusable pattern — no template state needed at the call site.
+Reusable pattern — no template state needed at the call site. The overlay mounts itself, there is nothing to add to the app.
 
-```vue [components/ConfirmModal.vue]
+```vue [components/ConfirmDialog.vue]
 <script setup lang="ts">
 defineProps<{
   title: string
@@ -43,19 +43,19 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <UModal :close="{ onClick: () => emit('close', false) }" :title="title" :description="description">
+  <UDialog :close="{ onClick: () => emit('close', false) }" :title="title" :description="description">
     <template #footer>
       <UButton label="Cancel" color="neutral" variant="outline" @click="emit('close', false)" />
       <UButton label="Confirm" color="error" @click="emit('close', true)" />
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
 ```ts
 // Usage anywhere
 const overlay = useOverlay()
-const confirm = overlay.create(ConfirmModal)
+const confirm = overlay.create(ConfirmDialog)
 
 async function deleteItem(item) {
   const instance = confirm.open({
@@ -63,13 +63,13 @@ async function deleteItem(item) {
     description: `Are you sure you want to delete "${item.name}"?`
   })
 
-  if (await instance.result) {
+  if (await instance) {
     // user confirmed
   }
 }
 ```
 
-## Form in a slideover
+## Form in a side drawer
 
 ```vue
 <script setup lang="ts">
@@ -92,17 +92,24 @@ function onSave() {
 </script>
 
 <template>
-  <UButton label="Add user" @click="isOpen = true" />
+  <UDrawer
+    v-model:open="isOpen"
+    title="Add user"
+    description="Fill in the details below."
+    side="end"
+    size="sm"
+    close
+  >
+    <UButton label="Add user" />
 
-  <USlideover v-model:open="isOpen" title="Add user" description="Fill in the details below.">
     <template #body>
       <UForm id="user-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
-        <UFormField name="name" label="Name">
+        <UField name="name" label="Name">
           <UInput v-model="state.name" />
-        </UFormField>
-        <UFormField name="email" label="Email">
+        </UField>
+        <UField name="email" label="Email">
           <UInput v-model="state.email" type="email" />
-        </UFormField>
+        </UField>
       </UForm>
     </template>
 
@@ -110,29 +117,31 @@ function onSave() {
       <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
       <UButton type="submit" form="user-form" label="Save" />
     </template>
-  </USlideover>
+  </UDrawer>
 </template>
 ```
 
 ## Command palette
+
+Put `UCommand` in the `#content` slot of a `UDialog`, opened with `Cmd+K`. Items are flat, with `{ type: 'group' }` entries. An item `shortcut` runs while the list is in the page.
 
 ```vue
 <script setup lang="ts">
 const isOpen = ref(false)
 
 defineShortcuts({
-  meta_k: () => { isOpen.value = true }
+  'mod+k': () => { isOpen.value = true }
 })
 
-const groups = [{
-  id: 'actions',
+const items = [{
+  type: 'group' as const,
   label: 'Actions',
   items: [
-    { label: 'New file', icon: 'i-lucide-file-plus', kbds: ['meta', 'n'], onSelect: () => newFile() },
+    { label: 'New file', icon: 'i-lucide-file-plus', shortcut: 'mod+n', onSelect: () => newFile() },
     { label: 'New folder', icon: 'i-lucide-folder-plus', onSelect: () => newFolder() }
   ]
 }, {
-  id: 'navigation',
+  type: 'group' as const,
   label: 'Navigation',
   items: [
     { label: 'Dashboard', icon: 'i-lucide-house', to: '/dashboard' },
@@ -142,29 +151,27 @@ const groups = [{
 </script>
 
 <template>
-  <UButton label="Search..." icon="i-lucide-search" color="neutral" variant="outline" @click="isOpen = true" />
+  <UDialog v-model:open="isOpen">
+    <UButton label="Search..." icon="i-lucide-search" color="neutral" variant="outline" />
 
-  <UModal v-model:open="isOpen">
     <template #content>
-      <UCommandPalette :groups="groups" close @update:open="isOpen = $event" />
+      <UCommand :items="items" close class="h-80" @update:open="isOpen = $event" />
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
 ## Drawer (bottom sheet)
 
+`UDrawer` slides in from the bottom by default, and can be swiped to dismiss.
+
 ```vue
-<script setup lang="ts">
-const isOpen = ref(false)
-</script>
-
 <template>
-  <UButton label="Options" @click="isOpen = true" />
+  <UDrawer title="Options">
+    <UButton label="Options" />
 
-  <UDrawer v-model:open="isOpen" title="Options">
     <template #body>
-      <div class="space-y-2 p-4">
+      <div class="space-y-2">
         <UButton label="Share" icon="i-lucide-share" block variant="ghost" />
         <UButton label="Export" icon="i-lucide-download" block variant="ghost" />
         <USeparator />
@@ -174,4 +181,3 @@ const isOpen = ref(false)
   </UDrawer>
 </template>
 ```
-

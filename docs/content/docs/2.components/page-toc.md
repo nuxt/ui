@@ -3,6 +3,9 @@ title: PageToc
 description: 'A sticky Table of Contents with automatic active anchor link highlighting.'
 category: page
 links:
+  - label: Collapsible
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/collapsible
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/PageToc.vue

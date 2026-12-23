@@ -18,9 +18,10 @@ export default defineTheme({
         border: 'w-full border-t-(length:--ui-control-thickness)',
         container: 'whitespace-nowrap'
       },
+      // Takes the height of the row it's in, or of its parent
       vertical: {
-        root: 'h-full flex-col',
-        border: 'h-full border-s-(length:--ui-control-thickness)',
+        root: 'self-stretch min-h-full flex-col',
+        border: 'flex-1 border-s-(length:--ui-control-thickness)',
         container: ''
       }
     },
@@ -76,6 +77,8 @@ export default defineTheme({
   defaultVariants: {
     color: 'neutral',
     size: 'xs',
-    type: 'solid'
+    type: 'solid',
+    orientation: 'horizontal',
+    position: 'center'
   }
 })

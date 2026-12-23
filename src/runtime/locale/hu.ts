@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bezárás'
     },
+    alertDialog: {
+      cancel: 'Mégse',
+      confirm: 'Folytatás',
+      pending: 'Betöltés'
+    },
     authForm: {
-      hidePassword: 'Jelszó elrejtése',
-      showPassword: 'Jelszó megjelenítése',
       submit: 'Folytatás'
+    },
+    autocomplete: {
+      clear: 'Törlés',
+      loading: 'Betöltés',
+      noData: 'Nincs adat',
+      noMatch: 'Nincs találat',
+      results: '{count} találat',
+      trigger: 'Lehetőségek megjelenítése'
     },
     banner: {
       close: 'Bezárás'
     },
+    blogPost: {
+      link: 'Bejegyzés hivatkozása'
+    },
     breadcrumb: {
       label: 'navigációs útvonal'
     },
+    button: {
+      pending: 'Betöltés'
+    },
     calendar: {
-      label: 'Esemény dátuma',
       monthPicker: 'Hónapválasztó',
       nextMonth: 'Következő hónap',
       nextYear: 'Következő év',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'körhinta',
       slide: 'dia',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Verzió hivatkozása'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Feltöltés',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Gondolkodott',
       thoughtFor: '{duration} gondolkodott'
     },
+    checkboxGroup: {
+      selectAll: 'Összes kijelölése'
+    },
     colorMode: {
       dark: 'Sötét',
+      label: 'Színmód',
       light: 'Világos',
       switchToDark: 'Váltás sötét módra',
       switchToLight: 'Váltás világos módra',
       system: 'Rendszer'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Kék',
+      brightness: 'Fényerő',
+      chroma: 'Króma',
+      chromaLightness: 'Króma és világosság',
+      green: 'Zöld',
+      hue: 'Színárnyalat',
+      lightness: 'Világosság',
+      red: 'Vörös',
+      redGreen: 'Vörös és zöld',
+      saturation: 'Telítettség',
+      saturationBrightness: 'Telítettség és fényerő',
+      saturationLightness: 'Telítettség és világosság'
+    },
+    command: {
       back: 'Vissza',
       close: 'Bezárás',
       filterPlaceholder: 'Írjon be egy parancsot vagy keressen…',
+      loading: 'Betöltés',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
-      results: 'Eredmények'
+      pending: 'Betöltés',
+      results: '{count} találat'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Keresés…',
-      noMatch: 'Nincs találat'
+    pageCard: {
+      link: 'Kártya hivatkozása'
+    },
+    pageFeature: {
+      link: 'Funkció hivatkozása'
     },
     drawer: {
-      close: 'Bezárás'
+      close: 'Bezárás',
+      pending: 'Betöltés',
+      resize: 'Átméretezés'
+    },
+    editorDragHandle: {
+      label: 'Húzza az áthelyezéshez'
     },
     editorEmojiMenu: {
       label: 'Emojik'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Vissza a főoldalra'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} eltávolítása'
     },
     header: {
       close: 'Menü bezárása',
       open: 'Menü megnyitása'
     },
-    inputDate: {
-      day: 'nap',
-      dayPeriod: 'AM/PM',
-      empty: 'Üres',
-      era: 'korszak',
-      hour: 'óra',
-      minute: 'perc',
-      month: 'hónap',
-      second: 'másodperc',
-      timeZoneName: 'időzóna',
-      year: 'év'
+    datePicker: {
+      clear: 'Dátum törlése',
+      trigger: 'Dátum kiválasztása',
+      triggerRange: 'Dátumok kiválasztása'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Törlés',
       create: '"{label}" létrehozása',
+      filterPlaceholder: 'Keresés…',
+      loading: 'Betöltés',
       noData: 'Nincs adat',
       noMatch: 'Nincs találat',
+      remove: '{label} eltávolítása',
+      removed: '{label} eltávolítva',
+      results: '{count} találat',
+      selectAll: 'Összes kijelölése',
       trigger: 'Lehetőségek megjelenítése'
     },
-    inputNumber: {
+    input: {
+      clear: 'Törlés'
+    },
+    numberInput: {
       decrement: 'Csökkentés',
       increment: 'Növelés',
       roledescription: 'számmező'
     },
-    inputRating: {
-      rate: 'Értékelés: {value} / {length}'
+    rating: {
+      rate: 'Értékelés: {value} / {length}',
+      rated: 'Értékelve: {value} / {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'óra',
-      minute: 'perc',
-      second: 'másodperc',
-      timeZoneName: 'időzóna'
+    resizable: {
+      resize: 'Átméretezés'
+    },
+    menu: {
+      pending: 'Betöltés'
+    },
+    navigationMenu: {
+      more: 'További oldalak: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Keresés…',
-      noData: 'Nincs adat',
-      noMatch: 'Nincs találat'
+      noData: 'Nincs adat'
     },
-    modal: {
-      close: 'Bezárás'
+    localeSelect: {
+      label: 'Nyelv'
+    },
+    dialog: {
+      close: 'Bezárás',
+      pending: 'Betöltés'
     },
     navbar: {
       close: 'Oldalsáv bezárása',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: '{page}. oldal',
       prev: 'Előző oldal'
     },
-    pinInput: {
-      input: 'PIN-kód, {index}. karakter (összesen {length})'
+    passwordInput: {
+      show: 'Jelszó megjelenítése'
     },
     pricingTable: {
-      caption: 'Árlista összehasonlítása'
+      caption: 'Árlista összehasonlítása',
+      included: 'Benne van',
+      notIncluded: 'Nincs benne'
     },
     prose: {
+      card: {
+        link: 'Kártya hivatkozása'
+      },
       codeCollapse: {
         closeText: 'összecsukása',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'Tulajdonságok',
         openText: 'megjelenítése'
       },
+      field: {
+        required: 'kötelező'
+      },
       pre: {
         copy: 'Kód másolása a vágólapra'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Bezárás',
+      title: 'Navigáció',
       toggle: 'Váltás'
     },
-    selectMenu: {
-      create: '"{label}" létrehozása',
+    select: {
+      clear: 'Törlés',
       filterPlaceholder: 'Keresés…',
+      loading: 'Betöltés',
+      more: '{count} további',
       noData: 'Nincs adat',
-      noMatch: 'Nincs találat'
+      noMatch: 'Nincs találat',
+      results: '{count} találat',
+      selectAll: 'Összes kijelölése'
     },
     skeleton: {
       label: 'betöltés'
-    },
-    slideover: {
-      close: 'Bezárás'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{index}. érték (összesen {total})'
     },
     stepper: {
-      announcement: '{step}. lépés (összesen {total})',
       label: 'előrehaladás'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Bezárás'
     },
     toaster: {
-      label: 'Értesítés',
+      region: 'Értesítések',
       viewport: 'Értesítések ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Összecsukva',
+      expanded: 'Kibontva',
+      loadFailed: 'Nem sikerült betölteni: {label}.',
+      loading: 'Betöltés',
+      pending: 'Betöltés'
+    },
+    triggerMenu: {
+      loading: 'Betöltés',
+      noMatch: 'Nincs találat',
+      pending: 'Betöltés',
+      results: '{count} találat'
     }
   }
 })

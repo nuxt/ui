@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationAccordionItem } from '@nuxt/ui'
 
 const open = ref(true)
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -24,12 +24,7 @@ const items: NavigationMenuItem[] = [{
       collapsible="icon"
       :style="{ '--sidebar-width': '20rem' }"
     >
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        square
-        :ui="{ link: 'overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <USidebarInset>

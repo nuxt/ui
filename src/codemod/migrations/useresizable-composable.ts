@@ -5,7 +5,7 @@ import { importedName, localNames, namespaceMember } from '../imports'
 
 const SECTION = 'useresizable-composable'
 
-const MESSAGE = '`useResizable` is removed: resize a Sidebar with its `resizable` prop and `v-model:width`, or panels with a Splitter'
+const MESSAGE = '`useResizable` is removed: resize a Sidebar with its `resizable` prop and `v-model:width`, or panels with a Resizable'
 
 type Source = 'nuxt-ui' | 'own'
 interface Binding { name: string, start: number, end: number, source: Source }

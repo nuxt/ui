@@ -11,7 +11,7 @@ type ChangelogVersions = ComponentConfig<typeof theme, AppConfig, 'changelogVers
 export interface ChangelogVersionsIndicator {
   /**
    * Track the nearest scroll container around the component instead of the page.
-   * Pass the container element or its ref.
+   * Only its presence matters, the element itself isn't read.
    */
   container?: HTMLElement | ComponentPublicInstance | null
 }
@@ -24,7 +24,7 @@ export interface ChangelogVersionsProps<T extends ChangelogVersionProps = Change
   as?: any
   versions?: T[]
   /**
-   * Display an indicator bar on the left.
+   * Display an indicator bar on the start side.
    * By default, the indicator tracks the scroll of the page.
    * @defaultValue true
    */
@@ -54,7 +54,7 @@ export type ChangelogVersionsSlots<T extends ChangelogVersionProps = ChangelogVe
 
 <script setup lang="ts" generic="T extends ChangelogVersionProps">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'

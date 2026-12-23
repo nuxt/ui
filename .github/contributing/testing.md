@@ -29,7 +29,7 @@ describe('ComponentName', () => {
     ['with icon', { props: { icon: 'i-lucide-rocket' } }],
     ['with disabled', { props: { label: 'Label', disabled: true } }],
     ['with class', { props: { label: 'Label', class: 'custom-class' } }],
-    ['with ui', { props: { label: 'Label', ui: { base: 'font-bold' } } }],
+    ['with ui', { props: { label: 'Label', ui: { root: 'font-bold' } } }],
 
     // Slots
     ['with default slot', { slots: { default: () => 'Default slot' } }],

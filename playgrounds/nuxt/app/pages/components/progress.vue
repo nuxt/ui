@@ -54,13 +54,21 @@ onMounted(() => {
     :container-props="{ 'data-orientation': orientation }"
     container-class="gap-4 data-[orientation=horizontal]:w-48 data-[orientation=vertical]:h-48 data-[orientation=vertical]:flex-row"
   >
-    <UProgress :orientation="orientation" v-bind="props" />
-    <UProgress v-model="value2" :max="max" status :orientation="orientation" v-bind="props" />
+    <UProgress :orientation="orientation" aria-label="Loading" v-bind="props" />
     <UProgress
-      v-model="value2"
+      :value="value2"
+      :max="max"
+      status
+      label="Deploy"
+      :orientation="orientation"
+      v-bind="props"
+    />
+    <UProgress
+      :value="value2"
       :max="max"
       status
       inverted
+      aria-label="Deploy"
       :orientation="orientation"
       v-bind="props"
     />

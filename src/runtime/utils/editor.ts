@@ -1,7 +1,6 @@
-import type { Editor, Mark } from '@tiptap/vue-3'
+import type { CommandProps, Editor, Mark } from '@tiptap/vue-3'
 import type { Middleware } from '@floating-ui/dom'
 import { flip, shift, offset, size, autoPlacement, hide, inline } from '@floating-ui/dom'
-import { isArrayOfArray } from './index'
 import type { EditorHandlers, EditorCustomHandlers, EditorItem, FloatingUIOptions } from '../types/editor'
 
 export function isMarkInSchema(mark: string | Mark, editor: Editor | null): boolean {
@@ -34,6 +33,15 @@ export function isExtensionAvailable(editor: Editor | null, extensionName: strin
   }
 
   return editor.extensionManager.extensions.some(ext => ext.name === extensionName)
+}
+
+// The editor menus open on text typed in a focused editor. A chain's `focus()` only focuses on the next frame,
+// after a button press, so the trigger handlers focus the view before they insert the trigger
+function focusView({ view, dispatch }: CommandProps) {
+  if (dispatch) {
+    view.focus()
+  }
+  return true
 }
 
 export function createToggleHandler(name: string) {
@@ -367,7 +375,7 @@ export function createHandlers(): EditorHandlers {
           const node = state.doc.nodeAt(cmd.pos)
           if (node) {
             const insertPos = cmd.pos + node.nodeSize
-            return editor.chain().focus().insertContentAt(insertPos, { type: 'paragraph', content: [{ type: 'text', text: '/' }] })
+            return editor.chain().command(focusView).focus().insertContentAt(insertPos, { type: 'paragraph', content: [{ type: 'text', text: '/' }] })
           }
         }
 
@@ -376,7 +384,7 @@ export function createHandlers(): EditorHandlers {
         const currentNodePos = $from.before($from.depth)
         const insertPos = currentNodePos + currentNode.nodeSize
 
-        return editor.chain().focus().insertContentAt(insertPos, { type: 'paragraph', content: [{ type: 'text', text: '/' }] })
+        return editor.chain().command(focusView).focus().insertContentAt(insertPos, { type: 'paragraph', content: [{ type: 'text', text: '/' }] })
       },
       isActive: () => false,
       isDisabled: undefined
@@ -392,7 +400,7 @@ export function createHandlers(): EditorHandlers {
         const textBefore = $from.parent.textBetween(Math.max(0, $from.parentOffset - 1), $from.parentOffset, undefined, ' ')
         const needsSpace = textBefore && textBefore !== ' '
 
-        return editor.chain().focus().insertContent(needsSpace ? ' @' : '@')
+        return editor.chain().command(focusView).focus().insertContent(needsSpace ? ' @' : '@')
       },
       isActive: () => false,
       isDisabled: undefined
@@ -408,7 +416,7 @@ export function createHandlers(): EditorHandlers {
         const textBefore = $from.parent.textBetween(Math.max(0, $from.parentOffset - 1), $from.parentOffset, undefined, ' ')
         const needsSpace = textBefore && textBefore !== ' '
 
-        return editor.chain().focus().insertContent(needsSpace ? ' :' : ':')
+        return editor.chain().command(focusView).focus().insertContent(needsSpace ? ' :' : ':')
       },
       isActive: () => false,
       isDisabled: undefined
@@ -416,54 +424,54 @@ export function createHandlers(): EditorHandlers {
   }
 }
 
+// The kinds with a state, which the selection has or not: a toolbar toggle, a menu checkbox row
+export const editorToggleKinds = ['mark', 'heading', 'textAlign', 'blockquote', 'bulletList', 'orderedList', 'taskList', 'codeBlock', 'link']
+
+// Maps Menu items with a `kind` to rows that run its handler: a kind with a state is a checkbox row, checked while
+// the selection has it, any other kind an action row
 export function mapEditorItems(
   editor: Editor,
-  items: (Partial<EditorItem> & Record<string, any>)[] | (Partial<EditorItem> & Record<string, any>)[][],
+  items: (Partial<EditorItem> & Record<string, any>)[],
   customHandlers?: EditorCustomHandlers
-): any[] | any[][] {
+): any[] {
   const handlers = { ...createHandlers(), ...customHandlers }
 
-  // Handle nested arrays [[...], [...]]
-  if (isArrayOfArray(items)) {
-    return items.map(group =>
-      mapEditorItems(editor, group, customHandlers)
-    ) as any[][]
-  }
-
   return items.filter(Boolean).map((item) => {
-    // Pass through items with type (label, separator, etc)
+    // Groups and submenus keep their shape, their `items` are mapped
+    if (item.type === 'group' || item.type === 'submenu') {
+      return { ...item, items: mapEditorItems(editor, (item.items || []) as any, customHandlers) }
+    }
+
+    // Pass through the other items with a type (separator, checkbox, etc)
     if ('type' in item) {
       return item
     }
 
-    const { kind, children, ...rest } = item
+    const { kind, ...rest } = item
 
-    // Recursively process children if present
-    const processedChildren = children?.length
-      ? mapEditorItems(editor, children as any, customHandlers) as any[]
-      : undefined
+    const handler = kind ? handlers[kind] : undefined
+    if (!handler) {
+      return rest
+    }
 
-    // Handle action items with handlers
-    if (kind) {
-      const handler = handlers[kind]
-      if (!handler) {
-        return {
-          ...rest,
-          children: processedChildren
-        }
-      }
+    const disabled = handler.isDisabled?.(editor, item) || !handler.canExecute(editor, item)
 
+    if (editorToggleKinds.includes(kind as string)) {
       return {
         ...rest,
-        children: processedChildren,
-        disabled: handler.isDisabled?.(editor, item) || !handler.canExecute(editor, item),
-        active: handler.isActive(editor, item),
-        onSelect: () => handler.execute(editor, item).run()
+        type: 'checkbox',
+        value: item.value ?? [kind, item.mark, item.level, item.align].filter(part => part !== undefined).join('-'),
+        checked: handler.isActive(editor, item),
+        disabled,
+        onCheckedChange: () => handler.execute(editor, item).run()
       }
     }
 
-    // Pass through items without kind but with children
-    return { ...rest, children: processedChildren }
+    return {
+      ...rest,
+      disabled,
+      onSelect: () => handler.execute(editor, item).run()
+    }
   })
 }
 

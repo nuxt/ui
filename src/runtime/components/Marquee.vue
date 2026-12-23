@@ -48,7 +48,7 @@ export interface MarqueeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
@@ -74,7 +74,14 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 <template>
   <Primitive :as="props.as" :data-orientation="props.orientation" data-slot="marquee" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <div v-for="i in props.repeat" :key="i" data-slot="marquee-content" :class="ui.content({ class: [props.ui?.content] })">
+    <div
+      v-for="i in props.repeat"
+      :key="i"
+      :aria-hidden="i > 1 ? 'true' : undefined"
+      :inert="i > 1 || undefined"
+      data-slot="marquee-content"
+      :class="ui.content({ class: [props.ui?.content] })"
+    >
       <slot />
     </div>
   </Primitive>

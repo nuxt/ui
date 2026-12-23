@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
-import type { DropdownMenuItem, ContextMenuItem, TreeItem, NavigationMenuItem } from '@nuxt/ui'
+import type { MenuItem, TreeItem, NavigationMenuItem } from '@nuxt/ui'
 
 import badgeTheme from '#build/ui/badge'
 import buttonTheme from '#build/ui/button'
@@ -29,17 +28,16 @@ import chatMessageTheme from '#build/ui/chat-message'
 import inputTheme from '#build/ui/input'
 import textareaTheme from '#build/ui/textarea'
 import selectTheme from '#build/ui/select'
-import inputNumberTheme from '#build/ui/input-number'
-import pinInputTheme from '#build/ui/pin-input'
-import fileUploadTheme from '#build/ui/file-upload'
-import dropdownMenuTheme from '#build/ui/dropdown-menu'
-import contextMenuTheme from '#build/ui/context-menu'
+import inputNumberTheme from '#build/ui/number-input'
+import pinInputTheme from '#build/ui/otp-input'
+import fileUploadTheme from '#build/ui/file-input'
+import menuTheme from '#build/ui/menu'
 import chatPromptTheme from '#build/ui/chat-prompt'
-import inputDateTheme from '#build/ui/input-date'
-import inputTimeTheme from '#build/ui/input-time'
-import inputRatingTheme from '#build/ui/input-rating'
+import inputDateTheme from '#build/ui/date-input'
+import inputTimeTheme from '#build/ui/time-input'
+import inputRatingTheme from '#build/ui/rating'
 import listboxTheme from '#build/ui/listbox'
-import progressGroupTheme from '#build/ui/progress-group'
+import meterGroupTheme from '#build/ui/meter-group'
 import avatarGroupTheme from '#build/ui/avatar-group'
 import tableTheme from '#build/ui/table'
 
@@ -118,7 +116,7 @@ const stepperItems = [{ title: 'Address' }, { title: 'Shipping' }, { title: 'Pay
 
 // Timeline
 const timelineColors = Object.keys(timelineTheme.variants.color)
-const timelineItems = [{ title: 'Kickoff', date: 'Mar 15' }, { title: 'Design', date: 'Mar 22' }]
+const timelineItems = [{ title: 'Kickoff', time: 'Mar 15', status: 'complete' as const }, { title: 'Design', time: 'Mar 22', status: 'current' as const }]
 
 // Tabs
 const tabsColors = Object.keys(tabsTheme.variants.color)
@@ -128,7 +126,7 @@ const tabsItems = [{ label: 'Tab1' }, { label: 'Tab2' }]
 // Calendar
 const calendarColors = Object.keys(calendarTheme.variants.color)
 const calendarVariants = Object.keys(calendarTheme.variants.variant)
-const calendarValue = shallowRef(new CalendarDate(2022, 1, 10))
+const calendarValue = '2022-01-10'
 
 // Breadcrumb
 const breadcrumbColors = Object.keys(breadcrumbTheme.variants.color)
@@ -136,20 +134,20 @@ const breadcrumbItems = [{ label: 'Home', to: '/' }, { label: 'Colors' }]
 
 // NavigationMenu
 const navigationMenuColors = Object.keys(navigationMenuTheme.variants.color)
-const navigationMenuItems = [[{
+const navigationMenuItems = [{
   label: 'Introduction',
   icon: 'i-lucide-house',
   active: true
 }, {
   label: 'Installation',
   icon: 'i-lucide-cloud-download'
-}] satisfies NavigationMenuItem[]]
+}] satisfies NavigationMenuItem[]
 
 // Tree
 const treeColors = Object.keys(treeTheme.variants.color)
 const treeItems = [
-  { label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
-  { label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
+  { value: 'app.vue', label: 'app.vue', icon: 'i-vscode-icons-file-type-vue' },
+  { value: 'nuxt.config.ts', label: 'nuxt.config.ts', icon: 'i-vscode-icons-file-type-nuxt' }
 ] satisfies TreeItem[]
 
 // PageCard
@@ -166,10 +164,10 @@ const fields = [
   { name: 'Input', colors: Object.keys(inputTheme.variants.color), variants: Object.keys(inputTheme.variants.variant) },
   { name: 'Textarea', colors: Object.keys(textareaTheme.variants.color), variants: Object.keys(textareaTheme.variants.variant) },
   { name: 'Select', colors: Object.keys(selectTheme.variants.color), variants: Object.keys(selectTheme.variants.variant) },
-  { name: 'InputNumber', colors: Object.keys(inputNumberTheme.variants.color), variants: Object.keys(inputNumberTheme.variants.variant) },
-  { name: 'PinInput', colors: Object.keys(pinInputTheme.variants.color), variants: Object.keys(pinInputTheme.variants.variant) },
-  { name: 'InputDate', colors: Object.keys(inputDateTheme.variants.color), variants: Object.keys(inputDateTheme.variants.variant) },
-  { name: 'InputTime', colors: Object.keys(inputTimeTheme.variants.color), variants: Object.keys(inputTimeTheme.variants.variant) }
+  { name: 'NumberInput', colors: Object.keys(inputNumberTheme.variants.color), variants: Object.keys(inputNumberTheme.variants.variant) },
+  { name: 'OtpInput', colors: Object.keys(pinInputTheme.variants.color), variants: Object.keys(pinInputTheme.variants.variant) },
+  { name: 'DateInput', colors: Object.keys(inputDateTheme.variants.color), variants: Object.keys(inputDateTheme.variants.variant) },
+  { name: 'TimeInput', colors: Object.keys(inputTimeTheme.variants.color), variants: Object.keys(inputTimeTheme.variants.variant) }
 ]
 const fileUploadColors = Object.keys(fileUploadTheme.variants.color)
 const fileUploadVariants = Object.keys(fileUploadTheme.variants.variant)
@@ -181,24 +179,15 @@ const chatPromptVariants = Object.keys(chatPromptTheme.variants.variant)
 // Other color-aware components
 const inputRatingColors = Object.keys(inputRatingTheme.variants.color)
 const listboxColors = Object.keys(listboxTheme.variants.color)
-const progressGroupColors = Object.keys(progressGroupTheme.variants.color)
-const progressGroupItems = [{ label: 'Used', value: 40 }, { label: 'Reserved', value: 25 }]
+const meterGroupColors = Object.keys(meterGroupTheme.variants.color)
+const meterGroupItems = [{ label: 'Used', value: 40 }, { label: 'Reserved', value: 25 }]
 const avatarGroupColors = Object.keys(avatarGroupTheme.variants.color)
 const tableLoadingColors = Object.keys(tableTheme.variants.loadingColor)
 const progressAnimations = Object.keys(progressTheme.variants.animation)
 
-// DropdownMenu / ContextMenu — items carry a color each
-const dropdownMenuColors = Object.keys(dropdownMenuTheme.variants.color)
-const dropdownMenuItems = computed(() => [
-  ...dropdownMenuColors.map(color => ({ label: color, color: color as any })),
-  { label: 'active', active: true }
-] satisfies DropdownMenuItem[])
-
-const contextMenuColors = Object.keys(contextMenuTheme.variants.color)
-const contextMenuItems = computed(() => [
-  ...contextMenuColors.map(color => ({ label: color, color: color as any })),
-  { label: 'active', active: true }
-] satisfies ContextMenuItem[])
+// Menu: items carry a color each
+const menuColors = Object.keys(menuTheme.variants.color)
+const menuItems = computed(() => menuColors.map(color => ({ label: color, color: color as any })) satisfies MenuItem[])
 
 // Prose themes aren't generated in the Vue playground, and every component takes the same colors
 const calloutColors = buttonColors
@@ -290,7 +279,7 @@ const codeColors = buttonColors
               {{ variant }}
             </div>
             <div v-for="color in kbdColors" :key="`${variant}-${color}`" class="flex justify-center">
-              <UKbd value="meta" :color="(color as any)" :variant="(variant as any)" />
+              <UKbd value="mod" :color="(color as any)" :variant="(variant as any)" />
             </div>
           </template>
         </div>
@@ -541,19 +530,19 @@ const codeColors = buttonColors
             on
           </div>
           <div v-for="color in switchColors" :key="`on-${color}`" class="flex justify-center">
-            <USwitch :default-value="true" :color="(color as any)" />
+            <USwitch default-checked :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             off
           </div>
           <div v-for="color in switchColors" :key="`off-${color}`" class="flex justify-center">
-            <USwitch :default-value="false" :color="(color as any)" />
+            <USwitch :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             disabled
           </div>
           <div v-for="color in switchColors" :key="`disabled-${color}`" class="flex justify-center">
-            <USwitch :default-value="true" disabled :color="(color as any)" />
+            <USwitch default-checked disabled :color="(color as any)" />
           </div>
         </div>
       </div>
@@ -595,14 +584,14 @@ const codeColors = buttonColors
             progress
           </div>
           <div v-for="color in progressColors" :key="`progress-${color}`" class="flex justify-center w-32">
-            <UProgress :model-value="65" :color="(color as any)" />
+            <UProgress :value="65" :color="(color as any)" aria-label="Progress" />
           </div>
           <template v-for="animation in progressAnimations" :key="animation">
             <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
               {{ animation }}
             </div>
             <div v-for="color in progressColors" :key="`${animation}-${color}`" class="flex justify-center w-32">
-              <UProgress :model-value="null" :animation="(animation as any)" :color="(color as any)" />
+              <UProgress :animation="(animation as any)" :color="(color as any)" aria-label="Loading" />
             </div>
           </template>
         </div>
@@ -624,7 +613,7 @@ const codeColors = buttonColors
             stepper
           </div>
           <div v-for="color in stepperColors" :key="`stepper-${color}`" class="flex justify-center w-72">
-            <UStepper :items="stepperItems" :default-value="1" :color="(color as any)" />
+            <UStepper :items="stepperItems" default-value="1" :color="(color as any)" />
           </div>
         </div>
       </div>
@@ -645,7 +634,7 @@ const codeColors = buttonColors
             timeline
           </div>
           <div v-for="color in timelineColors" :key="`timeline-${color}`" class="flex justify-center w-40">
-            <UTimeline :items="timelineItems" :default-value="1" :color="(color as any)" />
+            <UTimeline :items="timelineItems" :color="(color as any)" />
           </div>
         </div>
       </div>
@@ -667,7 +656,7 @@ const codeColors = buttonColors
               {{ variant }}
             </div>
             <div v-for="color in tabsColors" :key="`${variant}-${color}`" class="flex justify-center w-40">
-              <UTabs :items="tabsItems" :content="false" :color="(color as any)" :variant="(variant as any)" />
+              <UTabs :items="tabsItems" :panel="false" :color="(color as any)" :variant="(variant as any)" />
             </div>
           </template>
         </div>
@@ -760,7 +749,7 @@ const codeColors = buttonColors
             tree
           </div>
           <div v-for="color in treeColors" :key="`tree-${color}`" class="flex justify-center w-40">
-            <UTree :items="treeItems" :default-value="treeItems[0]" :color="(color as any)" />
+            <UTree :items="treeItems" :default-value="treeItems[0]!.value" aria-label="Files" :color="(color as any)" />
           </div>
         </div>
       </div>
@@ -858,17 +847,17 @@ const codeColors = buttonColors
                 :variant="row === 'highlight' ? undefined : (row as any)"
                 :highlight="row === 'highlight'"
               />
-              <UInputNumber v-else-if="field.name === 'InputNumber'" :default-value="50" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
-              <UPinInput
-                v-else-if="field.name === 'PinInput'"
-                :length="3"
+              <UNumberInput v-else-if="field.name === 'NumberInput'" :default-value="50" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UOtpInput
+                v-else-if="field.name === 'OtpInput'"
+                :max-length="3"
                 placeholder="○"
                 :color="(color as any)"
                 :variant="row === 'highlight' ? undefined : (row as any)"
                 :highlight="row === 'highlight'"
               />
-              <UInputDate v-else-if="field.name === 'InputDate'" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
-              <UInputTime v-else :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UDateInput v-else-if="field.name === 'DateInput'" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+              <UTimeInput v-else :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
             </div>
           </template>
         </div>
@@ -877,7 +866,7 @@ const codeColors = buttonColors
 
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        FileUpload
+        FileInput
       </h2>
       <div class="overflow-x-auto">
         <div class="grid gap-x-3 gap-y-2 items-center w-max" :style="gridStyle(fileUploadColors.length)">
@@ -889,8 +878,8 @@ const codeColors = buttonColors
             <div class="text-xs font-medium text-muted capitalize whitespace-nowrap pe-3">
               {{ row }}
             </div>
-            <div v-for="color in fileUploadColors" :key="`file-upload-${row}-${color}`" class="flex justify-center w-40">
-              <UFileUpload label="Drop files" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
+            <div v-for="color in fileUploadColors" :key="`file-input-${row}-${color}`" class="flex justify-center w-40">
+              <UFileInput label="Drop files" :color="(color as any)" :variant="row === 'highlight' ? undefined : (row as any)" :highlight="row === 'highlight'" />
             </div>
           </template>
         </div>
@@ -923,7 +912,7 @@ const codeColors = buttonColors
     <!-- Other color-aware components -->
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        InputRating, Listbox, ProgressGroup, AvatarGroup
+        Rating, Listbox, MeterGroup, AvatarGroup
       </h2>
       <div class="overflow-x-auto">
         <div class="grid gap-3 items-center w-max" :style="gridStyle(inputRatingColors.length)">
@@ -935,19 +924,19 @@ const codeColors = buttonColors
             input rating
           </div>
           <div v-for="color in inputRatingColors" :key="`rating-${color}`" class="flex justify-center">
-            <UInputRating :default-value="3" :color="(color as any)" />
+            <URating :default-value="3" :color="(color as any)" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             listbox
           </div>
           <div v-for="color in listboxColors" :key="`listbox-${color}`" class="flex justify-center w-36">
-            <UListbox :items="selectItems.map(label => ({ label, value: label }))" value-key="value" default-value="Banana" :color="(color as any)" class="w-full" />
+            <UListbox :items="selectItems" default-value="Banana" :color="(color as any)" :aria-label="`Listbox ${color}`" class="w-full" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             progress group
           </div>
-          <div v-for="color in progressGroupColors" :key="`progress-group-${color}`" class="flex justify-center w-36">
-            <UProgressGroup :items="progressGroupItems" :color="(color as any)" class="w-full" />
+          <div v-for="color in meterGroupColors" :key="`meter-group-${color}`" class="flex justify-center w-36">
+            <UMeterGroup :items="meterGroupItems" :color="(color as any)" class="w-full" />
           </div>
           <div class="text-xs font-medium text-muted whitespace-nowrap pe-3">
             avatar group
@@ -979,26 +968,20 @@ const codeColors = buttonColors
       </div>
     </section>
 
-    <!-- DropdownMenu: items carry a color each -->
+    <!-- Menu: items carry a color each -->
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-strong">
-        DropdownMenu
+        Menu
       </h2>
-      <UDropdownMenu :items="dropdownMenuItems">
+      <UMenu :items="menuItems">
         <UButton label="Open" color="neutral" variant="outline" icon="i-lucide-menu" />
-      </UDropdownMenu>
-    </section>
 
-    <!-- ContextMenu: items carry a color each -->
-    <section class="space-y-3">
-      <h2 class="text-lg font-semibold text-strong">
-        ContextMenu
-      </h2>
-      <UContextMenu :items="contextMenuItems">
-        <div class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72">
-          Right click here
-        </div>
-      </UContextMenu>
+        <template #context>
+          <div tabindex="0" class="flex items-center justify-center rounded-md border border-dashed border-strong text-sm aspect-video w-72">
+            Right click here
+          </div>
+        </template>
+      </UMenu>
     </section>
 
     <!-- Prose (ProseCallout, ProseCode, ProseCard) -->

@@ -2,22 +2,26 @@
 import type { TimelineItem } from '@nuxt/ui'
 
 const items: TimelineItem[] = [{
-  date: 'Mar 15, 2025',
+  time: 'Mar 15, 2025',
+  status: 'complete',
   title: 'Project Kickoff',
   icon: 'i-lucide-rocket',
   value: 'kickoff'
 }, {
-  date: 'Mar 22, 2025',
+  time: 'Mar 22, 2025',
+  status: 'complete',
   title: 'Design Phase',
   icon: 'i-lucide-palette',
   value: 'design'
 }, {
-  date: 'Mar 29, 2025',
+  time: 'Mar 29, 2025',
+  status: 'current',
   title: 'Development Sprint',
   icon: 'i-lucide-code',
   value: 'development'
 }, {
-  date: 'Apr 5, 2025',
+  time: 'Apr 5, 2025',
+  status: 'upcoming',
   title: 'Testing & Deployment',
   icon: 'i-lucide-check-circle',
   value: 'deployment'
@@ -27,7 +31,6 @@ const items: TimelineItem[] = [{
 <template>
   <UTimeline
     :items="items"
-    :default-value="2"
     :ui="{ item: 'even:flex-row-reverse even:-translate-x-[calc(100%-2rem)] rtl:even:translate-x-[calc(100%-2rem)] even:text-end' }"
     class="translate-x-[calc(50%-1rem)] rtl:-translate-x-[calc(50%-1rem)]"
   />

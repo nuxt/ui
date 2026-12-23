@@ -80,7 +80,7 @@ const versions: Release[] = [{
 
 ## 🐛 Bug Fixes
 
-- **Modal:** prevent overlay flicker when nesting inside a drawer ([#6741](https://github.com/nuxt/ui/pull/6741)) ([b5a8c92](https://github.com/nuxt/ui/commit/b5a8c92))
+- **Dialog:** prevent overlay flicker when nesting inside a drawer ([#6741](https://github.com/nuxt/ui/pull/6741)) ([b5a8c92](https://github.com/nuxt/ui/commit/b5a8c92))
 - **Carousel:** respect reduced motion preferences during autoplay ([#6736](https://github.com/nuxt/ui/pull/6736)) ([d1f4e63](https://github.com/nuxt/ui/commit/d1f4e63))
 
 ## ❤️ Contributors
@@ -97,7 +97,7 @@ const versions: Release[] = [{
   body: `## 🚀 Features
 
 - **Form:** nested field support with dot notation paths ([#6612](https://github.com/nuxt/ui/pull/6612)) ([7a2c8f5](https://github.com/nuxt/ui/commit/7a2c8f5))
-- **CommandPalette:** new prop to render items lazily in large lists ([#6598](https://github.com/nuxt/ui/pull/6598)) ([c9b3e17](https://github.com/nuxt/ui/commit/c9b3e17))
+- **Command:** new prop to render items lazily in large lists ([#6598](https://github.com/nuxt/ui/pull/6598)) ([c9b3e17](https://github.com/nuxt/ui/commit/c9b3e17))
 - **Calendar:** allow custom day cells through a slot ([#6603](https://github.com/nuxt/ui/pull/6603)) ([f0d7a24](https://github.com/nuxt/ui/commit/f0d7a24))
 
 ## 🐛 Bug Fixes

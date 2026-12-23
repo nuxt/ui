@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zatvoriť'
     },
+    alertDialog: {
+      cancel: 'Zrušiť',
+      confirm: 'Pokračovať',
+      pending: 'Načítava sa'
+    },
     authForm: {
-      hidePassword: 'Skryť heslo',
-      showPassword: 'Zobraziť heslo',
       submit: 'Pokračovať'
+    },
+    autocomplete: {
+      clear: 'Vymazať',
+      loading: 'Načítava sa',
+      noData: 'Žiadne dáta',
+      noMatch: 'Žiadna zhoda',
+      results: 'Výsledky: {count}',
+      trigger: 'Zobraziť možnosti'
     },
     banner: {
       close: 'Zatvoriť'
     },
+    blogPost: {
+      link: 'Odkaz na príspevok'
+    },
     breadcrumb: {
       label: 'navigačná cesta'
     },
+    button: {
+      pending: 'Načítava sa'
+    },
     calendar: {
-      label: 'Dátum udalosti',
       monthPicker: 'Výber mesiaca',
       nextMonth: 'Nasledujúci mesiac',
       nextYear: 'Nasledujúci rok',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'snímka',
       slideLabel: '{slide} z {total}'
+    },
+    changelogVersion: {
+      link: 'Odkaz na verziu'
+    },
+    chart: {
+      label: 'Graf'
     },
     chatAttachment: {
       uploading: 'Nahrávanie',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Premýšľal',
       thoughtFor: 'Premýšľal {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Vybrať všetko'
+    },
     colorMode: {
       dark: 'Tmavý',
+      label: 'Farebný režim',
       light: 'Svetlý',
       switchToDark: 'Prepnúť na tmavý režim',
       switchToLight: 'Prepnúť na svetlý režim',
       system: 'Systém'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Modrá',
+      brightness: 'Jas',
+      chroma: 'Chróma',
+      chromaLightness: 'Chróma a svetlosť',
+      green: 'Zelená',
+      hue: 'Odtieň',
+      lightness: 'Svetlosť',
+      red: 'Červená',
+      redGreen: 'Červená a zelená',
+      saturation: 'Sýtosť',
+      saturationBrightness: 'Sýtosť a jas',
+      saturationLightness: 'Sýtosť a svetlosť'
+    },
+    command: {
       back: 'Späť',
       close: 'Zatvoriť',
       filterPlaceholder: 'Zadajte príkaz alebo vyhľadajte…',
+      loading: 'Načítava sa',
       noData: 'Žiadne dáta',
       noMatch: 'Žiadna zhoda',
-      results: 'Výsledky'
+      pending: 'Načítava sa',
+      results: 'Výsledky: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Hľadať…',
-      noMatch: 'Žiadna zhoda'
+    pageCard: {
+      link: 'Odkaz na kartu'
+    },
+    pageFeature: {
+      link: 'Odkaz na funkciu'
     },
     drawer: {
-      close: 'Zatvoriť'
+      close: 'Zatvoriť',
+      pending: 'Načítava sa',
+      resize: 'Zmeniť veľkosť'
+    },
+    editorDragHandle: {
+      label: 'Potiahnutím presuniete'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Späť na domovskú stránku'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Odobrať {filename}'
     },
     header: {
       close: 'Zatvoriť menu',
       open: 'Otvoriť menu'
     },
-    inputDate: {
-      day: 'deň',
-      dayPeriod: 'AM/PM',
-      empty: 'Prázdne',
-      era: 'letopočet',
-      hour: 'hodina',
-      minute: 'minúta',
-      month: 'mesiac',
-      second: 'sekunda',
-      timeZoneName: 'časové pásmo',
-      year: 'rok'
+    datePicker: {
+      clear: 'Vymazať dátum',
+      trigger: 'Vybrať dátum',
+      triggerRange: 'Vybrať dátumy'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Vymazať',
       create: 'Vytvoriť "{label}"',
+      filterPlaceholder: 'Hľadať…',
+      loading: 'Načítava sa',
       noData: 'Žiadne dáta',
       noMatch: 'Žiadna zhoda',
+      remove: 'Odstrániť {label}',
+      removed: 'Odstránené: {label}',
+      results: 'Výsledky: {count}',
+      selectAll: 'Vybrať všetko',
       trigger: 'Zobraziť možnosti'
     },
-    inputNumber: {
+    input: {
+      clear: 'Vymazať'
+    },
+    numberInput: {
       decrement: 'Znížiť',
       increment: 'Zvýšiť',
       roledescription: 'číselné pole'
     },
-    inputRating: {
-      rate: 'Ohodnotiť na {value} z {length}'
+    rating: {
+      rate: 'Ohodnotiť na {value} z {length}',
+      rated: 'Hodnotené na {value} z {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'hodina',
-      minute: 'minúta',
-      second: 'sekunda',
-      timeZoneName: 'časové pásmo'
+    resizable: {
+      resize: 'Zmeniť veľkosť'
+    },
+    menu: {
+      pending: 'Načítava sa'
+    },
+    navigationMenu: {
+      more: 'Ďalšie stránky v sekcii {label}'
     },
     listbox: {
-      filterPlaceholder: 'Hľadať…',
-      noData: 'Žiadne dáta',
-      noMatch: 'Žiadna zhoda'
+      noData: 'Žiadne dáta'
     },
-    modal: {
-      close: 'Zatvoriť'
+    localeSelect: {
+      label: 'Jazyk'
+    },
+    dialog: {
+      close: 'Zatvoriť',
+      pending: 'Načítava sa'
     },
     navbar: {
       close: 'Zatvoriť bočný panel',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Stránka {page}',
       prev: 'Predchádzajúca stránka'
     },
-    pinInput: {
-      input: 'PIN kód, znak {index} z {length}'
+    passwordInput: {
+      show: 'Zobraziť heslo'
     },
     pricingTable: {
-      caption: 'Porovnanie cien'
+      caption: 'Porovnanie cien',
+      included: 'Zahrnuté',
+      notIncluded: 'Nezahrnuté'
     },
     prose: {
+      card: {
+        link: 'Odkaz na kartu'
+      },
       codeCollapse: {
         closeText: 'Zbaliť',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'vlastnosti',
         openText: 'Zobraziť'
       },
+      field: {
+        required: 'povinné'
+      },
       pre: {
         copy: 'Kopírovať kód do schránky'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zatvoriť',
+      title: 'Navigácia',
       toggle: 'Prepnúť'
     },
-    selectMenu: {
-      create: 'Vytvoriť "{label}"',
+    select: {
+      clear: 'Vymazať',
       filterPlaceholder: 'Hľadať…',
+      loading: 'Načítava sa',
+      more: 'Ďalšie: {count}',
       noData: 'Žiadne dáta',
-      noMatch: 'Žiadna zhoda'
+      noMatch: 'Žiadna zhoda',
+      results: 'Výsledky: {count}',
+      selectAll: 'Vybrať všetko'
     },
     skeleton: {
       label: 'načítava sa'
-    },
-    slideover: {
-      close: 'Zatvoriť'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Hodnota {index} z {total}'
     },
     stepper: {
-      announcement: 'Krok {step} z {total}',
       label: 'priebeh'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Zatvoriť'
     },
     toaster: {
-      label: 'Oznámenie',
+      region: 'Oznámenia',
       viewport: 'Oznámenia ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Zbalené',
+      expanded: 'Rozbalené',
+      loadFailed: '{label} sa nepodarilo načítať.',
+      loading: 'Načítava sa',
+      pending: 'Načítava sa'
+    },
+    triggerMenu: {
+      loading: 'Načítava sa',
+      noMatch: 'Žiadna zhoda',
+      pending: 'Načítava sa',
+      results: 'Výsledky: {count}'
     }
   }
 })

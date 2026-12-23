@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Timeline parts > renders the DOM the app arranges 1`] = `
+"<div class="flex gap-1.5 flex-col [--ui-accent:var(--ui-primary)] [--ui-control-size:--spacing(8)]" aria-label="Order" data-slot="timeline" role="list" data-orientation="vertical">
+  <div class="relative flex flex-1 gap-3 rounded-md outline-focus focus-visible:outline-(length:--ui-focus-width)" data-slot="timeline-item" role="listitem" tabindex="0" aria-labelledby="ui-sdk-v-0-0-0-title-placed" data-complete="" data-orientation="vertical" aria-describedby="ui-sdk-v-0-0-0-time-placed ui-sdk-v-0-0-0-description-placed">
+    <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-marker" data-loading-status="idle" aria-hidden="true" data-complete="" data-orientation="vertical" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base text-muted bg-soft in-data-complete:text-accent-contrast in-data-complete:bg-accent in-data-current:text-accent-contrast in-data-current:bg-accent [--ui-accent:var(--ui-primary)]"><!--v-if--><span class="font-medium truncate text-inherit" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:check shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <div class="flex-1 rounded-full bg-border-strong in-[[data-slot=timeline-item]:last-child]:hidden data-complete:bg-accent data-current:in-[[data-slot=timeline-item]:has(+[data-complete])]:bg-accent w-0.5" data-slot="timeline-connector" aria-hidden="true" data-complete="" data-orientation="vertical"></div>
+    </div>
+    <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]"><time class="block text-faint text-xs/5" datetime="2026-11-01" data-slot="timeline-time" id="ui-sdk-v-0-0-0-time-placed" data-complete="" data-orientation="vertical">Nov 1</time>
+      <div class="font-medium text-strong text-sm" data-slot="timeline-title" id="ui-sdk-v-0-0-0-title-placed" data-complete="" data-orientation="vertical">Order placed</div>
+      <div class="text-muted text-wrap text-sm" data-slot="timeline-description" id="ui-sdk-v-0-0-0-description-placed" data-complete="" data-orientation="vertical">We received your order.</div><a href="#placed">Details</a>
+    </div>
+  </div>
+  <div class="relative flex flex-1 gap-3 rounded-md outline-focus focus-visible:outline-(length:--ui-focus-width)" data-slot="timeline-item" role="listitem" tabindex="-1" aria-current="step" aria-labelledby="ui-sdk-v-0-0-0-title-shipped" data-current="" data-orientation="vertical" aria-describedby="ui-sdk-v-0-0-0-time-shipped ui-sdk-v-0-0-0-description-shipped">
+    <div data-slot="timeline-container" class="relative flex items-center gap-1.5 flex-col"><span data-slot="timeline-marker" data-loading-status="idle" aria-hidden="true" data-current="" data-orientation="vertical" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-8 text-base text-muted bg-soft in-data-complete:text-accent-contrast in-data-complete:bg-accent in-data-current:text-accent-contrast in-data-current:bg-accent [--ui-accent:var(--ui-primary)]"><!--v-if--><span class="font-medium truncate text-inherit" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:truck shrink-0 text-inherit" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!---->
+    </div>
+    <div data-slot="timeline-wrapper" class="w-full mt-[calc(var(--ui-control-size)/2-(--spacing(2.5)))] pb-[calc(var(--ui-control-size)/2+(--spacing(2.5)))]"><time class="block text-faint text-xs/5" datetime="2026-11-03" data-slot="timeline-time" id="ui-sdk-v-0-0-0-time-shipped" data-current="" data-orientation="vertical">Nov 3</time>
+      <div class="font-medium text-strong text-sm" data-slot="timeline-title" id="ui-sdk-v-0-0-0-title-shipped" data-current="" data-orientation="vertical">Shipped</div>
+      <div class="text-muted text-wrap text-sm" data-slot="timeline-description" id="ui-sdk-v-0-0-0-description-shipped" data-current="" data-orientation="vertical">On its way.</div><a href="#shipped">Details</a>
+    </div>
+  </div>
+</div>"
+`;

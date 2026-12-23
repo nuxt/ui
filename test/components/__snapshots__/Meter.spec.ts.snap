@@ -1,0 +1,124 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Meter > renders with as correctly 1`] = `
+"<section class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</section>"
+`;
+
+exports[`Meter > renders with class correctly 1`] = `
+"<div class="grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-48" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with color neutral correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-neutral)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with custom color correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="background-color: #8b5cf6; inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with format correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="250" aria-valuenow="120" aria-valuetext="120 GB" style="--meter-value: 48%;">
+  <!--v-if--><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">120 GB</span>
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 48%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with label correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" aria-labelledby="ui-sdk-v-0-0-0-label" style="--meter-value: 50%;"><span class="min-w-0 truncate text-default font-medium text-sm" data-slot="meter-label" id="ui-sdk-v-0-0-0-label">Storage used</span>
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with label slot correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" aria-labelledby="ui-sdk-v-0-0-0-label" style="--meter-value: 50%;"><span class="min-w-0 truncate text-default font-medium text-sm" data-slot="meter-label" id="ui-sdk-v-0-0-0-label">Label slot</span>
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with locale correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 %" style="--meter-value: 40%;">
+  <!--v-if--><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">40&nbsp;%</span>
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 40%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with min and max correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="300" aria-valuemax="850" aria-valuenow="720" aria-valuetext="76%" style="--meter-value: 76.3636%;">
+  <!--v-if--><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">76%</span>
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 76.3636%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with status correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if--><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">50%</span>
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with ui correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-default" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with value correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if-->
+  <!--v-if-->
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;
+
+exports[`Meter > renders with value slot correctly 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" style="--meter-value: 50%;">
+  <!--v-if--><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">Value slot</span>
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" style="inset-inline-start: 0; width: 50%;" data-slot="meter-indicator"></div>
+  </div>
+</div>"
+`;

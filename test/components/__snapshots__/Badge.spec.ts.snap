@@ -13,68 +13,15 @@ exports[`Badge > renders with avatar and leadingIcon correctly 1`] = `
 <!--v-if--></span>"
 `;
 
-exports[`Badge > renders with avatar and size lg correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-sm/4 [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar and size md correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar and size sm correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.625rem]/3 [--ui-control-px:--spacing(1.5)] [--ui-control-py:--spacing(0.5)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.4375rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar and size xl correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-base/5 [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(5)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.625rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar and size xs correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.5rem]/3 [--ui-control-px:--spacing(1)] [--ui-control-py:--spacing(0.25)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.4375rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
 exports[`Badge > renders with avatar and trailingIcon correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img class="size-full rounded-[inherit] object-cover" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+<!--v-if--></span>
 <!--v-if--><span class="iconify i-lucide:arrow-right shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="badge-trailing-icon"></span></span>"
 `;
 
 exports[`Badge > renders with avatar correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
-<!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar square and size lg correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-sm/4 [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
-<!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar square and size md correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
-<!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar square and size sm correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.625rem]/3 [--ui-control-px:--spacing(1.5)] [--ui-control-py:--spacing(0.5)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.4375rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
-<!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar square and size xl correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-base/5 [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(5)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.625rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
-<!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with avatar square and size xs correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.5rem]/3 [--ui-control-px:--spacing(1)] [--ui-control-py:--spacing(0.25)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm px-(--ui-control-py)"><span data-slot="badge-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.4375rem] shrink-0 size-(--ui-control-icon-size)"><img src="https://github.com/benjamincanac.png" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span data-slot="badge-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-[0.5rem] shrink-0 size-(--ui-control-icon-size)"><img class="size-full rounded-[inherit] object-cover" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+<!--v-if--></span>
 <!--v-if-->
 <!--v-if--></span>"
 `;
@@ -108,71 +55,6 @@ exports[`Badge > renders with leading slot correctly 1`] = `"<span data-slot="ba
 exports[`Badge > renders with leadingIcon correctly 1`] = `
 "<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] py-(--ui-control-py) gap-(--ui-control-gap) rounded-md px-(--ui-control-py)"><span class="iconify i-lucide:arrow-left shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="badge-leading-icon"></span>
 <!--v-if-->
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with neutral variant outline correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-neutral)] text-accent-default bg-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with neutral variant soft correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-neutral)] bg-accent-soft text-accent-default text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with neutral variant solid correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-neutral)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with neutral variant subtle correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-neutral)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with primary variant outline correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] text-accent-default bg-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with primary variant soft correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with primary variant solid correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with primary variant subtle correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent-soft text-accent-default ring ring-inset ring-accent-strong text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with size lg correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-sm/4 [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with size md correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-xs [--ui-control-px:--spacing(2)] [--ui-control-py:--spacing(1)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(4)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with size sm correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.625rem]/3 [--ui-control-px:--spacing(1.5)] [--ui-control-py:--spacing(0.5)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with size xl correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-base/5 [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(1.5)] [--ui-control-gap:--spacing(1.5)] [--ui-control-icon-size:--spacing(5)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-md"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
-<!--v-if--></span>"
-`;
-
-exports[`Badge > renders with size xs correctly 1`] = `
-"<span data-slot="badge" class="font-medium inline-flex items-center [--ui-accent:var(--ui-primary)] bg-accent text-accent-contrast text-[0.5rem]/3 [--ui-control-px:--spacing(1)] [--ui-control-py:--spacing(0.25)] [--ui-control-gap:--spacing(1)] [--ui-control-icon-size:--spacing(3)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) rounded-sm"><!--v-if--><span data-slot="badge-label" class="truncate">Badge</span>
 <!--v-if--></span>"
 `;
 

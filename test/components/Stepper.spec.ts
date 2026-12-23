@@ -1,22 +1,22 @@
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Stepper from '../../src/runtime/components/Stepper.vue'
-import theme from '#build/ui/stepper'
 
 describe('Stepper', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   const items = [
     {
       title: 'Address',
       description: 'Add your address here',
-      icon: 'i-lucide-house'
+      icon: 'i-lucide-house',
+      content: 'Address content'
     }, {
       title: 'Shipping',
       description: 'Set your preferred shipping method',
-      icon: 'i-lucide-truck'
+      icon: 'i-lucide-truck',
+      content: 'Shipping content'
     }, {
       slot: 'custom',
       title: 'Checkout',
@@ -29,57 +29,84 @@ describe('Stepper', () => {
   renderEach(Stepper, [
     // Props
     ['with items', { props }],
-    ['with defaultValue', { props: { ...props, defaultValue: 1 } }],
-    ['with modelValue', { props: { ...props, modelValue: 1 } }],
-    ['with valueKey', { props: { ...props, valueKey: 'title', defaultValue: 'Address' } }],
+    ['with defaultValue', { props: { ...props, defaultValue: '1' } }],
+    ['with modelValue', { props: { ...props, modelValue: '1' } }],
+    ['with values', { props: { items: items.map(item => ({ ...item, value: item.title.toLowerCase() })), defaultValue: 'shipping' } }],
+    ['with completed and disabled items', { props: { items: [{ ...items[0] }, { ...items[1], completed: true }, { ...items[2], disabled: true }] } }],
     ['with neutral color', { props: { ...props, color: 'neutral' } }],
-    ...sizes.map((size: string) => [`with size ${size} horizontal`, { props: { ...props, size } }]),
-    ...sizes.map((size: string) => [`with size ${size} vertical`, { props: { ...props, size, orientation: 'vertical' } }]),
+    ['with size xl', { props: { ...props, size: 'xl' } }],
+    ['with vertical orientation', { props: { ...props, orientation: 'vertical' } }],
     ['without linear', { props: { ...props, linear: false } }],
+    ['without panel', { props: { ...props, panel: false } }],
+    ['with keepMounted', { props: { ...props, keepMounted: true } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'gap-8' } }],
     ['with ui', { props: { ...props, ui: { title: 'font-bold' } } }],
     // Slots
-    ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with indicator slot', { props, slots: { indicator: () => 'Indicator slot' } }],
     ['with wrapper slot', { props, slots: { wrapper: () => 'Wrapper slot' } }],
     ['with title slot', { props, slots: { title: () => 'Title slot' } }],
     ['with description slot', { props, slots: { description: () => 'Description slot' } }],
-    ['with content slot', { props, slots: { content: () => 'Content slot' } }],
-    ['with custom slot', { props: { ...props, defaultValue: 2 }, slots: { custom: () => 'Custom slot' } }],
+    ['with panel slot', { props, slots: { panel: () => 'Panel slot' } }],
+    ['with custom slot', { props: { ...props, defaultValue: '2' }, slots: { custom: () => 'Custom slot' } }],
     ['with custom-wrapper slot', { props, slots: { 'custom-wrapper': () => 'Custom wrapper slot' } }]
   ])
 
-  it('announces the current step counting from 1', async () => {
+  it('marks the current step and its status on every part', async () => {
+    const wrapper = await mountSuspended(Stepper, { props: { items, modelValue: '1' } })
+    await flushPromises()
+
+    const steps = wrapper.findAll('[data-slot="stepper-item"]')
+    expect(steps[0]!.attributes()).toHaveProperty('data-complete')
+    expect(steps[1]!.attributes()).toHaveProperty('data-current')
+    expect(steps[2]!.attributes()).toHaveProperty('data-upcoming')
+    expect(wrapper.findAll('[data-slot="stepper-trigger"]')[1]!.attributes('aria-current')).toBe('step')
+    expect(wrapper.get('[data-slot="stepper-panel"]').text()).toBe('Shipping content')
+  })
+
+  it('emits the value of the step pressed, the index as a string by default', async () => {
     const wrapper = await mountSuspended(Stepper, { props: { items } })
+    await flushPromises()
 
-    expect(wrapper.get('[role="status"]').text()).toBe('Step 1 of 3')
+    await wrapper.findAll('[data-slot="stepper-trigger"]')[1]!.trigger('click')
 
-    await wrapper.setProps({ modelValue: 2 })
-
-    expect(wrapper.get('[role="status"]').text()).toBe('Step 3 of 3')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['1']])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'item-press' })
   })
 
-  it('announces the current step counting from 1 with valueKey', async () => {
-    const wrapper = await mountSuspended(Stepper, { props: { items, valueKey: 'title', modelValue: 'Shipping' } })
+  it('keeps a linear stepper from jumping past the next step', async () => {
+    const wrapper = await mountSuspended(Stepper, { props: { items } })
+    await flushPromises()
 
-    expect(wrapper.get('[role="status"]').text()).toBe('Step 2 of 3')
+    const last = wrapper.findAll('[data-slot="stepper-trigger"]')[2]!
+    expect(last.attributes('aria-disabled')).toBe('true')
+
+    await last.trigger('click')
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 
-  it('emits the 0-based index when a step trigger is clicked', async () => {
-    const wrapper = await mountSuspended(Stepper, { props: { items, modelValue: 0 } })
+  it('moves between steps through the exposed controller', async () => {
+    const wrapper = await mountSuspended(Stepper, { props: { items } })
+    await flushPromises()
 
-    await wrapper.findAll('[data-slot="stepper-trigger"]')[1]!.trigger('mousedown', { button: 0 })
+    const { controller } = wrapper.vm as unknown as { controller: { next: () => boolean, previous: () => boolean } }
+    expect(controller.next()).toBe(true)
+    expect(wrapper.emitted('update:modelValue')).toEqual([['1']])
+    expect(wrapper.emitted('valueChange')![0]![1]).toMatchObject({ reason: 'imperative' })
+  })
 
-    expect(wrapper.emitted('update:modelValue')).toEqual([[1]])
-    expect(wrapper.findAll('[data-slot="stepper-item"]')[1]!.attributes('data-state')).toBe('active')
+  it('names the stepper', async () => {
+    const wrapper = await mountSuspended(Stepper, { props })
+
+    expect(wrapper.get('[data-slot="stepper"]').attributes('aria-label')).toBe('progress')
   })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Stepper, {
       props: {
         items,
-        modelValue: 1
+        modelValue: '1'
       }
     })
 

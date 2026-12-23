@@ -19,7 +19,7 @@ export interface ChatPromptQueueItem {
   [key: string]: any
 }
 
-export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus' | 'autofocusDelay' | 'autoresize' | 'autoresizeDelay' | 'maxrows' | 'icon' | 'avatar' | 'loading' | 'loadingIcon' | 'disabled'> {
+export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus' | 'autofocusDelay' | 'autoResize' | 'maxrows' | 'icon' | 'avatar' | 'loading' | 'loadingIcon' | 'disabled'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'form'
@@ -39,11 +39,10 @@ export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus
    */
   variant?: ChatPrompt['variants']['variant']
   /**
-   * When `true`, pressing `Enter` submits and `Shift+Enter` inserts a newline.
-   * When `false`, pressing `Enter` inserts a newline and `Ctrl+Enter` / `Cmd+Enter` submits.
-   * @defaultValue true
+   * Which keys submit: `'enter'`, with `Shift+Enter` for a new line, or `'mod+enter'` (`Cmd+Enter` on Apple platforms, `Ctrl+Enter` elsewhere), with `Enter` for a new line.
+   * @defaultValue 'enter'
    */
-  submitOnEnter?: boolean
+  submitShortcut?: TextareaProps['submitShortcut']
   /**
    * The status of the chat. Submitting while it is `submitted` or `streaming` is ignored, queued with `v-model:queue`, or emitted with a `queue` the app keeps.
    */
@@ -108,12 +107,11 @@ export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = Cha
 
 <script setup lang="ts" generic="T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem">
 import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useElementSize } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFileUpload, isFileAccepted } from '../composables/useFileUpload'
-import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import { omit, transformUI } from '../utils'
 import { getTextFromMessage } from '../utils/ai'
@@ -129,9 +127,9 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<ChatPromptProps>(), {
   as: 'form',
   autofocus: true,
-  autoresize: true,
+  autoResize: true,
   rows: 1,
-  submitOnEnter: true,
+  submitShortcut: 'enter',
   accept: '*',
   multiple: true
 })
@@ -150,7 +148,7 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as ChatPrompt['AppConfig']
 const overrides = useComponentOverrides((ui: ChatPrompt['AppConfig']['ui']) => ui.chatPrompt)
 
-const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoresize', 'autoresizeDelay', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon'])
+const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoResize', 'maxrows', 'icon', 'avatar', 'loading', 'loadingIcon', 'submitShortcut'])
 
 const getProxySlots = () => omit(slots, ['header', 'footer', 'body', 'files', 'queue'])
 
@@ -373,24 +371,13 @@ function blur(e?: Event) {
   emits('close', e ?? new Event('close'))
 }
 
-const { onKeydown: onEnter, onCompositionEnd } = useIMEGuard((event) => {
-  submit(event)
-})
-
-function handleEnter(event: KeyboardEvent) {
-  if (props.submitOnEnter) {
-    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return
-  } else {
-    if (!event.ctrlKey && !event.metaKey) return
-  }
-
-  onEnter(event)
+// UI SDK's `submit-shortcut` handles the keys, and skips them while an input method composes
+function onSubmitShortcut(_value: string, details: { event?: Event }) {
+  submit(details.event)
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Enter') {
-    handleEnter(event)
-  } else if (event.key === 'Escape') {
+  if (event.key === 'Escape') {
     blur(event)
   }
 }
@@ -419,11 +406,13 @@ defineExpose({
           type="button"
           :aria-expanded="queueOpen"
           :aria-controls="queueId"
+          :data-open="queueOpen ? '' : undefined"
+          :data-closed="queueOpen ? undefined : ''"
           data-slot="chat-prompt-queue-trigger"
           :class="ui.queueTrigger({ class: props.ui?.queueTrigger })"
           @click="queueOpen = !queueOpen"
         >
-          <UIcon :name="props.queueIcon || appConfig.ui.icons.chevronDown" :data-state="queueOpen ? 'open' : 'closed'" data-slot="chat-prompt-queue-trigger-icon" :class="ui.queueTriggerIcon({ class: props.ui?.queueTriggerIcon })" />
+          <UIcon :name="props.queueIcon || appConfig.ui.icons.chevronDown" data-slot="chat-prompt-queue-trigger-icon" :class="ui.queueTriggerIcon({ class: props.ui?.queueTriggerIcon })" />
           <span>{{ t('chatPrompt.queue') }}</span>
           <span data-slot="chat-prompt-queue-count" :class="ui.queueCount({ class: props.ui?.queueCount })">{{ queue.length }}</span>
         </button>
@@ -503,11 +492,11 @@ defineExpose({
         :disabled="Boolean(props.error) || props.disabled"
         variant="none"
         v-bind="{ ...textareaProps, ...$attrs }"
-        :ui="transformUI(omit(ui, ['root', 'body', 'header', 'footer', 'files', 'queue', 'queueTrigger', 'queueTriggerIcon', 'queueCount', 'queueList', 'queueItem', 'queueItemLeading', 'queueItemLabel', 'queueItemActions']), props.ui)"
+        :ui="{ ...transformUI(omit(ui, ['root', 'base', 'body', 'header', 'footer', 'files', 'queue', 'queueTrigger', 'queueTriggerIcon', 'queueCount', 'queueList', 'queueItem', 'queueItemLeading', 'queueItemLabel', 'queueItemActions']), omit(props.ui ?? {}, ['root', 'base'])), root: ui.base({ class: props.ui?.base }) }"
         data-slot="chat-prompt-body"
         :class="ui.body({ class: props.ui?.body })"
+        :on-submit="onSubmitShortcut"
         @keydown="onKeydown"
-        @compositionend="onCompositionEnd"
       >
         <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
           <slot :name="name" v-bind="slotData" />

@@ -12,7 +12,7 @@ Build admin interfaces with a collapsible sidebar next to scrolling pages.
 ## Component tree
 
 ```
-UApp
+app.vue
 └── NuxtLayout (dashboard)
     └── div.flex.h-svh.overflow-hidden
         ├── USidebar (v-model:open, collapsible="icon")
@@ -25,7 +25,7 @@ UApp
         │           ├── navbar (title, sidebar toggle, actions)
         │           ├── toolbar (optional, filters)
         │           └── body (overflow-y-auto overscroll-none)
-        └── UModal + UCommandPalette (search)
+        └── UDialog + UCommand (search)
 ```
 
 ## Shared state
@@ -59,11 +59,9 @@ export const useDashboard = createSharedComposable(() => {
 
   watch(() => route.fullPath, closeSidebarOnMobile)
 
+  // A page shortcut, so it pauses while the search dialog is open: Escape closes it
   defineShortcuts({
-    meta_k: {
-      usingInput: true,
-      handler: () => isSearchOpen.value = !isSearchOpen.value
-    }
+    'mod+k': () => isSearchOpen.value = true
   })
 
   return { isSidebarOpen, isSearchOpen, closeSidebarOnMobile }

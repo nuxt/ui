@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Luk'
     },
+    alertDialog: {
+      cancel: 'Annuller',
+      confirm: 'Fortsæt',
+      pending: 'Indlæser'
+    },
     authForm: {
-      hidePassword: 'Skjul adgangskode',
-      showPassword: 'Vis adgangskode',
       submit: 'Fortsæt'
+    },
+    autocomplete: {
+      clear: 'Ryd',
+      loading: 'Indlæser',
+      noData: 'Ingen data',
+      noMatch: 'Ingen matchende data',
+      results: '{count} resultater',
+      trigger: 'Vis muligheder'
     },
     banner: {
       close: 'Luk'
     },
+    blogPost: {
+      link: 'Link til indlæg'
+    },
     breadcrumb: {
       label: 'brødkrummesti'
     },
+    button: {
+      pending: 'Indlæser'
+    },
     calendar: {
-      label: 'Begivenhedsdato',
       monthPicker: 'Månedsvælger',
       nextMonth: 'Næste måned',
       nextYear: 'Næste år',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karrusel',
       slide: 'dias',
       slideLabel: '{slide} af {total}'
+    },
+    changelogVersion: {
+      link: 'Link til version'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Uploader',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Tænkte',
       thoughtFor: 'Tænkte i {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Vælg alle'
+    },
     colorMode: {
       dark: 'Mørk',
+      label: 'Farvetilstand',
       light: 'Lys',
       switchToDark: 'Skift til mørk tilstand',
       switchToLight: 'Skift til lys tilstand',
       system: 'System'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      brightness: 'Lysstyrke',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma og lyshed',
+      green: 'Grøn',
+      hue: 'Farvetone',
+      lightness: 'Lyshed',
+      red: 'Rød',
+      redGreen: 'Rød og grøn',
+      saturation: 'Mætning',
+      saturationBrightness: 'Mætning og lysstyrke',
+      saturationLightness: 'Mætning og lyshed'
+    },
+    command: {
       back: 'Tilbage',
       close: 'Luk',
       filterPlaceholder: 'Skriv en kommando eller søg…',
+      loading: 'Indlæser',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
-      results: 'Resultater'
+      pending: 'Indlæser',
+      results: '{count} resultater'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Søg…',
-      noMatch: 'Ingen matchende data'
+    pageCard: {
+      link: 'Link til kort'
+    },
+    pageFeature: {
+      link: 'Link til funktion'
     },
     drawer: {
-      close: 'Luk'
+      close: 'Luk',
+      pending: 'Indlæser',
+      resize: 'Tilpas størrelse'
+    },
+    editorDragHandle: {
+      label: 'Træk for at flytte'
     },
     editorEmojiMenu: {
       label: 'Emojis'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tilbage til forsiden'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Fjern {filename}'
     },
     header: {
       close: 'Luk menu',
       open: 'Åbn menu'
     },
-    inputDate: {
-      day: 'dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Tom',
-      era: 'æra',
-      hour: 'time',
-      minute: 'minut',
-      month: 'måned',
-      second: 'sekund',
-      timeZoneName: 'tidszone',
-      year: 'år'
+    datePicker: {
+      clear: 'Ryd dato',
+      trigger: 'Vælg dato',
+      triggerRange: 'Vælg datoer'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Ryd',
       create: 'Opret "{label}"',
+      filterPlaceholder: 'Søg…',
+      loading: 'Indlæser',
       noData: 'Ingen data',
       noMatch: 'Ingen matchende data',
+      remove: 'Fjern {label}',
+      removed: '{label} fjernet',
+      results: '{count} resultater',
+      selectAll: 'Vælg alle',
       trigger: 'Vis muligheder'
     },
-    inputNumber: {
+    input: {
+      clear: 'Ryd'
+    },
+    numberInput: {
       decrement: 'Reducer',
       increment: 'Øg',
       roledescription: 'talfelt'
     },
-    inputRating: {
-      rate: 'Bedøm {value} ud af {length}'
+    rating: {
+      rate: 'Bedøm {value} ud af {length}',
+      rated: 'Bedømt {value} ud af {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'time',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'tidszone'
+    resizable: {
+      resize: 'Tilpas størrelse'
+    },
+    menu: {
+      pending: 'Indlæser'
+    },
+    navigationMenu: {
+      more: 'Flere sider under {label}'
     },
     listbox: {
-      filterPlaceholder: 'Søg…',
-      noData: 'Ingen data',
-      noMatch: 'Ingen matchende data'
+      noData: 'Ingen data'
     },
-    modal: {
-      close: 'Luk'
+    localeSelect: {
+      label: 'Sprog'
+    },
+    dialog: {
+      close: 'Luk',
+      pending: 'Indlæser'
     },
     navbar: {
       close: 'Luk sidemenu',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Side {page}',
       prev: 'Forrige side'
     },
-    pinInput: {
-      input: 'pinkode, tegn {index} af {length}'
+    passwordInput: {
+      show: 'Vis adgangskode'
     },
     pricingTable: {
-      caption: 'Sammenligning af prisplaner'
+      caption: 'Sammenligning af prisplaner',
+      included: 'Inkluderet',
+      notIncluded: 'Ikke inkluderet'
     },
     prose: {
+      card: {
+        link: 'Link til kort'
+      },
       codeCollapse: {
         closeText: 'Sammenfold',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'egenskaber',
         openText: 'Vis'
       },
+      field: {
+        required: 'påkrævet'
+      },
       pre: {
         copy: 'Kopiér kode til udklipsholder'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Luk',
+      title: 'Navigation',
       toggle: 'Skift'
     },
-    selectMenu: {
-      create: 'Opret "{label}"',
+    select: {
+      clear: 'Ryd',
       filterPlaceholder: 'Søg…',
+      loading: 'Indlæser',
+      more: '{count} mere',
       noData: 'Ingen data',
-      noMatch: 'Ingen matchende data'
+      noMatch: 'Ingen matchende data',
+      results: '{count} resultater',
+      selectAll: 'Vælg alle'
     },
     skeleton: {
       label: 'indlæser'
-    },
-    slideover: {
-      close: 'Luk'
     },
     slider: {
       max: 'Maksimum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Værdi {index} af {total}'
     },
     stepper: {
-      announcement: 'Trin {step} af {total}',
       label: 'fremskridt'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Luk'
     },
     toaster: {
-      label: 'Notifikation',
+      region: 'Notifikationer',
       viewport: 'Notifikationer ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Sammenfoldet',
+      expanded: 'Udvidet',
+      loadFailed: 'Kunne ikke indlæse {label}.',
+      loading: 'Indlæser',
+      pending: 'Indlæser'
+    },
+    triggerMenu: {
+      loading: 'Indlæser',
+      noMatch: 'Ingen matchende data',
+      pending: 'Indlæser',
+      results: '{count} resultater'
     }
   }
 })

@@ -1,10 +1,7 @@
 <script lang="ts">
-import type { AppConfig } from '@nuxt/schema'
-import type { EditorMenuOptions } from '../composables/useEditorMenu'
-import type { ComponentConfig } from '../types/tv'
-import theme from '../theme/editor-emoji-menu'
-
-type EditorEmojiMenu = ComponentConfig<typeof theme, AppConfig, 'editorEmojiMenu'>
+import type { TriggerBoundary } from '@ui-sdk/vue/trigger-menu'
+import type { Editor } from '@tiptap/vue-3'
+import type { TriggerMenuProps } from './TriggerMenu.vue'
 
 export interface EditorEmojiMenuItem {
   name: string
@@ -16,100 +13,75 @@ export interface EditorEmojiMenuItem {
   [key: string]: any
 }
 
-export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmojiMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo'>> {
+export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmojiMenuItem> extends Pick<TriggerMenuProps, 'content' | 'size' | 'autoHighlight' | 'loop' | 'container' | 'class' | 'ui'> {
+  editor?: Editor
   /**
-   * @defaultValue 'md'
+   * The text that opens the menu.
+   * @defaultValue ':'
    */
-  size?: EditorEmojiMenu['variants']['size']
-  items?: T[] | T[][]
-  class?: any
-  ui?: EditorEmojiMenu['slots']
+  char?: string
+  /**
+   * Where the trigger may start: `'start'` of the text, of a `'line'`, of a `'word'`, or `'anywhere'`, mid-word too.
+   * @defaultValue 'word'
+   */
+  boundary?: TriggerBoundary
+  /** The emojis. The query matches their name, shortcodes and tags. */
+  items?: T[]
 }
 </script>
 
 <script setup lang="ts" generic="T extends EditorEmojiMenuItem">
-import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
+import { computed, toRef } from 'vue'
+import { TriggerMenuItemIcon } from '@ui-sdk/vue/trigger-menu'
 import { useEditorMenu } from '../composables/useEditorMenu'
+import { useForwardAssignedProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { tv } from '../utils/tv'
+import UTriggerMenu from './TriggerMenu.vue'
 
-defineOptions({ inheritAttrs: false })
-
-const _props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
-  pluginKey: 'emojiMenu',
-  char: ':',
-  filterFields: () => ['name', 'shortcodes', 'tags']
+const props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
+  char: ':'
 })
-
-const props = useComponentProps('editorEmojiMenu', _props, theme)
 
 const { t } = useLocale()
-const overrides = useComponentOverrides((ui: EditorEmojiMenu['AppConfig']['ui']) => ui.editorEmojiMenu)
 
-// eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)({
-  size: props.size
-}))
+const adapter = useEditorMenu(toRef(() => props.editor))
 
-let menu: ReturnType<typeof useEditorMenu> | null = null
+// Only the options set on the menu, so an absent `autoHighlight` or `loop` keeps UI SDK's default
+const rootProps = useForwardAssignedProps(computed(() => ({ content: props.content, size: props.size, autoHighlight: props.autoHighlight, loop: props.loop, container: props.container })))
 
-onMounted(async () => {
-  await nextTick()
-
-  if (!props.editor || props.editor.isDestroyed) {
-    return
-  }
-
-  menu = useEditorMenu({
-    editor: props.editor,
-    char: props.char,
-    pluginKey: props.pluginKey,
-    items: toRef(() => props.items),
-    filterFields: props.filterFields,
-    limit: props.limit,
-    options: props.options,
-    suggestion: props.suggestion,
-    appendTo: props.appendTo,
-    label: toRef(() => t('editorEmojiMenu.label')),
-    ui,
-    onSelect: (editor, range, item) => {
-      if (!item.emoji) return
-
-      // Delete the trigger character and query text, then insert the emoji
-      editor
-        .chain()
-        .focus()
-        .deleteRange(range)
-        .insertContent(item.emoji)
-        .run()
-    },
-    renderItem: (item, styles) => {
-      const content = item.emoji || item.shortcodes[0] || item.name
-      return [
-        h('span', { class: styles.value.itemLeadingIcon() }, content),
-        h('span', { class: styles.value.itemWrapper() }, [
-          h('span', { class: styles.value.itemLabel() }, item.name)
-        ])
-      ]
-    }
-  })
-
-  props.editor.registerPlugin(menu.plugin)
-})
-
-onBeforeUnmount(() => {
-  if (menu) {
-    menu.destroy()
-    menu = null
-  }
-
-  if (props.editor && !props.editor.isDestroyed) {
-    props.editor.unregisterPlugin(props.pluginKey)
-  }
-})
+// Choosing an emoji puts the emoji itself in place of the trigger and the query. A custom emoji has no character:
+// it becomes an `emoji` node by name, which Tiptap's Emoji extension renders, or its `:shortcode:` without the extension.
+// An emoji set holds about 1900 items, so the menu shows the first 42 matches
+const triggers = computed(() => [{
+  char: props.char,
+  boundary: props.boundary,
+  type: 'emoji',
+  maxVisible: 42,
+  items: (props.items ?? []).map(item => ({
+    value: item.name,
+    label: item.name,
+    keywords: [...item.shortcodes, ...item.tags],
+    emoji: item.emoji,
+    shortcode: item.shortcodes[0] || item.name
+  })),
+  insert: (item: { value: string, emoji?: string, shortcode: string }) => item.emoji || { type: 'emoji', value: item.value, label: `:${item.shortcode}:`, data: { name: item.value } }
+}])
 </script>
 
 <template>
-  <div />
+  <UTriggerMenu
+    v-if="adapter"
+    :editor="adapter"
+    :triggers="triggers"
+    v-bind="rootProps"
+    :aria-label="t('editorEmojiMenu.label')"
+    :class="props.class"
+    :ui="props.ui"
+  >
+    <template #item-leading="{ item }">
+      <TriggerMenuItemIcon>
+        {{ item.emoji || item.shortcode }}
+      </TriggerMenuItemIcon>
+    </template>
+  </UTriggerMenu>
 </template>

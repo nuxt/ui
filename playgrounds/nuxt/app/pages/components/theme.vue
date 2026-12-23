@@ -64,7 +64,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
 
       <UTheme
         :props="{ button: { color, variant } }"
-        :ui="{ button: { base: 'font-bold rounded-full' } }"
+        :ui="{ button: { root: 'font-bold rounded-full' } }"
       >
         <div class="flex items-center gap-2">
           <UButton label="Styled + themed" />
@@ -79,7 +79,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         Nested <code>&lt;UTheme&gt;</code>: outer sets tooltip globally, inner only overrides button — both compose
       </p>
 
-      <UTheme :props="{ button: { color, variant, size }, tooltip: { delayDuration: 0, arrow: true } }">
+      <UTheme :props="{ button: { color, variant, size }, tooltip: { delay: 0, arrow: true } }">
         <div class="flex items-center gap-2">
           <UTooltip text="Outer tooltip (instant + arrow)">
             <UButton label="Outer" />
@@ -96,17 +96,17 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
       </UTheme>
     </div>
 
-    <!-- :props on form components (with and without UFormField wrapping) -->
+    <!-- :props on form components (with and without UField wrapping) -->
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">
-        <code>:props</code> flows into every form component (with or without <code>&lt;UFormField&gt;</code>)
+        <code>:props</code> flows into every form component (with or without <code>&lt;UField&gt;</code>)
       </p>
 
-      <UTheme :props="{ input: { size, color }, pinInput: { size, color }, checkbox: { size, color }, switch: { size, color }, radioGroup: { color, orientation: 'horizontal' }, select: { color, variant: 'subtle' } }">
+      <UTheme :props="{ input: { size, color }, otpInput: { size, color }, checkbox: { size, color }, switch: { size, color }, radioGroup: { color, orientation: 'horizontal' }, select: { color, variant: 'subtle' } }">
         <div class="flex flex-col gap-4">
           <div class="flex items-center gap-4">
             <UInput v-model="input" placeholder="Bare input" />
-            <UPinInput :length="3" />
+            <UOtpInput :max-length="3" aria-label="Code" />
             <UCheckbox v-model="checkbox" label="Bare checkbox" />
             <USwitch label="Bare switch" />
           </div>
@@ -118,31 +118,31 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
       </UTheme>
     </div>
 
-    <!-- Closer context wins: UFormField/FieldGroup beats :props; error beats both -->
+    <!-- Closer context wins: UField/ButtonGroup beats :props; error beats both -->
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">
-        Closer context wins: <code>&lt;UFormField size="xl"&gt;</code> beats <code>:props</code>; validation error forces <code>error</code> color
+        Closer context wins: <code>&lt;UField size="xl"&gt;</code> beats <code>:props</code>; validation error forces <code>error</code> color
       </p>
 
       <UTheme :props="{ input: { size, color } }">
         <div class="flex flex-col gap-3">
-          <UFormField label="Bare (theme size applies)">
+          <UField label="Bare (theme size applies)">
             <UInput v-model="input" placeholder="theme size" />
-          </UFormField>
-          <UFormField label="FormField size=xl wins" size="xl">
+          </UField>
+          <UField label="Field size=xl wins" size="xl">
             <UInput v-model="input" placeholder="formfield size" />
-          </UFormField>
-          <UFormField label="With error: error color wins" error="Required">
+          </UField>
+          <UField label="With error: error color wins" error="Required">
             <UInput v-model="input" placeholder="error color" />
-          </UFormField>
+          </UField>
         </div>
       </UTheme>
     </div>
 
-    <!-- Baseline: bare components must keep Reka primitives' own defaults -->
+    <!-- Baseline: bare components must keep UI SDK's own defaults -->
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">
-        Without <code>&lt;UTheme&gt;</code> (baseline) — bare Tooltip uses Reka's default delay and has no arrow; bare Checkbox matches unstyled defaults
+        Without <code>&lt;UTheme&gt;</code> (baseline) — bare Tooltip uses UI SDK's default delay and has no arrow; bare Checkbox matches unstyled defaults
       </p>
 
       <div class="flex items-center gap-4">

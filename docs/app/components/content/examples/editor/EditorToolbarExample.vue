@@ -5,11 +5,13 @@ const value = ref(`# Toolbar
 
 Select some text to see the formatting toolbar appear above your selection.`)
 
-const items: EditorToolbarItem[][] = [[{
+const items: EditorToolbarItem[] = [{
   icon: 'i-lucide-heading',
   tooltip: { text: 'Headings' },
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'heading',
@@ -32,7 +34,9 @@ const items: EditorToolbarItem[][] = [[{
     icon: 'i-lucide-heading-4',
     label: 'Heading 4'
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold',
@@ -57,7 +61,7 @@ const items: EditorToolbarItem[][] = [[{
   mark: 'code',
   icon: 'i-lucide-code',
   tooltip: { text: 'Code' }
-}]]
+}]
 </script>
 
 <template>

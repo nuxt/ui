@@ -7,10 +7,10 @@ const form = useTemplateRef('form')
 
 <template>
   <UForm ref="form" :state>
-    <UFormField name="field1">
+    <UField name="field1">
       <UInput />
-    </UFormField>
-    <UFormField name="field2" />
-    <UFormField />
+    </UField>
+    <UField name="field2" />
+    <UField />
   </UForm>
 </template>

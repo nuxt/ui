@@ -1,363 +1,302 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { defineComponent, h, provide, ref } from 'vue'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { useToast, toastMaxInjectionKey } from '../../src/runtime/composables/useToast'
-import type { Toast } from '../../src/runtime/composables/useToast'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { createSSRApp, defineComponent, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { toast as uiToast } from '@ui-sdk/vue/toast'
+import { useToast, useToastStore } from '../../src/runtime/composables/useToast'
 
+// `useToast` maps our toasts onto UI SDK's queue: the fields it knows go to it, the rest to `data`
 describe('useToast', () => {
   let toast: ReturnType<typeof useToast>
+
+  const queue = () => useToastStore().toasters.get('default')!.toasts()
+  const find = (id: string | number) => queue().find(item => item.id === String(id))
 
   beforeEach(() => {
     toast = useToast()
     toast.clear()
   })
 
-  afterEach(() => {
-    toast.clear()
-  })
-
   describe('add', () => {
-    // Only `Date` is faked so the animation window does not depend on how long the test takes.
-    beforeEach(() => {
-      vi.useFakeTimers({ toFake: ['Date'] })
-    })
+    it('queues the toast and returns its id', () => {
+      const added = toast.add({ title: 'Hello', icon: 'i-lucide-check', color: 'success' })
 
-    afterEach(() => {
-      vi.useRealTimers()
-    })
-
-    it('returns a toast with a generated id and open state', () => {
-      const body = toast.add({ title: 'Hello' })
-
-      expect(body.id).toBeDefined()
-      expect(body.open).toBe(true)
-      expect(body.title).toBe('Hello')
+      const item = find(added.id)
+      expect(item?.title).toBe('Hello')
+      expect(item?.data).toMatchObject({ icon: 'i-lucide-check', color: 'success' })
     })
 
     it('keeps an explicit id', () => {
-      const body = toast.add({ id: 'custom', title: 'Hello' })
-
-      expect(body.id).toBe('custom')
+      expect(toast.add({ id: 'explicit', title: 'Hello' }).id).toBe('explicit')
+      expect(find('explicit')).toBeTruthy()
     })
 
-    it('pushes the toast to the list after the queue drains', async () => {
-      toast.add({ id: 'a', title: 'A' })
+    it('keeps a toast with `duration: 0` until dismissed', () => {
+      const { id } = toast.add({ title: 'Sticky', duration: 0 })
 
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      expect(toast.toasts.value[0]!.id).toBe('a')
+      expect(find(id)?.duration).toBe(Infinity)
     })
 
-    it('increments _duplicate instead of adding a toast with an existing id', async () => {
-      toast.add({ id: 'dup', title: 'First' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      vi.setSystemTime(Date.now() + 200)
+    it('passes `dismissible` to UI SDK, not to the data', () => {
+      const item = find(toast.add({ title: 'Session', dismissible: false }).id)
 
-      toast.add({ id: 'dup', title: 'Second' })
-
-      expect(toast.toasts.value).toHaveLength(1)
-      expect(toast.toasts.value[0]!.title).toBe('Second')
-      expect(toast.toasts.value[0]!._duplicate).toBe(1)
+      expect(item?.dismissible).toBe(false)
+      expect(item?.data).not.toHaveProperty('dismissible')
     })
 
-    it('does not increment _duplicate while the toast is still entering', async () => {
-      toast.add({ id: 'dup', title: 'First' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('keeps the `data` of the toast for custom rendering', () => {
+      const { id } = toast.add({ title: 'Hollis Grant', data: { initials: 'HG' } })
 
-      toast.add({ id: 'dup', title: 'Second' })
+      expect(find(id)?.data).toMatchObject({ data: { initials: 'HG' } })
 
-      expect(toast.toasts.value).toHaveLength(1)
-      expect(toast.toasts.value[0]!.title).toBe('Second')
-      expect(toast.toasts.value[0]!._duplicate).toBeUndefined()
+      toast.update(id, { description: 'Can you review the draft?' })
+      expect(find(id)?.data).toMatchObject({ data: { initials: 'HG' } })
     })
 
-    it('increments _duplicate once for a toast added twice in the same tick', async () => {
-      toast.add({ id: 'dup', title: 'First' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      vi.setSystemTime(Date.now() + 200)
-
-      // An even count would leave `data-pulsing` unchanged and the pulse would not replay.
-      toast.add({ id: 'dup', title: 'Second' })
-      toast.add({ id: 'dup', title: 'Third' })
-
-      expect(toast.toasts.value[0]!.title).toBe('Third')
-      expect(toast.toasts.value[0]!._duplicate).toBe(1)
-    })
-
-    it('does not duplicate a toast added twice with the same id in the same tick', async () => {
-      // Both adds land before the queue drains, so dedup must happen at display time.
-      toast.add({ id: 'dup', title: 'First' })
-      toast.add({ id: 'dup', title: 'Second' })
-
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      await new Promise(resolve => setTimeout(resolve, 20))
-
-      expect(toast.toasts.value).toHaveLength(1)
-      expect(toast.toasts.value[0]!.title).toBe('Second')
-      expect(toast.toasts.value[0]!._duplicate).toBeUndefined()
-    })
-
-    it('does not duplicate a toast added from two useToast instances in the same tick', async () => {
-      // Each instance has its own queue, only `toasts` is shared, so the queues can't see each other.
-      const other = useToast()
-
-      toast.add({ id: 'cross-dup', title: 'First' })
-      other.add({ id: 'cross-dup', title: 'Second' })
-
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      await new Promise(resolve => setTimeout(resolve, 20))
-
-      expect(toast.toasts.value).toHaveLength(1)
-      expect(toast.toasts.value[0]!.title).toBe('Second')
-      expect(toast.toasts.value[0]!._duplicate).toBeUndefined()
+    it('passes the type and the priority to UI SDK', () => {
+      expect(find(toast.add({ title: 'A', type: 'error' }).id)?.type).toBe('error')
+      expect(find(toast.error('B').id)?.type).toBe('error')
+      expect(find(toast.add({ title: 'C', priority: 'polite' }).id)?.priority).toBe('polite')
     })
   })
 
-  describe('max', () => {
-    it('keeps at most 5 toasts by default', async () => {
-      for (let i = 0; i < 7; i++) {
-        toast.add({ id: `t${i}`, title: `T${i}` })
-      }
+  describe('position', () => {
+    it('queues a toast with a position on its own toaster, a default one on the default toaster', async () => {
+      const { toasters } = useToastStore()
+      const top = useToast({ position: 'top-center' })
 
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(5))
-      // Oldest are dropped, keeping the last 5.
-      expect(toast.toasts.value.map((t: Toast) => t.id)).toEqual(['t2', 't3', 't4', 't5', 't6'])
+      const own = top.add({ title: 'Top' })
+      const overridden = top.add({ title: 'Start', position: 'bottom-start' })
+      const shared = toast.add({ title: 'Default' })
+
+      expect(toasters.get('top-center')?.toasts().some(item => item.id === own.id)).toBe(true)
+      expect(toasters.get('bottom-start')?.toasts().some(item => item.id === overridden.id)).toBe(true)
+      expect(find(shared.id)).toBeTruthy()
+
+      top.remove(own.id)
+      top.clear()
     })
 
-    // `max` is injected, so it must be provided by an ancestor, not the same setup.
-    async function mountWithMax(maxValue: number) {
-      let scoped!: ReturnType<typeof useToast>
-      const Child = defineComponent({
-        setup() {
-          scoped = useToast()
-          return () => null
-        }
-      })
-      const Parent = defineComponent({
-        setup() {
-          provide(toastMaxInjectionKey, ref(maxValue))
-          return () => h(Child)
-        }
-      })
-      const wrapper = await mountSuspended(Parent)
-      scoped.clear()
-      return { scoped, wrapper }
-    }
+    it('queues a toast at the position of the Toaster on the default toaster', () => {
+      const { toasters, defaults } = useToastStore()
+      defaults.position = 'top-center'
 
-    it('respects a provided max', async () => {
-      const { scoped, wrapper } = await mountWithMax(2)
+      const { id } = toast.add({ title: 'Here', position: 'top-center' })
 
-      for (let i = 0; i < 4; i++) {
-        scoped.add({ id: `m${i}`, title: `M${i}` })
-      }
+      expect(find(id)).toBeTruthy()
+      expect(toasters.get('top-center')?.toasts().some(item => item.id === id)).toBeFalsy()
 
-      await vi.waitFor(() => expect(scoped.toasts.value).toHaveLength(2))
-      expect(scoped.toasts.value.map((t: Toast) => t.id)).toEqual(['m2', 'm3'])
-
-      wrapper.unmount()
-    })
-
-    it('displays no toasts when max is 0', async () => {
-      const { scoped, wrapper } = await mountWithMax(0)
-
-      scoped.add({ id: 'a' })
-      scoped.add({ id: 'b' })
-
-      await new Promise(resolve => setTimeout(resolve, 50))
-
-      expect(scoped.toasts.value).toHaveLength(0)
-
-      wrapper.unmount()
+      defaults.position = undefined
     })
   })
 
   describe('update', () => {
-    it('updates the fields of an existing toast', async () => {
-      toast.add({ id: 'u', title: 'Before' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('updates the fields and keeps the rest of the data', () => {
+      const { id } = toast.add({ title: 'Before', icon: 'i-lucide-check' })
 
-      toast.update('u', { title: 'After' })
+      toast.update(id, { title: 'After', color: 'error' })
 
-      expect(toast.toasts.value[0]!.title).toBe('After')
-      expect(toast.toasts.value[0]!.open).toBe(true)
+      expect(find(id)?.title).toBe('After')
+      expect(find(id)?.data).toMatchObject({ icon: 'i-lucide-check', color: 'error' })
     })
 
-    it('does nothing for an unknown id', async () => {
-      toast.add({ id: 'u', title: 'Before' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('keeps the type when the update has none', () => {
+      const { id } = toast.loading('Uploading 0%')
 
-      toast.update('missing', { title: 'After' })
+      toast.update(id, { title: 'Uploading 20%' })
 
-      expect(toast.toasts.value[0]!.title).toBe('Before')
+      expect(find(id)?.data).toMatchObject({ type: 'loading' })
+    })
+
+    it('returns whether the toast was still showing', () => {
+      const { id } = toast.add({ title: 'Uploading' })
+
+      expect(toast.update(id, { title: 'Uploaded' })).toBe(true)
+
+      toast.remove(id)
+      expect(toast.update(id, { title: 'Too late' })).toBe(false)
+      expect(toast.update('unknown', { title: 'Nothing' })).toBe(false)
+    })
+
+    it('replaces or clears the dismiss callback when the update passes one', () => {
+      const calls: string[] = []
+      const { id } = toast.add({ 'title': 'A', 'onUpdate:open': () => calls.push('first') })
+
+      toast.update(id, { 'title': 'B', 'onUpdate:open': undefined })
+      toast.remove(id)
+
+      expect(calls).toEqual([])
     })
   })
 
-  describe('remove', () => {
-    it('closes then removes the toast after the exit delay', async () => {
-      toast.add({ id: 'r', title: 'Bye' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+  describe('duration', () => {
+    it('gives the Toaster duration to new toasts and to settled ones, not to loading toasts', async () => {
+      const { defaults } = useToastStore()
+      defaults.duration = 2000
 
-      toast.remove('r')
+      const loading = toast.loading('Saving')
+      expect(find(loading.id)?.duration).toBe(Infinity)
 
-      // Closed immediately so the exit transition can play...
-      expect(toast.toasts.value[0]!.open).toBe(false)
-      // ...then dropped from the list once the transition is done.
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(0))
+      toast.update(loading.id, { title: 'Still saving' })
+      expect(find(loading.id)?.duration).toBe(Infinity)
+
+      toast.update(loading.id, { title: 'Saved', type: 'success' })
+      expect(find(loading.id)?.duration).toBe(2000)
+
+      expect(find(toast.add({ title: 'Plain' }).id)?.duration).toBe(2000)
+
+      defaults.duration = undefined
     })
 
-    it('does not remove a toast that was just updated', async () => {
-      toast.add({ id: 'g', title: 'Keep' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('keeps toasts open with a Toaster duration of `0`, unless they set their own', () => {
+      const { defaults } = useToastStore()
+      defaults.duration = 0
 
-      // `update` flags the toast as `_updated` for the current tick.
-      toast.update('g', { title: 'Updated' })
-      toast.remove('g')
+      expect(find(toast.add({ title: 'Sticky' }).id)?.duration).toBe(Infinity)
+      expect(find(toast.add({ title: 'Timed', duration: 3000 }).id)?.duration).toBe(3000)
 
-      // The remove is ignored while the toast is flagged as updated.
-      expect(toast.toasts.value).toHaveLength(1)
-      expect(toast.toasts.value[0]!.open).toBe(true)
+      const loading = toast.loading('Saving')
+      toast.update(loading.id, { title: 'Saved', type: 'success' })
+      expect(find(loading.id)?.duration).toBe(Infinity)
+
+      defaults.duration = undefined
     })
 
-    it('does nothing for an unknown id', async () => {
-      toast.add({ id: 'r', title: 'Bye' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('keeps an open toast updated to `duration: 0`, and times it again with a new duration', () => {
+      const { id } = toast.add({ title: 'Timed', duration: 3000 })
 
-      expect(() => toast.remove('missing')).not.toThrow()
-      expect(toast.toasts.value).toHaveLength(1)
+      toast.update(id, { duration: 0 })
+      expect(find(id)?.duration).toBe(Infinity)
+
+      toast.update(id, { duration: 1000 })
+      expect(find(id)?.duration).toBe(1000)
+    })
+  })
+
+  describe('queue', () => {
+    it('keeps its toasts off UI SDK\'s shared toast', () => {
+      const { id } = toast.add({ title: 'Ours' })
+
+      expect(find(id)).toBeTruthy()
+      expect(uiToast.toasts().some(item => item.id === String(id))).toBe(false)
+    })
+
+    it('forgets a toast once it leaves its queue', async () => {
+      const { owners, toasters } = useToastStore()
+      const id = String(toast.add({ title: 'Gone' }).id)
+      expect(owners.has(id)).toBe(true)
+
+      toasters.get('default')!.dismiss(id)
+      await vi.waitFor(() => expect(find(id)).toBeUndefined())
+
+      expect(owners.has(id)).toBe(false)
+    })
+
+    it('gives each app its own toasts, like each request on the server', async () => {
+      const render = (title: string) => {
+        const app = createSSRApp(defineComponent({
+          setup() {
+            const { add, toasts } = useToast()
+            add({ title })
+            return () => h('p', toasts.value.map(item => item.title).join(','))
+          }
+        }))
+        return renderToString(app)
+      }
+
+      expect(await render('First')).toBe('<p>First</p>')
+      expect(await render('Second')).toBe('<p>Second</p>')
     })
   })
 
   describe('promise', () => {
-    function deferred<T>() {
-      let resolve!: (value: T) => void
-      let reject!: (error: unknown) => void
-      const promise = new Promise<T>((res, rej) => {
-        resolve = res
-        reject = rej
-      })
-      return { promise, resolve, reject }
-    }
+    it('shows a loading toast that stays, then the resolved state', async () => {
+      let resolve!: (value: string) => void
+      const pending = new Promise<string>(r => (resolve = r))
 
-    it('shows a loading toast that stays open', async () => {
-      const { promise } = deferred<undefined>()
-      toast.promise(promise, { loading: 'Saving' })
+      toast.promise(pending, { loading: 'Saving', success: value => `Saved ${value}` })
 
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      expect(toast.toasts.value[0]).toMatchObject({ title: 'Saving', icon: 'i-lucide-loader-circle', duration: 0 })
-      expect(toast.toasts.value[0]!.ui?.icon).toContain('animate-spin')
-    })
-
-    it('updates the toast with the resolved value', async () => {
-      const { promise, resolve } = deferred<string>()
-      toast.promise(promise, { loading: 'Saving', success: name => ({ title: `Saved ${name}`, color: 'success' }) })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+      const loading = queue().find(item => item.title === 'Saving')
+      expect(loading?.duration).toBe(Infinity)
 
       resolve('file')
-      await promise
+      await pending
 
-      expect(toast.toasts.value[0]).toMatchObject({ title: 'Saved file', color: 'success', icon: undefined, duration: undefined })
-      expect(toast.toasts.value[0]!.ui?.icon).toBeUndefined()
+      expect(find(loading!.id)?.title).toBe('Saved file')
+      expect(find(loading!.id)?.duration).not.toBe(Infinity)
     })
 
-    it('updates the toast with the error and returns the rejected promise', async () => {
-      const { promise, reject } = deferred<undefined>()
-      const result = toast.promise(promise, { loading: 'Saving', error: (error: any) => error.message })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('types the toast from how the promise settled, with one formatter for both', async () => {
+      const format = (value: unknown) => `Done: ${value}`
 
-      reject(new Error('Failed'))
+      await toast.promise(Promise.resolve('ok'), { loading: 'Resolving', success: format, error: format })
+      expect(queue().find(item => item.title === 'Done: ok')?.type).toBe('success')
 
-      await expect(result).rejects.toThrow('Failed')
-      expect(toast.toasts.value[0]!.title).toBe('Failed')
+      await toast.promise(Promise.reject('no'), { loading: 'Rejecting', success: format, error: format }).catch(() => {})
+      await Promise.resolve()
+      expect(queue().find(item => item.title === 'Done: no')?.type).toBe('error')
     })
 
-    it('resets the fields set by the loading state when the promise resolves', async () => {
-      const { promise, resolve } = deferred<undefined>()
-      toast.promise(promise, {
-        loading: { id: 'p', title: 'Uploading', description: 'Uploading 3 files', close: false, actions: [{ label: 'Cancel' }] },
-        success: 'Uploaded'
+    it('takes a function that returns the promise, and calls it once', async () => {
+      const upload = vi.fn(() => Promise.resolve('report.pdf'))
+
+      const result = toast.promise(upload, { loading: 'Uploading', success: value => `Uploaded ${value}` })
+
+      expect(upload).toHaveBeenCalledTimes(1)
+      const loading = queue().find(item => item.title === 'Uploading')
+      expect(loading).toBeTruthy()
+
+      expect(await result).toBe('report.pdf')
+      expect(find(loading!.id)?.title).toBe('Uploaded report.pdf')
+    })
+
+    it('settles without what only the loading state set', async () => {
+      const pending = Promise.resolve('ok')
+      toast.promise(pending, {
+        loading: { title: 'Uploading', description: 'Please wait', actions: [{ label: 'Cancel' }], color: 'neutral', ui: { title: 'font-bold' } },
+        success: { title: 'Uploaded', icon: 'i-lucide-check' }
       })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+      const { id } = queue().find(item => item.title === 'Uploading')!
 
-      resolve(undefined)
-      await promise
-
-      expect(toast.toasts.value[0]).toMatchObject({ id: 'p', title: 'Uploaded', description: undefined, close: undefined, actions: undefined, open: true })
+      await pending
+      const item = find(id)!
+      expect(item.title).toBe('Uploaded')
+      expect(item.description).toBeUndefined()
+      expect(item.data).toMatchObject({ icon: 'i-lucide-check', ui: { title: 'font-bold' } })
+      expect((item.data as Record<string, unknown>).actions).toBeUndefined()
+      expect((item.data as Record<string, unknown>).color).toBeUndefined()
     })
 
-    it('resets the fields set by the loading state when the promise rejects', async () => {
-      const { promise, reject } = deferred<undefined>()
-      const result = toast.promise(promise, {
-        loading: { title: 'Uploading', description: 'Uploading 3 files', close: false, actions: [{ label: 'Cancel' }] },
-        error: { title: 'Upload failed', color: 'error' }
-      })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
+    it('closes the loading toast and throws when a formatter throws', () => {
+      const failure = new Error('Formatter failed')
+      let thrown: unknown
+      // A promise that settles at once and keeps what its handler throws, which would otherwise surface unhandled
+      const settled = { then: (onFulfilled: (value: string) => void) => {
+        try {
+          onFulfilled('ok')
+        } catch (error) {
+          thrown = error
+        }
+      } } as unknown as Promise<string>
 
-      reject(new Error('Failed'))
-      await expect(result).rejects.toThrow('Failed')
+      const before = queue().length
+      toast.promise(settled, { loading: 'Loading', success: () => {
+        throw failure
+      } })
 
-      expect(toast.toasts.value[0]).toMatchObject({ title: 'Upload failed', color: 'error', description: undefined, close: undefined, actions: undefined })
-    })
-
-    it('resets the fields set by the loading state when the promise settles before the toast is displayed', async () => {
-      toast.promise(Promise.resolve(), {
-        loading: { id: 'p', title: 'Uploading', description: 'Uploading 3 files', close: false, actions: [{ label: 'Cancel' }] },
-        success: 'Uploaded'
-      })
-
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      expect(toast.toasts.value[0]).toMatchObject({ id: 'p', title: 'Uploaded', description: undefined, close: undefined, actions: undefined, open: true })
-    })
-
-    it('applies the settled state when the promise settles before the toast is displayed', async () => {
-      toast.promise(Promise.resolve(), { loading: 'Saving', success: 'Saved' })
-
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-      expect(toast.toasts.value[0]).toMatchObject({ title: 'Saved', icon: undefined })
-    })
-
-    it('closes the toast when the settled state is omitted', async () => {
-      const { promise, resolve } = deferred<undefined>()
-      toast.promise(promise, { loading: 'Saving' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-
-      resolve(undefined)
-      await promise
-
-      expect(toast.toasts.value[0]!.open).toBe(false)
-    })
-
-    it('keeps the queue running when a queued toast is closed before it is displayed', async () => {
-      toast.add({ id: 'a', title: 'A' })
-      // Queued behind `a`, then dropped from the queue when the promise settles while the queue waits for the next tick.
-      toast.promise(Promise.resolve(), { loading: 'Saving' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-
-      toast.add({ id: 'b', title: 'B' })
-
-      await vi.waitFor(() => expect(toast.toasts.value.map(t => t.id)).toEqual(['a', 'b']))
-    })
-
-    it('does not reopen a toast dismissed while loading', async () => {
-      const { promise, resolve } = deferred<undefined>()
-      toast.promise(promise, { loading: { id: 'p', title: 'Saving' }, success: 'Saved' })
-      await vi.waitFor(() => expect(toast.toasts.value).toHaveLength(1))
-
-      toast.remove('p')
-      resolve(undefined)
-      await promise
-
-      expect(toast.toasts.value[0]).toMatchObject({ title: 'Saving', open: false })
+      expect(thrown).toBe(failure)
+      expect(queue()).toHaveLength(before)
     })
   })
 
-  describe('clear', () => {
-    it('removes all toasts', async () => {
-      toast.add({ id: 'a' })
-      toast.add({ id: 'b' })
-      await vi.waitFor(() => expect(toast.toasts.value.length).toBeGreaterThan(0))
+  it('keeps a render function as the title, for `UToast` to call when it renders', () => {
+    const title = () => h('span', 'Retrying')
+    const { id } = toast.add({ title, description: title })
 
-      toast.clear()
+    expect(find(id)?.title).toBe(title)
+    expect(find(id)?.description).toBe(title)
 
-      expect(toast.toasts.value).toHaveLength(0)
-    })
+    toast.update(id, { title: 'Retried', description: undefined })
+    expect(find(id)?.title).toBe('Retried')
+    expect(find(id)?.description).toBeUndefined()
   })
 })

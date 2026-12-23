@@ -91,6 +91,7 @@ function handleKeyDown(event: KeyboardEvent) {
     <UTooltip text="Link">
       <UButton
         icon="i-lucide-link"
+        aria-label="Link"
         color="neutral"
         active-color="primary"
         variant="ghost"
@@ -98,6 +99,7 @@ function handleKeyDown(event: KeyboardEvent) {
         size="sm"
         :active="active"
         :disabled="disabled"
+        focusable-when-disabled
       />
     </UTooltip>
 

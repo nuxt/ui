@@ -1,6 +1,6 @@
 import type { App, ComputedRef, VNode } from 'vue'
 import { computed, effectScope, getCurrentInstance } from 'vue'
-import { createContext } from 'reka-ui'
+import { createContext } from '../utils/context'
 import { useAppConfig } from '#imports'
 import detected, { themes } from '#build/ui/detected'
 import { get, isUnsafeAs } from '../utils'
@@ -10,8 +10,8 @@ export type ThemeContext = {
   defaults: ComputedRef<Record<string, Record<string, any> | undefined>>
   unstyled: ComputedRef<boolean | undefined>
   /**
-   * The `ui` config components read: `app.config.ui`, which `<UApp>` provides
-   * at the root and every `<UTheme>` passes down, with the `icons` it sets.
+   * The `ui` config components read: `app.config.ui` at the root, which every
+   * `<UTheme>` passes down, with the `icons` it sets.
    */
   config: ComputedRef<Record<string, any>>
   /**
@@ -41,8 +41,7 @@ function createRootThemeContext(): ThemeContext {
 
 /**
  * The context at the root of an app: `app.config.ui` and no prop defaults.
- * `<UApp>` provides it, and a component rendered outside `<UApp>` falls back to
- * the same one, created once per app.
+ * Every component outside a `<UTheme>` reads it, created once per app.
  * @internal
  */
 export function useRootThemeContext(): ThemeContext {

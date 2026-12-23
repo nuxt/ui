@@ -93,16 +93,16 @@ Create the main CSS file to import Tailwind CSS and Nuxt UI:
 
 ### Setting up the app
 
-Nuxt UI requires wrapping your app with `UApp` for modals, toasts, and overlays to work properly:
+Render the pages in a full height row, and add a [`UToaster`](/docs/components/toast) once to show the toasts sent with `useToast`:
 
 ::code-tree-intersection
-```vue [app/app.vue] {2,6}
+```vue [app/app.vue]
 <template>
-  <UApp>
-    <div class="flex h-svh overflow-hidden">
-      <NuxtPage />
-    </div>
-  </UApp>
+  <div class="flex h-svh overflow-hidden">
+    <NuxtPage />
+  </div>
+
+  <UToaster />
 </template>
 ```
 ::
@@ -675,7 +675,7 @@ export default defineEventHandler(async () => {
 
 ### Building the chats history dropdown
 
-The component uses [`UDropdownMenu`](/docs/components/dropdown-menu) with a [`UButton`](/docs/components/button) as trigger. Use [`useFetch`](https://nuxt.com/docs/api/composables/use-fetch) with a `key` to fetch and cache the chat list:
+The component uses [`UMenu`](/docs/components/menu) with a [`UButton`](/docs/components/button) as trigger. Use [`useFetch`](https://nuxt.com/docs/api/composables/use-fetch) with a `key` to fetch and cache the chat list:
 
 ::code-tree-intersection
 ```vue [app/components/ChatsHistory.vue]
@@ -703,7 +703,7 @@ const items = computed(() => [
 </script>
 
 <template>
-  <UDropdownMenu :items="items" class="m-2">
+  <UMenu :items="items" class="m-2">
     <UButton
       icon="i-lucide-messages-square"
       variant="ghost"
@@ -711,7 +711,7 @@ const items = computed(() => [
       color="neutral"
       class="w-fit"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 ::
@@ -927,7 +927,7 @@ export function useModels() {
 
 ### Building the model selector
 
-Create a [`USelectMenu`](/docs/components/select-menu) component that displays the available models:
+Create a [`USelect`](/docs/components/select) component that displays the available models:
 
 ::code-tree-intersection
 ```vue [app/components/ModelSelect.vue]
@@ -942,12 +942,11 @@ const selectedModel = computed(() =>
 </script>
 
 <template>
-  <USelectMenu
+  <USelect
     v-model="model"
     :items="models"
     :icon="selectedModel?.icon"
     variant="ghost"
-    value-key="value"
   />
 </template>
 ```

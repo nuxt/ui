@@ -1,5 +1,5 @@
 import { colorVariant } from './color'
-import { focusCard, focusControl } from './checkbox'
+import { coverCard, focusCard, focusControl } from './checkbox'
 import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
@@ -7,14 +7,16 @@ export default defineTheme({
     root: 'relative',
     fieldset: 'flex gap-x-2',
     legend: 'mb-1 block font-medium text-default',
-    item: 'flex items-start',
-    container: 'flex items-center',
-    base: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent',
+    // Dimmed when the item or the radio in it is disabled, by itself or by its group
+    item: 'relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed',
+    container: 'relative flex items-center',
+    radio: 'rounded-full ring ring-inset ring-strong overflow-hidden focus-visible:outline-none data-disabled:cursor-not-allowed',
+    // Hidden while unchecked when kept mounted, it fades and scales in and out
+    indicator: 'flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none',
     wrapper: 'w-full',
-    label: 'block font-medium text-default',
+    label: 'block font-medium text-default data-disabled:cursor-not-allowed',
     icon: 'shrink-0',
-    description: 'text-muted'
+    description: 'text-muted data-disabled:cursor-not-allowed'
   },
   variants: {
     color: colorVariant({ root: '' }),
@@ -25,10 +27,12 @@ export default defineTheme({
       },
       card: {
         fieldset: 'flex-wrap',
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors has-data-[state=checked]:border-accent-strong has-data-[state=checked]:bg-accent-soft ${focusCard}`
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default rounded-lg data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:border-accent-strong has-data-checked:bg-accent-soft ${focusCard}`,
+        label: coverCard
       },
       table: {
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-aria-disabled:cursor-not-allowed hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors has-data-[state=checked]:bg-accent-soft has-data-[state=checked]:border-accent-strong has-data-[state=checked]:z-2 ${focusCard}`
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2 ${focusCard}`,
+        label: coverCard
       }
     },
     orientation: {
@@ -50,7 +54,7 @@ export default defineTheme({
       },
       hidden: {
         icon: 'size-(--ui-control-icon-size)',
-        base: 'sr-only',
+        radio: 'sr-only',
         wrapper: 'flex flex-col items-center gap-1 text-center'
       }
     },
@@ -60,7 +64,7 @@ export default defineTheme({
         fieldset: 'gap-y-0.5',
         root: '[--ui-control-box:var(--ui-control-box-xs)] [--ui-control-px:--spacing(2.5)] [--ui-control-py:--spacing(2.5)] [--ui-control-icon-size:var(--ui-control-box)]',
         legend: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)',
-        base: 'size-(--ui-control-box)',
+        radio: 'size-(--ui-control-box)',
         item: 'text-(length:--ui-control-text-xs)/(--ui-control-text-xs--leading)',
         container: 'h-(--ui-control-text-xs--leading)',
         indicator: 'after:size-1'
@@ -69,7 +73,7 @@ export default defineTheme({
         fieldset: 'gap-y-0.5',
         root: '[--ui-control-box:var(--ui-control-box-sm)] [--ui-control-px:--spacing(3)] [--ui-control-py:--spacing(3)] [--ui-control-icon-size:var(--ui-control-box)]',
         legend: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)',
-        base: 'size-(--ui-control-box)',
+        radio: 'size-(--ui-control-box)',
         item: 'text-(length:--ui-control-text-sm)/(--ui-control-text-sm--leading)',
         container: 'h-(--ui-control-text-sm--leading)',
         indicator: 'after:size-1'
@@ -78,7 +82,7 @@ export default defineTheme({
         fieldset: 'gap-y-1',
         root: '[--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:var(--ui-control-box)]',
         legend: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)',
-        base: 'size-(--ui-control-box)',
+        radio: 'size-(--ui-control-box)',
         item: 'text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)',
         container: 'h-(--ui-control-text-md--leading)',
         indicator: 'after:size-1.5'
@@ -87,7 +91,7 @@ export default defineTheme({
         fieldset: 'gap-y-1',
         root: '[--ui-control-box:var(--ui-control-box-lg)] [--ui-control-px:--spacing(4)] [--ui-control-py:--spacing(4)] [--ui-control-icon-size:var(--ui-control-box)]',
         legend: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)',
-        base: 'size-(--ui-control-box)',
+        radio: 'size-(--ui-control-box)',
         item: 'text-(length:--ui-control-text-lg)/(--ui-control-text-lg--leading)',
         container: 'h-(--ui-control-text-lg--leading)',
         indicator: 'after:size-1.5'
@@ -96,7 +100,7 @@ export default defineTheme({
         fieldset: 'gap-y-1.5',
         root: '[--ui-control-box:var(--ui-control-box-xl)] [--ui-control-px:--spacing(4.5)] [--ui-control-py:--spacing(4.5)] [--ui-control-icon-size:var(--ui-control-box)]',
         legend: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)',
-        base: 'size-(--ui-control-box)',
+        radio: 'size-(--ui-control-box)',
         item: 'text-(length:--ui-control-text-xl)/(--ui-control-text-xl--leading)',
         container: 'h-(--ui-control-text-xl--leading)',
         indicator: 'after:size-2'
@@ -104,21 +108,13 @@ export default defineTheme({
     },
     highlight: {
       true: {
-        base: 'ring-accent'
+        radio: 'ring-accent'
       },
       false: ''
     },
-    disabled: {
-      true: {
-        item: 'opacity-(--ui-disabled-opacity)',
-        base: 'cursor-not-allowed',
-        label: 'cursor-not-allowed',
-        description: 'cursor-not-allowed'
-      }
-    },
     required: {
       true: {
-        legend: `after:content-['*'] after:ms-0.5 after:text-error`
+        legend: `after:content-['*'/''] after:ms-0.5 after:text-error`
       }
     }
   },
@@ -133,7 +129,7 @@ export default defineTheme({
       variant: ['card', 'table'],
       highlight: false,
       class: {
-        item: 'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-strong hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:z-1'
+        item: 'hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:border-strong hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:z-1'
       }
     },
     {
@@ -156,7 +152,7 @@ export default defineTheme({
       variant: 'list',
       indicator: ['start', 'end'],
       class: {
-        base: focusControl
+        radio: focusControl
       }
     },
     {
@@ -167,17 +163,10 @@ export default defineTheme({
       }
     },
     {
-      variant: ['card', 'table'],
-      disabled: true,
-      class: {
-        item: 'cursor-not-allowed'
-      }
-    },
-    {
       indicator: 'hidden',
       highlight: true,
       class: {
-        item: 'not-has-disabled:border-accent not-has-disabled:has-data-[state=checked]:border-accent'
+        item: 'not-has-data-disabled:border-accent not-has-data-disabled:has-data-checked:border-accent'
       }
     }
   ],

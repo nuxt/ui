@@ -3,112 +3,101 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: '',
-    header: 'flex items-center justify-between',
-    body: 'flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0',
-    heading: 'flex-1 min-w-0 text-center',
-    headingLabel: 'font-medium block truncate p-1.5',
-    grid: 'w-full border-collapse select-none space-y-1 focus:outline-none',
-    gridRow: 'grid',
-    gridWeekDaysRow: 'mb-1 grid w-full grid-cols-7',
-    gridBody: 'grid',
-    headCell: 'rounded-md text-accent',
-    headCellWeek: 'rounded-md text-muted',
-    cell: 'relative text-center',
-    cellTrigger: 'm-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-(length:--ui-focus-width) data-disabled:text-muted data-unavailable:line-through data-unavailable:text-muted data-unavailable:pointer-events-none data-today:font-semibold transition outline-accent-focus data-today:not-data-selected:text-accent data-highlighted:bg-accent-tint hover:not-data-selected:not-data-disabled:bg-accent-tint',
-    cellWeek: 'relative text-center text-muted'
+    root: 'w-fit',
+    // Ours: the row of Previous, the heading and Next
+    header: 'flex items-center gap-1',
+    heading: 'flex-1 min-w-0 truncate text-center font-medium',
+    // The chevrons of the steps point the LTR way, mirrored in right-to-left text
+    previous: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    next: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    // Ours: buttons that turn a year
+    prevYear: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    nextYear: 'rtl:*:data-[slot=button-leading-icon]:-scale-x-100',
+    // Ours: holds the month and the year selects in place of the heading
+    selects: 'flex-1 flex items-center justify-center gap-1',
+    monthSelect: 'field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors',
+    yearSelect: 'field-sizing-content appearance-none bg-transparent rounded-md px-1.5 py-0.5 font-medium text-center cursor-pointer hover:bg-soft focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) transition-colors',
+    // Ours: the grids side by side
+    body: 'flex flex-col items-start gap-4 pt-4 sm:flex-row',
+    // A table, with a gap of 4px between the days
+    grid: 'border-separate border-spacing-1 -m-1 select-none',
+    // The rows, which a table lays out
+    weekdays: '',
+    week: '',
+    weekday: 'p-0 pb-1 font-normal text-accent',
+    // Ours: the week number at the start of a week
+    weekNumber: 'p-0 w-(--ui-control-size) text-center font-normal text-muted',
+    day: 'p-0 size-(--ui-control-size) rounded-full text-center align-middle relative whitespace-nowrap cursor-pointer focus-visible:outline-(length:--ui-focus-width) outline-accent-focus data-outside:text-muted data-disabled:text-muted data-disabled:cursor-default data-unavailable:line-through data-unavailable:text-muted data-unavailable:cursor-not-allowed data-today:font-semibold data-today:not-data-selected:text-accent data-preview:not-data-range-start:bg-accent-tint data-preview:not-data-range-start:text-default hover:not-data-selected:not-data-disabled:bg-accent-tint transition'
   },
   variants: {
     color: colorVariant({ root: '' }),
     variant: {
       solid: {
-        cellTrigger: 'data-selected:bg-accent data-selected:text-accent-contrast'
+        day: 'data-selected:bg-accent data-selected:text-accent-contrast'
       },
       outline: {
-        cellTrigger: 'data-selected:ring data-selected:ring-inset data-selected:ring-accent-strong data-selected:text-accent-default data-selected:bg-default data-selected:focus-visible:ring-accent'
+        day: 'data-selected:ring data-selected:ring-inset data-selected:ring-accent-strong data-selected:text-accent-default data-selected:bg-default data-selected:focus-visible:ring-accent'
       },
       soft: {
-        cellTrigger: 'data-selected:bg-accent-soft data-selected:text-accent-default'
+        day: 'data-selected:bg-accent-soft data-selected:text-accent-default'
       },
       subtle: {
-        cellTrigger: 'data-selected:bg-accent-soft data-selected:text-accent-default data-selected:ring data-selected:ring-inset data-selected:ring-accent-strong data-selected:focus-visible:ring-accent'
+        day: 'data-selected:bg-accent-soft data-selected:text-accent-default data-selected:ring data-selected:ring-inset data-selected:ring-accent-strong data-selected:focus-visible:ring-accent'
       }
     },
-    // A cell is as tall as a control of its size
+    // A day is as tall as a control of its size
     size: {
       xs: {
-        root: '[--ui-control-size:calc(var(--ui-control-text-xs--line-height)+2*var(--ui-control-py-xs))] [--ui-control-px:--spacing(2)]',
-        headingLabel: 'text-xs',
-        cell: 'text-xs',
-        cellWeek: 'text-xs',
-        headCell: 'text-[0.625rem]',
-        headCellWeek: 'text-[0.625rem]',
-        body: 'space-y-2 pt-2'
+        root: '[--ui-control-size:calc(var(--ui-control-text-xs--line-height)+2*var(--ui-control-py-xs))]',
+        heading: 'text-xs',
+        monthSelect: 'text-xs',
+        yearSelect: 'text-xs',
+        day: 'text-xs',
+        weekNumber: 'text-xs',
+        weekday: 'text-[0.625rem]',
+        body: 'gap-2 pt-2'
       },
       sm: {
-        root: '[--ui-control-size:calc(var(--ui-control-text-sm--line-height)+2*var(--ui-control-py-sm))] [--ui-control-px:--spacing(2)]',
-        headingLabel: 'text-xs',
-        headCell: 'text-xs',
-        headCellWeek: 'text-xs',
-        cellWeek: 'text-xs',
-        cell: 'text-xs'
+        root: '[--ui-control-size:calc(var(--ui-control-text-sm--line-height)+2*var(--ui-control-py-sm))]',
+        heading: 'text-xs',
+        monthSelect: 'text-xs',
+        yearSelect: 'text-xs',
+        weekday: 'text-xs',
+        weekNumber: 'text-xs',
+        day: 'text-xs'
       },
       md: {
-        root: '[--ui-control-size:calc(var(--ui-control-text-md--line-height)+2*var(--ui-control-py-md))] [--ui-control-px:--spacing(3)]',
-        headingLabel: 'text-sm',
-        headCell: 'text-xs',
-        headCellWeek: 'text-xs',
-        cellWeek: 'text-xs',
-        cell: 'text-sm'
+        root: '[--ui-control-size:calc(var(--ui-control-text-md--line-height)+2*var(--ui-control-py-md))]',
+        heading: 'text-sm',
+        monthSelect: 'text-sm',
+        yearSelect: 'text-sm',
+        weekday: 'text-xs',
+        weekNumber: 'text-xs',
+        day: 'text-sm'
       },
       lg: {
-        root: '[--ui-control-size:calc(var(--ui-control-text-lg--line-height)+2*var(--ui-control-py-lg))] [--ui-control-px:--spacing(4)]',
-        headingLabel: 'text-sm',
-        headCell: 'text-xs',
-        headCellWeek: 'text-xs',
-        cellWeek: 'text-xs',
-        cell: 'text-sm'
+        root: '[--ui-control-size:calc(var(--ui-control-text-lg--line-height)+2*var(--ui-control-py-lg))]',
+        heading: 'text-sm',
+        monthSelect: 'text-sm',
+        yearSelect: 'text-sm',
+        weekday: 'text-xs',
+        weekNumber: 'text-xs',
+        day: 'text-sm'
       },
       xl: {
-        root: '[--ui-control-size:calc(var(--ui-control-text-xl--line-height)+2*var(--ui-control-py-xl))] [--ui-control-px:--spacing(5)]',
-        headingLabel: 'text-base',
-        headCell: 'text-sm',
-        headCellWeek: 'text-sm',
-        cellWeek: 'text-sm',
-        cell: 'text-base'
+        root: '[--ui-control-size:calc(var(--ui-control-text-xl--line-height)+2*var(--ui-control-py-xl))]',
+        heading: 'text-base',
+        monthSelect: 'text-base',
+        yearSelect: 'text-base',
+        weekday: 'text-sm',
+        weekNumber: 'text-sm',
+        day: 'text-base'
       }
-    },
-    view: {
-      day: {
-        gridRow: 'grid-cols-7 place-items-center',
-        cellTrigger: 'size-(--ui-control-size) rounded-full data-outside-view:text-muted'
-      },
-      month: {
-        gridRow: 'grid-cols-4',
-        cellTrigger: 'h-(--ui-control-size) px-(--ui-control-px) rounded-md'
-      },
-      year: {
-        gridRow: 'grid-cols-4',
-        cellTrigger: 'h-(--ui-control-size) px-(--ui-control-px) rounded-md'
-      }
-    },
-    weekNumbers: {
-      true: ''
     }
   },
-  compoundVariants: [
-    {
-      view: 'day',
-      weekNumbers: true,
-      class: {
-        gridRow: 'grid-cols-8',
-        gridWeekDaysRow: 'grid-cols-8 [&>*:first-child]:col-start-2'
-      }
-    }],
   defaultVariants: {
     size: 'md',
     color: 'primary',
-    variant: 'solid',
-    view: 'day'
+    variant: 'solid'
   }
 })

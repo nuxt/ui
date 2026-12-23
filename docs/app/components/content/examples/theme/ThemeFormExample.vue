@@ -30,24 +30,24 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       textarea: { size: 'lg' }
     }"
     :ui="{
-      formField: {
+      field: {
         root: 'flex max-sm:flex-col justify-between gap-4',
         wrapper: 'w-full sm:max-w-xs'
       }
     }"
   >
     <UForm :schema="schema" :state="state" class="space-y-4 w-full" @submit="onSubmit">
-      <UFormField label="Name" name="name" description="Your public display name.">
+      <UField label="Name" name="name" description="Your public display name.">
         <UInput v-model="state.name" />
-      </UFormField>
+      </UField>
 
-      <UFormField label="Email" name="email" description="Used for notifications.">
+      <UField label="Email" name="email" description="Used for notifications.">
         <UInput v-model="state.email" type="email" />
-      </UFormField>
+      </UField>
 
-      <UFormField label="Bio" name="bio" description="A short description about yourself.">
+      <UField label="Bio" name="bio" description="A short description about yourself.">
         <UTextarea v-model="state.bio" placeholder="Tell us about yourself" />
-      </UFormField>
+      </UField>
 
       <div class="flex justify-end">
         <UButton type="submit">

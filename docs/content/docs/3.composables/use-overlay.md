@@ -5,7 +5,7 @@ description: 'A composable to programmatically control overlays.'
 
 ## Usage
 
-Use the auto-imported `useOverlay` composable to programmatically control [Modal](/docs/components/modal), [Slideover](/docs/components/slideover) and [Drawer](/docs/components/drawer) components.
+Use the auto-imported `useOverlay` composable to programmatically control [Dialog](/docs/components/dialog) and [Drawer](/docs/components/drawer) components.
 
 ::component-example
 ---
@@ -13,7 +13,8 @@ name: 'use-overlay-example'
 ---
 ::
 
-- The `useOverlay` composable is created using `createSharedComposable`, ensuring that the same overlay state is shared across your entire application.
+- The same overlay state is shared across your entire application.
+- `useOverlay` works outside a component setup too, like in a click handler, a store or a plugin. Its overlays render in the app Nuxt UI is installed on, and live as long as that app: an open overlay stays when the component that opened it unmounts.
 
 ::note
 Await `overlay.open()` to get a value back from the overlay. This only works if the **overlay component emits a `close` event**. See the example below for details.
@@ -175,11 +176,11 @@ Open the overlay. Returns an `OpenedOverlay`, a Promise that resolves with the v
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
-const modal = overlay.create(LazyModalExample)
+const modal = overlay.create(LazyDialogExample)
 
 function openModal() {
   modal.open({
@@ -219,11 +220,11 @@ Update the props of the overlay.
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
-const modal = overlay.create(LazyModalExample, {
+const modal = overlay.create(LazyDialogExample, {
   props: { title: 'Welcome' }
 })
 
@@ -245,14 +246,14 @@ This example demonstrates how to manage multiple overlays and pass data between 
 
 ```vue
 <script setup lang="ts">
-import { ModalA, ModalB, SlideoverA } from '#components'
+import { ModalA, ModalB, DrawerA } from '#components'
 
 const overlay = useOverlay()
 
 // Create with default props
 const modalA = overlay.create(ModalA, { props: { title: 'Welcome' } })
 const modalB = overlay.create(ModalB)
-const slideoverA = overlay.create(SlideoverA)
+const drawerA = overlay.create(DrawerA)
 
 const openModalA = () => {
   // Open modalA, but override the title prop
@@ -263,13 +264,13 @@ const openModalB = async () => {
   // Open modalB, and wait for its result
   const input = await modalB.open()
 
-  // Pass the result from modalB to the slideover, and open it
-  slideoverA.open({ input })
+  // Pass the result from modalB to the drawer, and open it
+  drawerA.open({ input })
 }
 </script>
 
 <template>
-  <UButton label="Open Modal" @click="openModalA" />
+  <UButton label="Open Dialog" @click="openModalA" />
 </template>
 ```
 
@@ -294,7 +295,7 @@ const emits = defineEmits<{
 </script>
 
 <template>
-  <UModal
+  <UDialog
     :title="title"
     :description="description"
     :dismissible="false"
@@ -304,7 +305,7 @@ const emits = defineEmits<{
       <UButton label="Cancel" color="neutral" variant="outline" @click="emits('close', false)" />
       <UButton label="Confirm" color="neutral" @click="emits('close', true)" />
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
@@ -359,19 +360,19 @@ const handleDelete = async () => {
 
 ### Provide / Inject
 
-When opening overlays programmatically (modals, slideovers and so on), the overlay component can only access injected values from the component containing `UApp` (typically `app.vue` or layout components). This is because overlays are mounted outside of the page context by the `UApp` component.
+When opening overlays programmatically (dialogs, drawers and so on), the overlay component can only access values provided on the app (`app.provide()`, plugins), not from a component. This is because `useOverlay` mounts its overlays itself, outside of the page.
 
 As such, using `provide()` in pages or parent components isn't supported directly. To pass provided values to overlays, the recommended approach is to use props instead:
 
 ```vue
 <script setup lang="ts">
-import { LazyModalExample } from '#components'
+import { LazyDialogExample } from '#components'
 
 const overlay = useOverlay()
 
 const providedValue = inject('valueProvidedInPage')
 
-const modal = overlay.create(LazyModalExample, {
+const modal = overlay.create(LazyDialogExample, {
   props: {
     providedValue
   }

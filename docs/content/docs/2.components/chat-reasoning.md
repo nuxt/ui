@@ -4,8 +4,8 @@ description: Display a collapsible AI reasoning or thinking process.
 category: chat
 links:
   - label: Collapsible
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/collapsible
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/collapsible
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ChatReasoning.vue
@@ -67,6 +67,24 @@ Set the `auto-open` prop to `false` to keep the component closed when streaming 
 
 ::tip
 Use the `isPartStreaming` utility from `@nuxt/ui/utils/ai` to determine if a part is currently being streamed. Pass it the `streaming` slot prop of [ChatMessages](/docs/components/chat-messages#slots) so it stops when the chat is stopped.
+::
+
+### Duration
+
+The label shows how long the reasoning took, measured while `streaming` is `true`. Use the `duration` prop to set it in seconds, like a duration saved with the message.
+
+::component-code
+---
+prettier: true
+hide:
+  - class
+ignore:
+  - text
+props:
+  duration: 45
+  text: 'The user is asking about Vue components...'
+  class: 'w-60'
+---
 ::
 
 ### Shimmer
@@ -161,6 +179,14 @@ You can customize this icon globally in your `vite.config.ts` under `icons.chevr
 :::
 ::
 
+### Keep Mounted
+
+A closed ChatReasoning keeps its content in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. Set `:hidden-until-found="false"` to unmount it when closed, and add the `keep-mounted` prop with it to keep it in the page with `display: none` instead.
+
+::note{to="https://ui-sdk.dev/docs/vue/components/collapsible"}
+The ChatReasoning is built on UI SDK's Collapsible. `@open-change` gives the reason of each change, and `details.cancel()` stops it.
+::
+
 ## Examples
 
 ::tip{to="/docs/components/chat"}
@@ -221,6 +247,18 @@ export default defineEventHandler(async (event) => {
 ### Emits
 
 :component-emits
+
+### Expose
+
+When accessing the component through a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `CollapsibleController`{lang="ts-type"}, with `isOpen()`, `setOpen(open)`, `open()`, `close()`, `toggle()` and `focus()` |
+
+::tip
+You can also pass your own controller to the `controller` prop, created with `createCollapsibleController()`, to open and close the ChatReasoning from anywhere.
+::
 
 ## Theme
 

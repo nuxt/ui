@@ -83,14 +83,15 @@ const filteredRows = computed(() => {
         </template>
 
         <template #actions-cell="{ row }">
-          <UDropdownMenu
+          <UMenu
             :items="[
-              [{ label: 'Edit', icon: 'i-lucide-pencil', onSelect: () => edit(row.original) }],
-              [{ label: 'Delete', icon: 'i-lucide-trash', color: 'error', onSelect: () => remove(row.original) }]
+              { label: 'Edit', icon: 'i-lucide-pencil', onSelect: () => edit(row.original) },
+              { type: 'separator' },
+              { label: 'Delete', icon: 'i-lucide-trash', color: 'error', onSelect: () => remove(row.original) }
             ]"
           >
             <UButton icon="i-lucide-ellipsis" color="neutral" variant="ghost" />
-          </UDropdownMenu>
+          </UMenu>
         </template>
       </UTable>
     </div>
@@ -148,7 +149,7 @@ const columns: TableColumn[] = [{
 
 ## With pagination
 
-Pagination is not in `UTable`'s default features: register `rowPaginationFeature` and a `paginatedRowModel` through the `features` prop. It is read once, so declare it in the script. Bind `v-model:pagination`, then wire `UPagination` to it and to the table API. `UPagination`'s `total` is the total number of **items**, not pages. It calculates page count from `total / items-per-page`.
+Pagination is not in `UTable`'s default features: register `rowPaginationFeature` and a `paginatedRowModel` through the `features` prop. It is read once, so declare it in the script. Bind `v-model:pagination`, then wire `UPagination` to it and to the table API. `UPagination`'s `total` is the total number of **items**, not pages. It calculates page count from `total / page-size`.
 
 ```vue
 <script setup lang="ts">
@@ -176,7 +177,7 @@ const pagination = ref({
   <div class="flex justify-end p-4">
     <UPagination
       :page="pagination.pageIndex + 1"
-      :items-per-page="pagination.pageSize"
+      :page-size="pagination.pageSize"
       :total="table?.tableApi?.getFilteredRowModel().rows.length"
       @update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
     />
@@ -215,7 +216,7 @@ const { data, status } = await useAsyncData(
   <UTable :data="data?.items" :columns="columns" :loading="status === 'pending'" />
 
   <div class="flex justify-end p-4">
-    <UPagination v-model:page="page" :total="data?.total" :items-per-page="data?.pageSize" />
+    <UPagination v-model:page="page" :total="data?.total" :page-size="data?.pageSize" />
   </div>
 </template>
 ```

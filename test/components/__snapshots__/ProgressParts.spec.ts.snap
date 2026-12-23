@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Progress parts > renders the DOM the app arranges 1`] = `
+"<div class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col" data-slot="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%" aria-labelledby="ui-sdk-v-0-0-0-label" data-progressing="" style="--progress-value: 40%;">
+  <div class="row"><span class="text-default font-medium text-sm" data-slot="progress-label" id="ui-sdk-v-0-0-0-label" data-progressing="">Uploading</span><span class="flex text-faint duration-200 ease-out motion-reduce:transition-none text-sm flex-row items-center justify-end w-(--progress-value) min-w-fit transition-[width]" data-slot="progress-value" data-progressing="" aria-hidden="true">40%</span></div>
+  <div class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" data-slot="progress-track" data-progressing="">
+    <div class="rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent h-full transition-[width] data-indeterminate:w-full motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]" data-slot="progress-indicator" data-progressing="" style="inset-inline-start: 0; width: 40%;"></div>
+  </div>
+</div>"
+`;

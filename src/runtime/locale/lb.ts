@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zoumaachen'
     },
+    alertDialog: {
+      cancel: 'Ofbriechen',
+      confirm: 'Fortschécken',
+      pending: 'Lueden'
+    },
     authForm: {
-      hidePassword: 'Passwuert verstoppen',
-      showPassword: 'Passwuert uweisen',
       submit: 'Fortschécken'
+    },
+    autocomplete: {
+      clear: 'Läschen',
+      loading: 'Lueden',
+      noData: 'Keng Donnéeën',
+      noMatch: 'Keng entspriechend Donnéeën',
+      results: '{count} Resultater',
+      trigger: 'Optiounen uweisen'
     },
     banner: {
       close: 'Zoumaachen'
     },
+    blogPost: {
+      link: 'Link op de Bäitrag'
+    },
     breadcrumb: {
       label: 'Navigatiounswee'
     },
+    button: {
+      pending: 'Lueden'
+    },
     calendar: {
-      label: 'Datum vum Evenement',
       monthPicker: 'Mountauswiel',
       nextMonth: 'Nächste Mount',
       nextYear: 'Nächst Joer',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'Karussell',
       slide: 'Dia',
       slideLabel: '{slide} vun {total}'
+    },
+    changelogVersion: {
+      link: 'Link op d\'Versioun'
+    },
+    chart: {
+      label: 'Diagramm'
     },
     chatAttachment: {
       uploading: 'Gëtt eropgelueden',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Nogeduecht',
       thoughtFor: '{duration} nogeduecht'
     },
+    checkboxGroup: {
+      selectAll: 'Alles auswielen'
+    },
     colorMode: {
       dark: 'Donkel',
+      label: 'Faarfmodus',
       light: 'Hell',
       switchToDark: 'Op de Donkelmodus wiesselen',
       switchToLight: 'Op den hellen Modus wiesselen',
       system: 'System'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Blo',
+      brightness: 'Hellwäert',
+      chroma: 'Chroma',
+      chromaLightness: 'Chroma an Hellegkeet',
+      green: 'Gréng',
+      hue: 'Faarftoun',
+      lightness: 'Hellegkeet',
+      red: 'Rout',
+      redGreen: 'Rout a Gréng',
+      saturation: 'Sättegung',
+      saturationBrightness: 'Sättegung a Hellwäert',
+      saturationLightness: 'Sättegung an Hellegkeet'
+    },
+    command: {
       back: 'Zréck',
       close: 'Zoumaachen',
       filterPlaceholder: 'Tippt e Befeel oder sicht…',
+      loading: 'Lueden',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
-      results: 'Resultater'
+      pending: 'Lueden',
+      results: '{count} Resultater'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Sichen…',
-      noMatch: 'Keng entspriechend Donnéeën'
+    pageCard: {
+      link: 'Link op d\'Kaart'
+    },
+    pageFeature: {
+      link: 'Link op d\'Funktioun'
     },
     drawer: {
-      close: 'Zoumaachen'
+      close: 'Zoumaachen',
+      pending: 'Lueden',
+      resize: 'Gréisst änneren'
+    },
+    editorDragHandle: {
+      label: 'Zéien fir ze réckelen'
     },
     editorEmojiMenu: {
       label: 'Emojien'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Zréck op d\'Startsäit'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} ewechhuelen'
     },
     header: {
       close: 'Menü zoumaachen',
       open: 'Menü opmaachen'
     },
-    inputDate: {
-      day: 'Dag',
-      dayPeriod: 'AM/PM',
-      empty: 'Eidel',
-      era: 'Epoch',
-      hour: 'Stonn',
-      minute: 'Minutt',
-      month: 'Mount',
-      second: 'Sekonn',
-      timeZoneName: 'Zäitzon',
-      year: 'Joer'
+    datePicker: {
+      clear: 'Datum läschen',
+      trigger: 'Datum auswielen',
+      triggerRange: 'Zäitraum auswielen'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Läschen',
       create: '"{label}" erstellen',
+      filterPlaceholder: 'Sichen…',
+      loading: 'Lueden',
       noData: 'Keng Donnéeën',
       noMatch: 'Keng entspriechend Donnéeën',
+      remove: '{label} ewechhuelen',
+      removed: '{label} ewechgeholl',
+      results: '{count} Resultater',
+      selectAll: 'Alles auswielen',
       trigger: 'Optiounen uweisen'
     },
-    inputNumber: {
+    input: {
+      clear: 'Läschen'
+    },
+    numberInput: {
       decrement: 'Reduzéieren',
       increment: 'Erhéijen',
       roledescription: 'Zuelefeld'
     },
-    inputRating: {
-      rate: '{value} vu {length} bewäerten'
+    rating: {
+      rate: '{value} vu {length} bewäerten',
+      rated: 'Mat {value} vu {length} bewäert'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'Stonn',
-      minute: 'Minutt',
-      second: 'Sekonn',
-      timeZoneName: 'Zäitzon'
+    resizable: {
+      resize: 'Gréisst änneren'
+    },
+    menu: {
+      pending: 'Lueden'
+    },
+    navigationMenu: {
+      more: 'Méi Säite vun {label}'
     },
     listbox: {
-      filterPlaceholder: 'Sichen…',
-      noData: 'Keng Donnéeën',
-      noMatch: 'Keng entspriechend Donnéeën'
+      noData: 'Keng Donnéeën'
     },
-    modal: {
-      close: 'Zoumaachen'
+    localeSelect: {
+      label: 'Sprooch'
+    },
+    dialog: {
+      close: 'Zoumaachen',
+      pending: 'Lueden'
     },
     navbar: {
       close: 'Sidebar zoumaachen',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Säit {page}',
       prev: 'Vireg Säit'
     },
-    pinInput: {
-      input: 'PIN-Code, Zeechen {index} vu {length}'
+    passwordInput: {
+      show: 'Passwuert uweisen'
     },
     pricingTable: {
-      caption: 'Vergläich vun de Präispläng'
+      caption: 'Vergläich vun de Präispläng',
+      included: 'Abegraff',
+      notIncluded: 'Net abegraff'
     },
     prose: {
+      card: {
+        link: 'Link op d\'Kaart'
+      },
       codeCollapse: {
         closeText: 'zouklappen',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'Eegenschaften',
         openText: 'uweisen'
       },
+      field: {
+        required: 'obligatoresch'
+      },
       pre: {
         copy: 'Code an d\'Zwëschspäicher kopéieren'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zoumaachen',
+      title: 'Navigatioun',
       toggle: 'Ëmschalten'
     },
-    selectMenu: {
-      create: '"{label}" erstellen',
+    select: {
+      clear: 'Läschen',
       filterPlaceholder: 'Sichen…',
+      loading: 'Lueden',
+      more: '{count} weider',
       noData: 'Keng Donnéeën',
-      noMatch: 'Keng entspriechend Donnéeën'
+      noMatch: 'Keng entspriechend Donnéeën',
+      results: '{count} Resultater',
+      selectAll: 'Alles auswielen'
     },
     skeleton: {
       label: 'Lueden'
-    },
-    slideover: {
-      close: 'Zoumaachen'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Wäert {index} vu {total}'
     },
     stepper: {
-      announcement: 'Schrëtt {step} vu {total}',
       label: 'Fortschrëtt'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Zoumaachen'
     },
     toaster: {
-      label: 'Notifikatioun',
+      region: 'Notifikatiounen',
       viewport: 'Notifikatiounen ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Zougeklappt',
+      expanded: 'Opgeklappt',
+      loadFailed: '{label} konnt net geluede ginn.',
+      loading: 'Lueden',
+      pending: 'Lueden'
+    },
+    triggerMenu: {
+      loading: 'Lueden',
+      noMatch: 'Keng entspriechend Donnéeën',
+      pending: 'Lueden',
+      results: '{count} Resultater'
     }
   }
 })

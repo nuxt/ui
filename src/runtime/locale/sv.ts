@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Stäng'
     },
+    alertDialog: {
+      cancel: 'Avbryt',
+      confirm: 'Fortsätt',
+      pending: 'Laddar'
+    },
     authForm: {
-      hidePassword: 'Dölj lösenord',
-      showPassword: 'Visa lösenord',
       submit: 'Fortsätt'
+    },
+    autocomplete: {
+      clear: 'Rensa',
+      loading: 'Laddar',
+      noData: 'Inga data',
+      noMatch: 'Inga matchande data',
+      results: '{count} resultat',
+      trigger: 'Visa alternativ'
     },
     banner: {
       close: 'Stäng'
     },
+    blogPost: {
+      link: 'Länk till inlägg'
+    },
     breadcrumb: {
       label: 'brödsmulor'
     },
+    button: {
+      pending: 'Laddar'
+    },
     calendar: {
-      label: 'Händelsedatum',
       monthPicker: 'Månadsväljare',
       nextMonth: 'Nästa månad',
       nextYear: 'Nästa år',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusell',
       slide: 'bild',
       slideLabel: '{slide} av {total}'
+    },
+    changelogVersion: {
+      link: 'Länk till version'
+    },
+    chart: {
+      label: 'Diagram'
     },
     chatAttachment: {
       uploading: 'Laddar upp',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Tänkte',
       thoughtFor: 'Tänkte i {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Markera alla'
+    },
     colorMode: {
       dark: 'Mörkt',
+      label: 'Färgläge',
       light: 'Ljust',
       switchToDark: 'Byt till mörkt läge',
       switchToLight: 'Byt till ljust läge',
       system: 'System'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blå',
+      brightness: 'Ljusstyrka',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma och ljushet',
+      green: 'Grön',
+      hue: 'Nyans',
+      lightness: 'Ljushet',
+      red: 'Röd',
+      redGreen: 'Röd och grön',
+      saturation: 'Mättnad',
+      saturationBrightness: 'Mättnad och ljusstyrka',
+      saturationLightness: 'Mättnad och ljushet'
+    },
+    command: {
       back: 'Tillbaka',
       close: 'Stäng',
       filterPlaceholder: 'Skriv ett kommando eller sök…',
+      loading: 'Laddar',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
-      results: 'Resultat'
+      pending: 'Laddar',
+      results: '{count} resultat'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Sök…',
-      noMatch: 'Inga matchande data'
+    pageCard: {
+      link: 'Länk till kort'
+    },
+    pageFeature: {
+      link: 'Länk till funktion'
     },
     drawer: {
-      close: 'Stäng'
+      close: 'Stäng',
+      pending: 'Laddar',
+      resize: 'Ändra storlek'
+    },
+    editorDragHandle: {
+      label: 'Dra för att flytta'
     },
     editorEmojiMenu: {
       label: 'Emojier'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tillbaka till startsidan'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ta bort {filename}'
     },
     header: {
       close: 'Stäng menyn',
       open: 'Öppna menyn'
     },
-    inputDate: {
-      day: 'dag',
-      dayPeriod: 'fm/em',
-      empty: 'Tom',
-      era: 'era',
-      hour: 'timme',
-      minute: 'minut',
-      month: 'månad',
-      second: 'sekund',
-      timeZoneName: 'tidszon',
-      year: 'år'
+    datePicker: {
+      clear: 'Rensa datum',
+      trigger: 'Välj datum',
+      triggerRange: 'Välj datumintervall'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Rensa',
       create: 'Skapa "{label}"',
+      filterPlaceholder: 'Sök…',
+      loading: 'Laddar',
       noData: 'Inga data',
       noMatch: 'Inga matchande data',
+      remove: 'Ta bort {label}',
+      removed: '{label} borttagen',
+      results: '{count} resultat',
+      selectAll: 'Markera alla',
       trigger: 'Visa alternativ'
     },
-    inputNumber: {
+    input: {
+      clear: 'Rensa'
+    },
+    numberInput: {
       decrement: 'Minska',
       increment: 'Öka',
       roledescription: 'sifferfält'
     },
-    inputRating: {
-      rate: 'Betygsätt {value} av {length}'
+    rating: {
+      rate: 'Betygsätt {value} av {length}',
+      rated: 'Betygsatt {value} av {length}'
     },
-    inputTime: {
-      dayPeriod: 'fm/em',
-      hour: 'timme',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'tidszon'
+    resizable: {
+      resize: 'Ändra storlek'
+    },
+    menu: {
+      pending: 'Laddar'
+    },
+    navigationMenu: {
+      more: 'Fler sidor under {label}'
     },
     listbox: {
-      filterPlaceholder: 'Sök…',
-      noData: 'Inga data',
-      noMatch: 'Inga matchande data'
+      noData: 'Inga data'
     },
-    modal: {
-      close: 'Stäng'
+    localeSelect: {
+      label: 'Språk'
+    },
+    dialog: {
+      close: 'Stäng',
+      pending: 'Laddar'
     },
     navbar: {
       close: 'Stäng sidofältet',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Sida {page}',
       prev: 'Föregående sida'
     },
-    pinInput: {
-      input: 'PIN-kod, tecken {index} av {length}'
+    passwordInput: {
+      show: 'Visa lösenord'
     },
     pricingTable: {
-      caption: 'Jämförelse av prisplaner'
+      caption: 'Jämförelse av prisplaner',
+      included: 'Ingår',
+      notIncluded: 'Ingår inte'
     },
     prose: {
+      card: {
+        link: 'Länk till kort'
+      },
       codeCollapse: {
         closeText: 'Minimera',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'egenskaper',
         openText: 'Visa'
       },
+      field: {
+        required: 'obligatorisk'
+      },
       pre: {
         copy: 'Kopiera kod till urklipp'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Stäng',
+      title: 'Navigering',
       toggle: 'Växla'
     },
-    selectMenu: {
-      create: 'Skapa "{label}"',
+    select: {
+      clear: 'Rensa',
       filterPlaceholder: 'Sök…',
+      loading: 'Laddar',
+      more: '{count} till',
       noData: 'Inga data',
-      noMatch: 'Inga matchande data'
+      noMatch: 'Inga matchande data',
+      results: '{count} resultat',
+      selectAll: 'Markera alla'
     },
     skeleton: {
       label: 'laddar'
-    },
-    slideover: {
-      close: 'Stäng'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Värde {index} av {total}'
     },
     stepper: {
-      announcement: 'Steg {step} av {total}',
       label: 'förlopp'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Stäng'
     },
     toaster: {
-      label: 'Avisering',
+      region: 'Aviseringar',
       viewport: 'Aviseringar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Minimerad',
+      expanded: 'Expanderad',
+      loadFailed: 'Det gick inte att läsa in {label}.',
+      loading: 'Laddar',
+      pending: 'Laddar'
+    },
+    triggerMenu: {
+      loading: 'Laddar',
+      noMatch: 'Inga matchande data',
+      pending: 'Laddar',
+      results: '{count} resultat'
     }
   }
 })

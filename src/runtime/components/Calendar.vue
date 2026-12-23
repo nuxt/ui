@@ -1,10 +1,8 @@
 <script lang="ts">
-import type { CalendarRootProps, CalendarRootEmits, RangeCalendarRootProps, RangeCalendarRootEmits, MonthPickerRootProps, YearPickerRootProps, DateRange, CalendarCellTriggerProps } from 'reka-ui'
-import { getWeekNumber } from 'reka-ui/date'
-import type { Component, ComponentPublicInstance, ComputedRef, VNode } from 'vue'
-import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, today } from '@internationalized/date'
+import type { InjectionKey, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { CalendarOptions, CalendarMode, CalendarValueChangeReason, CalendarMonthChangeReason, CalendarFocusedChangeReason, CalendarAnchorChangeReason, CalendarDayState, CalendarWeekdayState, CalendarHeadingState } from '@ui-sdk/vue/calendar'
 import theme from '../theme/calendar'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
@@ -13,41 +11,33 @@ import type { ComponentConfig } from '../types/tv'
 
 type Calendar = ComponentConfig<typeof theme, AppConfig, 'calendar'>
 
-export type CalendarType = 'date' | 'month' | 'year'
-export type CalendarView = 'day' | 'month' | 'year'
+export type { CalendarMode, CalendarValue, CalendarValueChangeReason, CalendarMonthChangeReason, CalendarFocusedChangeReason, CalendarAnchorChangeReason, CalendarChangeOptions, CalendarState, CalendarDayState, CalendarGridState, CalendarHeadingState, CalendarSelectState, CalendarStepState, CalendarWeekdayState, CalendarGridCell, CalendarSelectOption, ISOMonth } from '@ui-sdk/vue/calendar'
 
-type CalendarDefaultValue<R extends boolean = false, M extends boolean = false> = R extends true
-  ? DateRange
-  : M extends true
-    ? DateValue[]
-    : DateValue
-type CalendarModelValue<R extends boolean = false, M extends boolean = false> = R extends true
-  ? (DateRange | null)
-  : M extends true
-    ? (DateValue[] | undefined)
-    : (DateValue | undefined)
+/** The value for a mode: an ISO date or `null`, a sorted list of them, or `[start, end]` or `null`. */
+export type CalendarModelValue<M extends CalendarMode = 'single'> = M extends 'multiple'
+  ? string[]
+  : M extends 'range'
+    ? [string, string] | null
+    : string | null
 
-type _CalendarRootProps = Omit<CalendarRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir' | 'calendarLabel' | 'multiple'>
-type _RangeCalendarRootProps = Omit<RangeCalendarRootProps, 'as' | 'asChild' | 'modelValue' | 'defaultValue' | 'dir' | 'calendarLabel' | 'multiple'>
-type _MonthPickerRootProps = Pick<MonthPickerRootProps, 'isMonthDisabled' | 'isMonthUnavailable'>
-type _YearPickerRootProps = Pick<YearPickerRootProps, 'isYearDisabled' | 'isYearUnavailable' | 'yearsPerPage'>
-
-export interface CalendarProps<R extends boolean = false, M extends boolean = false> extends _RangeCalendarRootProps, _CalendarRootProps, _MonthPickerRootProps, _YearPickerRootProps {
+export interface CalendarProps<M extends CalendarMode = 'single'> extends Omit<CalendarOptions, 'mode' | 'value' | 'defaultValue' | 'onValueChange' | 'onMonthChange' | 'onFocusedChange' | 'onAnchorChange'> {
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
+   * How many dates it selects: one, any number, or a range from a start to an end.
+   * @defaultValue 'single'
    */
-  as?: any
+  mode?: M
+  /** The selected value: an ISO date like `'2026-10-16'` for `single`, a list for `multiple`, `[start, end]` for `range`, or `null`. Can be bound with `v-model`. */
+  modelValue?: CalendarModelValue<M>
+  /** The value it starts with, when uncontrolled. */
+  defaultValue?: CalendarModelValue<M>
   /**
-   * The type of picker.
-   * - `date` renders a day calendar whose heading can switch to a month then year view.
-   * - `month` renders a standalone month picker.
-   * - `year` renders a standalone year picker.
-   * @defaultValue 'date'
+   * Whether the days of the months before and after show at the edges.
+   * @defaultValue true
    */
-  type?: CalendarType
+  showOutsideDays?: boolean
   /**
    * The icon to use for the next year control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleRight
    * @IconifyIcon
    */
@@ -59,6 +49,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
   nextYear?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the next month control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
@@ -70,6 +61,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
   nextMonth?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the previous year control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronDoubleLeft
    * @IconifyIcon
    */
@@ -81,6 +73,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
   prevYear?: Omit<ButtonProps, LinkPropsKeys>
   /**
    * The icon to use for the previous month control.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronLeft
    * @IconifyIcon
    */
@@ -91,12 +84,21 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    */
   prevMonth?: Omit<ButtonProps, LinkPropsKeys>
   /**
-   * Whether to make the heading a button that switches between the day, month and year views.
-   * Has no effect when `type` is `year`. Can be an object to override the button props.
-   * `{ color: 'neutral', variant: 'ghost', block: true }`{lang="ts-type"}
+   * Show the previous and next month buttons.
    * @defaultValue true
    */
-  viewControl?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  monthControls?: boolean
+  /**
+   * Show the previous and next year buttons.
+   * @defaultValue true
+   */
+  yearControls?: boolean
+  /** Show a select of the months in place of the heading, to jump to a month. */
+  monthSelect?: boolean
+  /** Show a select of the years in place of the heading, to jump to a year. The years run from `min` to `max`, or ten years either side without them. */
+  yearSelect?: boolean
+  /** Show the ISO week number at the start of each week. */
+  weekNumbers?: boolean
   /**
    * @defaultValue 'primary'
    */
@@ -109,345 +111,284 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    * @defaultValue 'md'
    */
   size?: Calendar['variants']['size']
-  /** Whether or not a range of dates can be selected */
-  range?: R & boolean
-  /** Whether or not multiple dates can be selected */
-  multiple?: M & boolean
-  /** Show month controls */
-  monthControls?: boolean
-  /** Show year controls */
-  yearControls?: boolean
-  defaultValue?: CalendarDefaultValue<R, M>
-  modelValue?: CalendarModelValue<R, M>
-  weekNumbers?: boolean
   class?: any
   ui?: Calendar['slots']
 }
 
-export interface CalendarEmits<R extends boolean = false, M extends boolean = false> extends Omit<CalendarRootEmits & RangeCalendarRootEmits, 'update:modelValue'> {
-  'update:modelValue': [value: CalendarModelValue<R, M>]
-  'update:placeholder': [date: DateValue]
-  'update:startValue': [date: DateValue | undefined]
-  'update:validModelValue': [date: DateRange]
+export interface CalendarEmits<M extends CalendarMode = 'single'> {
+  'update:modelValue': [value: CalendarModelValue<M>]
+  'update:month': [month: string]
+  /** Runs before `update:modelValue`. `details.reason` says why, and `details.cancel()` keeps the value. */
+  'valueChange': [value: CalendarModelValue<M>, details: ChangeDetails<CalendarValueChangeReason>]
+  /** Runs before `update:month`. `details.cancel()` keeps the months shown. */
+  'monthChange': [month: string, details: ChangeDetails<CalendarMonthChangeReason>]
+  /** Runs before keys, a press or `focus()` move focus to another day. */
+  'focusedChange': [date: string, details: ChangeDetails<CalendarFocusedChangeReason>]
+  /** Runs before a press starts a range, or ends it or Escape drops it, with `null`. */
+  'anchorChange': [anchor: string | null, details: ChangeDetails<CalendarAnchorChangeReason>]
 }
 
+/**
+ * What a DatePicker gives the Calendar in its content. The Calendar then renders its parts in a `div`
+ * and they read the picker's calendar: its value, its months and its bounds are the picker's.
+ * @internal
+ */
+export interface CalendarPickerContext {
+  month: () => string | undefined
+  disabled: () => boolean
+  months: () => number
+  min: () => string | undefined
+  max: () => string | undefined
+  setMonth: (month: string, options: { reason: 'previous-press' | 'next-press', event: Event }) => void
+}
+
+/** @internal */
+export const calendarPickerKey: InjectionKey<CalendarPickerContext> = Symbol('nuxt-ui.calendar-picker')
+
 export interface CalendarSlots {
-  'heading'?: (props: { value: string, view: CalendarView, date: DateValue, setView: (view: CalendarView) => void, setPlaceholder: (date: DateValue) => void }) => VNode[]
-  'day'?: (props: Pick<CalendarCellTriggerProps, 'day'>) => VNode[]
-  'week-day'?: (props: { day: string }) => VNode[]
-  'month-cell'?: (props: { month: DateValue, selected: boolean, disabled: boolean }) => VNode[]
-  'year-cell'?: (props: { year: DateValue, selected: boolean, disabled: boolean }) => VNode[]
+  heading?(props: CalendarHeadingState): VNode[]
+  day?(props: CalendarDayState): VNode[]
+  weekday?(props: CalendarWeekdayState): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="R extends boolean, M extends boolean">
-import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
+<script setup lang="ts" generic="M extends CalendarMode = 'single'">
+import { computed, inject, mergeProps } from 'vue'
+import { addYears } from '@ui-sdk/core/date'
+import { createCalendarController, Calendar as CalendarRoot, CalendarPrevious, CalendarNext, CalendarHeading, CalendarMonthSelect, CalendarYearSelect, CalendarGrid, CalendarWeekday, CalendarDay } from '@ui-sdk/vue/calendar'
 import { useForwardProps } from '../composables/useForwardProps'
-import { CalendarRoot, CalendarHeader, CalendarHeading, CalendarGrid, CalendarCell, CalendarHeadCell, CalendarNext, CalendarPrev, CalendarGridHead, CalendarGridBody, CalendarGridRow, CalendarCellTrigger, RangeCalendarRoot, RangeCalendarHeader, RangeCalendarHeading, RangeCalendarGrid, RangeCalendarCell, RangeCalendarHeadCell, RangeCalendarNext, RangeCalendarPrev, RangeCalendarGridHead, RangeCalendarGridBody, RangeCalendarGridRow, RangeCalendarCellTrigger, MonthPickerRoot, MonthPickerHeader, MonthPickerHeading, MonthPickerGrid, MonthPickerCell, MonthPickerNext, MonthPickerPrev, MonthPickerGridBody, MonthPickerGridRow, MonthPickerCellTrigger, MonthRangePickerRoot, MonthRangePickerHeader, MonthRangePickerHeading, MonthRangePickerGrid, MonthRangePickerCell, MonthRangePickerNext, MonthRangePickerPrev, MonthRangePickerGridBody, MonthRangePickerGridRow, MonthRangePickerCellTrigger, YearPickerRoot, YearPickerHeader, YearPickerHeading, YearPickerGrid, YearPickerCell, YearPickerNext, YearPickerPrev, YearPickerGridBody, YearPickerGridRow, YearPickerCellTrigger, YearRangePickerRoot, YearRangePickerHeader, YearRangePickerHeading, YearRangePickerGrid, YearRangePickerCell, YearRangePickerNext, YearRangePickerPrev, YearRangePickerGridBody, YearRangePickerGridRow, YearRangePickerCellTrigger } from 'reka-ui'
-import { reactiveOmit } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
+import { datePicker } from '@ui-sdk/core/date-picker'
+import { usePartClasses } from '../utils/parts'
+import { useCalendarParts } from '../parts/calendar'
 import UButton from './Button.vue'
 
-const SingleCalendar = { Root: CalendarRoot, Header: CalendarHeader, Heading: CalendarHeading, Grid: CalendarGrid, Cell: CalendarCell, HeadCell: CalendarHeadCell, Next: CalendarNext, Prev: CalendarPrev, GridHead: CalendarGridHead, GridBody: CalendarGridBody, GridRow: CalendarGridRow, CellTrigger: CalendarCellTrigger }
-const RangeCalendar = { Root: RangeCalendarRoot, Header: RangeCalendarHeader, Heading: RangeCalendarHeading, Grid: RangeCalendarGrid, Cell: RangeCalendarCell, HeadCell: RangeCalendarHeadCell, Next: RangeCalendarNext, Prev: RangeCalendarPrev, GridHead: RangeCalendarGridHead, GridBody: RangeCalendarGridBody, GridRow: RangeCalendarGridRow, CellTrigger: RangeCalendarCellTrigger }
-const MonthPicker = { Root: MonthPickerRoot, Header: MonthPickerHeader, Heading: MonthPickerHeading, Grid: MonthPickerGrid, Cell: MonthPickerCell, Next: MonthPickerNext, Prev: MonthPickerPrev, GridBody: MonthPickerGridBody, GridRow: MonthPickerGridRow, CellTrigger: MonthPickerCellTrigger }
-const MonthRangePicker = { Root: MonthRangePickerRoot, Header: MonthRangePickerHeader, Heading: MonthRangePickerHeading, Grid: MonthRangePickerGrid, Cell: MonthRangePickerCell, Next: MonthRangePickerNext, Prev: MonthRangePickerPrev, GridBody: MonthRangePickerGridBody, GridRow: MonthRangePickerGridRow, CellTrigger: MonthRangePickerCellTrigger }
-const YearPicker = { Root: YearPickerRoot, Header: YearPickerHeader, Heading: YearPickerHeading, Grid: YearPickerGrid, Cell: YearPickerCell, Next: YearPickerNext, Prev: YearPickerPrev, GridBody: YearPickerGridBody, GridRow: YearPickerGridRow, CellTrigger: YearPickerCellTrigger }
-const YearRangePicker = { Root: YearRangePickerRoot, Header: YearRangePickerHeader, Heading: YearRangePickerHeading, Grid: YearRangePickerGrid, Cell: YearRangePickerCell, Next: YearRangePickerNext, Prev: YearRangePickerPrev, GridBody: YearRangePickerGridBody, GridRow: YearRangePickerGridRow, CellTrigger: YearRangePickerCellTrigger }
-
-const _props = withDefaults(defineProps<CalendarProps<R, M>>(), {
-  type: 'date',
-  fixedWeeks: true,
+const _props = withDefaults(defineProps<CalendarProps<M>>(), {
+  showOutsideDays: true,
   monthControls: true,
-  yearControls: true,
-  viewControl: true
+  yearControls: true
 })
-const emits = defineEmits<CalendarEmits<R, M>>()
+const emits = defineEmits<CalendarEmits<M>>()
+const slots = defineSlots<CalendarSlots>()
 
-defineSlots<CalendarSlots>()
+const props = useComponentProps<CalendarProps<M>>('calendar', _props, theme)
 
-const props = useComponentProps<CalendarProps<R, M>>('calendar', _props, theme)
-
-const { dir, t, locale } = useLocale()
+const { t, code } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as Calendar['AppConfig']
 const overrides = useComponentOverrides((ui: Calendar['AppConfig']['ui']) => ui.calendar)
 
-const VIEWS: CalendarView[] = ['day', 'month', 'year']
+const rootProps = useForwardProps(props, ['mode', 'modelValue', 'defaultValue', 'month', 'defaultMonth', 'min', 'max', 'unavailable', 'disabled', 'readOnly', 'deselectable', 'months', 'pageBy', 'weekStartsOn', 'weekdayFormat', 'monthFormat', 'fixedWeeks', 'showOutsideDays', 'today', 'timeZone', 'minDays', 'maxDays', 'allowUnavailable', 'debug'], emits)
 
-const minView = computed<CalendarView>(() => props.type === 'year' ? 'year' : props.type === 'month' ? 'month' : 'day')
-const maxView: CalendarView = 'year'
+// The caller's controller or our own, exposed to drive the calendar from a template ref
+const ownController = createCalendarController()
+const controller = computed(() => props.controller ?? ownController)
 
-const view = ref<CalendarView>(minView.value)
-watch(() => props.type, () => {
-  view.value = minView.value
-})
+// In the content of a DatePicker, the parts read the picker's calendar and this one has no root of its own
+const picker = inject(calendarPickerKey, null)
 
-const switchable = computed(() => minView.value !== maxView)
-const isMinView = computed(() => view.value === minView.value)
+const months = computed(() => picker ? picker.months() : (props.months ?? 1))
 
-function clampView(value: CalendarView): CalendarView {
-  const min = VIEWS.indexOf(minView.value)
-  const max = VIEWS.indexOf(maxView)
-  return VIEWS[Math.min(Math.max(VIEWS.indexOf(value), min), max)]!
-}
-
-function setView(value: CalendarView) {
-  view.value = clampView(value)
-}
-
-function cycleView() {
-  const max = VIEWS.indexOf(maxView)
-  const next = VIEWS.indexOf(view.value) >= max ? minView.value : VIEWS[VIEWS.indexOf(view.value) + 1]!
-  view.value = next
-  keepFocus('[data-slot="calendar-heading"] button')
-}
-
-const rootRef = useTemplateRef<ComponentPublicInstance>('rootRef')
-
-// Each view is a different picker, so the focused element is gone after a switch
-async function keepFocus(selector: string) {
-  if (!rootRef.value?.$el.contains(document.activeElement)) return
-  await nextTick()
-  // Focus falls back to the body when the old picker goes, anywhere else means something else took it
-  const active = document.activeElement
-  if (active && active !== document.body && !rootRef.value?.$el.contains(active)) return
-  rootRef.value?.$el.querySelector(selector)?.focus()
-}
-
-function resolveDateValue(value: DateValue | DateValue[] | DateRange | null | undefined): DateValue | undefined {
-  if (Array.isArray(value)) {
-    return value[0]
-  }
-  if (!value) {
-    return undefined
-  }
-  if ('start' in value || 'end' in value) {
-    const range = value as DateRange
-    return range.start ?? range.end ?? undefined
-  }
-  return value as DateValue
-}
-
-const placeholder = shallowRef<DateValue>(
-  props.placeholder
-  ?? resolveDateValue(props.modelValue as CalendarModelValue<R, M>)
-  ?? resolveDateValue(props.defaultValue as CalendarDefaultValue<R, M>)
-  ?? today(getLocalTimeZone())
-)
-watch(() => props.placeholder, (value) => {
-  if (value) {
-    placeholder.value = value
-  }
-})
-
-function setPlaceholder(date: DateValue) {
-  placeholder.value = date
-  emits('update:placeholder', date)
-}
-
-// The picker keeps an uncontrolled value internally and is replaced on each view change.
-const uncontrolledValue = shallowRef(props.modelValue ?? props.defaultValue)
-watch(() => props.modelValue, (value) => {
-  uncontrolledValue.value = value
-})
-
-function onSelect(value: DateValue | DateRange) {
-  if (isMinView.value) {
-    uncontrolledValue.value = value as CalendarDefaultValue<R, M>
-    emits('update:modelValue', value as CalendarModelValue<R, M>)
-    return
-  }
-
-  const resolved = resolveDateValue(value)
-  if (resolved) {
-    setPlaceholder(resolved)
-  }
-  setView(VIEWS[VIEWS.indexOf(view.value) - 1]!)
-  keepFocus('[data-focused]')
-}
-
-function paginateYear(date: DateValue, sign: -1 | 1) {
-  return sign === -1 ? date.subtract({ years: 1 }) : date.add({ years: 1 })
-}
-
-const Picker = computed(() => {
-  // Only commit a range at the terminal view; drilling above it just navigates the placeholder.
-  const range = props.range && isMinView.value
-  if (view.value === 'year') {
-    return range ? YearRangePicker : YearPicker
-  }
-  if (view.value === 'month') {
-    return range ? MonthRangePicker : MonthPicker
-  }
-  return props.range ? RangeCalendar : SingleCalendar
-}) as unknown as ComputedRef<Record<string, Component>>
-
-const omittedProps = ['type', 'placeholder', 'range', 'modelValue', 'defaultValue', 'color', 'variant', 'size', 'monthControls', 'yearControls', 'viewControl', 'class', 'ui']
-// Only declared by the day `Calendar` / `RangeCalendar` primitives, omitted in other views to avoid fallthrough attributes.
-const dayOnlyProps = ['pagedNavigation', 'weekStartsOn', 'weekdayFormat', 'fixedWeeks', 'numberOfMonths', 'isDateDisabled', 'isDateUnavailable', 'isDateHighlightable', 'disableDaysOutsideCurrentView', 'maximumDays']
-const monthOnlyProps = ['isMonthDisabled', 'isMonthUnavailable']
-const yearOnlyProps = ['isYearDisabled', 'isYearUnavailable', 'yearsPerPage']
-// Only declared by the range pickers, omitted when drilling above the terminal view since the picker is not a range picker there.
-const rangeOnlyProps = ['allowNonContiguousRanges', 'fixedDate']
-
-const rootProps = useForwardProps(reactiveOmit(props, (_, key) =>
-  omittedProps.includes(key as string)
-  || (view.value !== 'day' && dayOnlyProps.includes(key as string))
-  || (view.value !== 'month' && monthOnlyProps.includes(key as string))
-  || (view.value !== 'year' && yearOnlyProps.includes(key as string))
-  || (!isMinView.value && rangeOnlyProps.includes(key as string))
-))
-
-function cellProps(cellDate: DateValue, monthValue: DateValue) {
-  if (view.value === 'month') {
-    return { month: cellDate }
-  }
-  if (view.value === 'year') {
-    return { year: cellDate }
-  }
-  return { day: cellDate, month: monthValue }
+// The month and the disabled state of the root, or of the picker
+function stateOf(scope?: { state: { month: string, disabled: boolean } }) {
+  return picker ? { month: picker.month() ?? '', disabled: picker.disabled() } : scope!.state
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const nextYearIcon = computed(() => props.nextYearIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronDoubleLeft : appConfig.ui.icons.chevronDoubleRight))
+const nextYearIcon = computed(() => props.nextYearIcon || appConfig.ui.icons.chevronDoubleRight)
 // eslint-disable-next-line vue/no-dupe-keys
-const nextMonthIcon = computed(() => props.nextMonthIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight))
+const nextMonthIcon = computed(() => props.nextMonthIcon || appConfig.ui.icons.chevronRight)
 // eslint-disable-next-line vue/no-dupe-keys
-const prevYearIcon = computed(() => props.prevYearIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronDoubleRight : appConfig.ui.icons.chevronDoubleLeft))
+const prevYearIcon = computed(() => props.prevYearIcon || appConfig.ui.icons.chevronDoubleLeft)
 // eslint-disable-next-line vue/no-dupe-keys
-const prevMonthIcon = computed(() => props.prevMonthIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronRight : appConfig.ui.icons.chevronLeft))
+const prevMonthIcon = computed(() => props.prevMonthIcon || appConfig.ui.icons.chevronLeft)
 
-const prevLabel = computed(() => view.value === 'day' ? t('calendar.prevMonth') : t('calendar.prevYear'))
-const nextLabel = computed(() => view.value === 'day' ? t('calendar.nextMonth') : t('calendar.nextYear'))
-const calendarLabel = computed(() => view.value === 'year' ? t('calendar.yearPicker') : view.value === 'month' ? t('calendar.monthPicker') : t('calendar.label'))
+const selects = computed(() => !!props.monthSelect || !!props.yearSelect)
+
+// A year away from the first month shown, held to the months of `min` and `max`
+function yearFrom(month: string, sign: -1 | 1) {
+  const target = addYears(`${month}-01`, sign).slice(0, 7)
+  const bound = (sign < 0 ? (picker ? picker.min() : props.min) : (picker ? picker.max() : props.max))?.slice(0, 7)
+  return !bound ? target : sign < 0 ? (target < bound ? bound : target) : (target > bound ? bound : target)
+}
+
+function stepYear(month: string, sign: -1 | 1, event: MouseEvent) {
+  const options = { reason: sign < 0 ? 'previous-press' as const : 'next-press' as const, event }
+  if (picker) {
+    picker.setMonth(yearFrom(month, sign), options)
+  } else {
+    controller.value.setMonth(yearFrom(month, sign), options)
+  }
+}
+
+// The ISO week of the Thursday of a week, which names the week whatever day it starts on
+function weekNumber(dates: string[], weekdays: number[]) {
+  const date = new Date(`${dates[weekdays.indexOf(4)]}T00:00:00Z`)
+  const day = date.getUTCDay() || 7
+  date.setUTCDate(date.getUTCDate() + 4 - day)
+  const start = Date.UTC(date.getUTCFullYear(), 0, 1)
+  return Math.ceil(((date.getTime() - start) / 86400000 + 1) / 7)
+}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
   size: props.size,
-  variant: props.variant,
-  weekNumbers: props.weekNumbers,
-  view: view.value
+  variant: props.variant
 }))
+
+// The parts take the classes of their theme slot from here
+useCalendarParts(ui, () => props.ui, ['root'])
+// In a DatePicker, the parts belong to the picker's calendar
+if (picker) {
+  usePartClasses([datePicker], () => ui.value, () => props.ui, { bound: ['root'] })
+}
+
+defineExpose({
+  /** The controller of the calendar: `getValue()`, `setValue(value)`, `getMonth()`, `setMonth(month)`, `previous()`, `next()` and `focus(date?)`. */
+  controller
+})
 </script>
 
 <template>
-  <Picker.Root
-    ref="rootRef"
-    v-slot="{ weekDays, grid, date }"
-    v-bind="rootProps"
-    :calendar-label="calendarLabel"
-    :model-value="(isMinView ? (props.modelValue as DateValue | DateValue[] | DateRange) : undefined)"
-    :default-value="(isMinView ? (uncontrolledValue as DateValue | DateValue[] | DateRange) : undefined)"
-    :placeholder="placeholder"
+  <component
+    :is="picker ? 'div' : CalendarRoot"
+    v-slot="scope"
     data-slot="calendar"
+    v-bind="picker ? { 'data-slot': 'calendar' } : { ...rootProps, locale: props.locale ?? code, controller }"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:placeholder="setPlaceholder"
-    @update:model-value="onSelect"
-    @update:start-value="(value: DateValue | undefined) => emits('update:startValue', value)"
-    @update:valid-model-value="(value: DateRange) => emits('update:validModelValue', value)"
   >
-    <Picker.Header data-slot="calendar-header" :class="ui.header({ class: props.ui?.header })">
-      <Picker.Prev v-if="view === 'day' && props.yearControls" :prev-page="(date: DateValue) => paginateYear(date, -1)" :aria-label="t('calendar.prevYear')" as-child>
-        <UButton :icon="prevYearIcon" :size="props.size" color="neutral" variant="ghost" v-bind="props.prevYear" />
-      </Picker.Prev>
-      <Picker.Prev v-if="view !== 'day' || props.monthControls" :aria-label="prevLabel" as-child>
-        <UButton :icon="prevMonthIcon" :size="props.size" color="neutral" variant="ghost" v-bind="props.prevMonth" />
-      </Picker.Prev>
-      <Picker.Heading v-slot="{ headingValue }" data-slot="calendar-heading" :class="ui.heading({ class: props.ui?.heading })">
-        <slot
-          name="heading"
-          :value="headingValue"
-          :view="view"
-          :date="date"
-          :set-view="setView"
-          :set-placeholder="setPlaceholder"
-        >
+    <div data-slot="calendar-header" :class="ui.header({ class: props.ui?.header })">
+      <UButton
+        v-if="props.yearControls"
+        :icon="prevYearIcon"
+        :size="props.size"
+        color="neutral"
+        variant="ghost"
+        :aria-label="t('calendar.prevYear')"
+        :disabled="stateOf(scope).disabled || stateOf(scope).month === yearFrom(stateOf(scope).month, -1)"
+        v-bind="props.prevYear"
+        data-slot="calendar-prev-year"
+        :class="ui.prevYear({ class: props.ui?.prevYear })"
+        @click="stepYear(stateOf(scope).month, -1, $event)"
+      />
+      <CalendarPrevious v-if="props.monthControls" :class="props.prevMonth?.class">
+        <template #render="{ props: part }">
           <UButton
-            v-if="switchable && props.viewControl"
-            :label="headingValue"
+            :icon="prevMonthIcon"
             :size="props.size"
             color="neutral"
             variant="ghost"
-            block
-            v-bind="(typeof props.viewControl === 'object' ? props.viewControl : {})"
-            @click="cycleView"
+            v-bind="mergeProps(part, { 'aria-label': t('calendar.prevMonth') }, omit(props.prevMonth ?? {}, ['class']))"
           />
-          <span v-else data-slot="calendar-heading-label" :class="ui.headingLabel({ class: props.ui?.headingLabel })">{{ headingValue }}</span>
+        </template>
+      </CalendarPrevious>
+
+      <CalendarHeading v-slot="{ state: heading }" :class="selects && prefix('sr-only')">
+        <slot name="heading" :month="heading.month" :label="heading.label">
+          {{ heading.label }}
         </slot>
-      </Picker.Heading>
-      <Picker.Next v-if="view !== 'day' || props.monthControls" :aria-label="nextLabel" as-child>
-        <UButton :icon="nextMonthIcon" :size="props.size" color="neutral" variant="ghost" v-bind="props.nextMonth" />
-      </Picker.Next>
-      <Picker.Next v-if="view === 'day' && props.yearControls" :next-page="(date: DateValue) => paginateYear(date, 1)" :aria-label="t('calendar.nextYear')" as-child>
-        <UButton :icon="nextYearIcon" :size="props.size" color="neutral" variant="ghost" v-bind="props.nextYear" />
-      </Picker.Next>
-    </Picker.Header>
-    <div data-slot="calendar-body" :class="ui.body({ class: props.ui?.body })">
-      <Picker.Grid
-        v-for="month in (Array.isArray(grid) ? grid : [grid])"
-        :key="month.value.toString()"
-        data-slot="calendar-grid"
-        :class="ui.grid({ class: props.ui?.grid })"
-      >
-        <Picker.GridHead v-if="'GridHead' in Picker">
-          <Picker.GridRow data-slot="calendar-grid-week-days-row" :class="ui.gridWeekDaysRow({ class: props.ui?.gridWeekDaysRow })">
-            <Picker.HeadCell
-              v-for="day in weekDays"
-              :key="day"
-              data-slot="calendar-head-cell"
-              :class="ui.headCell({ class: props.ui?.headCell })"
-            >
-              <slot name="week-day" :day="day">
-                {{ day }}
-              </slot>
-            </Picker.HeadCell>
-          </Picker.GridRow>
-        </Picker.GridHead>
-        <Picker.GridBody data-slot="calendar-grid-body" :class="ui.gridBody({ class: props.ui?.gridBody })">
-          <Picker.GridRow
-            v-for="(row, index) in month.rows"
-            :key="`row-${index}`"
-            data-slot="calendar-grid-row"
-            :class="ui.gridRow({ class: props.ui?.gridRow })"
-          >
-            <td
-              v-if="view === 'day' && props.weekNumbers && row[0]"
-              role="gridcell"
-              data-slot="calendar-cell-week"
-              :class="ui.cellWeek({ class: props.ui?.cellWeek })"
-            >
-              {{ getWeekNumber(row[0], props.locale ?? locale.code) }}
-            </td>
-            <Picker.Cell
-              v-for="cellDate in row"
-              :key="cellDate.toString()"
-              :date="cellDate"
-              data-slot="calendar-cell"
-              :class="ui.cell({ class: props.ui?.cell })"
-            >
-              <Picker.CellTrigger
-                v-slot="cell"
-                v-bind="cellProps(cellDate, month.value)"
-                data-slot="calendar-cell-trigger"
-                :class="ui.cellTrigger({ class: props.ui?.cellTrigger })"
-              >
-                <slot v-if="view === 'day'" name="day" :day="cellDate">
-                  {{ cellDate.day }}
-                </slot>
-                <slot v-else-if="view === 'month'" name="month-cell" :month="cellDate" :selected="cell.selected" :disabled="cell.disabled">
-                  {{ cell.monthValue }}
-                </slot>
-                <slot v-else name="year-cell" :year="cellDate" :selected="cell.selected" :disabled="cell.disabled">
-                  {{ cell.yearValue }}
-                </slot>
-              </Picker.CellTrigger>
-            </Picker.Cell>
-          </Picker.GridRow>
-        </Picker.GridBody>
-      </Picker.Grid>
+      </CalendarHeading>
+
+      <div v-if="selects" data-slot="calendar-selects" :class="ui.selects({ class: props.ui?.selects })">
+        <CalendarMonthSelect v-if="props.monthSelect" :aria-label="t('calendar.monthPicker')" />
+        <CalendarYearSelect v-if="props.yearSelect" :aria-label="t('calendar.yearPicker')" />
+      </div>
+
+      <CalendarNext v-if="props.monthControls" :class="props.nextMonth?.class">
+        <template #render="{ props: part }">
+          <UButton
+            :icon="nextMonthIcon"
+            :size="props.size"
+            color="neutral"
+            variant="ghost"
+            v-bind="mergeProps(part, { 'aria-label': t('calendar.nextMonth') }, omit(props.nextMonth ?? {}, ['class']))"
+          />
+        </template>
+      </CalendarNext>
+      <UButton
+        v-if="props.yearControls"
+        :icon="nextYearIcon"
+        :size="props.size"
+        color="neutral"
+        variant="ghost"
+        :aria-label="t('calendar.nextYear')"
+        :disabled="stateOf(scope).disabled || stateOf(scope).month === yearFrom(stateOf(scope).month, 1)"
+        v-bind="props.nextYear"
+        data-slot="calendar-next-year"
+        :class="ui.nextYear({ class: props.ui?.nextYear })"
+        @click="stepYear(stateOf(scope).month, 1, $event)"
+      />
     </div>
-  </Picker.Root>
+
+    <div data-slot="calendar-body" :class="ui.body({ class: props.ui?.body })">
+      <CalendarGrid
+        v-for="offset in months"
+        v-slot="{ state: grid }"
+        :key="offset"
+        :offset="offset - 1"
+      >
+        <thead>
+          <tr role="row" data-slot="calendar-weekdays" :class="ui.weekdays({ class: props.ui?.weekdays })">
+            <td v-if="props.weekNumbers" />
+            <CalendarWeekday
+              v-for="(weekday, index) in grid.weekdays"
+              v-slot="{ state: column }"
+              :key="weekday"
+              :index="index"
+            >
+              <slot name="weekday" v-bind="{ weekday: column.weekday, label: column.label, name: column.name }">
+                {{ column.label }}
+              </slot>
+            </CalendarWeekday>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="week in grid.weeks"
+            :key="week[0]!.date"
+            role="row"
+            data-slot="calendar-week"
+            :class="ui.week({ class: props.ui?.week })"
+          >
+            <th
+              v-if="props.weekNumbers"
+              scope="row"
+              data-slot="calendar-week-number"
+              :class="ui.weekNumber({ class: props.ui?.weekNumber })"
+            >
+              {{ weekNumber(week.map(cell => cell.date), grid.weekdays) }}
+            </th>
+            <template v-for="cell in week" :key="cell.date">
+              <td v-if="cell.hidden" />
+              <CalendarDay
+                v-else-if="slots.day"
+                v-slot="{ state: day }"
+                :value="cell.date"
+              >
+                <slot
+                  name="day"
+                  :date="day.date"
+                  :label="day.label"
+                  :selected="day.selected"
+                  :today="day.today"
+                  :outside="day.outside"
+                  :disabled="day.disabled"
+                  :unavailable="day.unavailable"
+                  :range-start="day.rangeStart"
+                  :range-end="day.rangeEnd"
+                  :in-range="day.inRange"
+                />
+              </CalendarDay>
+              <CalendarDay v-else :value="cell.date" />
+            </template>
+          </tr>
+        </tbody>
+      </CalendarGrid>
+    </div>
+  </component>
 </template>

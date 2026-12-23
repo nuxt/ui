@@ -1,61 +1,34 @@
 <script setup lang="ts">
-import { useInfiniteScroll } from '@vueuse/core'
+const total = ref(0)
 
-type User = {
-  firstName: string
-}
+// `page` starts at 0, and `loadMore()` asks for the next one while `hasMore` is true
+const { state: users, reload, loadMore } = useAsyncOptions(async (_query, { signal, page }) => {
+  const response = await fetch(`https://dummyjson.com/users?limit=10&skip=${page * 10}&select=firstName`, { signal })
+  const data: { users: { firstName: string }[], total: number } = await response.json()
+  total.value = data.total
 
-type UserResponse = {
-  users: User[]
-  total: number
-  skip: number
-  limit: number
-}
-
-const skip = ref(0)
-
-const { data, status, execute } = await useLazyFetch('https://dummyjson.com/users?limit=10&select=firstName', {
-  key: 'select-users-infinite-scroll',
-  query: { skip },
-  transform: (data?: UserResponse) => {
-    return data?.users.map(user => user.firstName)
-  },
-  immediate: false
+  return { items: data.users.map(user => user.firstName), hasMore: (page + 1) * 10 < data.total }
 })
 
-const users = ref<string[]>([])
-
-watch(data, () => {
-  users.value = [
-    ...users.value,
-    ...(data.value || [])
-  ]
-})
-
-function onOpen() {
-  if (!users.value?.length) {
-    execute()
+function onOpen(open: boolean) {
+  if (open && !users.value.items.length) {
+    reload()
   }
 }
-
-const select = useTemplateRef('select')
-
-onMounted(() => {
-  useInfiniteScroll(() => select.value?.viewportRef, () => {
-    skip.value += 10
-  }, {
-    canLoadMore: () => {
-      return status.value !== 'pending'
-    }
-  })
-})
 </script>
 
 <template>
   <USelect
-    ref="select"
     placeholder="Select user"
-    :items="users"
+    :items="users.items"
+    aria-label="User"
+    :status="users.status"
+    class="w-48"
     @update:open="onOpen"
-  />
+    @load-more="loadMore"
+  >
+    <template #status="{ loading, count }">
+      {{ loading ? 'Loading…' : `${count} of ${total} users` }}
+    </template>
+  </USelect>
 </template>

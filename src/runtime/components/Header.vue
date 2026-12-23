@@ -1,18 +1,17 @@
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { Component, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/header'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
-import type { ModalProps } from './Modal.vue'
-import type { SlideoverProps } from './Slideover.vue'
+import type { DialogProps } from './Dialog.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type Header = ComponentConfig<typeof theme, AppConfig, 'header'>
 
-type HeaderMode = 'modal' | 'slideover' | 'drawer'
-type HeaderMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
+type HeaderMode = 'dialog' | 'drawer'
+type HeaderMenu<T> = T extends 'dialog' ? DialogProps : T extends 'drawer' ? DrawerProps : never
 
 export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   /**
@@ -24,7 +23,7 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
   to?: string
   /**
    * The mode of the header menu.
-   * @defaultValue 'modal'
+   * @defaultValue 'dialog'
    */
   mode?: T
   /**
@@ -70,7 +69,7 @@ export interface HeaderSlots {
 
 <script setup lang="ts" generic="T extends HeaderMode">
 import { computed, watch, toRef } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRoute } from '#imports'
@@ -88,7 +87,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   as: 'header',
-  mode: 'modal' as never,
+  mode: 'dialog' as never,
   autoClose: true,
   toggle: true,
   toggleSide: 'end',
@@ -126,17 +125,19 @@ const ui = computed(() => tv(theme, overrides.value)({
   breakpoint: props.breakpoint
 }))
 
-const { slideover: USlideover, modal: UModal, drawer: UDrawer } = lazyOverlays
+const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 
-const Menu = computed(() => ({
-  slideover: USlideover,
-  modal: UModal,
-  drawer: UDrawer
-})[props.mode as HeaderMode])
+const Menu = computed(() => (props.mode === 'dialog' ? UDialog : UDrawer) as Component)
 
-const menuProps = toRef(() => defu(props.menu, {}, props.mode === 'modal' ? { fullscreen: true, transition: false } : {}) as HeaderMenu<T>)
+// The drawer comes from the end of the screen, against the edge
+const menuDefaults = { dialog: { fullscreen: true, transition: false }, drawer: { side: 'end', size: 'sm' } }
 
-const renderMenu = useLazyOverlay(() => open.value || (props.menu as ModalProps | undefined)?.unmountOnHide === false, () => loadOverlay(props.mode as HeaderMode))
+const menuProps = toRef(() => defu(props.menu, {}, menuDefaults[props.mode as HeaderMode]) as HeaderMenu<T>)
+
+// A bottom or top sheet has no room for the header row
+const hasMenuHeader = computed(() => !['top', 'bottom'].includes((menuProps.value as DrawerProps).side ?? ''))
+
+const renderMenu = useLazyOverlay(() => open.value || !!props.menu?.content?.keepMounted, () => loadOverlay(props.mode === 'dialog' ? 'dialog' : 'drawer'))
 
 function toggleOpen() {
   open.value = !open.value
@@ -206,13 +207,13 @@ function toggleOpen() {
     :description="locale.messages.header?.description"
     v-bind="menuProps"
     :ui="{
-      overlay: ui.overlay({ class: props.ui?.overlay }),
+      backdrop: ui.backdrop({ class: props.ui?.backdrop }),
       content: ui.content({ class: props.ui?.content })
     }"
   >
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
-        <div v-if="props.mode !== 'drawer'" data-slot="header-header" :class="ui.header({ class: props.ui?.header })">
+        <div v-if="hasMenuHeader" data-slot="header-header" :class="ui.header({ class: props.ui?.header })">
           <ReuseLeftTemplate />
 
           <ReuseRightTemplate />

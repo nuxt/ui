@@ -30,7 +30,9 @@ exports[`ChatMessage > renders with avatar correctly 1`] = `
 "<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
   <!--v-if-->
   <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6"><span data-slot="chat-message-leading-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" width="32" height="32" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span></div>
+    <div data-slot="chat-message-leading" class="inline-flex items-center justify-center min-h-6"><span data-slot="chat-message-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" width="32" height="32" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+      <!--v-if--></span>
+    </div>
     <div data-slot="chat-message-body" class="min-w-0 w-full">
       <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
@@ -59,19 +61,6 @@ exports[`ChatMessage > renders with compact correctly 1`] = `
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0 w-full">
       <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-2 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with content correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0 w-full">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full">Hello, how are you?</div>
       <!--v-if-->
     </div>
   </div>
@@ -145,71 +134,6 @@ exports[`ChatMessage > renders with leading slot correctly 1`] = `
 </article>"
 `;
 
-exports[`ChatMessage > renders with neutral variant naked correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0 w-full">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with neutral variant outline correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default bg-default ring ring-inset ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with neutral variant soft correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with neutral variant solid correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent text-accent-contrast space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with neutral variant subtle correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
 exports[`ChatMessage > renders with part slot correctly 1`] = `
 "<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-neutral)] scroll-mt-4 sm:scroll-mt-6">
   <!--v-if-->
@@ -230,71 +154,6 @@ exports[`ChatMessage > renders with parts correctly 1`] = `
     <!--v-if-->
     <div data-slot="chat-message-body" class="min-w-0 w-full">
       <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with primary variant naked correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-primary)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0 w-full">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default space-y-4 w-full"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with primary variant outline correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-primary)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 text-accent-default bg-default ring ring-inset ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with primary variant soft correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-primary)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with primary variant solid correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-primary)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-accent text-accent-contrast space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
-      <!--v-if-->
-    </div>
-  </div>
-</article>"
-`;
-
-exports[`ChatMessage > renders with primary variant subtle correctly 1`] = `
-"<article data-role="user" data-slot="chat-message" class="group/message relative w-full [--ui-accent:var(--ui-primary)] scroll-mt-4 sm:scroll-mt-6">
-  <!--v-if-->
-  <div data-slot="chat-message-container" class="relative flex items-start gap-3 pb-8">
-    <!--v-if-->
-    <div data-slot="chat-message-body" class="min-w-0">
-      <div data-slot="chat-message-content" class="relative text-pretty wrap-break-word *:first:mt-0 *:last:mb-0 bg-opaque-accent-soft text-accent-default ring ring-inset ring-accent-strong space-y-4 px-4 py-3 rounded-lg min-h-12"><span data-slot="chat-message-text" class="whitespace-pre-wrap">Hello, how are you?</span></div>
       <!--v-if-->
     </div>
   </div>

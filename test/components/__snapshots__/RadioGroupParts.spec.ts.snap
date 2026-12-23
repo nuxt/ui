@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RadioGroup parts > renders the DOM the app arranges 1`] = `
+"<div class="relative [--ui-accent:var(--ui-primary)] [--ui-control-box:var(--ui-control-box-md)] [--ui-control-px:--spacing(3.5)] [--ui-control-py:--spacing(3.5)] [--ui-control-icon-size:var(--ui-control-box)]" aria-labelledby="legend" data-slot="radio-group" role="radiogroup">
+  <fieldset data-slot="radio-group-fieldset" class="flex gap-x-2 flex-wrap flex-col gap-y-1">
+    <legend data-slot="radio-group-legend" id="legend" class="mb-1 block font-medium text-default text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)">Notify me by</legend>
+    <div class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed flex-row text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
+      <div data-slot="radio-group-wrapper" class="w-full ms-2"><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-1-label" for="ui-sdk-v-0-0-1-control">Email</label>
+        <p class="text-muted data-disabled:cursor-not-allowed" data-slot="field-description" id="ui-sdk-v-0-0-1-description">One message a day.</p>
+      </div>
+      <div data-slot="radio-group-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-full ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" data-slot="radio" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="" id="ui-sdk-v-0-0-1-control" aria-labelledby="ui-sdk-v-0-0-1-label" aria-describedby="ui-sdk-v-0-0-1-description"><span class="flex items-center justify-center size-full text-accent-contrast after:bg-current after:rounded-full bg-accent transition-[opacity,scale] duration-100 ease-out data-unchecked:opacity-0 data-starting-style:opacity-0 data-starting-style:scale-50 data-ending-style:opacity-0 data-ending-style:scale-50 motion-reduce:transition-none after:size-1.5" data-slot="radio-indicator" data-checked=""></span></button><input data-slot="radio-input" type="radio" checked="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="email"></div>
+    </div>
+    <div class="relative flex items-start data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:opacity-(--ui-disabled-opacity) has-data-disabled:**:cursor-not-allowed flex-row text-(length:--ui-control-text-md)/(--ui-control-text-md--leading)" data-slot="field">
+      <div data-slot="radio-group-wrapper" class="w-full ms-2"><label class="block font-medium text-default data-disabled:cursor-not-allowed" data-slot="field-label" id="ui-sdk-v-0-0-3-label" for="ui-sdk-v-0-0-3-control">SMS</label>
+        <p class="text-muted data-disabled:cursor-not-allowed" data-slot="field-description" id="ui-sdk-v-0-0-3-description">Only urgent replies.</p>
+      </div>
+      <div data-slot="radio-group-container" class="relative flex items-center h-(--ui-control-text-md--leading)"><button class="rounded-full ring ring-inset ring-strong overflow-hidden data-disabled:cursor-not-allowed size-(--ui-control-box) outline-accent-focus focus-visible:outline-solid focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent" data-slot="radio" role="radio" type="button" aria-checked="false" tabindex="-1" data-unchecked="" id="ui-sdk-v-0-0-3-control" aria-labelledby="ui-sdk-v-0-0-3-label" aria-describedby="ui-sdk-v-0-0-3-description">
+          <!---->
+        </button><input data-slot="radio-input" type="radio" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;" value="sms"></div>
+    </div>
+  </fieldset>
+</div>"
+`;

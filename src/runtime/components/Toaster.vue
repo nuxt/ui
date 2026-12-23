@@ -1,38 +1,58 @@
 <script lang="ts">
-import type { ToastProviderProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/toaster'
 import type { ComponentConfig } from '../types/tv'
+import type { ToastPosition } from '../composables/useToast'
 
 type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 
-export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
+export interface ToasterProps {
   /**
-   * The position on the screen to display the toasts.
+   * Where toasts without a `position` of their own show. `start` and `end` follow the writing direction.
    * @defaultValue 'bottom-end'
    */
-  position?: Toaster['variants']['position']
+  position?: ToastPosition
   /**
-   * Expand the toasts to show multiple toasts at once.
+   * Keep the stack expanded. Otherwise it expands while the pointer or focus is in it.
    * @defaultValue false
    */
   expand?: boolean
   /**
-   * Whether to show the progress bar on all toasts.
+   * How many toasts show at once. The others wait, with their timers stopped, until there is room.
+   * @defaultValue 3
+   */
+  max?: number
+  /**
+   * How long toasts show, in milliseconds, unless they set their own `duration`. `0` keeps them until closed.
+   * @defaultValue 5000
+   */
+  duration?: number
+  /**
+   * Display a bar that runs out with the timer on toasts that don't set their own `progress`.
    * @defaultValue true
    */
   progress?: boolean
   /**
-   * Render the toaster in a portal.
+   * The key that moves focus into the toasts and back. `null` turns it off.
+   * @defaultValue 'F6'
+   */
+  shortcut?: string | null
+  /**
+   * Pause the timers while the pointer rests on the toasts. Focus in them always does.
    * @defaultValue true
    */
-  portal?: boolean | string | HTMLElement
+  pauseOnHover?: boolean
   /**
-   * Maximum number of toasts to display at once.
-   * @defaultValue 5
+   * Pause the timers while the window is inactive, like when another app has focus. A hidden page always does.
+   * @defaultValue true
    */
-  max?: number
+  pauseOnWindowBlur?: boolean
+  /**
+   * The label of the region for screen readers. It names the `shortcut`, if any.
+   * @defaultValue t('toaster.viewport', { hotkey: 'F6' })
+   */
+  label?: string
   class?: any
   ui?: Toaster['slots']
 }
@@ -47,187 +67,82 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { ref, computed, defineAsyncComponent, toRef, provide, onMounted, onBeforeUnmount } from 'vue'
-import { ToastProvider, ToastViewport, ToastPortal } from 'reka-ui'
+import { computed, watchEffect } from 'vue'
+import { ToastRegion } from '@ui-sdk/vue/toast'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
-import { useToast, toastMaxInjectionKey } from '../composables/useToast'
-import { usePortal } from '../composables/usePortal'
+import { useToastStore } from '../composables/useToast'
 import { omit } from '../utils'
-import { requestIdleCallback, cancelIdleCallback } from '../utils/prefetch'
 import { tv } from '../utils/tv'
+import UToast from './Toast.vue'
 
 const _props = withDefaults(defineProps<ToasterProps>(), {
+  position: 'bottom-end',
   expand: false,
-  portal: true,
-  duration: 5000,
+  max: 3,
   progress: true,
-  max: 5
+  pauseOnHover: true,
+  pauseOnWindowBlur: true
 })
 defineSlots<ToasterSlots>()
 
-// `ToastProvider` is the root, attributes would fall through as its props (`limit`, `toastManager`).
+// The root is a fragment (the slot and the region), attributes go to the region
 defineOptions({ inheritAttrs: false })
 
 const props = useComponentProps('toaster', _props, theme)
 
-const loadToast = () => import('./Toast.vue')
+const { t } = useLocale()
 
-const UToast = defineAsyncComponent(loadToast)
+// The toasts of the page, which `useToast` adds to
+const { toasters, defaults } = useToastStore()
 
-// Preload once idle: a toast is often shown when the network just failed.
-let idleId: ReturnType<typeof requestIdleCallback>
-
-onMounted(() => {
-  idleId = requestIdleCallback(() => {
-    loadToast().catch(() => {})
-  })
+watchEffect(() => {
+  defaults.duration = props.duration
+  defaults.position = props.position
 })
+// The label names the key that reaches the toasts, and none when it's off
+const regionLabel = computed(() => props.label ?? (props.shortcut === null ? t('toaster.region') : t('toaster.viewport', { hotkey: props.shortcut ?? 'F6' })))
 
-onBeforeUnmount(() => {
-  cancelIdleCallback(idleId)
-})
-
-const { toasts, remove } = useToast()
-const { t, dir } = useLocale()
 const overrides = useComponentOverrides((ui: Toaster['AppConfig']['ui']) => ui.toaster)
 
-provide(toastMaxInjectionKey, toRef(() => props.max))
-
-const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'disableSwipe', 'disableHoverPause', 'disableWindowBlurPause'])
-const portalProps = usePortal(toRef(() => props.portal))
-
-const swipeDirection = computed(() => {
-  switch (props.position) {
-    case 'top-center':
-      return 'up'
-    case 'bottom-center':
-      return 'down'
-    case 'top-start':
-    case 'bottom-start':
-      return dir.value === 'rtl' ? 'right' : 'left'
-  }
-  return dir.value === 'rtl' ? 'left' : 'right'
-})
-
-// eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)({
-  position: props.position,
-  swipeDirection: swipeDirection.value
+// One region per position in use: toasts without a position show at the Toaster's
+const regions = computed(() => [...toasters.entries()].map(([key, toaster]) => {
+  const position = key === 'default' ? props.position : key
+  // UI SDK splits the position in a side and an alignment that follows the writing direction
+  const side = position.startsWith('top') ? 'top' as const : 'bottom' as const
+  const align = position.endsWith('start') ? 'start' as const : position.endsWith('center') ? 'center' as const : 'end' as const
+  return { key, toaster, side, align, styles: tv(theme, overrides.value)({ side }) }
 }))
-
-function onUpdateOpen(value: boolean, id: string | number) {
-  if (value) {
-    return
-  }
-
-  remove(id)
-}
-
-const hovered = ref(false)
-const focused = ref(false)
-const expanded = computed(() => props.expand || hovered.value || focused.value)
-
-// Only keyboard focus expands, a click on a toast is already covered by the hover.
-function onFocusin(event: FocusEvent) {
-  focused.value = (event.target as HTMLElement).matches(':focus-visible')
-}
-
-function onFocusout(event: FocusEvent) {
-  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
-    focused.value = false
-  }
-}
-
-const refs = ref<{ height: number }[]>([])
-
-// The collapsed stack shows three toasts, the older ones wait hidden behind the third until the ones in front close.
-const VISIBLE_TOASTS = 3
-
-// A closing toast stays mounted until its exit ends, leave it out of the stack so the others move while it leaves.
-const isOpen = (index: number) => toasts.value[index]?.open !== false
-
-const height = computed(() => refs.value.reduce((acc, { height }, index) => isOpen(index) ? acc + height + 16 : acc, 0))
-const frontHeight = computed(() => refs.value.findLast((_, index) => isOpen(index))?.height || 0)
-
-// A closing toast keeps the place it had while open, so the toasts closing with it and a hover don't move it while it leaves.
-const lastPositions = new Map<string | number, { collapsed: boolean, before: number, offset: number }>()
-
-const positions = computed(() => {
-  const ids = new Set(toasts.value.map(toast => toast.id))
-  for (const id of lastPositions.keys()) {
-    if (!ids.has(id)) {
-      lastPositions.delete(id)
-    }
-  }
-
-  return toasts.value.map((toast, index) => {
-    const last = lastPositions.get(toast.id)
-    if (toast.open === false && last) {
-      return last
-    }
-
-    const position = {
-      collapsed: !expanded.value,
-      before: toasts.value.slice(index + 1).filter(toast => toast.open !== false).length,
-      offset: refs.value.slice(index + 1).reduce((acc, { height }, i) => isOpen(index + 1 + i) ? acc + height + 16 : acc, 0)
-    }
-    lastPositions.set(toast.id, position)
-
-    return position
-  })
-})
 </script>
 
 <template>
-  <ToastProvider :swipe-direction="swipeDirection" :label="props.label ?? t('toaster.label')" v-bind="providerProps">
-    <slot />
+  <slot />
 
-    <UToast
-      v-for="(toast, index) of toasts"
-      :key="toast.id"
-      ref="refs"
-      :progress="props.progress"
-      v-bind="omit(toast, ['id', 'close', '_duplicate', '_updated', '_animatedAt', 'onClick'])"
-      :close="(toast.close as boolean)"
-      :data-collapsed="positions[index]!.collapsed"
-      :data-front="positions[index]!.collapsed && positions[index]!.before === 0"
-      :data-visible="!positions[index]!.collapsed || positions[index]!.before < VISIBLE_TOASTS"
-      :data-pulsing="toast._duplicate ? (toast._duplicate % 2 === 0 ? 'even' : 'odd') : undefined"
-      :style="{
-        '--index': (index - toasts.length) + toasts.length,
-        '--before': Math.min(positions[index]!.before, VISIBLE_TOASTS - 1),
-        '--offset': positions[index]!.offset,
-        '--scale': positions[index]!.collapsed ? 'calc(1 - var(--before) * var(--scale-factor))' : '1',
-        '--translate': positions[index]!.collapsed ? 'calc(var(--before) * var(--gap))' : 'calc(var(--offset) * var(--translate-factor))',
-        '--transform': 'translateY(var(--translate)) scale(var(--scale))'
-      }"
-      data-slot="toaster-base"
-      :class="ui.base({ class: [props.ui?.base, toast.onClick ? 'cursor-pointer' : undefined] })"
-      @update:open="onUpdateOpen($event, toast.id)"
-      @click="toast.onClick && toast.onClick(toast)"
-    />
-
-    <ToastPortal v-bind="portalProps">
-      <ToastViewport
-        :label="t('toaster.viewport')"
-        :data-expanded="expanded"
-        data-slot="toaster-viewport"
-        :dir="dir"
-        :class="ui.viewport({ class: [props.ui?.viewport, props.class] })"
-        :style="{
-          '--scale-factor': '0.05',
-          '--translate-factor': props.position?.startsWith('top') ? '1px' : '-1px',
-          '--gap': props.position?.startsWith('top') ? '16px' : '-16px',
-          '--front-height': `${frontHeight}px`,
-          '--height': `${height}px`
-        }"
-        @mouseenter="hovered = true"
-        @mouseleave="hovered = false"
-        @focusin="onFocusin"
-        @focusout="onFocusout"
+  <ToastRegion
+    v-for="{ key, toaster, side, align, styles } in regions"
+    :key="key"
+    :toaster="toaster"
+    :side="side"
+    :align="align"
+    :max-visible="props.max"
+    :expanded="props.expand"
+    :pending-announcement="t('button.pending')"
+    :shortcut="props.shortcut"
+    :pause-on-hover="props.pauseOnHover"
+    :pause-on-window-blur="props.pauseOnWindowBlur"
+    :aria-label="regionLabel"
+    v-bind="$attrs"
+    :class="styles.region({ class: [props.ui?.region, props.class] })"
+  >
+    <template #default="{ toast }">
+      <UToast
+        v-bind="omit(toast.data as Record<string, any>, ['onClick', 'data'])"
+        :title="toast.title"
+        :description="toast.description"
+        :progress="(toast.data as { progress?: boolean } | undefined)?.progress ?? props.progress"
+        :class="styles.toast({ class: props.ui?.toast })"
+        @click="(toast.data as any)?.onClick?.({ ...(toast.data as object), id: toast.id, title: toast.title, description: toast.description })"
       />
-    </ToastPortal>
-  </ToastProvider>
+    </template>
+  </ToastRegion>
 </template>

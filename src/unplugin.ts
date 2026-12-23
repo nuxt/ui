@@ -24,6 +24,7 @@ import AutoImportPlugin from './plugins/auto-import'
 import IconsPlugin from './plugins/icons'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import ColorsPlugin from './plugins/colors'
+import UISDKLayerPlugin from './plugins/ui-sdk-layer'
 
 import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
 import type { CustomThemes, ThemeDefaultVariants } from './runtime/types/theme'
@@ -122,6 +123,8 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
     OptionalDepsPlugin(runtimeDir),
     ComponentImportPlugin(options, meta),
     AutoImportPlugin(options, meta),
+    // Before Tailwind CSS, which inlines the imports it looks for
+    UISDKLayerPlugin(),
     tailwind(),
     IconsPlugin(options, appConfig),
     PluginsPlugin(options),

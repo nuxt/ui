@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationAccordionItem } from '@nuxt/ui'
 import { StorageSerializers } from '@vueuse/core'
 
 // Read after hydration so the server and client render the same width
@@ -7,7 +7,7 @@ const open = useLocalStorage('sidebar-resizable-open', true, { initOnMounted: tr
 // No default to guess from, so read the saved width back as a number
 const width = useLocalStorage<number | undefined>('sidebar-resizable-width', undefined, { serializer: StorageSerializers.number, initOnMounted: true })
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -30,11 +30,7 @@ const items: NavigationMenuItem[] = [{
       collapsible="icon"
       resizable
     >
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        :ui="{ link: 'p-1.5 overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <div class="flex-1 flex flex-col">

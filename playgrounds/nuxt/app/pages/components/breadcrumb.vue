@@ -38,9 +38,9 @@ const items = [{
   <Matrix v-slot="props" :attrs="attrs" class="flex-col">
     <UBreadcrumb :items="items" v-bind="props">
       <template #dropdown="{ item }">
-        <UDropdownMenu :items="item.children">
+        <UMenu :items="item.children">
           <UButton :icon="item.icon" color="neutral" variant="link" class="p-0.5" />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UBreadcrumb>
   </Matrix>

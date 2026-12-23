@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { createImage } from '@nuxt/image/runtime'
 import ipx from '@nuxt/image/runtime/providers/ipx'
@@ -75,5 +75,72 @@ describe('ProseImg', () => {
       attrs: { provider: 'none' }
     })
     expect(wrapper.find('img').attributes('src')).toBe('/base/image.png')
+  })
+
+  it('zooms the image into a dialog on press, and closes it on a press on the zoomed image', async () => {
+    const wrapper = await mountSuspended(Img, {
+      props: { src: '/image.png', alt: 'Image' },
+      attachTo: document.body
+    })
+
+    const trigger = wrapper.find('img')
+    expect(trigger.attributes('aria-haspopup')).toBe('dialog')
+    expect(trigger.attributes('trigger')).toBeUndefined()
+
+    await trigger.trigger('click')
+    await nextTick()
+
+    const dialog = document.querySelector('[role="dialog"]')
+    expect(dialog?.getAttribute('aria-label')).toBe('Image')
+    expect(dialog?.querySelectorAll('img')).toHaveLength(1)
+
+    ;(document.querySelector('[data-slot="dialog-close"]') as HTMLElement).click()
+    await nextTick()
+    await nextTick()
+
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+
+    wrapper.unmount()
+  })
+
+  it('closes the zoomed image when the page scrolls', async () => {
+    const wrapper = await mountSuspended(Img, {
+      props: { src: '/image.png', alt: 'Image' },
+      attachTo: document.body
+    })
+
+    await wrapper.find('img').trigger('click')
+    await nextTick()
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+
+    window.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    await nextTick()
+
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+
+    wrapper.unmount()
+  })
+
+  it('keeps the press that closes the zoom from reaching a link around the image', async () => {
+    const onLinkClick = vi.fn((event: MouseEvent) => event.preventDefault())
+    const wrapper = await mountSuspended(defineComponent({
+      render: () => h('a', { href: '/elsewhere', onClick: onLinkClick }, [h(Img, { src: '/image.png', alt: 'Image' })])
+    }), { attachTo: document.body })
+
+    await wrapper.find('img').trigger('click')
+    await nextTick()
+    onLinkClick.mockClear()
+
+    // The zoom renders inside the link, so the browser would follow it unless the press is cancelled
+    const followed = document.querySelector('[data-slot="dialog-close"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    await nextTick()
+    await nextTick()
+
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(followed).toBe(false)
+    expect(onLinkClick).not.toHaveBeenCalled()
+
+    wrapper.unmount()
   })
 })

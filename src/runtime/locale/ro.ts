@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Închide'
     },
+    alertDialog: {
+      cancel: 'Anulează',
+      confirm: 'Continuă',
+      pending: 'Se încarcă'
+    },
     authForm: {
-      hidePassword: 'Ascunde parola',
-      showPassword: 'Arată parola',
       submit: 'Continuă'
+    },
+    autocomplete: {
+      clear: 'Șterge',
+      loading: 'Se încarcă',
+      noData: 'Nu există date',
+      noMatch: 'Nu există date corespunzătoare',
+      results: 'Rezultate: {count}',
+      trigger: 'Afișează opțiunile'
     },
     banner: {
       close: 'Închide'
     },
+    blogPost: {
+      link: 'Link către articol'
+    },
     breadcrumb: {
       label: 'traseu de navigare'
     },
+    button: {
+      pending: 'Se încarcă'
+    },
     calendar: {
-      label: 'Data evenimentului',
       monthPicker: 'Selector de lună',
       nextMonth: 'Luna următoare',
       nextYear: 'Anul următor',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carusel',
       slide: 'diapozitiv',
       slideLabel: '{slide} din {total}'
+    },
+    changelogVersion: {
+      link: 'Link către versiune'
+    },
+    chart: {
+      label: 'Grafic'
     },
     chatAttachment: {
       uploading: 'Se încarcă',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'A gândit',
       thoughtFor: 'A gândit timp de {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Selectează tot'
+    },
     colorMode: {
       dark: 'Întunecat',
+      label: 'Mod de culoare',
       light: 'Luminos',
       switchToDark: 'Comută la modul întunecat',
       switchToLight: 'Comută la modul luminos',
       system: 'Sistem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Albastru',
+      brightness: 'Strălucire',
+      chroma: 'Croma',
+      chromaLightness: 'Croma și luminozitate',
+      green: 'Verde',
+      hue: 'Nuanță',
+      lightness: 'Luminozitate',
+      red: 'Roșu',
+      redGreen: 'Roșu și verde',
+      saturation: 'Saturație',
+      saturationBrightness: 'Saturație și strălucire',
+      saturationLightness: 'Saturație și luminozitate'
+    },
+    command: {
       back: 'Înapoi',
       close: 'Închide',
       filterPlaceholder: 'Tastează o comandă sau caută…',
+      loading: 'Se încarcă',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
-      results: 'Rezultate'
+      pending: 'Se încarcă',
+      results: 'Rezultate: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Caută…',
-      noMatch: 'Nu există date corespunzătoare'
+    pageCard: {
+      link: 'Link către card'
+    },
+    pageFeature: {
+      link: 'Link către funcționalitate'
     },
     drawer: {
-      close: 'Închide'
+      close: 'Închide',
+      pending: 'Se încarcă',
+      resize: 'Redimensionează'
+    },
+    editorDragHandle: {
+      label: 'Trage pentru a muta'
     },
     editorEmojiMenu: {
       label: 'Emoji-uri'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Înapoi la pagina principală'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Elimină {filename}'
     },
     header: {
       close: 'Închide meniul',
       open: 'Deschide meniul'
     },
-    inputDate: {
-      day: 'zi',
-      dayPeriod: 'AM/PM',
-      empty: 'Gol',
-      era: 'eră',
-      hour: 'oră',
-      minute: 'minut',
-      month: 'lună',
-      second: 'secundă',
-      timeZoneName: 'fus orar',
-      year: 'an'
+    datePicker: {
+      clear: 'Șterge data',
+      trigger: 'Alege data',
+      triggerRange: 'Alege datele'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Șterge',
       create: 'Creează "{label}"',
+      filterPlaceholder: 'Caută…',
+      loading: 'Se încarcă',
       noData: 'Nu există date',
       noMatch: 'Nu există date corespunzătoare',
+      remove: 'Elimină {label}',
+      removed: 'Eliminat: {label}',
+      results: 'Rezultate: {count}',
+      selectAll: 'Selectează tot',
       trigger: 'Afișează opțiunile'
     },
-    inputNumber: {
+    input: {
+      clear: 'Șterge'
+    },
+    numberInput: {
       decrement: 'Scade',
       increment: 'Crește',
       roledescription: 'câmp numeric'
     },
-    inputRating: {
-      rate: 'Evaluează cu {value} din {length}'
+    rating: {
+      rate: 'Evaluează cu {value} din {length}',
+      rated: 'Evaluat cu {value} din {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'oră',
-      minute: 'minut',
-      second: 'secundă',
-      timeZoneName: 'fus orar'
+    resizable: {
+      resize: 'Redimensionează'
+    },
+    menu: {
+      pending: 'Se încarcă'
+    },
+    navigationMenu: {
+      more: 'Mai multe pagini {label}'
     },
     listbox: {
-      filterPlaceholder: 'Caută…',
-      noData: 'Nu există date',
-      noMatch: 'Nu există date corespunzătoare'
+      noData: 'Nu există date'
     },
-    modal: {
-      close: 'Închide'
+    localeSelect: {
+      label: 'Limbă'
+    },
+    dialog: {
+      close: 'Închide',
+      pending: 'Se încarcă'
     },
     navbar: {
       close: 'Închide bara laterală',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Pagina {page}',
       prev: 'Pagina anterioară'
     },
-    pinInput: {
-      input: 'cod PIN, caracterul {index} din {length}'
+    passwordInput: {
+      show: 'Arată parola'
     },
     pricingTable: {
-      caption: 'Comparare prețuri'
+      caption: 'Comparare prețuri',
+      included: 'Inclus',
+      notIncluded: 'Neinclus'
     },
     prose: {
+      card: {
+        link: 'Link către card'
+      },
       codeCollapse: {
         closeText: 'Restrânge',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'proprietățile',
         openText: 'Afișează'
       },
+      field: {
+        required: 'obligatoriu'
+      },
       pre: {
         copy: 'Copiază codul în clipboard'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Închide',
+      title: 'Navigare',
       toggle: 'Comută'
     },
-    selectMenu: {
-      create: 'Creează "{label}"',
+    select: {
+      clear: 'Șterge',
       filterPlaceholder: 'Caută…',
+      loading: 'Se încarcă',
+      more: 'încă {count}',
       noData: 'Nu există date',
-      noMatch: 'Nu există date corespunzătoare'
+      noMatch: 'Nu există date corespunzătoare',
+      results: 'Rezultate: {count}',
+      selectAll: 'Selectează tot'
     },
     skeleton: {
       label: 'se încarcă'
-    },
-    slideover: {
-      close: 'Închide'
     },
     slider: {
       max: 'Maxim',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Valoarea {index} din {total}'
     },
     stepper: {
-      announcement: 'Pasul {step} din {total}',
       label: 'progres'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Închide'
     },
     toaster: {
-      label: 'Notificare',
+      region: 'Notificări',
       viewport: 'Notificări ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Restrâns',
+      expanded: 'Extins',
+      loadFailed: 'Nu s-a putut încărca {label}.',
+      loading: 'Se încarcă',
+      pending: 'Se încarcă'
+    },
+    triggerMenu: {
+      loading: 'Se încarcă',
+      noMatch: 'Nu există date corespunzătoare',
+      pending: 'Se încarcă',
+      results: 'Rezultate: {count}'
     }
   }
 })

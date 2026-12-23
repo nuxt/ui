@@ -1,58 +1,56 @@
 <script setup lang="ts">
-import type { CommandPaletteGroup, CommandPaletteItem } from '@nuxt/ui'
+import type { CommandItem } from '@nuxt/ui'
 
 const studioIcons = useStudioIcons()
 
 const toast = useToast()
 
-const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
+const items = computed<CommandItem[]>(() => [
   {
-    id: 'users',
+    type: 'group',
     label: 'Users',
     items: [
       {
         label: 'Benjamin Canac',
-        suffix: 'benjamincanac',
+        description: 'benjamincanac',
         avatar: { src: 'https://github.com/benjamincanac.png', alt: 'Benjamin Canac', loading: 'lazy' }
       },
       {
         label: 'Hugo Richard',
-        suffix: 'HugoRCD',
+        description: 'HugoRCD',
         avatar: { src: 'https://github.com/HugoRCD.png', alt: 'Hugo Richard', loading: 'lazy' }
       },
       {
         label: 'Sébastien Chopin',
-        suffix: 'atinux',
+        description: 'atinux',
         avatar: { src: 'https://github.com/atinux.png', alt: 'Sébastien Chopin', loading: 'lazy' }
       }
     ]
   },
   {
-    id: 'actions',
+    type: 'group',
+    label: 'Actions',
     items: [
       {
         label: 'Add new file',
-        suffix: 'Create a new file in the current workspace.',
+        description: 'Create a new file in the current workspace.',
         icon: studioIcons.filePlus,
-        kbds: ['meta', 'N'],
         onSelect() {
           toast.add({ title: 'Add new file' })
         }
       },
       {
         label: 'Add new folder',
-        suffix: 'Create a new folder in the current workspace.',
+        description: 'Create a new folder in the current workspace.',
         icon: studioIcons.folderPlus,
-        kbds: ['meta', 'F'],
         onSelect() {
           toast.add({ title: 'Add new folder' })
         }
       },
       {
         label: 'Add label',
-        suffix: 'Add a label to the current item.',
+        description: 'Add a label to the current item.',
         icon: studioIcons.tag,
-        kbds: ['meta', 'L'],
         onSelect() {
           toast.add({ title: 'Add label' })
         }
@@ -63,10 +61,9 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
 </script>
 
 <template>
-  <UCommandPalette
-    :groups="groups"
-    :filter="{ placeholder: 'Search users and actions...', autofocus: false }"
+  <UCommand
+    :items="items"
+    :input="{ placeholder: 'Search users and actions...' }"
     class="h-71.5"
-    :ui="{ itemLabelSuffix: 'text-muted' }"
   />
 </template>

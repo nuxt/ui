@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'ປິດ'
     },
+    alertDialog: {
+      cancel: 'ຍົກເລີກ',
+      confirm: 'ດຳເນີນການຕໍ່',
+      pending: 'ກຳລັງໂຫຼດ'
+    },
     authForm: {
-      hidePassword: 'ເຊື່ອງລະຫັດຜ່ານ',
-      showPassword: 'ສະແດງລະຫັດຜ່ານ',
       submit: 'ດຳເນີນການຕໍ່'
+    },
+    autocomplete: {
+      clear: 'ລ້າງ',
+      loading: 'ກຳລັງໂຫຼດ',
+      noData: 'ບໍ່ມີຂໍ້ມູນ',
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      trigger: 'ສະແດງຕົວເລືອກ'
     },
     banner: {
       close: 'ປິດ'
     },
+    blogPost: {
+      link: 'ລິ້ງໂພສ'
+    },
     breadcrumb: {
       label: 'ເສັ້ນທາງນຳທາງ'
     },
+    button: {
+      pending: 'ກຳລັງໂຫຼດ'
+    },
     calendar: {
-      label: 'ວັນທີຂອງເຫດການ',
       monthPicker: 'ຕົວເລືອກເດືອນ',
       nextMonth: 'ເດືອນໜ້າ',
       nextYear: 'ປີໜ້າ',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ຄາຣູເຊວ',
       slide: 'ສະໄລ້',
       slideLabel: '{slide} ຈາກ {total}'
+    },
+    changelogVersion: {
+      link: 'ລິ້ງເວີຊັນ'
+    },
+    chart: {
+      label: 'ແຜນພູມ'
     },
     chatAttachment: {
       uploading: 'ກຳລັງອັບໂຫຼດ',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'ຄິດແລ້ວ',
       thoughtFor: 'ຄິດເປັນເວລາ {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'ເລືອກທັງໝົດ'
+    },
     colorMode: {
       dark: 'ມືດ',
+      label: 'ໂໝດສີ',
       light: 'ແຈ້ງ',
       switchToDark: 'ປ່ຽນເປັນໂຫມດມືດ',
       switchToLight: 'ປ່ຽນເປັນໂຫມດແຈ້ງ',
       system: 'ລະບົບ'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'ອັລຟາ',
+      blue: 'ສີຟ້າ',
+      brightness: 'ຄວາມແຈ້ງ',
+      chroma: 'ໂຄຣມາ',
+      chromaLightness: 'ໂຄຣມາ ແລະ ຄວາມສະຫວ່າງ',
+      green: 'ສີຂຽວ',
+      hue: 'ໂທນສີ',
+      lightness: 'ຄວາມສະຫວ່າງ',
+      red: 'ສີແດງ',
+      redGreen: 'ສີແດງ ແລະ ສີຂຽວ',
+      saturation: 'ຄວາມອີ່ມຕົວ',
+      saturationBrightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມແຈ້ງ',
+      saturationLightness: 'ຄວາມອີ່ມຕົວ ແລະ ຄວາມສະຫວ່າງ'
+    },
+    command: {
       back: 'ກັບຄືນ',
       close: 'ປິດ',
       filterPlaceholder: 'ພິມຄຳສັ່ງ ຫຼື ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
-      results: 'ຜົນໄດ້ຮັບ'
+      pending: 'ກຳລັງໂຫຼດ',
+      results: 'ຜົນໄດ້ຮັບ {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'ຄົ້ນຫາ…',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
+    pageCard: {
+      link: 'ລິ້ງບັດ'
+    },
+    pageFeature: {
+      link: 'ລິ້ງຄຸນສົມບັດ'
     },
     drawer: {
-      close: 'ປິດ'
+      close: 'ປິດ',
+      pending: 'ກຳລັງໂຫຼດ',
+      resize: 'ປັບຂະໜາດ'
+    },
+    editorDragHandle: {
+      label: 'ລາກເພື່ອຍ້າຍ'
     },
     editorEmojiMenu: {
       label: 'ອີໂມຈິ'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'ກັບໄປໜ້າຫຼັກ'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'ລົບ {filename}'
     },
     header: {
       close: 'ປິດເມນູ',
       open: 'ເປີດເມນູ'
     },
-    inputDate: {
-      day: 'ວັນ',
-      dayPeriod: 'AM/PM',
-      empty: 'ຫວ່າງເປົ່າ',
-      era: 'ສະໄໝ',
-      hour: 'ຊົ່ວໂມງ',
-      minute: 'ນາທີ',
-      month: 'ເດືອນ',
-      second: 'ວິນາທີ',
-      timeZoneName: 'ເຂດເວລາ',
-      year: 'ປີ'
+    datePicker: {
+      clear: 'ລ້າງວັນທີ',
+      trigger: 'ເລືອກວັນທີ',
+      triggerRange: 'ເລືອກຊ່ວງວັນທີ'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'ລ້າງ',
       create: 'ສ້າງ "{label}"',
+      filterPlaceholder: 'ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
       noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      remove: 'ລຶບ {label} ອອກ',
+      removed: 'ລຶບ {label} ອອກແລ້ວ',
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      selectAll: 'ເລືອກທັງໝົດ',
       trigger: 'ສະແດງຕົວເລືອກ'
     },
-    inputNumber: {
+    input: {
+      clear: 'ລ້າງ'
+    },
+    numberInput: {
       decrement: 'ຫຼຸດລົງ',
       increment: 'ເພີ່ມຂຶ້ນ',
       roledescription: 'ຊ່ອງຕົວເລກ'
     },
-    inputRating: {
-      rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}'
+    rating: {
+      rate: 'ໃຫ້ຄະແນນ {value} ຈາກ {length}',
+      rated: 'ໄດ້ຄະແນນ {value} ຈາກ {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ຊົ່ວໂມງ',
-      minute: 'ນາທີ',
-      second: 'ວິນາທີ',
-      timeZoneName: 'ເຂດເວລາ'
+    resizable: {
+      resize: 'ປັບຂະໜາດ'
+    },
+    menu: {
+      pending: 'ກຳລັງໂຫຼດ'
+    },
+    navigationMenu: {
+      more: 'ໜ້າ {label} ເພີ່ມເຕີມ'
     },
     listbox: {
-      filterPlaceholder: 'ຄົ້ນຫາ…',
-      noData: 'ບໍ່ມີຂໍ້ມູນ',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
+      noData: 'ບໍ່ມີຂໍ້ມູນ'
     },
-    modal: {
-      close: 'ປິດ'
+    localeSelect: {
+      label: 'ພາສາ'
+    },
+    dialog: {
+      close: 'ປິດ',
+      pending: 'ກຳລັງໂຫຼດ'
     },
     navbar: {
       close: 'ປິດແຖບດ້ານຂ້າງ',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'ໜ້າ {page}',
       prev: 'ໜ້າກ່ອນໜ້າ'
     },
-    pinInput: {
-      input: 'ລະຫັດ PIN ຕົວອັກສອນທີ {index} ຈາກ {length}'
+    passwordInput: {
+      show: 'ສະແດງລະຫັດຜ່ານ'
     },
     pricingTable: {
-      caption: 'ປຽບທຽບແພັກເກັດລາຄາ'
+      caption: 'ປຽບທຽບແພັກເກັດລາຄາ',
+      included: 'ລວມຢູ່',
+      notIncluded: 'ບໍ່ລວມ'
     },
     prose: {
+      card: {
+        link: 'ລິ້ງບັດ'
+      },
       codeCollapse: {
         closeText: 'ຫຍໍ້',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'ຄຸນສົມບັດ',
         openText: 'ສະແດງ'
       },
+      field: {
+        required: 'ຈຳເປັນ'
+      },
       pre: {
         copy: 'ຄັດລອກໂຄ້ດ'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'ປິດ',
+      title: 'ການນຳທາງ',
       toggle: 'ສະລັບ'
     },
-    selectMenu: {
-      create: 'ສ້າງ "{label}"',
+    select: {
+      clear: 'ລ້າງ',
       filterPlaceholder: 'ຄົ້ນຫາ…',
+      loading: 'ກຳລັງໂຫຼດ',
+      more: 'ອີກ {count}',
       noData: 'ບໍ່ມີຂໍ້ມູນ',
-      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ'
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      results: 'ຜົນໄດ້ຮັບ {count}',
+      selectAll: 'ເລືອກທັງໝົດ'
     },
     skeleton: {
       label: 'ກຳລັງໂຫຼດ'
-    },
-    slideover: {
-      close: 'ປິດ'
     },
     slider: {
       max: 'ສູງສຸດ',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'ຄ່າທີ {index} ຈາກ {total}'
     },
     stepper: {
-      announcement: 'ຂັ້ນຕອນທີ {step} ຈາກ {total}',
       label: 'ຄວາມຄືບໜ້າ'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'ປິດ'
     },
     toaster: {
-      label: 'ການແຈ້ງເຕືອນ',
+      region: 'ການແຈ້ງເຕືອນ',
       viewport: 'ການແຈ້ງເຕືອນ ({hotkey})'
+    },
+    tree: {
+      collapsed: 'ຫຍໍ້ແລ້ວ',
+      expanded: 'ຂະຫຍາຍແລ້ວ',
+      loadFailed: 'ບໍ່ສາມາດໂຫຼດ {label} ໄດ້.',
+      loading: 'ກຳລັງໂຫຼດ',
+      pending: 'ກຳລັງໂຫຼດ'
+    },
+    triggerMenu: {
+      loading: 'ກຳລັງໂຫຼດ',
+      noMatch: 'ບໍ່ພົບຂໍ້ມູນທີ່ກົງກັນ',
+      pending: 'ກຳລັງໂຫຼດ',
+      results: 'ຜົນໄດ້ຮັບ {count}'
     }
   }
 })

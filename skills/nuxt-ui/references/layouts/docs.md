@@ -13,7 +13,7 @@ Build documentation sites with sidebar navigation, table of contents, and surrou
 ## Component tree
 
 ```
-UApp
+app.vue
 ├── UHeader
 ├── UMain
 │   └── NuxtLayout (docs)
@@ -24,7 +24,7 @@ UApp
 │               ├── UPageBody → ContentRenderer + UPageSurround
 │               └── #end → UPageToc
 ├── UFooter
-└── AppSearch → UModal + UCommandPalette
+└── AppSearch → UDialog + UCommand
 ```
 
 ## App shell
@@ -48,47 +48,44 @@ const items = computed<NavigationMenuItem[]>(() => [{
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #title>
-        <Logo class="h-6 w-auto" />
-      </template>
+  <UHeader>
+    <template #title>
+      <Logo class="h-6 w-auto" />
+    </template>
 
-      <UNavigationMenu :items="items" />
+    <UNavigationMenu :items="items" />
 
-      <template #end>
-        <UButton icon="i-lucide-search" color="neutral" variant="ghost" aria-label="Search" @click="searchOpen = true" />
-        <UColorModeButton />
-      </template>
-    </UHeader>
+    <template #end>
+      <UButton icon="i-lucide-search" color="neutral" variant="ghost" aria-label="Search" @click="searchOpen = true" />
+      <UColorModeButton />
+    </template>
+  </UHeader>
 
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 
-    <UFooter />
+  <UFooter />
 
-    <ClientOnly>
-      <LazyAppSearch />
-    </ClientOnly>
-  </UApp>
+  <ClientOnly>
+    <LazyAppSearch />
+  </ClientOnly>
 </template>
 ```
 
 ## Search
 
-A CommandPalette in a Modal, fed by the full-text search of `@nuxt/content`:
+A Command in a Dialog, fed by the full-text search of `@nuxt/content`:
 
 ```vue [components/AppSearch.vue]
 <script setup lang="ts">
-import type { CommandPaletteGroup } from '@nuxt/ui'
 import { computedAsync, refDebounced } from '@vueuse/core'
 
 const open = useState('search', () => false)
-const searchTerm = ref('')
-const term = refDebounced(searchTerm, 100)
+const query = ref('')
+const term = refDebounced(query, 100)
 
 const { search, status, init } = useSearchCollection('docs', { immediate: false })
 
@@ -100,31 +97,26 @@ const results = computedAsync(async () => {
   return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } })
 }, [])
 
-const groups = computed<CommandPaletteGroup[]>(() => [{
-  id: 'results',
+const items = computed(() => results.value.map(result => ({
+  value: result.id,
+  label: [...result.titles, result.title].join(' > '),
+  description: result.snippets?.content || result.content,
+  icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
   slot: 'result' as const,
-  ignoreFilter: true,
-  items: results.value.map(result => ({
-    label: result.title,
-    prefix: result.titles.length ? `${result.titles.join(' > ')} >` : undefined,
-    description: result.snippets?.content || result.content,
-    icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
-    to: result.id
-  }))
-}])
+  to: result.id
+})))
 
+// A page shortcut pauses while the dialog is open: Escape closes it
 defineShortcuts({
-  meta_k: {
-    usingInput: true,
-    handler: () => open.value = !open.value
-  }
+  'mod+k': () => open.value = true
 })
 </script>
 
 <template>
-  <UModal v-model:open="open" title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+  <UDialog v-model:open="open" title="Search" class="sm:max-w-3xl h-full sm:h-112">
     <template #content>
-      <UCommandPalette v-model:search-term="searchTerm" :groups="groups" :loading="status === 'loading'" close @update:model-value="open = false" @update:open="open = $event">
+      <!-- The index already matched the results: `:filter="false"` keeps them all -->
+      <UCommand v-model:query="query" :items="items" :filter="false" :loading="status === 'loading'" close @action="open = false" @update:open="open = $event">
         <!-- Snippets wrap matches in `<mark>` around unescaped text: render them as text, never with `v-html` -->
         <template #result-description="{ item }">
           <template v-for="(part, index) in item.description?.split(/<\/?mark>/)" :key="index">
@@ -132,9 +124,9 @@ defineShortcuts({
             <template v-else>{{ part }}</template>
           </template>
         </template>
-      </UCommandPalette>
+      </UCommand>
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
@@ -143,6 +135,7 @@ defineShortcuts({
 ```vue [layouts/docs.vue]
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/ui'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -151,7 +144,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UNavigationAccordion :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 
@@ -209,7 +202,7 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 
 - `UPage` — multi-column grid with `#start`, `#default`, `#end` slots
 - `UPageAside` — sticky sidebar wrapper (visible from `lg` breakpoint)
-- `UNavigationAccordion` — sidebar navigation tree from Nuxt Content
+- `UNavigationAccordion` — sidebar navigation tree, fed by `mapContentNavigation(navigation)` from Nuxt Content
 - `UPageToc` — table of contents from page headings
 - `UPageSurround` — prev/next links
-- `UModal` + `UCommandPalette` — search
+- `UDialog` + `UCommand` — search

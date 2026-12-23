@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Empty parts > renders the DOM the app arranges 1`] = `
+"<div data-slot="empty" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-default ring ring-default">
+  <div data-slot="empty-header" class="flex flex-col items-center gap-2 max-w-sm text-center"><span data-slot="empty-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0 mb-2"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:inbox shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+    <!--v-if--></span>
+    <h2 data-slot="empty-title" class="text-strong text-pretty font-heading font-(--ui-font-weight-heading,--theme(--font-weight-medium)) text-base">No messages</h2>
+    <div data-slot="empty-description" class="text-balance text-center text-sm text-muted">Description</div>
+  </div>
+  <div data-slot="empty-body" class="flex flex-col items-center gap-4 max-w-sm">
+    <div data-slot="empty-actions" class="flex flex-wrap justify-center gap-2 shrink-0"><button>Compose</button></div>
+  </div>
+  <div data-slot="empty-footer" class="flex flex-col items-center gap-2 max-w-sm">Footer</div>
+</div>"
+`;

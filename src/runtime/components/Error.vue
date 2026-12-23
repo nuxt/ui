@@ -37,7 +37,6 @@ export interface ErrorProps {
 }
 
 export interface ErrorSlots {
-  default?(props?: {}): VNode[]
   leading?(props: { ui: Error['ui'] }): VNode[]
   statusCode?(props?: {}): VNode[]
   statusMessage?(props?: {}): VNode[]
@@ -48,7 +47,7 @@ export interface ErrorSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { clearError } from '#imports'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'

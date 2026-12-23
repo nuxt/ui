@@ -5,19 +5,13 @@ import { createSSRApp, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Kbd from '../../src/runtime/components/Kbd.vue'
-import theme from '#build/ui/kbd'
 
 describe('Kbd', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const variants = Object.keys(theme.variants.variant) as any
-
   renderEach(Kbd, [
     // Props
     ['with value', { props: { value: 'K' } }],
-    ['with platform-specific value', { props: { value: 'meta' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { value: 'K', size } }]),
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { value: 'K', variant } }]),
-    ...variants.map((variant: string) => [`with neutral variant ${variant}`, { props: { value: 'K', variant, color: 'neutral' } }]),
+    ['with platform-specific value', { props: { value: 'mod' } }],
+    ['with meta value', { props: { value: 'meta' } }],
     ['with as', { props: { value: 'K', as: 'span' } }],
     ['with class', { props: { value: 'K', class: 'font-bold' } }],
     // Slots
@@ -36,14 +30,14 @@ describe('Kbd', () => {
 
   it('hydrates platform-specific keys without mismatch after another Kbd has mounted', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const mounted = await mountSuspended(Kbd, { props: { value: 'meta' } })
+    const mounted = await mountSuspended(Kbd, { props: { value: 'mod' } })
 
-    const html = await renderToString(createSSRApp(() => h(Kbd, { value: 'meta' })))
+    const html = await renderToString(createSSRApp(() => h(Kbd, { value: 'mod' })))
     const container = document.createElement('div')
     container.innerHTML = html
     expect(Array.from(container.querySelectorAll('kbd > span'), span => span.textContent)).toEqual(['⌘', 'Ctrl'])
 
-    const app = createSSRApp(() => h(Kbd, { value: 'meta' }))
+    const app = createSSRApp(() => h(Kbd, { value: 'mod' }))
     app.mount(container)
     await nextTick()
 

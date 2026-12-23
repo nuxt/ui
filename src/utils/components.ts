@@ -68,9 +68,16 @@ const VUE_PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:<|(?<!class\s*=\s*
 /**
  * Pattern to match a theme imported to style a component of the app's own:
  * `import theme from '#build/ui/button'`, `#ui/theme/button` or
- * `@nuxt/ui/runtime/theme/button`.
+ * `@nuxt/ui/runtime/theme/button`. The parts of a component carry its theme too:
+ * `#ui/parts/tabs`, `@nuxt/ui/runtime/parts/tabs`.
  */
-const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?theme)\/(prose\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?(?:theme|parts))\/(prose\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+
+/**
+ * Pattern to match the parts of a component, imported from its own path: `@nuxt/ui/tabs`.
+ * Only the names of components count, so `@nuxt/ui/vite` or `@nuxt/ui/utils` match nothing.
+ */
+const PARTS_PACKAGE_PATTERN = /@nuxt\/ui\/([a-z][a-z0-9-]*)(?=['"`])/g
 
 /**
  * The component name a pattern match refers to, normalised to prefix-less
@@ -82,6 +89,32 @@ function getMatchedComponent(match: RegExpMatchArray): string | undefined {
   }
 
   return match[1] || match[3]
+}
+
+/**
+ * A component built from its parts (`import { DialogClose } from '../parts/dialog'`) uses the
+ * components its parts module imports, like the Button of a close part. Returns the source of
+ * the component followed by the source of each parts module it imports.
+ */
+const PARTS_IMPORT_PATTERN = /from\s+['"](\.\.\/parts\/[a-z][a-z0-9-]*)['"]/g
+
+/**
+ * A theme a component styles itself with, like the `checkbox` theme CheckboxGroup gives its items
+ * without rendering a Checkbox: its classes have to reach the CSS like a component's.
+ */
+const OWN_THEME_IMPORT_PATTERN = /from\s+['"](?:\.\.\/)+theme\/(?:content\/)?((?:prose\/)?[a-z][a-z0-9-]*)(?:\.[mc]?[jt]s)?['"]/g
+
+async function withParts(componentFile: string, content: string): Promise<string> {
+  let source = content
+  for (const match of content.matchAll(PARTS_IMPORT_PATTERN)) {
+    const base = resolve(dirname(componentFile), match[1]!)
+    // `.ts` in the repository, `.js` in the published build
+    const file = ['.ts', '.js', '.mjs'].map(extension => base + extension).find(candidate => existsSync(candidate))
+    if (file) {
+      source += `\n${await readFile(file, 'utf-8')}`
+    }
+  }
+  return source
 }
 
 /**
@@ -109,10 +142,14 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
   // The pattern also matches ordinary identifiers (`URL` -> `RL`), so an edge
   // only counts when it points at a real component file.
   const componentNames = new Set(componentFiles.map(nameOf))
+  const byThemeFile = new Map([
+    ...componentFiles.map(file => [kebabCase(nameOf(file)), nameOf(file)] as const),
+    ...proseFiles.map(file => [`prose/${kebabCase(nameOf(file))}`, `Prose${nameOf(file)}`] as const)
+  ])
 
   for (const componentFile of [...componentFiles, ...proseFiles]) {
     try {
-      const content = await readFile(componentFile, 'utf-8')
+      const content = await withParts(componentFile, await readFile(componentFile, 'utf-8'))
       const componentName = proseFiles.includes(componentFile) ? `Prose${nameOf(componentFile)}` : nameOf(componentFile)
       const dependencies = new Set<string>()
 
@@ -120,6 +157,13 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
       for (const match of matches) {
         const depName = getMatchedComponent(match)
         if (depName && depName !== componentName && componentNames.has(depName)) {
+          dependencies.add(depName)
+        }
+      }
+
+      for (const match of content.matchAll(OWN_THEME_IMPORT_PATTERN)) {
+        const depName = byThemeFile.get(match[1]!)
+        if (depName && depName !== componentName) {
           dependencies.add(depName)
         }
       }
@@ -260,6 +304,10 @@ export async function detectUsedComponents(
     }
     for (const match of content.matchAll(THEME_IMPORT_PATTERN)) {
       themeImports.add(`${match[1] ?? ''}${match[2]}`)
+    }
+    // Names that aren't components are dropped with the rest, once the scan is over
+    for (const match of content.matchAll(PARTS_PACKAGE_PATTERN)) {
+      detectedComponents.add(pascalCase(match[1]!))
     }
     if (file.endsWith('.md')) {
       for (const match of content.matchAll(mdcPattern)) {

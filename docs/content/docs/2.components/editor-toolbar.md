@@ -3,6 +3,9 @@ title: EditorToolbar
 description: A customizable toolbar for editor actions that can be displayed as fixed, bubble, or floating menu.
 category: editor
 links:
+  - label: Toolbar
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/toolbar
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/EditorToolbar.vue
@@ -34,26 +37,33 @@ The bubble and floating layouts use TipTap's [BubbleMenu](https://tiptap.dev/doc
 
 ### Items
 
-Use the `items` prop as an array of objects with the following properties:
+Use the `items` prop as an array of entries. They take the shape of the [Toolbar](/docs/components/toolbar#items) items, so the EditorToolbar renders a [Toolbar](/docs/components/toolbar): one tab stop, then the arrow keys between its controls. An object is one of:
+
+- a command, with a [`kind`](/docs/components/editor#handlers) that runs on click
+- a button, without a `kind`, with its own `onClick` or a link with `to`
+- a menu, with `items` of commands or [Menu](/docs/components/menu#items) entries
+- `{ type: 'group' }`{lang="ts-type"}, controls under a `label`
+- `{ type: 'separator' }`{lang="ts-type"}, a line between controls
+
+A command, a button and a menu take the following properties:
 
 - `label?: string`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
-- `color?: "error" | "primary" | "secondary" | "success" | "info" | "warning" | "neutral"`{lang="ts-type"}
-- `activeColor?: "error" | "primary" | "secondary" | "success" | "info" | "warning" | "neutral"`{lang="ts-type"}
-- `variant?: "solid" | "outline" | "soft" | "ghost" | "link" | "subtle"`{lang="ts-type"}
-- `activeVariant?: "solid" | "outline" | "soft" | "ghost" | "link" | "subtle"`{lang="ts-type"}
-- `size?: "xs" | "sm" | "md" | "lg" | "xl"`{lang="ts-type"}
 - [`kind?: "mark" | "textAlign" | "heading" | "link" | "image" | "blockquote" | "bulletList" | "orderedList" | "taskList" | "codeBlock" | "horizontalRule" | "paragraph" | "undo" | "redo" | "clearFormatting" | "duplicate" | "delete" | "moveUp" | "moveDown" | "suggestion" | "mention" | "emoji"`{lang="ts-type"}](/docs/components/editor#handlers)
 - `disabled?: boolean`{lang="ts-type"}
 - `loading?: boolean`{lang="ts-type"}
 - `active?: boolean`{lang="ts-type"}
 - `tooltip?: TooltipProps`{lang="ts-type"}
+- `aria-label?: string`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-link-popover)
 - `onClick?: (e: MouseEvent) => void`{lang="ts-type"}
-- `items?: EditorToolbarItem[] | EditorToolbarItem[][]`{lang="ts-type"}
+- `items?: EditorToolbarMenuChildItem[]`{lang="ts-type"}
+- `menu?: Omit<MenuProps, 'items'>`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 
 You can pass any property from the [Button](/docs/components/button#props) component, like `color`, `variant` or `size`.
+
+The `aria-*` and `data-*` attributes of an item, a group or a separator, like `data-testid`, go to the element its `class` goes to.
 
 ::component-example
 ---
@@ -64,12 +74,10 @@ class: 'p-8'
 ---
 ::
 
-::note
-You can also pass an array of arrays to the `items` prop to create separated groups of items.
-::
+A command whose kind has a state, like `mark`, `heading`, `textAlign`, `link` or a list, is a toggle: it reports `aria-pressed` while the selection has it. In a menu it is a checkbox row, checked while the selection has it. A menu shows the icon and the label of its active command.
 
 ::tip
-Each item can take an `items` array of objects with the same properties as the `items` prop to create a [DropdownMenu](/docs/components/dropdown-menu).
+Use the `menu` property of a menu item to pass the [Menu](/docs/components/menu) its props, like `content: { align: 'start' }`.
 ::
 
 ### Layout

@@ -1,19 +1,21 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Separator > renders with as correctly 1`] = `"<span data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]"><!--v-if--><div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div><!--v-if--><!--v-if--></span>"`;
+exports[`Separator > renders with as correctly 1`] = `"<span data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal"><!--v-if--><div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div><!--v-if--><!--v-if--></span>"`;
 
 exports[`Separator > renders with avatar correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <div data-slot="separator-container" class="font-medium text-default flex whitespace-nowrap mx-3"><span data-slot="separator-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-4 text-[0.5rem] shrink-0"><img src="https://github.com/benjamincanac.png" width="16" height="16" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span></div>
+  <div data-slot="separator-container" class="font-medium text-default flex whitespace-nowrap mx-3"><span data-slot="separator-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-4 text-[0.5rem] shrink-0"><img class="size-full rounded-[inherit] object-cover" width="16" height="16" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+    <!--v-if--></span>
+  </div>
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Separator > renders with class correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full [--ui-control-thickness:var(--ui-control-thickness-xs)] flex-row-reverse">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full [--ui-control-thickness:var(--ui-control-thickness-xs)] flex-row-reverse" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -22,7 +24,7 @@ exports[`Separator > renders with class correctly 1`] = `
 `;
 
 exports[`Separator > renders with color primary correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-primary)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-primary)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -31,7 +33,7 @@ exports[`Separator > renders with color primary correctly 1`] = `
 `;
 
 exports[`Separator > renders with decorative correctly 1`] = `
-"<div data-orientation="horizontal" role="none" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="none" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -40,7 +42,7 @@ exports[`Separator > renders with decorative correctly 1`] = `
 `;
 
 exports[`Separator > renders with icon correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <div data-slot="separator-container" class="font-medium text-default flex whitespace-nowrap mx-3"><span class="iconify i-lucide:image shrink-0 size-4" aria-hidden="true" data-slot="separator-icon"></span></div>
@@ -50,7 +52,7 @@ exports[`Separator > renders with icon correctly 1`] = `
 `;
 
 exports[`Separator > renders with label correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <div data-slot="separator-container" class="font-medium text-default flex whitespace-nowrap mx-3"><span data-slot="separator-label" class="text-sm">+1</span></div>
@@ -60,16 +62,16 @@ exports[`Separator > renders with label correctly 1`] = `
 `;
 
 exports[`Separator > renders with orientation vertical correctly 1`] = `
-"<div data-orientation="vertical" aria-orientation="vertical" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] h-full flex-col [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] self-stretch min-h-full flex-col [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="vertical" data-orientation="vertical">
   <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default h-full border-s-(length:--ui-control-thickness) border-solid"></div>
+  <div data-slot="separator-border" class="border-accent-default flex-1 border-s-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
   <!--v-if-->
 </div>"
 `;
 
 exports[`Separator > renders with position end correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -78,7 +80,7 @@ exports[`Separator > renders with position end correctly 1`] = `
 `;
 
 exports[`Separator > renders with position start correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <div data-slot="separator-container" class="font-medium text-default flex whitespace-nowrap me-3"><span class="iconify i-lucide:image shrink-0 size-4" aria-hidden="true" data-slot="separator-icon"></span></div>
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -86,53 +88,8 @@ exports[`Separator > renders with position start correctly 1`] = `
 </div>"
 `;
 
-exports[`Separator > renders with size lg correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-lg)]">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size md correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-md)]">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size sm correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-sm)]">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size xl correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xl)]">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
-exports[`Separator > renders with size xs correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
-  <!--v-if-->
-  <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
-  <!--v-if-->
-  <!--v-if-->
-</div>"
-`;
-
 exports[`Separator > renders with type dashed correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-dashed"></div>
   <!--v-if-->
@@ -141,7 +98,7 @@ exports[`Separator > renders with type dashed correctly 1`] = `
 `;
 
 exports[`Separator > renders with type dotted correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-dotted"></div>
   <!--v-if-->
@@ -150,7 +107,7 @@ exports[`Separator > renders with type dotted correctly 1`] = `
 `;
 
 exports[`Separator > renders with type solid correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -159,7 +116,7 @@ exports[`Separator > renders with type solid correctly 1`] = `
 `;
 
 exports[`Separator > renders with ui correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]">
+"<div data-slot="separator" class="flex items-center text-center [--ui-accent:var(--ui-neutral)] w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs)]" role="separator" aria-orientation="horizontal" data-orientation="horizontal">
   <!--v-if-->
   <div data-slot="separator-border" class="border-accent-default w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->

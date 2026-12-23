@@ -85,18 +85,6 @@ Create the main CSS file to import Tailwind CSS and Nuxt UI:
 ```
 ::
 
-Nuxt UI requires wrapping your app with `UApp` for tooltips, toasts and overlays to work properly:
-
-::code-tree-intersection
-```vue [app/app.vue]
-<template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
-</template>
-```
-::
-
 ## Creating the editor
 
 The [`UEditor`](/docs/components/editor) component turns its `v-model` into rich text. With `content-type="markdown"`, the content goes in and comes out as Markdown:
@@ -146,7 +134,7 @@ Keep the items in a composable so the page stays readable. The fixed toolbar hol
 import type { EditorToolbarItem } from '@nuxt/ui'
 
 export function useEditorToolbar() {
-  const toolbarItems: EditorToolbarItem[][] = [[{
+  const toolbarItems: EditorToolbarItem[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -154,15 +142,17 @@ export function useEditorToolbar() {
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }]]
+  }]
 
-  const bubbleToolbarItems: EditorToolbarItem[][] = [[{
+  const bubbleToolbarItems: EditorToolbarItem[] = [{
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -200,7 +190,9 @@ export function useEditorToolbar() {
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -229,7 +221,7 @@ export function useEditorToolbar() {
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]]
+  }]
 
   return {
     toolbarItems,
@@ -432,60 +424,62 @@ The suggestion menu items use the same handlers as the toolbar. The `mention` an
 import type { EditorSuggestionMenuItem } from '@nuxt/ui'
 
 export function useEditorSuggestions() {
-  const items: EditorSuggestionMenuItem[][] = [[{
-    type: 'label',
-    label: 'Style'
+  const items: EditorSuggestionMenuItem[] = [{
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items
@@ -504,7 +498,7 @@ Clicking the drag handle can also open a menu of actions on the block. The `mapE
 :::code-collapse
 
 ```ts [app/composables/useEditorDragHandle.ts]
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 import { mapEditorItems } from '@nuxt/ui/utils/editor'
 
@@ -512,17 +506,18 @@ export function useEditorDragHandle() {
   // The block the drag handle is next to
   const selectedNode = ref<{ node: JSONContent | null, pos: number }>()
 
-  function getItems(editor: Editor): DropdownMenuItem[][] {
+  function getItems(editor: Editor): MenuItem[] {
     const pos = selectedNode.value?.pos
     if (pos === undefined) {
       return []
     }
 
     // Turns the `kind` of each item into an `onSelect` that runs its handler
-    return mapEditorItems(editor, [[{
+    return mapEditorItems(editor, [{
+      type: 'submenu',
       label: 'Turn into',
       icon: 'i-lucide-repeat-2',
-      children: [
+      items: [
         { kind: 'paragraph', label: 'Paragraph', icon: 'i-lucide-type' },
         { kind: 'heading', level: 1, label: 'Heading 1', icon: 'i-lucide-heading-1' },
         { kind: 'heading', level: 2, label: 'Heading 2', icon: 'i-lucide-heading-2' },
@@ -537,7 +532,9 @@ export function useEditorDragHandle() {
       pos,
       label: 'Reset formatting',
       icon: 'i-lucide-rotate-ccw'
-    }], [{
+    }, {
+      type: 'separator'
+    }, {
       kind: 'duplicate',
       pos,
       label: 'Duplicate',
@@ -552,13 +549,15 @@ export function useEditorDragHandle() {
       pos,
       label: 'Move down',
       icon: 'i-lucide-arrow-down'
-    }], [{
+    }, {
+      type: 'separator'
+    }, {
       kind: 'delete',
       pos,
       label: 'Delete',
       icon: 'i-lucide-trash',
       color: 'error'
-    }]]) as DropdownMenuItem[][]
+    }]) as MenuItem[]
   }
 
   function onNodeChange(event: { node: JSONContent | null, pos: number }) {
@@ -582,7 +581,7 @@ Add the suggestion menu and the drag handle to the editor:
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {5-6,18,22,42,44-53,55-58,60-79}
+```vue [app/pages/index.vue] {5-6,18,22,42,44-53,55-58,60-78}
 <script setup lang="ts">
 const { toolbarItems, bubbleToolbarItems } = useEditorToolbar()
 const { items: mentionItems } = useEditorMentions()
@@ -642,9 +641,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -660,7 +658,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -768,7 +766,7 @@ export default defineEventHandler((event) => {
 
 ### Creating the upload block
 
-The upload happens in a block of the document, displayed with the [`UFileUpload`](/docs/components/file-upload) component. Once the image is uploaded with NuxtHub's `useUpload` composable, the block replaces itself with the image:
+The upload happens in a block of the document, displayed with the [`UFileInput`](/docs/components/file-input) component. Once the image is uploaded with NuxtHub's `useUpload` composable, the block replaces itself with the image:
 
 ::code-tree-intersection
 :::code-collapse
@@ -785,7 +783,7 @@ const error = ref<string>()
 
 const upload = useUpload('/api/upload', { formKey: 'file', multiple: false })
 
-async function onUpload(file: File | null | undefined) {
+async function onUpload([file]: File[]) {
   if (!file) {
     return
   }
@@ -818,7 +816,7 @@ async function onUpload(file: File | null | undefined) {
 
 <template>
   <NodeViewWrapper>
-    <UFileUpload
+    <UFileInput
       accept="image/*"
       label="Upload an image"
       :description="error || 'SVG, PNG, JPG or GIF (max. 2MB)'"
@@ -834,7 +832,7 @@ async function onUpload(file: File | null | undefined) {
           :ui="{ icon: [loading && 'animate-spin', error && 'text-error'] }"
         />
       </template>
-    </UFileUpload>
+    </UFileInput>
   </NodeViewWrapper>
 </template>
 ```
@@ -911,7 +909,7 @@ import type { EditorCustomHandlers, EditorToolbarItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const toolbarItems: EditorToolbarItem<T>[][] = [[{
+  const toolbarItems: EditorToolbarItem<T>[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -919,20 +917,24 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'imageUpload',
     label: 'Add',
     icon: 'i-lucide-image',
     tooltip: { text: 'Add image' }
-  }]]
+  }]
 
-  const bubbleToolbarItems: EditorToolbarItem<T>[][] = [[{
+  const bubbleToolbarItems: EditorToolbarItem<T>[] = [{
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -970,7 +972,9 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -999,7 +1003,7 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]]
+  }]
 
   return {
     toolbarItems,
@@ -1016,69 +1020,71 @@ And to the slash commands:
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useEditorSuggestions.ts] {1,3-5,55-58}
+```ts [app/composables/useEditorSuggestions.ts] {1,3-5,56-59}
 import type { EditorCustomHandlers, EditorSuggestionMenuItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const items: EditorSuggestionMenuItem<T>[][] = [[{
-    type: 'label',
-    label: 'Style'
+  const items: EditorSuggestionMenuItem<T>[] = [{
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'imageUpload',
-    label: 'Image',
-    icon: 'i-lucide-image'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'imageUpload',
+      label: 'Image',
+      icon: 'i-lucide-image'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items
@@ -1168,9 +1174,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -1186,7 +1191,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -1812,7 +1817,7 @@ import type { EditorCustomHandlers, EditorToolbarItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers?: T, options: { aiLoading?: Ref<boolean | undefined> } = {}) {
-  const toolbarItems: EditorToolbarItem<T>[][] = [[{
+  const toolbarItems: EditorToolbarItem<T>[] = [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -1820,21 +1825,25 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'imageUpload',
     label: 'Add',
     icon: 'i-lucide-image',
     tooltip: { text: 'Add image' }
-  }]]
+  }]
 
-  const bubbleToolbarItems = computed(() => [[{
+  const bubbleToolbarItems = computed(() => [{
     icon: 'i-lucide-sparkles',
     label: 'Improve',
     activeColor: 'neutral',
     activeVariant: 'ghost',
     loading: options.aiLoading?.value,
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'aiFix',
@@ -1863,7 +1872,8 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     }, {
       label: 'Translate',
       icon: 'i-lucide-languages',
-      children: [{
+      type: 'submenu',
+      items: [{
         kind: 'aiTranslate',
         language: 'English',
         label: 'English'
@@ -1881,13 +1891,17 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
         label: 'German'
       }]
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     label: 'Turn into',
     trailingIcon: 'i-lucide-chevron-down',
     activeColor: 'neutral',
     activeVariant: 'ghost',
-    content: {
-      align: 'start'
+    menu: {
+      content: {
+        align: 'start'
+      }
     },
     items: [{
       kind: 'paragraph',
@@ -1925,7 +1939,9 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
       label: 'Code Block',
       icon: 'i-lucide-square-code'
     }]
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -1954,7 +1970,7 @@ export function useEditorToolbar<T extends EditorCustomHandlers>(_customHandlers
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }]] satisfies EditorToolbarItem<T>[][])
+  }] satisfies EditorToolbarItem<T>[])
 
   return {
     toolbarItems,
@@ -1971,76 +1987,79 @@ And a `Continue writing` command to the slash commands:
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useEditorSuggestions.ts] {6-12}
+```ts [app/composables/useEditorSuggestions.ts] {6-13}
 import type { EditorCustomHandlers, EditorSuggestionMenuItem } from '@nuxt/ui'
 
 // The handlers type the custom `kind` of the items, like `imageUpload`
 export function useEditorSuggestions<T extends EditorCustomHandlers>(_customHandlers?: T) {
-  const items: EditorSuggestionMenuItem<T>[][] = [[{
-    type: 'label',
-    label: 'AI'
+  const items: EditorSuggestionMenuItem<T>[] = [{
+    type: 'group',
+    label: 'AI',
+    items: [{
+      kind: 'aiContinue',
+      label: 'Continue writing',
+      icon: 'i-lucide-sparkles'
+    }]
   }, {
-    kind: 'aiContinue',
-    label: 'Continue writing',
-    icon: 'i-lucide-sparkles'
-  }], [{
-    type: 'label',
-    label: 'Style'
+    type: 'group',
+    label: 'Style',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 1,
+      label: 'Heading 1',
+      icon: 'i-lucide-heading-1'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: 'Heading 2',
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: 'Heading 3',
+      icon: 'i-lucide-heading-3'
+    }, {
+      kind: 'bulletList',
+      label: 'Bullet List',
+      icon: 'i-lucide-list'
+    }, {
+      kind: 'orderedList',
+      label: 'Numbered List',
+      icon: 'i-lucide-list-ordered'
+    }, {
+      kind: 'blockquote',
+      label: 'Blockquote',
+      icon: 'i-lucide-text-quote'
+    }, {
+      kind: 'codeBlock',
+      label: 'Code Block',
+      icon: 'i-lucide-square-code'
+    }]
   }, {
-    kind: 'paragraph',
-    label: 'Paragraph',
-    icon: 'i-lucide-type'
-  }, {
-    kind: 'heading',
-    level: 1,
-    label: 'Heading 1',
-    icon: 'i-lucide-heading-1'
-  }, {
-    kind: 'heading',
-    level: 2,
-    label: 'Heading 2',
-    icon: 'i-lucide-heading-2'
-  }, {
-    kind: 'heading',
-    level: 3,
-    label: 'Heading 3',
-    icon: 'i-lucide-heading-3'
-  }, {
-    kind: 'bulletList',
-    label: 'Bullet List',
-    icon: 'i-lucide-list'
-  }, {
-    kind: 'orderedList',
-    label: 'Numbered List',
-    icon: 'i-lucide-list-ordered'
-  }, {
-    kind: 'blockquote',
-    label: 'Blockquote',
-    icon: 'i-lucide-text-quote'
-  }, {
-    kind: 'codeBlock',
-    label: 'Code Block',
-    icon: 'i-lucide-square-code'
-  }], [{
-    type: 'label',
-    label: 'Insert'
-  }, {
-    kind: 'mention',
-    label: 'Mention',
-    icon: 'i-lucide-at-sign'
-  }, {
-    kind: 'emoji',
-    label: 'Emoji',
-    icon: 'i-lucide-smile-plus'
-  }, {
-    kind: 'imageUpload',
-    label: 'Image',
-    icon: 'i-lucide-image'
-  }, {
-    kind: 'horizontalRule',
-    label: 'Horizontal Rule',
-    icon: 'i-lucide-separator-horizontal'
-  }]]
+    type: 'group',
+    label: 'Insert',
+    items: [{
+      kind: 'mention',
+      label: 'Mention',
+      icon: 'i-lucide-at-sign'
+    }, {
+      kind: 'emoji',
+      label: 'Emoji',
+      icon: 'i-lucide-smile-plus'
+    }, {
+      kind: 'imageUpload',
+      label: 'Image',
+      icon: 'i-lucide-image'
+    }, {
+      kind: 'horizontalRule',
+      label: 'Horizontal Rule',
+      icon: 'i-lucide-separator-horizontal'
+    }]
+  }]
 
   return {
     items
@@ -2136,9 +2155,8 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -2154,7 +2172,7 @@ Start writing here. Everything you type is kept as **Markdown**, from *emphasis*
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>
@@ -2625,9 +2643,8 @@ watch(() => synced.value && editorRef.value?.editor, (editor) => {
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="getDragHandleItems(editor)"
         :content="{ side: 'left' }"
         :ui="{ content: 'w-48' }"
@@ -2643,7 +2660,7 @@ watch(() => synced.value && editorRef.value?.editor, (editor) => {
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>

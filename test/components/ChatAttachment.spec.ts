@@ -6,9 +6,7 @@ import { renderEach } from '../component-render'
 import theme from '#build/ui/chat-attachment'
 
 describe('ChatAttachment', () => {
-  const sizes = Object.keys(theme.variants.size) as any
   const orientations = Object.keys(theme.variants.orientation) as any
-  const variants = Object.keys(theme.variants.variant) as any
 
   const props = { name: 'report.pdf', type: 'application/pdf' }
   const image = { name: 'photo.png', type: 'image/png', url: 'https://picsum.photos/200' }
@@ -22,9 +20,7 @@ describe('ChatAttachment', () => {
     ['with status error', { props: { ...props, status: 'error' } }],
     ['with image status uploading', { props: { ...image, status: 'uploading' } }],
     ['with removable', { props: { ...props, removable: true } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...image, orientation, removable: true } }]),
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...image, variant, removable: true } }]),
     ['with icon', { props: { ...props, icon: 'i-lucide-file-text' } }],
     ['with errorIcon', { props: { ...props, status: 'error', errorIcon: 'i-lucide-circle-x' } }],
     ['with loadingIcon', { props: { ...props, status: 'uploading', loadingIcon: 'i-lucide-loader' } }],
@@ -40,7 +36,7 @@ describe('ChatAttachment', () => {
     })
 
     expect(wrapper.find('[data-slot="chat-attachment-name"]').text()).toBe('notes.txt')
-    expect(wrapper.find('[data-slot="chat-attachment-description"]').text()).toBe('TXT · 2KB')
+    expect(wrapper.find('[data-slot="chat-attachment-description"]').text()).toBe('TXT · 2 kB')
   })
 
   it('emits remove when the remove button is clicked', async () => {
@@ -48,7 +44,7 @@ describe('ChatAttachment', () => {
       props: { ...props, removable: true }
     })
 
-    const button = wrapper.find('[data-slot="chat-attachment-remove"]')
+    const button = wrapper.find('button[aria-label="Remove report.pdf"]')
     expect(button.attributes('aria-label')).toBe('Remove report.pdf')
 
     await button.trigger('click')

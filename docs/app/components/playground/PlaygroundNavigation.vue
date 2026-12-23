@@ -4,17 +4,14 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
-const items = computed<NavigationMenuItem[][]>(() => [
-  [
-    { label: 'Dashboard', icon: studioIcons.dashboard, active: true },
-    { label: 'Inbox', icon: studioIcons.inbox, badge: '4' },
-    { label: 'Projects', icon: appConfig.ui.icons.folder },
-    { label: 'Calendar', icon: studioIcons.calendar }
-  ],
-  [
-    { label: 'Settings', icon: studioIcons.settings },
-    { label: 'Help', icon: appConfig.ui.icons.info }
-  ]
+const items = computed<NavigationMenuItem[]>(() => [
+  { label: 'Dashboard', icon: studioIcons.dashboard, active: true },
+  { label: 'Inbox', icon: studioIcons.inbox, badge: '4' },
+  { label: 'Projects', icon: appConfig.ui.icons.folder },
+  { label: 'Calendar', icon: studioIcons.calendar },
+  { type: 'separator' },
+  { label: 'Settings', icon: studioIcons.settings },
+  { label: 'Help', icon: appConfig.ui.icons.info }
 ])
 </script>
 

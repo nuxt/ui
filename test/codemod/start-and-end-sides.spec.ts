@@ -43,15 +43,15 @@ describe('start-and-end-sides', () => {
 
   it('maps sides in object props', () => {
     const { code } = run(`<template>
-  <UApp :toaster="{ position: 'top-right', duration: 3000 }">
+  <div>
     <UChatMessages :user="{ side: 'left' }" :assistant="{ side: 'right', variant: 'soft' }" />
-  </UApp>
+  </div>
 </template>
 `)
     expect(code).toBe(`<template>
-  <UApp :toaster="{ position: 'top-end', duration: 3000 }">
+  <div>
     <UChatMessages :user="{ side: 'start' }" :assistant="{ side: 'end', variant: 'soft' }" />
-  </UApp>
+  </div>
 </template>
 `)
   })
@@ -144,7 +144,6 @@ describe('start-and-end-sides', () => {
     const { code, reports } = run(`<template>
   <USlideover :side="sidebarSide" />
   <UHeader :ui="headerUi" />
-  <UApp :toaster="toaster" />
 </template>
 
 <style scoped>
@@ -155,8 +154,7 @@ describe('start-and-end-sides', () => {
     expect(reports.map(report => [report.line, report.message])).toEqual([
       [2, expect.stringContaining('`side` on USlideover')],
       [3, expect.stringContaining('`ui` on UHeader')],
-      [4, expect.stringContaining('`toaster` on UApp')],
-      [8, expect.stringContaining('`.panel[data-side=left]`')]
+      [7, expect.stringContaining('`.panel[data-side=left]`')]
     ])
   })
 

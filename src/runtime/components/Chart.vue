@@ -177,7 +177,7 @@ const slots = defineSlots<ChartSlots>()
 
 const props = useComponentProps<ChartProps<T>>('chart', _props, theme)
 
-const { dir, code } = useLocale()
+const { dir, code, t } = useLocale()
 const overrides = useComponentOverrides((ui: Chart['AppConfig']['ui']) => ui.chart)
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -425,8 +425,8 @@ const tooltipContent = computed<{ title?: string, rows: ChartTooltipRow[] }>(() 
   }
 })
 
-// Point coordinates are in scene pixels, which match the host box. The reference keeps its identity
-// and reads the last focused point: Reka remounts the content when the reference changes.
+// Point coordinates are in scene pixels, which match the host box. The anchor keeps its identity
+// and reads the last focused point, UI SDK reads it on every position check.
 let anchor = { x: 0, y: 0 }
 const tooltipReference = {
   getBoundingClientRect: () => {
@@ -440,13 +440,11 @@ const tooltipReference = {
   }
 }
 
-// Reka keeps a visually hidden copy of the content for assistive technologies and does not update it from the slot.
+// The tooltip has no trigger to name, its content carries the label
 const tooltipLabel = computed(() => [tooltipContent.value.title, ...tooltipContent.value.rows.map(row => `${row.label} ${row.value}`)].filter(Boolean).join(', '))
 
-// Rendered inside the root, which takes the pointer off the popper wrapper so the tooltip never steals the hover.
 const tooltipProps = toRef(() => defu(typeof props.tooltip === 'object' ? props.tooltip : {}, {
-  portal: false,
-  content: { side: 'top', sideOffset: 12, updatePositionStrategy: 'always', ariaLabel: tooltipLabel.value }
+  content: { side: 'top', sideOffset: 12, anchor: tooltipReference, ['aria-label' as string]: tooltipLabel.value }
 }) as TooltipProps)
 
 // Bound on its own: the docs component meta rewrites every `ui` key in the source, which breaks an object literal.
@@ -500,7 +498,7 @@ const chartDefinition = computed(() => (props.definition ?? generatedDefinition.
   <div ref="rootRef" data-slot="chart" :data-measured="revealed || undefined" :class="ui.root({ class: [props.ui?.root, props.class] })" :style="style">
     <TanStackChart
       :definition="chartDefinition"
-      :aria-label="props.ariaLabel || seriesLabels.join(', ') || 'Chart'"
+      :aria-label="props.ariaLabel || seriesLabels.join(', ') || t('chart.label')"
       :aria-description="props.ariaDescription"
       :height="chartHeight"
       :aspect-ratio="props.aspectRatio"
@@ -522,7 +520,6 @@ const chartDefinition = computed(() => (props.definition ?? generatedDefinition.
     <UTooltip
       v-if="hasTooltip"
       :open="!!primaryPoint"
-      :reference="tooltipReference"
       v-bind="tooltipProps"
       :ui="tooltipUi"
     >

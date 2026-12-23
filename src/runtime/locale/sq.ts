@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Mbyll'
     },
+    alertDialog: {
+      cancel: 'Anulo',
+      confirm: 'Vazhdo',
+      pending: 'Po ngarkohet'
+    },
     authForm: {
-      hidePassword: 'Fshih fjalëkalimin',
-      showPassword: 'Shfaq fjalëkalimin',
       submit: 'Vazhdo'
+    },
+    autocomplete: {
+      clear: 'Pastro',
+      loading: 'Po ngarkohet',
+      noData: 'Nuk ka të dhëna',
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      results: '{count} rezultate',
+      trigger: 'Shfaq opsionet'
     },
     banner: {
       close: 'Mbyll'
     },
+    blogPost: {
+      link: 'Lidhja e postimit'
+    },
     breadcrumb: {
       label: 'shtegu i navigimit'
     },
+    button: {
+      pending: 'Po ngarkohet'
+    },
     calendar: {
-      label: 'Data e ngjarjes',
       monthPicker: 'Zgjedhësi i muajit',
       nextMonth: 'Muaji tjetër',
       nextYear: 'Viti tjetër',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slajd',
       slideLabel: '{slide} nga {total}'
+    },
+    changelogVersion: {
+      link: 'Lidhja e versionit'
+    },
+    chart: {
+      label: 'Grafik'
     },
     chatAttachment: {
       uploading: 'Po ngarkohet',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Mendoi',
       thoughtFor: 'Mendoi për {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Zgjidh të gjitha'
+    },
     colorMode: {
       dark: 'I errët',
+      label: 'Modaliteti i ngjyrave',
       light: 'I ndritshëm',
       switchToDark: 'Kalo në modalitetin e errët',
       switchToLight: 'Kalo në modalitetin e ndritshëm',
       system: 'Sistem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Blu',
+      brightness: 'Shkëlqimi',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma dhe ndriçimi',
+      green: 'E gjelbër',
+      hue: 'Nuanca',
+      lightness: 'Ndriçimi',
+      red: 'E kuqe',
+      redGreen: 'E kuqe dhe e gjelbër',
+      saturation: 'Ngopja',
+      saturationBrightness: 'Ngopja dhe shkëlqimi',
+      saturationLightness: 'Ngopja dhe ndriçimi'
+    },
+    command: {
       back: 'Prapa',
       close: 'Mbyll',
       filterPlaceholder: 'Shkruaj një komandë ose kërko…',
+      loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
-      results: 'Rezultatet'
+      pending: 'Po ngarkohet',
+      results: '{count} rezultate'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Kërko…',
-      noMatch: 'Nuk ka të dhëna që përputhen'
+    pageCard: {
+      link: 'Lidhja e kartës'
+    },
+    pageFeature: {
+      link: 'Lidhja e veçorisë'
     },
     drawer: {
-      close: 'Mbyll'
+      close: 'Mbyll',
+      pending: 'Po ngarkohet',
+      resize: 'Ndrysho madhësinë'
+    },
+    editorDragHandle: {
+      label: 'Tërhiqe për ta zhvendosur'
     },
     editorEmojiMenu: {
       label: 'Emoji'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Kthehu në kryefaqe'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Hiq {filename}'
     },
     header: {
       close: 'Mbyll menunë',
       open: 'Hap menunë'
     },
-    inputDate: {
-      day: 'ditë',
-      dayPeriod: 'AM/PM',
-      empty: 'Bosh',
-      era: 'epokë',
-      hour: 'orë',
-      minute: 'minutë',
-      month: 'muaj',
-      second: 'sekondë',
-      timeZoneName: 'zona kohore',
-      year: 'vit'
+    datePicker: {
+      clear: 'Pastro datën',
+      trigger: 'Zgjidh datën',
+      triggerRange: 'Zgjidh datat'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Pastro',
       create: 'Krijo "{label}"',
+      filterPlaceholder: 'Kërko…',
+      loading: 'Po ngarkohet',
       noData: 'Nuk ka të dhëna',
       noMatch: 'Nuk ka të dhëna që përputhen',
+      remove: 'Hiq {label}',
+      removed: '{label} u hoq',
+      results: '{count} rezultate',
+      selectAll: 'Zgjidh të gjitha',
       trigger: 'Shfaq opsionet'
     },
-    inputNumber: {
+    input: {
+      clear: 'Pastro'
+    },
+    numberInput: {
       decrement: 'Zvogëlo',
       increment: 'Rrit',
       roledescription: 'fushë numerike'
     },
-    inputRating: {
-      rate: 'Vlerëso me {value} nga {length}'
+    rating: {
+      rate: 'Vlerëso me {value} nga {length}',
+      rated: 'Vlerësuar me {value} nga {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'orë',
-      minute: 'minutë',
-      second: 'sekondë',
-      timeZoneName: 'zona kohore'
+    resizable: {
+      resize: 'Ndrysho madhësinë'
+    },
+    menu: {
+      pending: 'Po ngarkohet'
+    },
+    navigationMenu: {
+      more: 'Më shumë faqe të {label}'
     },
     listbox: {
-      filterPlaceholder: 'Kërko…',
-      noData: 'Nuk ka të dhëna',
-      noMatch: 'Nuk ka të dhëna që përputhen'
+      noData: 'Nuk ka të dhëna'
     },
-    modal: {
-      close: 'Mbyll'
+    localeSelect: {
+      label: 'Gjuha'
+    },
+    dialog: {
+      close: 'Mbyll',
+      pending: 'Po ngarkohet'
     },
     navbar: {
       close: 'Mbyll panelin anësor',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Faqja {page}',
       prev: 'Faqja e mëparshme'
     },
-    pinInput: {
-      input: 'kodi PIN, karakteri {index} nga {length}'
+    passwordInput: {
+      show: 'Shfaq fjalëkalimin'
     },
     pricingTable: {
-      caption: 'Krahasimi i planeve të çmimeve'
+      caption: 'Krahasimi i planeve të çmimeve',
+      included: 'Përfshihet',
+      notIncluded: 'Nuk përfshihet'
     },
     prose: {
+      card: {
+        link: 'Lidhja e kartës'
+      },
       codeCollapse: {
         closeText: 'Palos',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'vetitë',
         openText: 'Shfaq'
       },
+      field: {
+        required: 'i detyrueshëm'
+      },
       pre: {
         copy: 'Kopjo kodin në kujtesë'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Mbyll',
+      title: 'Navigimi',
       toggle: 'Ndërro'
     },
-    selectMenu: {
-      create: 'Krijo "{label}"',
+    select: {
+      clear: 'Pastro',
       filterPlaceholder: 'Kërko…',
+      loading: 'Po ngarkohet',
+      more: 'edhe {count}',
       noData: 'Nuk ka të dhëna',
-      noMatch: 'Nuk ka të dhëna që përputhen'
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      results: '{count} rezultate',
+      selectAll: 'Zgjidh të gjitha'
     },
     skeleton: {
       label: 'po ngarkohet'
-    },
-    slideover: {
-      close: 'Mbyll'
     },
     slider: {
       max: 'Maksimumi',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Vlera {index} nga {total}'
     },
     stepper: {
-      announcement: 'Hapi {step} nga {total}',
       label: 'përparimi'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Mbyll'
     },
     toaster: {
-      label: 'Njoftim',
+      region: 'Njoftime',
       viewport: 'Njoftime ({hotkey})'
+    },
+    tree: {
+      collapsed: 'I palosur',
+      expanded: 'I zgjeruar',
+      loadFailed: '{label} nuk u ngarkua dot.',
+      loading: 'Po ngarkohet',
+      pending: 'Po ngarkohet'
+    },
+    triggerMenu: {
+      loading: 'Po ngarkohet',
+      noMatch: 'Nuk ka të dhëna që përputhen',
+      pending: 'Po ngarkohet',
+      results: '{count} rezultate'
     }
   }
 })

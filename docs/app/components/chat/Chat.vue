@@ -333,7 +333,7 @@ function clearMessages() {
     </template>
 
     <template #close>
-      <UTooltip text="Close" :kbds="['meta', 'i']">
+      <UTooltip text="Close" :kbds="['mod', 'i']">
         <UButton
           :icon="studioIcons.panelRightClose"
           color="neutral"
@@ -369,7 +369,7 @@ function clearMessages() {
               v-for="category in suggestions"
               :key="category.category"
               orientation="vertical"
-              :items="[{ label: category.category, type: 'label' }, ...category.items.map(item => ({ label: item, onSelect: () => askQuestion(item) }))]"
+              :items="[{ type: 'group', label: category.category, items: category.items.map(item => ({ label: item, onSelect: () => askQuestion(item) })) }]"
             />
           </div>
         </template>

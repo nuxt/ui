@@ -6,7 +6,6 @@ export default defineAppConfig({
     position: 'bottom-end' as const,
     duration: 5000,
     max: 5,
-    expand: false,
-    disableSwipe: false
+    expand: false
   }
 })

@@ -1,0 +1,979 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FileInput > renders with accept correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" accept="image/*" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with actions slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="file-input-actions" class="relative flex flex-wrap gap-1.5 shrink-0 mt-4">Actions slot</div>
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with ariaLabel correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button aria-label="Aria label" class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with class correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] w-full gap-4" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with default slot correctly 1`] = `"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">Default slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;"></div>"`;
+
+exports[`FileInput > renders with description correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <div data-slot="file-input-description" class="text-muted mt-1">SVG, PNG, JPG or GIF (max. 2MB)</div>
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with description slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <div data-slot="file-input-description" class="text-muted mt-1">Description slot</div>
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with disabled correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input" data-disabled="">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint cursor-not-allowed opacity-(--ui-disabled-opacity)" data-disabled=""><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button" disabled="" data-disabled="">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with disabled correctly 2`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input" data-disabled="">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint cursor-not-allowed opacity-(--ui-disabled-opacity)" data-disabled=""><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button" disabled="" data-disabled="">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with disabled variant button correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input" data-disabled="">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-(--ui-control-py) text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint cursor-not-allowed opacity-(--ui-disabled-opacity)" data-disabled=""><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button" disabled="" data-disabled="">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center"><span class="iconify i-lucide:upload shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="file-input-icon"></span>
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" disabled="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with file slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0">File slot</div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with file-leading slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0">File leading slot<div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with file-name slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">File name slot</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with file-size slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">File size slot</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with file-trailing slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div>File trailing slot
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with fileDelete correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with fileDeleteIcon correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with fileIcon correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:house shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with files slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>Files slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with files-bottom slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div>Files bottom slot<input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with files-top slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>Files top slot<div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with highlight correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint border-accent hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with highlight neutral correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-neutral)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint border-accent hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with icon correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:image shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with id correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button id="id" class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with label correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button"><span class="sr-only">Drop your image here</span></button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-label" class="font-medium text-default mt-2">Drop your image here</div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with label slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button aria-labelledby="v-0-0" class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <div id="v-0-0" data-slot="file-input-label" class="font-medium text-default mt-2">Label slot</div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with layout grid correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with layout grid multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full" data-slot="file-input-list" role="list">
+      <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) p-0 aspect-square" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+        <!--v-if--></span>
+        <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with layout list correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] gap-2 items-start" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div class="flex flex-col w-full gap-2" data-slot="file-input-list" role="list">
+    <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) min-w-0 flex items-center border border-default rounded-md w-full" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="file.png" width="32" height="32" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex flex-col min-w-0"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) ms-auto -my-(--ui-control-py) -me-(--ui-control-py)" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with layout list multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] gap-2 items-start" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div class="flex flex-col w-full gap-2" data-slot="file-input-list" role="list">
+    <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) min-w-0 flex items-center border border-default rounded-md w-full" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><img class="size-full rounded-[inherit] object-cover" alt="file.png" width="32" height="32" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex flex-col min-w-0"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) ms-auto -my-(--ui-control-py) -me-(--ui-control-py)" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with leading slot correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3">Leading slot
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with modelValue correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full" data-slot="file-input-list" role="list">
+      <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) p-0 aspect-square" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+        <!--v-if--></span>
+        <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with name correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" name="name" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with neutral color correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-neutral)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with position inside correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <div data-slot="file-input-list" role="list">
+      <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+        <!--v-if--></span>
+        <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with position inside multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full" data-slot="file-input-list" role="list">
+      <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) p-0 aspect-square" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+        <!--v-if--></span>
+        <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with position outside correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with position outside multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full" data-slot="file-input-list" role="list">
+      <div class="relative outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) p-0 aspect-square" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+        <!--v-if--></span>
+        <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with required correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input" data-required="">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button" data-required="">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with required correctly 2`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input" data-required="">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button" data-required="">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" required="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders with ui correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint rounded-xl"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without dropzone correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without fileDelete correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><img class="size-full rounded-[inherit] object-cover" alt="file.png" src="blob:mock-url-file.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div>
+      <!--v-if-->
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without fileImage correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <div data-slot="file-input-list" role="list">
+    <div class="outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-xs gap-(--ui-control-gap) absolute inset-0 p-0" data-slot="file-input-item" role="listitem" tabindex="0"><span data-slot="file-input-file-leading-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] text-base shrink-0 size-full rounded-lg"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:file shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span><span class="sr-only">file.png</span></span>
+      <!--v-if--></span>
+      <div data-slot="file-input-file-wrapper" class="flex-col min-w-0 hidden"><span data-slot="file-input-file-name" class="text-default truncate">file.png</span><span data-slot="file-input-file-size" class="text-muted truncate">0 bytes</span></div><button data-slot="file-input-item-remove" class="font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) absolute -top-1.5 -inset-e-1.5 p-0 rounded-full border-2 border-bg" tabindex="-1" aria-label="Remove file.png" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button>
+    </div>
+  </div><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without interactive correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint">
+    <!--v-if-->
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without preview correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;
+
+exports[`FileInput > renders without preview with multiple correctly 1`] = `
+"<div class="relative flex flex-col [--ui-accent:var(--ui-primary)] [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:calc(var(--ui-control-py-md)-(var(--ui-control-text-md--leading)-var(--ui-control-text-md--line-height))/2)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)]" data-slot="file-input">
+  <div data-slot="file-input-dropzone" class="relative w-full flex-1 bg-default border border-default flex flex-col gap-2 items-stretch justify-center rounded-lg transition-[background] ease-out has-[>[data-slot=file-input-trigger]:focus-visible]:border-accent data-drag-reject:border-error has-[>[data-invalid]]:border-error has-[>[data-invalid]]:[--ui-accent:var(--ui-error)] p-4 text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) border-dashed data-dragging:bg-tint hover:bg-tint"><button class="absolute inset-0 rounded-[inherit] outline-accent-focus focus-visible:outline-(length:--ui-focus-width) disabled:cursor-not-allowed" data-slot="file-input-trigger" type="button">
+      <!--v-if-->
+    </button>
+    <!--v-if-->
+    <div data-slot="file-input-wrapper" class="flex flex-col items-center justify-center text-center px-4 py-3"><span data-slot="file-input-avatar" data-loading-status="idle" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-8 text-base shrink-0"><!--v-if--><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="idle"><span class="iconify i-lucide:upload shrink-0 text-accent-muted" aria-hidden="true" data-slot="avatar-icon"></span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+  </div>
+  <!--v-if--><input data-slot="file-input-input" type="file" multiple="" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 1px; height: 1px; margin: 0px; padding: 0px; border: 0px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;">
+</div>"
+`;

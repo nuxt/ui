@@ -15,7 +15,7 @@ links:
 
 Use the Form component to validate form data using any validation library supporting [Standard Schema](https://github.com/standard-schema/standard-schema) such as [Valibot](https://github.com/fabian-hiller/valibot), [Zod](https://github.com/colinhacks/zod), [Regle](https://github.com/victorgarciaesgi/regle), [Yup](https://github.com/jquense/yup), [Joi](https://github.com/hapijs/joi) or [Superstruct](https://github.com/ianstormtaylor/superstruct) or your own validation logic.
 
-It works with the [FormField](/docs/components/form-field) component to display error messages around form elements automatically.
+It works with the [Field](/docs/components/field) component to display error messages around form elements automatically.
 
 ### Schema validation
 
@@ -85,7 +85,7 @@ Use the `validate` prop to apply your own validation logic.
 The validation function must return a list of errors with the following attributes:
 
 - `message` - the error message to display.
-- `name` - the `name` of the `FormField` to send the error to.
+- `name` - the `name` of the `Field` to send the error to.
 
 ::tip
 It can be used alongside the `schema` prop to handle complex use cases.
@@ -101,12 +101,12 @@ props:
 
 ### Error reporting
 
-Errors are matched to the corresponding [FormField](/docs/components/form-field) using its `name` prop. An error on the `email` field is shown by `<FormField name="email">`{lang="vue"}.
+Errors are matched to the corresponding [Field](/docs/components/field) using its `name` prop. An error on the `email` field is shown by `<UField name="email">`{lang="vue"}.
 
-Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<FormField name="user.email">`{lang="vue"}.
+Nested fields are matched using dot notation. A schema like `{ user: z.object({ email: z.string() }) }`{lang="ts"} will be applied to `<UField name="user.email">`{lang="vue"}.
 
 ::warning
-Errors on array items include the index in their name (like `tags.0`, `tags.1`) and won't match `<FormField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like [InputTags](/docs/components/input-tags).
+Errors on array items include the index in their name (like `tags.0`, `tags.1`) and won't match `<UField name="tags">`{lang="vue"} by `name` alone. Use the `error-pattern` prop with a regular expression like `/^tags\..+/`{lang="ts"} to capture them. This is especially useful for components like a [Combobox](/docs/components/combobox) with `multiple`.
 ::
 
 ::component-example
@@ -159,7 +159,7 @@ You can use the `useFormField` composable to implement this inside your own comp
 You can listen to the `@error` event to handle errors. This event is triggered when the form is submitted and contains an array of `FormError` objects with the following fields:
 
 - `id` - the input's `id`.
-- `name` - the `name` of the `FormField`
+- `name` - the `name` of the `Field`
 - `message` - the error message to display.
 
 Here's an example that focuses the first input element with an error after the form is submitted:
@@ -172,6 +172,20 @@ props:
   class: 'w-60'
 ---
 ::
+
+### Form data
+
+The `@submit` event has a `formData` with the values of the named controls. Read it instead of `new FormData(event.target)`: with `loading-auto`, the controls are disabled during the submit, and a disabled control is left out of a `FormData`.
+
+### Reset
+
+A button with `type="reset"` resets the form. Each control goes back to its `default-value`, or `default-checked` on a Checkbox or a Switch. The errors are cleared, and `dirtyFields`, `touchedFields` and `blurredFields` are emptied. A reset doesn't validate.
+
+::note
+Without `default-value`, an Input, a Textarea or a PasswordInput empties and the other controls keep their value.
+::
+
+To reset from your code, set the `state` back and call `form.clear()`. A control bound with `v-model` empties when its value goes back to `undefined`.
 
 ### HTML5 validation :badge{label="4.5+" class="align-middle"}
 

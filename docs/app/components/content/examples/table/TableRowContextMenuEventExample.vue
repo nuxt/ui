@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
-import type { ContextMenuItem, TableColumn, TableRow } from '@nuxt/ui'
+import type { MenuItem, TableColumn, TableRow } from '@nuxt/ui'
 import { useClipboard } from '@vueuse/core'
 
 const UBadge = resolveComponent('UBadge')
@@ -110,28 +110,29 @@ const columns: TableColumn<Payment>[] = [{
   }
 }]
 
-const items = ref<ContextMenuItem[]>([])
+const items = ref<MenuItem[]>([])
 
 function getRowItems(row: TableRow<Payment>) {
   return [{
-    type: 'label' as const,
-    label: 'Actions'
-  }, {
-    label: 'Copy payment ID',
-    onSelect() {
-      copy(row.original.id)
+    type: 'group' as const,
+    label: 'Actions',
+    items: [{
+      label: 'Copy payment ID',
+      onSelect() {
+        copy(row.original.id)
 
-      toast.add({
-        title: 'Payment ID copied to clipboard!',
-        color: 'success',
-        icon: 'i-lucide-circle-check'
-      })
-    }
-  }, {
-    label: row.getIsExpanded() ? 'Collapse' : 'Expand',
-    onSelect() {
-      row.toggleExpanded()
-    }
+        toast.add({
+          title: 'Payment ID copied to clipboard!',
+          color: 'success',
+          icon: 'i-lucide-circle-check'
+        })
+      }
+    }, {
+      label: row.getIsExpanded() ? 'Collapse' : 'Expand',
+      onSelect() {
+        row.toggleExpanded()
+      }
+    }]
   }, {
     type: 'separator' as const
   }, {
@@ -147,16 +148,18 @@ function onContextmenu(_e: Event, row: TableRow<Payment>) {
 </script>
 
 <template>
-  <UContextMenu :items="items">
-    <UTable
-      :data="data"
-      :columns="columns"
-      class="flex-1"
-      @contextmenu="onContextmenu"
-    >
-      <template #expanded="{ row }">
-        <pre>{{ row.original }}</pre>
-      </template>
-    </UTable>
-  </UContextMenu>
+  <UMenu :items="items">
+    <template #context>
+      <UTable
+        :data="data"
+        :columns="columns"
+        class="flex-1"
+        @contextmenu="onContextmenu"
+      >
+        <template #expanded="{ row }">
+          <pre>{{ row.original }}</pre>
+        </template>
+      </UTable>
+    </template>
+  </UMenu>
 </template>

@@ -124,7 +124,7 @@ props:
 ::
 
 ::note
-It's used this way in the [`CommandPalette`](/docs/components/command-palette), [`InputMenu`](/docs/components/input-menu), [`Select`](/docs/components/select) or [`SelectMenu`](/docs/components/select-menu) components for example.
+It's used this way in the [`Command`](/docs/components/command), [`Combobox`](/docs/components/combobox) or [`Select`](/docs/components/select) components for example.
 ::
 
 ## Examples

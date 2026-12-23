@@ -181,7 +181,7 @@ const globalFilter = ref('')
     <div class="flex justify-end border-t border-default pt-4 px-4">
       <UPagination
         :page="pagination.pageIndex + 1"
-        :items-per-page="pagination.pageSize"
+        :page-size="pagination.pageSize"
         :total="table?.tableApi?.getFilteredRowModel().rows.length"
         @update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
       />

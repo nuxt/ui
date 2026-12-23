@@ -35,7 +35,7 @@ export interface AvatarGroupSlots {
 
 <script setup lang="ts">
 import { computed, provide } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { avatarGroupInjectionKey } from '../composables/useAvatarGroup'
 import { tv } from '../utils/tv'

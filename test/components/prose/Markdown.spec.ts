@@ -62,7 +62,7 @@ describe.each(Object.entries(renderers))('markdown through %s', (_, render) => {
 
   it('keeps the open items of an accordion', async () => {
     const wrapper = await render(`::accordion\n---\ndefaultValue:\n  - '1'\n---\n:::accordion-item{label="a"}\nb\n:::\n:::accordion-item{label="c"}\nd\n:::\n::`)
-    expect(wrapper.findAll('[data-slot="accordion-item"]').map(item => item.attributes('data-state'))).toEqual(['closed', 'open'])
+    expect(wrapper.findAll('[data-slot="accordion-item"]').map(item => item.attributes('data-open') !== undefined)).toEqual([false, true])
   })
 
   it('keeps the items built from the slot over a string `items`', async () => {

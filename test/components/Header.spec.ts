@@ -3,16 +3,16 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Header from '../../src/runtime/components/Header.vue'
-import Modal from '../../src/runtime/components/Modal.vue'
+import Dialog from '../../src/runtime/components/Dialog.vue'
 
 describe('Header', () => {
   renderEach(Header, [
     // Props
     ['with title', { props: { title: 'Documentation' } }],
     ['with to', { props: { to: '/docs' } }],
-    ['with mode modal', { props: { open: true, mode: 'modal', menu: { portal: false } } }],
-    ['with mode slideover', { props: { open: true, mode: 'slideover', menu: { portal: false } } }],
-    ['with mode drawer', { props: { open: true, mode: 'drawer', menu: { portal: false } } }],
+    ['with mode dialog', { props: { open: true, mode: 'dialog' } }],
+    ['with mode drawer from the bottom', { props: { open: true, mode: 'drawer', menu: { side: 'bottom' } } }],
+    ['with mode drawer', { props: { open: true, mode: 'drawer' } }],
     ['without toggle', { props: { toggle: false } }],
     ['with toggle', { props: { toggle: { color: 'primary', variant: 'solid' } } }],
     ['with toggleSide', { props: { toggleSide: 'start' } }],
@@ -44,7 +44,7 @@ describe('Header', () => {
   })
 
   it('labels the menu dialog with the translated toggle label', async () => {
-    const wrapper = await mountSuspended(Header, { props: { open: true, menu: { portal: false } } })
+    const wrapper = await mountSuspended(Header, { props: { open: true } })
     await vi.dynamicImportSettled()
 
     const dialog = wrapper.find('[role="dialog"]')
@@ -56,19 +56,19 @@ describe('Header', () => {
   })
 
   it('mounts the menu once opened', async () => {
-    const wrapper = await mountSuspended(Header, { props: { menu: { portal: false } }, slots: { body: () => 'Body slot' } })
+    const wrapper = await mountSuspended(Header, { props: {}, slots: { body: () => 'Body slot' } })
 
-    expect(wrapper.findComponent(Modal).exists()).toBe(false)
+    expect(wrapper.findComponent(Dialog).exists()).toBe(false)
 
-    await wrapper.find('[data-slot="header-toggle"]').trigger('click')
+    await wrapper.find('button[aria-expanded]').trigger('click')
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Body slot')
   })
 
   it('sets `aria-expanded` on the toggle', async () => {
-    const wrapper = await mountSuspended(Header, { props: { menu: { portal: false } } })
-    const toggle = wrapper.find('[data-slot="header-toggle"]')
+    const wrapper = await mountSuspended(Header, { props: {} })
+    const toggle = wrapper.find('button[aria-expanded]')
 
     expect(toggle.attributes('aria-expanded')).toBe('false')
 
@@ -78,7 +78,7 @@ describe('Header', () => {
   })
 
   it('mounts the menu before opening with `unmountOnHide: false`', async () => {
-    const wrapper = await mountSuspended(Header, { props: { menu: { portal: false, unmountOnHide: false } }, slots: { body: () => 'Body slot' } })
+    const wrapper = await mountSuspended(Header, { props: { menu: { content: { keepMounted: true } } }, slots: { body: () => 'Body slot' } })
     await vi.dynamicImportSettled()
 
     expect(wrapper.find('[role="dialog"]').text()).toContain('Body slot')

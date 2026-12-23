@@ -196,7 +196,7 @@ const urlSearchParams = computed(() => {
           <div v-if="props.options?.length || !!slots.options" class="flex gap-4 p-4 border-b border-default dark:border-strong">
             <slot name="options" />
 
-            <UFormField
+            <UField
               v-for="option in props.options"
               :key="option.name"
               :label="option.label"
@@ -209,12 +209,10 @@ const urlSearchParams = computed(() => {
                 container: 'mt-0'
               }"
             >
-              <USelectMenu
+              <USelect
                 v-if="option.items?.length"
                 :model-value="get(optionsValues, option.name)"
                 :items="option.items"
-                :filter="false"
-                :value-key="option.name.toLowerCase().endsWith('color') ? 'value' : undefined"
                 color="neutral"
                 variant="soft"
                 class="rounded-sm rounded-l-none min-w-12"
@@ -231,7 +229,7 @@ const urlSearchParams = computed(() => {
                     class="size-2"
                   />
                 </template>
-              </USelectMenu>
+              </USelect>
               <UInput
                 v-else
                 :model-value="get(optionsValues, option.name)"
@@ -241,7 +239,7 @@ const urlSearchParams = computed(() => {
                 class="rounded-sm rounded-l-none min-w-12"
                 @update:model-value="set(optionsValues, option.name, $event)"
               />
-            </UFormField>
+            </UField>
           </div>
 
           <iframe

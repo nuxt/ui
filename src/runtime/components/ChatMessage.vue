@@ -44,11 +44,6 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
    * @defaultValue false
    */
   compact?: boolean
-  /**
-   * @deprecated Use `parts` instead. (https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0#content--parts-array)
-   * Use to display the content of the message.
-   */
-  content?: string
   class?: any
   ui?: ChatMessage['slots']
 }
@@ -58,7 +53,7 @@ export interface ChatMessageSlots<TMetadata = unknown, TDataParts extends UIData
   leading?(props: UIMessage<TMetadata, TDataParts, TTools> & { avatar: ChatMessageProps<TMetadata, TDataParts, TTools>['avatar'], ui: ChatMessage['ui'] }): VNode[]
   files?(props: Omit<UIMessage<TMetadata, TDataParts, TTools>, 'parts'> & { parts: FileUIPart[] }): VNode[]
   body?(props: UIMessage<TMetadata, TDataParts, TTools>): VNode[]
-  content?(props: UIMessage<TMetadata, TDataParts, TTools> & { content?: string }): VNode[]
+  content?(props: UIMessage<TMetadata, TDataParts, TTools>): VNode[]
   /**
    * Render each part of the message, parts the slot doesn't render fall back to the default output.
    * Ignored when the `content` slot is used.
@@ -70,7 +65,7 @@ export interface ChatMessageSlots<TMetadata = unknown, TDataParts extends UIData
 
 <script setup lang="ts" generic="TMetadata, TDataParts extends UIDataTypes, TTools extends UITools">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -95,9 +90,9 @@ function isTextPart(part: { type: string }): part is TextUIPart {
 const fileParts = computed(() => props.parts?.filter((part): part is FileUIPart => part.type === 'file') ?? [])
 const textParts = computed(() => props.parts?.filter(isTextPart) ?? [])
 
-const hasContent = computed(() => !!props.content || !!textParts.value.length || !!slots.content || (!!slots.part && !!props.parts?.length))
+const hasContent = computed(() => !!textParts.value.length || !!slots.content || (!!slots.part && !!props.parts?.length))
 
-const messageProps = computed(() => omit(props, ['as', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'compact', 'class', 'ui', 'content']))
+const messageProps = computed(() => omit(props, ['as', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'compact', 'class', 'ui']))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -131,16 +126,13 @@ const ui = computed(() => tv(theme, overrides.value)({
       <div v-if="hasContent || props.actions || !!slots.actions || !!slots.body" data-slot="chat-message-body" :class="ui.body({ class: props.ui?.body })">
         <slot name="body" v-bind="{ ...messageProps }">
           <div v-if="hasContent" data-slot="chat-message-content" :class="ui.content({ class: props.ui?.content })">
-            <slot name="content" v-bind="{ ...messageProps, content: props.content }">
+            <slot name="content" v-bind="{ ...messageProps }">
               <template v-if="!!slots.part && props.parts?.length">
                 <template v-for="(part, index) in props.parts" :key="`${props.id}-${part.type}-${index}`">
                   <slot name="part" :part="part" :index="index" :message="messageProps">
                     <span v-if="isTextPart(part)" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ part.text }}</span>
                   </slot>
                 </template>
-              </template>
-              <template v-else-if="props.content">
-                {{ props.content }}
               </template>
               <template v-else>
                 <span v-for="(part, index) in textParts" :key="`${props.id}-${part.type}-${index}`" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ part.text }}</span>

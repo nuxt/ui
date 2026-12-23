@@ -26,12 +26,14 @@ export interface PageSurroundProps<T extends PageSurroundLink = PageSurroundLink
   as?: any
   /**
    * The icon displayed in the prev link.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.arrowLeft
    * @IconifyIcon
    */
   prevIcon?: IconProps['name']
   /**
    * The icon displayed in the next link.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.arrowRight
    * @IconifyIcon
    */
@@ -53,10 +55,9 @@ export interface PageSurroundSlots<T extends PageSurroundLink = PageSurroundLink
 
 <script setup lang="ts" generic="T extends PageSurroundLink">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 import ULink from './Link.vue'
@@ -70,7 +71,6 @@ defineSlots<PageSurroundSlots<T>>()
 
 const props = useComponentProps<PageSurroundProps<T>>('pageSurround', _props, theme)
 
-const { dir } = useLocale()
 const appConfig = useThemeConfig() as PageSurround['AppConfig']
 const overrides = useComponentOverrides((ui: PageSurround['AppConfig']['ui']) => ui.pageSurround)
 const prefix = usePrefix()
@@ -87,9 +87,9 @@ const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: 
 const ui = computed(() => tv(theme, overrides.value)())
 
 // eslint-disable-next-line vue/no-dupe-keys
-const prevIcon = computed(() => props.prevIcon || (dir.value === 'rtl' ? appConfig.ui.icons.arrowRight : appConfig.ui.icons.arrowLeft))
+const prevIcon = computed(() => props.prevIcon || appConfig.ui.icons.arrowLeft)
 // eslint-disable-next-line vue/no-dupe-keys
-const nextIcon = computed(() => props.nextIcon || (dir.value === 'rtl' ? appConfig.ui.icons.arrowLeft : appConfig.ui.icons.arrowRight))
+const nextIcon = computed(() => props.nextIcon || appConfig.ui.icons.arrowRight)
 </script>
 
 <template>
@@ -98,7 +98,7 @@ const nextIcon = computed(() => props.nextIcon || (dir.value === 'rtl' ? appConf
       <slot name="link" :link="(link as T)" :ui="ui">
         <div data-slot="page-surround-link-leading" :class="ui.linkLeading({ class: [props.ui?.linkLeading, link.ui?.linkLeading] })">
           <slot name="link-leading" :link="(link as T)" :ui="ui">
-            <UIcon :name="link.icon || icon" data-slot="page-surround-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, link.ui?.linkLeadingIcon], direction })" />
+            <UIcon :name="link.icon || icon" :data-mirror="link.icon ? undefined : ''" data-slot="page-surround-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, link.ui?.linkLeadingIcon], direction })" />
           </slot>
         </div>
 

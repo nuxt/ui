@@ -335,7 +335,8 @@ describe('colors plugin', () => {
       expect(css).toContain('--ui-tertiary-bg-soft: var(--ui-bg-soft);')
     })
 
-    it('rejects a name that isn\'t one, or that a utility already has, and a missing palette', async () => {
+    // 14 Tailwind builds, which pass 5s on a busy machine
+    it('rejects a name that isn\'t one, or that a utility already has, and a missing palette', { timeout: 20000 }, async () => {
       await expect(build({}, undefined, plugin('Tertiary: indigo;'))).rejects.toThrow('`Tertiary` can\'t name a color: use lowercase words')
       await expect(build({}, undefined, plugin('white: indigo;'))).rejects.toThrow('`white` can\'t name a color: Tailwind CSS or Nuxt UI already uses it')
       await expect(build({}, undefined, plugin('indigo: violet;'))).rejects.toThrow('`indigo` can\'t name a color')

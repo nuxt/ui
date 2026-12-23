@@ -6,7 +6,6 @@ import PricingPlan from '../../src/runtime/components/PricingPlan.vue'
 import theme from '#build/ui/pricing-plan'
 
 describe('PricingPlan', () => {
-  const variants = Object.keys(theme.variants.variant) as any
   const orientations = Object.keys(theme.variants.orientation) as any
 
   const props = {
@@ -46,7 +45,6 @@ describe('PricingPlan', () => {
     ['with terms', { props: { terms: 'Terms' } }],
     ['with scale', { props: { ...props, scale: true } }],
     ['with highlight', { props: { ...props, highlight: true } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...props, variant } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation } }]),
     ['with as', { props: { ...props, as: 'section' } }],
     ['with as object', { props: { ...props, title: 'Title', as: { root: 'section', title: 'h3' } } }],

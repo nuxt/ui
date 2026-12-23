@@ -3,12 +3,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Empty from '../../src/runtime/components/Empty.vue'
-import theme from '#build/ui/empty'
 
 describe('Empty', () => {
-  const variants = Object.keys(theme.variants.variant) as any
-  const sizes = Object.keys(theme.variants.size) as any
-
   const props = {
     icon: 'i-lucide-file',
     title: 'Title',
@@ -28,8 +24,6 @@ describe('Empty', () => {
     ['with loading', { props: { icon: 'i-lucide-file', title: 'Title', loading: true } }],
     ['with loading without icon', { props: { title: 'Title', loading: true } }],
     ['with loadingIcon', { props: { icon: 'i-lucide-file', title: 'Title', loading: true, loadingIcon: 'i-lucide-loader' } }],
-    ...variants.map((variant: string) => [`with primary variant ${variant}`, { props: { ...props, variant } }]),
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { ...props, size } }]),
     ['with class', { props: { ...props, class: 'gap-6' } }],
     ['with ui', { props: { ...props, ui: {} } }],
     // Slots

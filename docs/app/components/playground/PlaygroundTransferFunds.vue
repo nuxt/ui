@@ -23,12 +23,12 @@ const to = ref('savings')
         </p>
       </div>
 
-      <UFormField label="Amount">
-        <UInputNumber
+      <UField label="Amount">
+        <UNumberInput
           v-model="amount"
           :min="0"
           :max="5000"
-          :format-options="{ style: 'currency', currency: 'USD' }"
+          :format="{ style: 'currency', currency: 'USD' }"
           class="w-full"
         />
         <USlider
@@ -39,15 +39,15 @@ const to = ref('savings')
           aria-label="Amount"
           class="mt-3"
         />
-      </UFormField>
+      </UField>
 
-      <UFormField label="From">
+      <UField label="From">
         <USelect v-model="from" :items="accounts" class="w-full" />
-      </UFormField>
+      </UField>
 
-      <UFormField label="To">
+      <UField label="To">
         <USelect v-model="to" :items="accounts" class="w-full" />
-      </UFormField>
+      </UField>
 
       <div class="space-y-1.5 text-sm">
         <div class="flex justify-between">

@@ -4,9 +4,9 @@ import * as proseComponents from '@nuxt/ui/components/prose'
 
 const ui = {
   prose: {
-    h2: { base: 'text-primary' },
-    blockquote: { base: 'not-italic border-primary' },
-    ul: { base: 'marker:text-primary' }
+    h2: { root: 'text-primary' },
+    blockquote: { root: 'not-italic border-primary' },
+    ul: { root: 'marker:text-primary' }
   }
 }
 

@@ -1,151 +1,264 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Popover > renders with anchor slot correctly 1`] = `
-"<!--v-if-->
-Anchor slot
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr"></div>
-</div>
-
-
-
-<!--teleport end-->"
-`;
-
 exports[`Popover > renders with arrow correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <div class="size-2.5 rotate-45 bg-overlay border-default data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-1/2 data-[side=bottom]:border-s data-[side=bottom]:border-t data-[side=top]:bottom-0 data-[side=top]:translate-y-1/2 data-[side=top]:border-e data-[side=top]:border-b data-[side=left]:right-0 data-[side=left]:translate-x-1/2 data-[side=left]:border-e data-[side=left]:border-t data-[side=right]:left-0 data-[side=right]:-translate-x-1/2 data-[side=right]:border-s data-[side=right]:border-b" data-slot="popover-arrow" aria-hidden="true" data-open=""></div>
+</div>"
+`;
 
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr"><span style="position: absolute; top: 0px; transform-origin: center 0; transform: rotate(180deg); visibility: hidden;"><svg width="10" height="5" rounded="true" viewBox="0 0 12 6" preserveAspectRatio="none" data-slot="popover-arrow" class="fill-bg stroke-default" style="display: block;"><path d="M0 0L4.58579 4.58579C5.36683 5.36683 6.63316 5.36684 7.41421 4.58579L12 0"></path></svg></span></div>
-</div>
-
-
-
-<!--teleport end-->"
+exports[`Popover > renders with as correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h3 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h3>
+      <div class="mt-1 text-muted text-sm" data-slot="popover-description" id="ui-sdk-v-0-0-0-description">Description</div>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Popover > renders with class correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
+<div data-slot="popover-content" class="bg-overlay rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none shadow-xl" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with close correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div><button data-slot="popover-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) ms-auto" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button>
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with close props correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <!--v-if--><button data-slot="popover-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) -my-(--ui-control-py) -me-(--ui-control-py) ms-auto" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span><span data-slot="button-label" class="truncate">Dismiss</span>
+      <!--v-if-->
+    </button>
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto shadow-xl" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr"></div>
-</div>
+exports[`Popover > renders with close slot correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <!--v-if--><button data-slot="popover-close" type="button">Close slot</button>
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with closeIcon correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <!--v-if--><button data-slot="popover-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) ms-auto" aria-label="Close" type="button"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button>
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with content anchor correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->Content slot
+  <!--v-if-->
+</div>"
+`;
 
-<!--teleport end-->"
+exports[`Popover > renders with content correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Popover > renders with content keepMounted correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" hidden="" data-closed="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->Content slot
+  <!--v-if-->
+</div>"
+`;
+
+exports[`Popover > renders with content slot and title correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4 pb-0">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="popover-description" id="ui-sdk-v-0-0-0-description">Description</p>
+    </div><button data-slot="popover-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py) ms-auto" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+      <!--v-if-->
+      <!--v-if-->
+    </button>
+  </div>Content slot
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Popover > renders with content slot correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr">Content slot
-    <!--v-if-->
-  </div>
-</div>
-
-
-
-<!--teleport end-->"
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->Content slot
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Popover > renders with default slot correctly 1`] = `
-"Default slot
-<!--v-if-->
-<!--teleport start-->
+"<button data-slot="popover-trigger" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="ui-sdk-v-0-0-0-content" data-open="" type="button">Default slot</button>
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with default slot element correctly 1`] = `
+"<a data-slot="popover-trigger" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="ui-sdk-v-0-0-0-content" data-open="" href="#">Default slot</a>
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with description correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <p class="mt-1 text-muted text-sm" data-slot="popover-description" id="ui-sdk-v-0-0-0-description">Description</p>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-1" data-state="open" aria-labelledby="reka-popover-trigger-v-0-0-0" role="dialog" data-side="bottom" data-align="center" dir="ltr"></div>
-</div>
+exports[`Popover > renders with description slot correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <!--v-if-->
+      <p class="mt-1 text-muted text-sm" data-slot="popover-description" id="ui-sdk-v-0-0-0-description">Description slot</p>
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with modal correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" aria-modal="true" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
+`;
 
-
-<!--teleport end-->"
+exports[`Popover > renders with modal trap-focus correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Popover > renders with open correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr"></div>
-</div>
-
-
-
-<!--teleport end-->"
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
-exports[`Popover > renders with reference correctly 1`] = `
+exports[`Popover > renders with presentation sheet correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr">Content slot
+<div data-slot="popover-viewport">
+  <div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" data-presentation="sheet" hidden="">
+    <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+      <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+        <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+    </div>
     <!--v-if-->
   </div>
-</div>
+</div>"
+`;
 
+exports[`Popover > renders with title correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
+exports[`Popover > renders with title slot correctly 1`] = `
+"<!--v-if-->
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-sm text-strong font-semibold" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title slot</h2>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</div>"
+`;
 
-<!--teleport end-->"
+exports[`Popover > renders with trigger correctly 1`] = `
+"<button data-slot="popover-trigger" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="ui-sdk-v-0-0-0-content" data-open="" type="button" disabled="" data-disabled="" aria-keyshortcuts="Control+J">Open</button>
+<div data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-trigger" data-presentation="popover">
+  <!--v-if-->
+  <!--v-if-->
+</div>"
 `;
 
 exports[`Popover > renders with ui correctly 1`] = `
 "<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto shadow-xl" id="reka-popover-content-v-0-0-0" data-state="open" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr"></div>
-</div>
-
-
-
-<!--teleport end-->"
-`;
-
-exports[`Popover > renders with unmountOnHide correctly 1`] = `
-"<!--v-if-->
-<!--v-if-->
-<!--teleport start-->
-
-
-
-<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content; display: none;">
-  <div data-dismissable-layer="" style="--reka-popover-content-transform-origin: var(--reka-popper-transform-origin); --reka-popover-content-available-width: var(--reka-popper-available-width); --reka-popover-content-available-height: var(--reka-popper-available-height); --reka-popover-trigger-width: var(--reka-popper-anchor-width); --reka-popover-trigger-height: var(--reka-popper-anchor-height); animation: none;" tabindex="-1" data-slot="popover-content" class="bg-overlay shadow-lg rounded-md ring ring-default data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-popover-content-transform-origin) focus:outline-none pointer-events-auto" id="reka-popover-content-v-0-0-0" data-state="closed" aria-labelledby="" role="dialog" data-side="bottom" data-align="center" dir="ltr">Content slot
+<div data-slot="popover-content" class="bg-overlay rounded-md ring ring-default origin-(--transform-origin) focus:outline-none pointer-events-auto transition-[opacity,scale] duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:transition-none shadow-xl" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" data-presentation="popover">
+  <div data-slot="popover-header" class="flex items-start gap-1.5 p-4">
+    <div data-slot="popover-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-semibold text-lg" data-slot="popover-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+      <!--v-if-->
+    </div>
     <!--v-if-->
   </div>
-</div>
-
-
-
-<!--teleport end-->"
+  <!--v-if-->
+</div>"
 `;

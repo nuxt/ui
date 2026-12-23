@@ -154,12 +154,22 @@ export function keepPanels(event: Event) {
 }
 
 /**
+ * The same as an `open-change` handler: a press on studio chrome marked
+ * data-keep-panels doesn't close the panel.
+ */
+export function keepPanelsOpen(open: boolean, details: { event?: Event, cancel: () => void }) {
+  if (!open && (details.event?.target as HTMLElement | null)?.closest?.('[data-keep-panels]')) {
+    details.cancel()
+  }
+}
+
+/**
  * One footprint for every toolbar popover: a fixed width on the
  * bar, the trigger's own width when stacked in the mobile menu. Scroll lives
  * on the popover content so panels and listboxes cap the same way.
  */
 export function toolbarPanelClass(vertical?: boolean): string[] {
-  return [vertical ? 'w-(--reka-popper-anchor-width)' : 'w-64 max-w-[calc(100vw-2rem)]', 'max-h-[70vh] overflow-y-auto']
+  return [vertical ? 'w-(--anchor-width)' : 'w-64 max-w-[calc(100vw-2rem)]', 'max-h-[70vh] overflow-y-auto']
 }
 
 /**

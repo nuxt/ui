@@ -4,7 +4,7 @@ const appConfig = useAppConfig()
 
 <template>
   <div>
-    <UFormField
+    <UField
       label="toaster.expand"
       size="sm"
       :ui="{
@@ -14,14 +14,14 @@ const appConfig = useAppConfig()
       }"
       class="inline-flex ring ring-strong rounded-sm"
     >
-      <USelectMenu
-        v-model="appConfig.toaster.expand"
-        :items="[true, false]"
+      <USelect
+        :model-value="String(appConfig.toaster.expand)"
+        :items="['true', 'false']"
         color="neutral"
         variant="soft"
         class="rounded-sm rounded-l-none min-w-12"
-        :filter="false"
+        @update:model-value="appConfig.toaster.expand = $event === 'true'"
       />
-    </UFormField>
+    </UField>
   </div>
 </template>

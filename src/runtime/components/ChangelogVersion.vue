@@ -31,7 +31,7 @@ export interface ChangelogVersionProps {
   /** The image of the changelog version. Can be a string or an object. */
   image?: string | (Partial<ImgHTMLAttributes> & { [key: string]: any })
   /**
-   * Display an indicator dot on the left.
+   * Display an indicator dot on the start side.
    * @defaultValue true
    */
   indicator?: boolean
@@ -59,7 +59,8 @@ export interface ChangelogVersionSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive, useDateFormatter } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
+import { dateFormatter } from '@ui-sdk/vue/date'
 import { createReusableTemplate } from '@vueuse/core'
 import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -80,9 +81,8 @@ const slots = defineSlots<ChangelogVersionSlots>()
 
 const props = useComponentProps('changelogVersion', _props, theme)
 
-const { locale } = useLocale()
+const { locale, t } = useLocale()
 const overrides = useComponentOverrides((ui: ChangelogVersion['AppConfig']['ui']) => ui.changelogVersion)
-const formatter = useDateFormatter(locale.value.code)
 const prefix = usePrefix()
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate()
@@ -110,7 +110,7 @@ const date = computed(() => {
   }
 
   try {
-    return formatter.custom(new Date(props.date), { dateStyle: 'medium', timeZone: 'UTC' })
+    return dateFormatter(locale.value.code, { dateStyle: 'medium' }).format(new Date(props.date))
   } catch {
     return props.date
   }
@@ -128,7 +128,7 @@ const datetime = computed(() => {
 })
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title || 'Version link').trim()
+  return (slotText || props.title || t('changelogVersion.link')).trim()
 })
 </script>
 
@@ -143,17 +143,24 @@ const ariaLabel = computed(() => {
     >
       <span :class="prefix('absolute inset-0')" aria-hidden="true" />
     </ULink>
+    <button
+      v-else-if="props.onClick"
+      type="button"
+      :aria-label="ariaLabel"
+      v-bind="{ ...$attrs, 'data-slot': undefined }"
+      :class="prefix('focus:outline-none peer absolute inset-0')"
+    />
   </DefineLinkTemplate>
 
   <DefineDateTemplate v-slot="{ hidden }">
-    <time v-if="date" :datetime="datetime" data-slot="changelog-version-date" :class="ui.date({ class: props.ui?.date, hidden })">
+    <time v-if="date || !!slots.date" :datetime="datetime" data-slot="changelog-version-date" :class="ui.date({ class: props.ui?.date, hidden })">
       <slot name="date">
         {{ date }}
       </slot>
     </time>
   </DefineDateTemplate>
 
-  <Primitive :as="as.root" v-bind="!props.to ? $attrs : {}" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'changelog-version'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="props.onClick">
+  <Primitive :as="as.root" v-bind="!props.to && !props.onClick ? $attrs : {}" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'changelog-version'" :class="ui.root({ class: [props.ui?.root, props.class] })" @click="props.onClick">
     <div v-if="!!props.indicator || !!slots.indicator" data-slot="changelog-version-indicator" :class="ui.indicator({ class: props.ui?.indicator })">
       <slot name="indicator" :ui="ui">
         <ReuseDateTemplate />

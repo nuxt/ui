@@ -1,11 +1,25 @@
-import { describe, it, expect } from 'vitest'
+import { ref } from 'vue'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import PageFeature from '../../src/runtime/components/PageFeature.vue'
 import theme from '#build/ui/page-feature'
+import fr from '../../src/runtime/locale/fr'
 
 describe('PageFeature', () => {
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(PageFeature, {
+      props: { to: '/docs', description: 'Description' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de la fonctionnalité')
+
+    wrapper.unmount()
+  })
+
   const orientations = Object.keys(theme.variants.orientation) as any
 
   const props = {
@@ -61,5 +75,22 @@ describe('PageFeature', () => {
     })
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  it('renders a button over the feature when `onClick` is set without `to`', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(PageFeature, {
+      props: { title: 'Title', description: 'Description', onClick },
+      attrs: { 'aria-describedby': 'hint' }
+    })
+
+    const buttons = wrapper.findAll('button[type="button"]')
+    expect(buttons.length).toBeGreaterThan(0)
+    expect(buttons[0]!.attributes('aria-label')).toBe('Title')
+    expect(buttons[0]!.attributes('aria-describedby')).toBe('hint')
+    expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+
+    await buttons[0]!.trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 })

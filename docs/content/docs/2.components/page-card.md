@@ -91,6 +91,8 @@ props:
 
 You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
+With `onClick` and no `to`, a `button` covers the PageCard instead, so it can be reached with the keyboard.
+
 ::component-code
 ---
 prettier: true
@@ -135,10 +137,6 @@ props:
   variant: soft
   class: 'w-96'
 ---
-::
-
-::tip
-You can apply the `light` or `dark` class to the `links` slot when using the `solid` variant to reverse the colors.
 ::
 
 ### Orientation

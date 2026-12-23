@@ -3,7 +3,7 @@ import { describe, expectTypeOf, it, expect, test, beforeAll, afterAll, vi } fro
 import { defineComponent, h, isReadonly, isRef, isShallow } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
-import { UFormField, UFieldGroup, UAvatarGroup, UTheme, UButton, UAvatar, UInput } from '#components'
+import { UField, UButtonGroup, UAvatarGroup, UTheme, UButton, UAvatar, UInput } from '#components'
 import type * as ui from '#build/ui'
 import { useComponentProps, useComponentOverrides } from '../../src/runtime/composables/useComponentProps'
 import type { ThemeDefaults } from '../../src/runtime/types/theme'
@@ -56,19 +56,19 @@ describe('app.config defaultVariants', () => {
   beforeAll(() => {
     appConfig = useAppConfig() as { ui?: Record<string, any> }
     appConfig.ui ??= {}
-    appConfig.ui.formField = { defaultVariants: { orientation: 'horizontal' } }
+    appConfig.ui.field = { defaultVariants: { orientation: 'horizontal' } }
   })
 
   afterAll(() => {
-    delete appConfig.ui!.formField
+    delete appConfig.ui!.field
   })
 
   it('overrides the withDefaults fallback', async () => {
-    const wrapper = await mountSuspended(UFormField, {
+    const wrapper = await mountSuspended(UField, {
       props: { label: 'Label' }
     })
 
-    const root = wrapper.find('[data-slot="form-field"]')
+    const root = wrapper.find('[data-slot="field"]')
     // Drives both the `data-orientation` attribute and the tv class resolution,
     // even though `orientation` isn't set in the theme's `defaultVariants`.
     expect(root.attributes('data-orientation')).toBe('horizontal')
@@ -76,11 +76,11 @@ describe('app.config defaultVariants', () => {
   })
 
   it('still lets an explicit prop win', async () => {
-    const wrapper = await mountSuspended(UFormField, {
+    const wrapper = await mountSuspended(UField, {
       props: { label: 'Label', orientation: 'vertical' }
     })
 
-    const root = wrapper.find('[data-slot="form-field"]')
+    const root = wrapper.find('[data-slot="field"]')
     expect(root.attributes('data-orientation')).toBe('vertical')
   })
 })
@@ -179,8 +179,8 @@ describe('\'*\' default variants', () => {
       template: `<UTheme :props="{ '*': { color: 'error', size: 'sm' } }"><UInput highlight /></UTheme>`
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('[--ui-accent:var(--ui-error)]')
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('[--ui-accent:var(--ui-error)]')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('text-[calc(var(--ui-control-text-sm)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-sm--line-height)+var(--ui-control-text-step,0px))]')
   })
 
   it('lets a component\'s own key win', async () => {
@@ -221,28 +221,28 @@ describe('\'*\' default variants', () => {
   // reach a child as the group's own value and beat the child's key
   it('lets a child\'s own key win inside a group', async () => {
     const wrapper = await mountSuspended({
-      components: { UTheme, UFormField, UFieldGroup, UAvatarGroup, UInput, UButton, UAvatar },
+      components: { UTheme, UField, UButtonGroup, UAvatarGroup, UInput, UButton, UAvatar },
       template: `
         <UTheme :props="{ '*': { size: 'xs' }, input: { size: 'xl' }, button: { size: 'xl' }, avatar: { size: 'xl' } }">
-          <UFormField label="Field"><UInput /></UFormField>
-          <UFieldGroup><UButton label="Button" /></UFieldGroup>
+          <UField label="Field"><UInput /></UField>
+          <UButtonGroup><UButton label="Button" /></UButtonGroup>
           <UAvatarGroup><UAvatar alt="Benjamin Canac" /></UAvatarGroup>
         </UTheme>
       `
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
     expect(wrapper.find('[data-slot="button"]').classes()).toContain('text-(length:--ui-control-text-xl)/(--ui-control-text-xl--line-height)')
     expect(wrapper.find('[data-slot="avatar-group-base"]').classes()).toContain('size-10')
   })
 
   it('still reaches a child through a group', async () => {
     const wrapper = await mountSuspended({
-      components: { UTheme, UFormField, UInput },
-      template: `<UTheme :props="{ '*': { size: 'xs' } }"><UFormField label="Field"><UInput /></UFormField></UTheme>`
+      components: { UTheme, UField, UInput },
+      template: `<UTheme :props="{ '*': { size: 'xs' } }"><UField label="Field"><UInput /></UField></UTheme>`
     })
 
-    expect(wrapper.find('[data-slot="input"]').classes()).toEqual(expect.arrayContaining(['[--ui-control-px:var(--ui-control-px-xs)]', '[--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)]']))
+    expect(wrapper.find('[data-slot="input-group"]').classes()).toEqual(expect.arrayContaining(['[--ui-control-px:var(--ui-control-px-xs)]', '[--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)]']))
   })
 
   describe('from app.config', () => {

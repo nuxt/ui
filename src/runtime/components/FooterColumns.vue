@@ -50,7 +50,7 @@ export interface FooterColumnsSlots<T extends FooterColumnLink = FooterColumnLin
 
 <script setup lang="ts" generic="T extends FooterColumnLink">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { resolveAs } from '../utils'

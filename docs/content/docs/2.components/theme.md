@@ -53,7 +53,7 @@ Explicit props on a component (like `<UButton color="primary" />`) always win ov
 
 ### Default variants
 
-Use the `'*'` key of `props` to change the default `color` and `size` of every descendant component. It only replaces the library defaults, `primary` and `md`, so a component with its own default keeps it, like the `neutral` Avatar or the `xs` Separator. So does a default you set in `app.config.ui.<name>.defaultVariants`. A value a component doesn't have is skipped, like `xl` on a Kbd. A component's own key wins over `'*'`, even from an outer Theme: `{ button: { size: 'xl' } }` outside beats `{ '*': { size: 'xs' } }` inside.
+Use the `'*'` key of `props` to change the default `color` and `size` of every descendant component. It only replaces the library defaults, `primary` and `md`, so a component with its own default keeps it: Avatar, AvatarGroup, ChatMessage, Kbd, Separator and the prose Callout and Code stay `neutral`, Separator stays `xs`, and the items of Menu stay uncolored. A default you give a component in `app.config.ui.<name>.defaultVariants` counts as its own too. A value a component doesn't have is skipped, like `xl` on a Kbd, which stops at `lg`. A component's own key takes priority over `'*'`, even from a Theme further out: buttons inside `<UTheme :props="{ '*': { size: 'xs' } }">` stay `xl` when an outer Theme sets `{ button: { size: 'xl' } }`.
 
 ::component-example
 ---
@@ -84,7 +84,7 @@ name: 'theme-unstyled-example'
 ::
 
 ::warning
-This strips **structural** classes too (positioning, transitions, flex/grid), not just cosmetic ones. Layout-heavy components like `Modal`, `Drawer` or `Calendar` will need you to re-supply their layout.
+This strips **structural** classes too (positioning, transitions, flex/grid), not just cosmetic ones. Layout-heavy components like `Dialog`, `Drawer` or `Calendar` will need you to re-supply their layout.
 ::
 
 ::framework-only
@@ -174,7 +174,7 @@ In this example, `MyButton` is a custom component that renders a `UButton` inter
 ::
 
 ::warning
-Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `App`, so they take the `Theme` around `<UApp>`, not the one around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UModal` or `USlideover` written in your template keeps the `Theme` around it.
+Overlays and toasts opened with [`useOverlay`](/docs/composables/use-overlay) and [`useToast`](/docs/composables/use-toast) render inside `UToaster` or on their own, not where you call them, so they don't take the `Theme` around your call. Wrap the overlay's content in a `UTheme` to theme it. A `UDialog` or `UDrawer` written in your template keeps the `Theme` around it.
 ::
 
 ### Form components
@@ -188,7 +188,7 @@ name: 'theme-form-example'
 ::
 
 ::tip
-`<UFormField>`, `<UFieldGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
+`<UField>`, `<UButtonGroup>` and `<UAvatarGroup>` keep precedence over `<UTheme :props>` for `size`, `color` and `highlight`. Validation errors also force the `error` color over any theme value.
 ::
 
 ### Prose components

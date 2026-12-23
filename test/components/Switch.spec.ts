@@ -2,44 +2,37 @@ import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
-import Switch from '../../src/runtime/components/Switch.vue'
-import theme from '#build/ui/switch'
 import { flushPromises, mount } from '@vue/test-utils'
+import { createSwitchController } from '@ui-sdk/vue/switch'
+import Switch from '../../src/runtime/components/Switch.vue'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
 
 describe('Switch', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-
   renderEach(Switch, [
     // Props
     ['with modelValue', { props: { modelValue: true } }],
-    ['with defaultValue', { props: { defaultValue: true } }],
+    ['with defaultChecked', { props: { defaultChecked: true } }],
     ['with id', { props: { id: 'id' } }],
     ['with name', { props: { name: 'name' } }],
     ['with value', { props: { value: 'value' } }],
     ['with disabled', { props: { disabled: true } }],
-    ['with checkedIcon', { props: { checkedIcon: 'i-lucide-check', defaultValue: true } }],
+    ['with readOnly', { props: { readOnly: true, defaultChecked: true } }],
+    ['with checkedIcon', { props: { checkedIcon: 'i-lucide-check', defaultChecked: true } }],
     ['with uncheckedIcon', { props: { uncheckedIcon: 'i-lucide-x' } }],
-    ['with loading', { props: { loading: true } }],
-    ['with loadingIcon', { props: { loading: true, loadingIcon: 'i-lucide-loader' } }],
     ['with label', { props: { label: 'Label' } }],
     ['with required', { props: { label: 'Label', required: true } }],
     ['with description', { props: { label: 'Label', description: 'Description' } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ['with color neutral', { props: { color: 'neutral', defaultValue: true } }],
+    ['with color neutral', { props: { color: 'neutral', defaultChecked: true } }],
     ['with highlight', { props: { highlight: true } }],
     ['with highlight neutral', { props: { highlight: true, color: 'neutral' } }],
     ['with ariaLabel', { attrs: { 'aria-label': 'Aria label' } }],
-    ['with trueValue/falseValue as string', { props: { trueValue: 'on', falseValue: 'off', defaultValue: 'on' } }],
-    ['with trueValue/falseValue as number', { props: { trueValue: 1, falseValue: 0, defaultValue: 1 } }],
-    ['with trueValue/falseValue unchecked', { props: { trueValue: 'on', falseValue: 'off', defaultValue: 'off' } }],
     ['with as', { props: { as: 'section' } }],
     ['with class', { props: { class: 'inline-flex' } }],
     ['with ui', { props: { ui: { wrapper: 'ms-4' } } }],
     // Slots
     ['with label slot', { slots: { label: () => 'Label slot' } }],
-    ['with description slot', { slots: { label: () => 'Description slot' } }]
+    ['with description slot', { slots: { description: () => 'Description slot' } }]
   ])
 
   it('passes accessibility tests', async () => {
@@ -54,36 +47,83 @@ describe('Switch', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('names and describes the switch with its label and description', async () => {
+    const wrapper = await mountSuspended(Switch, { props: { label: 'Label', description: 'Description' } })
+    const button = wrapper.find('[data-slot="switch"]')
+
+    expect(button.attributes('role')).toBe('switch')
+    expect(button.attributes('aria-labelledby')).toBe(wrapper.find('[data-slot="field-label"]').attributes('id'))
+    expect(button.attributes('aria-describedby')).toBe(wrapper.find('[data-slot="field-description"]').attributes('id'))
+  })
+
+  it('shows the icon of its state', async () => {
+    const wrapper = await mountSuspended(Switch, { props: { checkedIcon: 'i-lucide-check', uncheckedIcon: 'i-lucide-x' } })
+    const [checked, unchecked] = wrapper.findAll('[data-slot="switch-icon"]')
+
+    expect(checked!.classes()).toContain('group-data-checked:opacity-100')
+    expect(unchecked!.classes()).toContain('group-data-unchecked:opacity-100')
+  })
+
   describe('emits', () => {
-    test('update:modelValue event', async () => {
+    test('update:modelValue, checkedChange and change on click', async () => {
       const wrapper = mount(Switch)
-      const input = wrapper.findComponent({ name: 'SwitchRoot' })
-      await input.vm.$emit('update:modelValue', true)
-      expect(wrapper.emitted()).toMatchObject({ 'update:modelValue': [[true]] })
+      await wrapper.find('[data-slot="switch"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
+      expect(wrapper.emitted('checkedChange')?.[0]?.[1]).toMatchObject({ reason: 'press' })
+      expect(wrapper.emitted('change')).toMatchObject([[{ type: 'change' }]])
     })
 
-    test('change event', async () => {
-      const wrapper = mount(Switch)
-      const input = wrapper.findComponent({ name: 'SwitchRoot' })
-      await input.vm.$emit('update:modelValue', true)
-      expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
-    })
-
-    test('toggle with custom trueValue/falseValue via click', async () => {
+    test('a canceled checkedChange keeps the value', async () => {
       const wrapper = mount(Switch, {
-        props: { trueValue: 'on', falseValue: 'off', defaultValue: 'off' }
+        props: {
+          modelValue: false,
+          onCheckedChange: (_: unknown, details: { cancel: () => void }) => details.cancel()
+        }
       })
-      const button = wrapper.find('button')
+      await wrapper.find('[data-slot="switch"]').trigger('click')
 
-      await button.trigger('click')
-      await flushPromises()
-      expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['on'])
-      expect(wrapper.emitted('change')).toHaveLength(1)
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.find('[data-slot="switch"]').attributes('aria-checked')).toBe('false')
+    })
 
-      await button.trigger('click')
+    test('readOnly keeps the value', async () => {
+      const wrapper = mount(Switch, { props: { readOnly: true } })
+      await wrapper.find('[data-slot="switch"]').trigger('click')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+  })
+
+  describe('controller', () => {
+    test('exposes its own controller', async () => {
+      const wrapper = mount(Switch)
+      ;(wrapper.vm as any).controller.toggle()
       await flushPromises()
-      expect(wrapper.emitted('update:modelValue')?.[1]).toEqual(['off'])
-      expect(wrapper.emitted('change')).toHaveLength(2)
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
+    })
+
+    test('uses the controller it is given', async () => {
+      const controller = createSwitchController()
+      const wrapper = mount(Switch, { props: { controller } })
+      controller.setChecked(true)
+      await flushPromises()
+
+      expect(wrapper.emitted('checkedChange')?.[0]?.[1]).toMatchObject({ reason: 'imperative' })
+    })
+  })
+
+  describe('native form', () => {
+    test('submits `on` or its value under its name while on', async () => {
+      const wrapper = mount({
+        components: { Switch },
+        template: '<form><Switch name="updates" default-checked /><Switch name="digest" value="weekly" default-checked /><Switch name="off" /></form>'
+      }, { attachTo: document.body })
+
+      const data = new FormData(wrapper.find('form').element)
+      expect([...data.entries()]).toEqual([['updates', 'on'], ['digest', 'weekly']])
+      wrapper.unmount()
     })
   })
 
@@ -100,39 +140,52 @@ describe('Switch', () => {
           }
         },
         slotTemplate: `
-        <UFormField name="value">
+        <UField name="value">
           <USwitch v-model="state.value" />
-        </UFormField>
+        </UField>
         `
       })
-      const input = wrapper.findComponent({ name: 'SwitchRoot' })
+      const button = wrapper.find('[data-slot="switch"]')
       return {
         wrapper,
-        input
+        button
       }
     }
 
-    test('validate on change works', async () => {
-      const { input, wrapper } = await createForm(['change'])
-      await input.setValue(false)
-      await input.vm.$emit('update:modelValue', false)
-      await flushPromises()
-      expect(wrapper.text()).toContain('Error message')
-
-      await input.vm.$emit('update:modelValue', true)
+    test.each([['change'], ['input']] as const)('validate on %s works', async (event) => {
+      const { button, wrapper } = await createForm([event])
+      await button.trigger('click')
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
+
+      await button.trigger('click')
+      await flushPromises()
+      expect(wrapper.text()).toContain('Error message')
     })
 
-    test('validate on input works', async () => {
-      const { input, wrapper } = await createForm(['input'])
-      await input.vm.$emit('update:modelValue', false)
+    test('keeps the error and description of a UField around it with a label of its own', async () => {
+      const wrapper = await renderForm({
+        props: {
+          validateOnInputDelay: 0,
+          async validate() {
+            return [{ name: 'value', message: 'Error message' }]
+          }
+        },
+        slotTemplate: `
+        <UField name="value" label="Terms" description="Outer description">
+          <USwitch v-model="state.value" label="Own label" />
+        </UField>
+        `
+      })
+      await wrapper.find('form').trigger('submit')
       await flushPromises()
-      expect(wrapper.text()).toContain('Error message')
 
-      await input.vm.$emit('update:modelValue', true)
-      await flushPromises()
-      expect(wrapper.text()).not.toContain('Error message')
+      const button = wrapper.find('[data-slot="switch"]')
+      const labels = wrapper.findAll('label[data-slot="field-label"]')
+      expect(labels.map(label => label.attributes('for'))).toEqual([button.attributes('id'), button.attributes('id')])
+      expect(button.attributes('aria-invalid')).toBe('true')
+      const described = button.attributes('aria-describedby')!.split(' ').map(id => wrapper.find(`[id="${id}"]`).text())
+      expect(described).toEqual(['Outer description', 'Error message'])
     })
   })
 })

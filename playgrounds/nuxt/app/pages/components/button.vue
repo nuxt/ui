@@ -31,6 +31,8 @@ function onClick() {
     <UButton label="Loading" loading v-bind="props" />
     <UButton label="Loading" loading trailing v-bind="props" />
     <UButton label="Loading auto" loading-auto v-bind="props" @click="onClick" />
+    <UButton label="Pending" v-bind="props" @click="onClick" />
+    <UButton label="Focusable disabled" disabled focusable-when-disabled v-bind="props" />
     <UButton label="Icon" icon="i-lucide-rocket" v-bind="props" />
     <UButton label="Icon" icon="i-lucide-chevron-down" trailing v-bind="props" />
     <UButton label="Avatar" :avatar="{ src: 'https://github.com/benjamincanac.png' }" v-bind="props" />

@@ -15,7 +15,7 @@ watch(chatOpen, (value) => {
 const { open: searchOpen } = useSearch()
 
 defineShortcuts({
-  meta_i: {
+  'mod+i': {
     handler: () => {
       if (searchOpen.value) {
         searchOpen.value = false
@@ -23,8 +23,7 @@ defineShortcuts({
       } else {
         chatOpen.value = !chatOpen.value
       }
-    },
-    usingInput: true
+    }
   }
 })
 
@@ -82,38 +81,38 @@ const showLayout = computed(() => !route.path.startsWith('/examples') && !route.
 </script>
 
 <template>
-  <UApp :toaster="appConfig.toaster">
-    <NuxtLoadingIndicator color="var(--ui-primary)" :height="2" />
+  <NuxtLoadingIndicator color="var(--ui-primary)" :height="2" />
 
-    <div class="flex">
-      <div class="flex-1 min-w-0" :class="[route.path.startsWith('/docs/') && 'root']">
-        <template v-if="showLayout">
-          <!-- <Banner /> -->
+  <div class="flex">
+    <div class="flex-1 min-w-0" :class="[route.path.startsWith('/docs/') && 'root']">
+      <template v-if="showLayout">
+        <!-- <Banner /> -->
 
-          <Header />
-        </template>
+        <Header />
+      </template>
 
-        <NuxtLayout>
-          <NuxtPage />
-        </NuxtLayout>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
 
-        <template v-if="showLayout">
-          <Footer />
-        </template>
-      </div>
-
-      <template v-if="!route.path.startsWith('/examples')">
-        <ClientOnly>
-          <!-- mounted on first open (state persists, so a kept-open chat
-               remounts on load): the AI SDK and the chat UI stay out of the
-               entry chunk, which every plain docs visit can skip downloading -->
-          <LazyChat v-if="chatSeen" />
-
-          <Search :navigation="navigationByFramework" />
-        </ClientOnly>
+      <template v-if="showLayout">
+        <Footer />
       </template>
     </div>
-  </UApp>
+
+    <template v-if="!route.path.startsWith('/examples')">
+      <ClientOnly>
+        <!-- mounted on first open (state persists, so a kept-open chat
+             remounts on load): the AI SDK and the chat UI stay out of the
+             entry chunk, which every plain docs visit can skip downloading -->
+        <LazyChat v-if="chatSeen" />
+
+        <Search :navigation="navigationByFramework" />
+      </ClientOnly>
+    </template>
+  </div>
+
+  <UToaster v-bind="appConfig.toaster" />
 </template>
 
 <style>

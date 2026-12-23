@@ -38,9 +38,10 @@ While these examples use [Nuxt Content](https://content.nuxt.com), the component
 
 Use the PageAside component in a layout to display the navigation:
 
-```vue [layouts/docs.vue]{9-13}
+```vue [layouts/docs.vue]{10-14}
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/ui'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 </script>
@@ -49,7 +50,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UNavigationAccordion :navigation="navigation" />
+        <UNavigationAccordion :items="mapContentNavigation(navigation ?? [])" />
       </UPageAside>
     </template>
 

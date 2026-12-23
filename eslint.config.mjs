@@ -151,7 +151,7 @@ const noBarePropRefs = {
  * the `useComponentProps` proxy.
  *
  * `size`, `color`, `highlight` and `disabled` come back holding only what the
- * wrapping `<UForm>` / `<UFormField>` / `<UFieldGroup>` supplied, so a bare
+ * wrapping `<UForm>` / `<UField>` / `<UFieldGroup>` supplied, so a bare
  * `size.value` silently drops `<UTheme :props>` and `app.config` defaults. The
  * fix is always the same shape, either inline or hoisted into a computed:
  *
@@ -246,7 +246,7 @@ const noUnresolvedFormFieldRefs = {
         // for the `props.<key>` fallback in the operands that follow this read.
         // Only a fallback placed after it is a fallback: `props.size ?? size.value`
         // reads the other way round and would let a theme default win over the
-        // wrapping FormField.
+        // wrapping Field.
         let top = node
         while (top.parent?.type === 'LogicalExpression' && top.parent.operator === '??') {
           top = top.parent
@@ -318,14 +318,11 @@ const themeClassMatchers = [
  * (before any `v-bind` spread, so a caller's `data-slot` still wins). A tag
  * whose `:class` picks between two slots, and a `:data-slot` expression, are
  * reported rather than guessed: their value is written by hand.
+ *
+ * A tag a UI SDK part renders through its `#render` slot, spreading the props
+ * it hands over, takes the part's `data-slot` from them: it needs none of ours.
  */
 const SLOT_CALL = /\bui(?:\.value)?\.(\w+)\(/g
-// Our own `*Content` components label their root themselves, with the parent's
-// namespace: `UContextMenuContent` renders `context-menu-content`.
-const FORWARDED = new Set(['UContextMenuContent', 'UDropdownMenuContent'])
-
-// `leadingIcon` → `leading-icon`: `ui` keys stay camelCase, `data-slot` values are kebab case.
-const kebab = slot => slot.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 
 const dataSlotNamespace = {
   meta: {
@@ -339,7 +336,7 @@ const dataSlotNamespace = {
       wrong: 'This element is styled by `ui.{{ slot }}()`, so its `data-slot` is `{{ expected }}`.',
       missing: 'Add `data-slot="{{ expected }}"`: every element styled by a slot carries one, so it can be targeted from CSS.',
       ambiguous: 'This element is styled by {{ slots }}. Write its `data-slot` by hand, mirroring the condition.',
-      stray: '`data-slot` can be {{ values }} here, expected `{{ namespace }}` or `{{ namespace }}-<slot>`.',
+      stray: '`data-slot` can be {{ values }} here, expected `{{ namespace }}` or `{{ namespace }}-<slot>`, with the slot in kebab case.',
       unverifiable: 'This `:data-slot` holds no value this rule can read, so its markers go unchecked. Name them inline, as `condition ? \'{{ namespace }}-a\' : \'{{ namespace }}-b\'`, or through a `const` declared in this file.'
     }
   },
@@ -356,6 +353,8 @@ const dataSlotNamespace = {
     }
 
     let namespace
+    // UI SDK parts set their own `data-slot`, which a caller can't replace
+    const parts = new Set()
     const elements = []
     // Top-level `const`s, so a `:data-slot` naming one can be read back.
     const bindings = new Map()
@@ -363,6 +362,12 @@ const dataSlotNamespace = {
     const attribute = (element, name) => element.startTag.attributes.find(attr => !attr.directive && attr.key.name === name)
     const directive = (element, name) => element.startTag.attributes.find(attr => attr.directive && attr.key.name.name === 'bind' && attr.key.argument?.name === name)
     const spread = element => element.startTag.attributes.find(attr => attr.directive && attr.key.name.name === 'bind' && !attr.key.argument)
+    // `<Part><template #render="{ props }"><ULinkBase v-bind="props" /></template></Part>`
+    const rendersPart = element => !!spread(element)
+      && element.parent?.type === 'VElement'
+      && element.parent.rawName === 'template'
+      && element.parent.startTag.attributes.some(attr => attr.directive && attr.key.name.name === 'slot' && attr.key.argument?.name === 'render')
+      && parts.has(element.parent.parent?.rawName)
 
     return parserServices.defineTemplateBodyVisitor(
       {
@@ -460,7 +465,7 @@ const dataSlotNamespace = {
               context.report({ node: element.startTag, messageId: 'ambiguous', data: { slots: slots.join(' / ') } })
               continue
             }
-            if (!slot || FORWARDED.has(element.rawName)) {
+            if (!slot || parts.has(element.rawName) || rendersPart(element)) {
               continue
             }
 
@@ -486,6 +491,11 @@ const dataSlotNamespace = {
           }
         },
         ImportDeclaration(node) {
+          if (node.source.value?.startsWith?.('@ui-sdk/vue/')) {
+            for (const specifier of node.specifiers ?? []) {
+              parts.add(specifier.local.name)
+            }
+          }
           // The theme's default import: a named one (`colors` from `../theme/color`) is a helper
           const path = node.specifiers?.some(specifier => specifier.type === 'ImportDefaultSpecifier')
             ? node.source.value?.match?.(/^(?:\.\.\/)+theme\/([\w/-]+)$/)?.[1]
@@ -497,6 +507,11 @@ const dataSlotNamespace = {
       }
     )
   }
+}
+
+/** A `ui` key in the kebab case of its `data-slot`, like UI SDK's parts: `leadingIcon` is `leading-icon`. */
+function kebab(slot) {
+  return slot.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
 /** Index of the parenthesis closing the one at `open`. */

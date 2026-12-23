@@ -52,15 +52,23 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
 
   return meta.value.meta.props.filter((prop) => {
     return !props.ignore?.includes(prop.name)
-  }).map((prop) => {
+  }).map((metaProp) => {
+    // A copy, the meta is shared with the payload: changing it on the server would hand the client a different default
+    const prop = { ...metaProp }
     if (prop.default) {
       prop.default = prop.default.replace(' as never', '').replace(/^"(.*)"$/, '\'$1\'')
     } else {
       const tag = prop.tags?.find(tag => tag.name === 'defaultValue')?.text
       if (tag) {
         prop.default = tag
-      } else if (componentTheme?.defaultVariants?.[prop.name]) {
-        prop.default = typeof componentTheme?.defaultVariants?.[prop.name] === 'string' ? `'${componentTheme?.defaultVariants?.[prop.name]}'` : componentTheme?.defaultVariants?.[prop.name]
+      } else {
+        const variant = componentTheme?.defaultVariants?.[prop.name]
+        if (typeof variant === 'string') {
+          prop.default = `'${variant}'`
+        // A variant can share its name with a prop of another type, like the `title` of a dialog
+        } else if (variant && prop.type.includes('boolean')) {
+          prop.default = String(variant)
+        }
       }
     }
 

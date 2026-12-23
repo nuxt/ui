@@ -1,33 +1,42 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { NavigationMenuRootProps, NavigationMenuContentProps, NavigationMenuContentEmits, NavigationMenuViewportProps, AccordionRootProps } from 'reka-ui'
-import type { VNode } from 'vue'
+import type { VNode, FunctionalComponent } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { NavigationMenuOptions, NavigationMenuContentProps, NavigationMenuViewportProps, NavigationMenuValueChangeReason } from '@ui-sdk/vue/navigation-menu'
 import theme from '../theme/navigation-menu'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { PopoverProps } from './Popover.vue'
 import type { TooltipProps } from './Tooltip.vue'
-import type { ArrayOrNested, DynamicSlots, GetItemKeys, MergeTypes, NestedItem, EmitsToProps } from '../types/utils'
+import type { DynamicSlots, MergeTypes, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
 
-export interface NavigationMenuChildItem extends Omit<NavigationMenuItem, 'type' | 'ui'> {
-  /** Description is only used when `orientation` is `horizontal`. */
-  description?: string
-  [key: string]: any
-}
+export type { NavigationMenuValueChangeReason, NavigationMenuChangeOptions, NavigationMenuMotion, NavigationMenuState, NavigationMenuContentState, NavigationMenuIndicatorState, NavigationMenuItemState, NavigationMenuLinkIconState, NavigationMenuLinkState, NavigationMenuListState, NavigationMenuTriggerState, NavigationMenuViewportState, NavigationMenuContentProps, NavigationMenuViewportProps } from '@ui-sdk/vue/navigation-menu'
 
-export interface NavigationMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> {
+/**
+ * A link or a trigger: with `children` or a `#<slot>-content` slot it opens a panel, with `to` or `href` it is a link, with both it is a link and a trigger beside it.
+ * `TMeta` adds custom fields, like `NavigationMenuLinkItem<{ id: number }>`. They reach the slots typed.
+ */
+export type NavigationMenuLinkItem<TMeta extends object = {}> = Omit<LinkProps, 'type' | 'raw' | 'custom' | 'ui'> & AriaDataAttributes & {
+  type?: 'link'
+  /**
+   * Identifies the item, for `v-model`. Defaults to its position, as a string.
+   */
+  value?: string
   label?: string
+  /** Shown under the label of a link in a panel. */
+  description?: string
   /**
    * @IconifyIcon
    */
   icon?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  mirror?: boolean
   avatar?: AvatarProps
   /**
    * Display a badge on the item.
@@ -40,87 +49,50 @@ export interface NavigationMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'cu
    */
   chip?: boolean | ChipProps
   /**
-   * Display a tooltip on the item with the label of the item.
-   * In `vertical` orientation, only works when the menu is `collapsed`.
-   * In `horizontal` orientation, works on any item.
+   * Display a tooltip on the item with its label.
    */
   tooltip?: boolean | TooltipProps
-  /**
-   * Display a popover on the item when the menu is collapsed with the children list.
-   * This has priority over the global `popover` prop.
-   */
-  popover?: boolean | PopoverProps
   /**
    * @IconifyIcon
    */
   trailingIcon?: IconProps['name']
-  /**
-   * The type of the item.
-   * The `label` type is only displayed in `vertical` orientation.
-   * The `trigger` type is used to force the item to be collapsible when its a link in `vertical` orientation.
-   * @defaultValue 'link'
-   */
-  type?: 'label' | 'trigger' | 'link'
+  /** Whether pressing the link closes the menu. Overrides the menu's `closeOnSelect`. */
+  closeOnSelect?: boolean
+  /** The name of a slot to render this item with, and `<slot>-leading`, `<slot>-label`, `<slot>-trailing`, `<slot>-content`. */
   slot?: string
-  /**
-   * The value of the item. Avoid using `index` as the value to prevent conflicts in horizontal orientation with Reka UI.
-   * @defaultValue `item-${index}`, `item-${level}-${index}` for nested children, or `group-${listIndex}-item-${index}` when using grouped items
-   */
-  value?: string
-  children?: NavigationMenuChildItem[]
-  defaultOpen?: boolean
-  open?: boolean
-  onSelect?: (e: Event) => void
+  children?: LooseItem<NavigationMenuLinkItem<TMeta>>[]
+  onSelect?: (event: Event) => void
+  onClick?: (event: MouseEvent) => void
   class?: any
-  ui?: Partial<Pick<NavigationMenu['slots'], 'item' | 'linkLeadingAvatar' | 'linkLeadingIcon' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'label' | 'link' | 'content' | 'childList' | 'childLabel' | 'childItem' | 'childLink' | 'childLinkIcon' | 'childLinkWrapper' | 'childLinkLabel' | 'childLinkLabelExternalIcon' | 'childLinkDescription'>>
-  [key: string]: any
+  ui?: Partial<Pick<NavigationMenu['slots'], 'item' | 'link' | 'trigger' | 'linkIcon' | 'linkLeadingAvatar' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'content' | 'childList' | 'childLabel' | 'childItem' | 'childLink' | 'childLinkIcon' | 'childLinkWrapper' | 'childLinkLabel' | 'childLinkLabelExternalIcon' | 'childLinkDescription' | 'childContent' | 'childTrailingIcon'>>
+} & TMeta
+
+export interface NavigationMenuGroup<TMeta extends object = {}> {
+  type: 'group'
+  /** Shown above the items in a vertical menu, and read by screen readers in both orientations. */
+  label?: string
+  items: LooseItem<NavigationMenuLinkItem<TMeta>>[]
+  class?: any
 }
 
-type SingleOrMultipleType = 'single' | 'multiple'
-type Orientation = NavigationMenu['variants']['orientation']
+export interface NavigationMenuSeparator {
+  type: 'separator'
+  class?: any
+}
 
-type NavigationMenuModelValue<
-  K extends SingleOrMultipleType = SingleOrMultipleType,
-  O extends Orientation = Orientation
-> = O extends 'horizontal' ? string : K extends 'single' ? string : K extends 'multiple' ? string[] : string | string[]
+/**
+ * An entry of the menu: an item, a group of items or a separator.
+ */
+export type NavigationMenuItem<TMeta extends object = {}> = LooseItem<NavigationMenuLinkItem<TMeta> | NavigationMenuGroup<TMeta> | NavigationMenuSeparator>
 
-export interface NavigationMenuProps<
-  T extends ArrayOrNested<NavigationMenuItem> = ArrayOrNested<NavigationMenuItem>,
-  K extends SingleOrMultipleType = SingleOrMultipleType,
-  O extends Orientation = Orientation
-> extends Pick<NavigationMenuRootProps, 'delayDuration' | 'disableClickTrigger' | 'disableHoverTrigger' | 'skipDelayDuration' | 'disablePointerLeaveClose' | 'unmountOnHide'>, Pick<AccordionRootProps, 'disabled' | 'collapsible'> {
+type ItemOf<T> = T extends { type: 'group', items: readonly (infer G)[] } ? G : T extends { type: 'separator' } ? never : T
+
+export interface NavigationMenuProps<T extends NavigationMenuItem = NavigationMenuItem> extends Omit<NavigationMenuOptions, 'onValueChange' | 'onOpenChangeComplete'> {
+  items?: T[]
+  /** The open item's value, `null` while every panel is closed. Can be bound with `v-model`, as `value` is with `v-model:value`. */
+  modelValue?: string | null
   /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
-  /**
-   * Determines whether a "single" or "multiple" items can be selected at a time.
-   *
-   * Only works when `orientation` is `vertical`.
-   * @defaultValue 'multiple'
-   */
-  type?: K
-  /**
-   * The controlled value of the active item(s).
-   * - In horizontal orientation: always `string`
-   * - In vertical orientation with `type="single"`: `string`
-   * - In vertical orientation with `type="multiple"`: `string[]`
-   *
-   * Use this when you need to control the state of the items. Can be binded with `v-model`
-   */
-  modelValue?: NavigationMenuModelValue<K, O>
-  /**
-   * The default active value of the item(s).
-   * - In horizontal orientation: always `string`
-   * - In vertical orientation with `type="single"`: `string`
-   * - In vertical orientation with `type="multiple"`: `string[]`
-   *
-   * Use when you do not need to control the state of the item(s).
-   */
-  defaultValue?: NavigationMenuModelValue<K, O>
-  /**
-   * The icon displayed to open the menu.
+   * The icon displayed on the items that open a panel.
    * @defaultValue appConfig.ui.icons.chevronDown
    * @IconifyIcon
    */
@@ -132,7 +104,6 @@ export interface NavigationMenuProps<
    * @IconifyIcon
    */
   externalIcon?: boolean | IconProps['name']
-  items?: T
   /**
    * @defaultValue 'primary'
    */
@@ -142,234 +113,220 @@ export interface NavigationMenuProps<
    */
   variant?: NavigationMenu['variants']['variant']
   /**
-   * The orientation of the menu.
-   * @defaultValue 'horizontal'
-   */
-  orientation?: O
-  /**
-   * Collapse the navigation menu to only show icons.
+   * Show the icons only, the labels stay for screen readers and the tooltips.
    * Only works when `orientation` is `vertical`.
    * @defaultValue false
    */
   collapsed?: boolean
   /**
-   * Display a tooltip on the items with the label of the item.
-   * Only works when `orientation` is `vertical` and `collapsed` is `true`.
-   * `{ delayDuration: 0, content: { side: 'right' } }`{lang="ts-type"}
+   * Display a tooltip with its label on every item while the menu is `collapsed`.
+   * `{ delay: 0, content: { side: 'inline-end' } }`{lang="ts-type"}
    * @defaultValue false
    */
   tooltip?: boolean | TooltipProps
-  /**
-   * Display a popover on the items when the menu is collapsed with the children list.
-   * `{ mode: 'hover', content: { side: 'right', align: 'start', alignOffset: 2 } }`{lang="ts-type"}
-   * @defaultValue false
-   */
-  popover?: boolean | PopoverProps
-  /** Display a line next to the active item. */
+  /** Display a line next to the current page's item. */
   highlight?: boolean
-  /** Render the links with equal padding on all sides. */
-  square?: boolean
   /**
    * @defaultValue 'primary'
    */
   highlightColor?: NavigationMenu['variants']['highlightColor']
-  /** The content of the menu. */
-  content?: Omit<NavigationMenuContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<NavigationMenuContentEmits>>
+  /** Render the links with equal padding on all sides. */
+  square?: boolean
+  /** The props of every panel: `keepMounted`, `hiddenUntilFound`, and its placement when it opens in a nested menu. */
+  content?: NavigationMenuContentProps
   /**
-   * The orientation of the content.
+   * The layout of the panels. `horizontal` spans the whole menu, `vertical` follows the open item.
    * Only works when `orientation` is `horizontal`.
    * @defaultValue 'horizontal'
    */
   contentOrientation?: NavigationMenu['variants']['contentOrientation']
   /**
-   * The viewport of the menu.
-   * Only works when `orientation` is `horizontal` and `contentOrientation` is `vertical`.
-   * `{ align: 'center' }`{lang="ts-type"}
+   * The popup that holds the open panel: `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`.
+   * Set to `false` to make each panel its own popup, placed by `content`.
+   * @defaultValue true
    */
-  viewport?: Omit<NavigationMenuViewportProps, 'as' | 'asChild' | 'forceMount'>
+  viewport?: boolean | NavigationMenuViewportProps
   /**
-   * Display an arrow alongside the menu.
+   * Display an arrow under the open item, pointing at its panel.
+   * Only works when `orientation` is `horizontal`.
    * @defaultValue false
    */
   arrow?: boolean
-  /**
-   * The key used to get the value from the item.
-   * @defaultValue 'value'
-   */
-  valueKey?: GetItemKeys<T>
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
   class?: any
   ui?: NavigationMenu['slots']
 }
 
-export type NavigationMenuEmits<
-  K extends SingleOrMultipleType = SingleOrMultipleType,
-  O extends Orientation = Orientation
-> = {
-  /**
-   * Event handler called when the value changes.
-   * - In horizontal orientation: emits `string`
-   * - In vertical orientation with `type="single"`: emits `string | undefined`
-   * - In vertical orientation with `type="multiple"`: emits `string[] | undefined`
-   */
-  'update:modelValue': [value: NavigationMenuModelValue<K, O> | undefined]
+export interface NavigationMenuEmits {
+  'update:modelValue': [value: string | null]
+  'update:value': [value: string | null]
+  /** Runs when an item wants to open or the open one to close. `details.reason` says why, and `details.cancel()` stops it. */
+  'valueChange': [value: string | null, details: ChangeDetails<NavigationMenuValueChangeReason>]
+  /** Runs once the menu has finished opening or closing, after any animation. Switching items doesn't count. */
+  'openChangeComplete': [open: boolean]
 }
 
-type SlotProps<T extends NavigationMenuItem> = (props: { item: T, index: number, active: boolean, ui: NavigationMenu['ui'] }) => VNode[]
+type SlotProps<T> = (props: { item: T, index: number, active: boolean, ui: NavigationMenu['ui'] }) => VNode[]
 
 export type NavigationMenuSlots<
-  A extends ArrayOrNested<NavigationMenuItem> = ArrayOrNested<NavigationMenuItem>,
-  T extends NestedItem<A> = NestedItem<A>
+  A extends NavigationMenuItem = NavigationMenuItem,
+  T extends ItemOf<A> = ItemOf<A>
 > = {
   'item'?: SlotProps<T>
   'item-leading'?: SlotProps<T>
   'item-label'?: (props: { item: T, index: number, active: boolean }) => VNode[]
   'item-trailing'?: SlotProps<T>
-  'item-content'?: (props: { item: T, index: number, active: boolean, ui: NavigationMenu['ui'], close: (() => void) | undefined }) => VNode[]
+  'item-content'?: (props: { item: T, index: number, active: boolean, ui: NavigationMenu['ui'], close: () => void }) => VNode[]
   'list-leading'?: (props?: {}) => VNode[]
   'list-trailing'?: (props?: {}) => VNode[]
 }
-& DynamicSlots<MergeTypes<T>, 'label', { index: number, active: boolean, ui: NavigationMenu['ui'] }>
-& DynamicSlots<MergeTypes<T>, 'leading' | 'trailing' | 'content', { index: number, active: boolean, ui: NavigationMenu['ui'] }>
+& DynamicSlots<MergeTypes<T>, 'label', { index: number, active: boolean }>
+& DynamicSlots<MergeTypes<T>, 'leading' | 'trailing', { index: number, active: boolean, ui: NavigationMenu['ui'] }>
+& DynamicSlots<MergeTypes<T>, 'content', { index: number, active: boolean, ui: NavigationMenu['ui'], close: () => void }>
 
 </script>
 
-<script setup lang="ts" generic="T extends ArrayOrNested<NavigationMenuItem>, K extends SingleOrMultipleType = SingleOrMultipleType, O extends Orientation = Orientation">
-import { computed, toRef } from 'vue'
-import { NavigationMenuRoot, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
+<script setup lang="ts" generic="T extends NavigationMenuItem">
+import { computed, h, mergeProps, useTemplateRef } from 'vue'
+import { NavigationMenu as Root, NavigationMenuList as List, NavigationMenuItem as Item, NavigationMenuTrigger as Trigger, NavigationMenuContent as Content, NavigationMenuLink as Link, NavigationMenuLinkIcon as LinkIcon, NavigationMenuIndicator as Indicator, NavigationMenuViewport as Viewport, createNavigationMenuController } from '@ui-sdk/vue/navigation-menu'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
+import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { get, isArrayOfArray } from '../utils'
-import { tv } from '../utils/tv'
+import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
+import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
+import { getActionAttrs } from '../utils/attributes'
+import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
 import UAvatar from './Avatar.vue'
 import UIcon from './Icon.vue'
 import UBadge from './Badge.vue'
 import UChip from './Chip.vue'
-import UPopover from './Popover.vue'
 import UTooltip from './Tooltip.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<NavigationMenuProps<T, K, O>>(), {
-  orientation: 'horizontal' as never,
+const _props = withDefaults(defineProps<NavigationMenuProps<T>>(), {
+  orientation: 'horizontal',
   contentOrientation: 'horizontal',
-  externalIcon: true,
-  delayDuration: 0,
-  type: 'multiple' as never,
-  collapsible: true,
-  unmountOnHide: true,
-  valueKey: 'value',
-  labelKey: 'label'
+  viewport: true,
+  externalIcon: true
 })
-const emits = defineEmits<NavigationMenuEmits<K, O>>()
+const emits = defineEmits<NavigationMenuEmits>()
 const slots = defineSlots<NavigationMenuSlots<T>>()
 
-const props = useComponentProps<NavigationMenuProps<T, K, O>>('navigationMenu', _props, theme)
+const props = useComponentProps<NavigationMenuProps<T>>('navigationMenu', _props, theme)
 
+const { t } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as NavigationMenu['AppConfig']
 const overrides = useComponentOverrides((ui: NavigationMenu['AppConfig']['ui']) => ui.navigationMenu)
 
-const rootProps = useForwardProps(computed(() => ({
-  as: props.as,
-  delayDuration: props.delayDuration,
-  skipDelayDuration: props.skipDelayDuration,
-  orientation: props.orientation,
-  disableClickTrigger: props.disableClickTrigger,
-  disableHoverTrigger: props.disableHoverTrigger,
-  disablePointerLeaveClose: props.disablePointerLeaveClose,
-  unmountOnHide: props.unmountOnHide
-})), emits)
-const accordionProps = useForwardProps(props, ['collapsible', 'disabled', 'type', 'unmountOnHide'], emits)
-// Nested accordions keep their own state: `modelValue` only describes the top-level sections
-const childAccordionProps = useForwardProps(props, ['collapsible', 'disabled', 'type', 'unmountOnHide'])
-const contentProps = toRef(() => props.content)
-const viewportProps = toRef(() => props.viewport)
-const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { ...(props.orientation === 'vertical' && { delayDuration: 0, content: { side: 'right' } }) }) as TooltipProps)
-const popoverProps = toRef(() => defu(typeof props.popover === 'boolean' ? {} : props.popover, { mode: 'hover', content: { side: 'right', align: 'start', alignOffset: 2 } }) as PopoverProps)
+const rootProps = useForwardProps(props, ['modelValue', 'value', 'defaultValue', 'delay', 'closeDelay', 'openOnHover', 'closeOnSelect', 'orientation', 'container', 'debug'])
 
-const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ item: NavigationMenuItem, index: number, active?: boolean, trailingTrigger?: boolean }>()
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: NavigationMenuItem, index: number, level?: number, listIndex?: number }>({
-  props: {
-    item: Object,
-    index: Number,
-    level: Number,
-    listIndex: Number
-  }
+// The caller's controller or our own, so the panels' slots and a template ref can close the menu
+// Read through a computed, like Tabs', so a controller passed later or swapped takes over
+const ownController = createNavigationMenuController()
+const controller = computed(() => props.controller ?? ownController)
+
+const root = useTemplateRef<{ $el: Element }>('root')
+
+const vertical = computed(() => props.orientation === 'vertical')
+const isCollapsed = computed(() => vertical.value && !!props.collapsed)
+// In a sidebar collapsed to its icons, the theme hides the labels from the sidebar's `data-collapsible`.
+// Its state only gives each item a tooltip
+const sidebar = useSidebar()
+const iconOnly = computed(() => vertical.value && !!sidebar?.iconOnly.value)
+// Panels follow their item in a vertical menu
+const panelOrientation = computed(() => vertical.value ? 'vertical' : props.contentOrientation)
+
+const hasViewport = computed(() => props.viewport !== false)
+
+// A horizontal panel spans the whole menu: the viewport is anchored to the root, not to the open trigger
+const placement = computed<NavigationMenuViewportProps>(() => panelOrientation.value === 'horizontal' ? { anchor: root.value?.$el ?? null, align: 'start', sideOffset: 0 } : { sideOffset: vertical.value ? 4 : 0 })
+const viewportProps = computed<NavigationMenuViewportProps>(() => ({ ...placement.value, ...(typeof props.viewport === 'object' ? props.viewport : {}) }))
+// Without a viewport, each top-level panel is its own popup, placed as the viewport would be
+const contentProps = computed<NavigationMenuContentProps>(() => hasViewport.value ? { ...props.content } : { ...placement.value, ...props.content })
+
+const tooltipProps = computed(() => defu(typeof props.tooltip === 'object' ? props.tooltip : {}, { delay: 0, content: { side: 'inline-end' as const } }) as TooltipProps)
+
+const [DefineLabelTemplate, ReuseLabelTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, active: boolean, inLink?: boolean, chevron?: boolean }>({
+  props: { item: Object, index: Number, active: Boolean, inLink: Boolean, chevron: Boolean }
+})
+const [DefineEntryTemplate, ReuseEntryTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, value: string }>({
+  props: { item: Object, index: Number, value: String }
+})
+const [DefinePanelTemplate, ReusePanelTemplate] = createReusableTemplate<{ item: NavigationMenuLinkItem, index: number, active: boolean }>({
+  props: { item: Object, index: Number, active: Boolean }
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   orientation: props.orientation,
-  contentOrientation: props.orientation === 'vertical' ? undefined : props.contentOrientation,
-  collapsed: props.collapsed,
+  contentOrientation: panelOrientation.value,
+  collapsed: isCollapsed.value,
   color: props.color,
   variant: props.variant,
   highlight: props.highlight,
   highlightColor: props.highlightColor || props.color,
-  square: props.square
+  square: props.square,
+  viewport: hasViewport.value
 }))
 
-const lists = computed<NavigationMenuItem[][]>(() =>
-  props.items?.length
-    ? isArrayOfArray(props.items)
-      ? props.items
-      : [props.items]
-    : []
-)
-
-function getItemValue(item: NavigationMenuItem, index: number, level: number, listIndex: number) {
-  const prefix = lists.value.length > 1 ? `group-${listIndex}-` : ''
-  return get(item, props.valueKey as string) ?? (level > 0 ? `${prefix}item-${level}-${index}` : `${prefix}item-${index}`)
+// The slot names an item renders with. Functions, not computed: slots aren't reactive in production
+function slotName(item: NavigationMenuLinkItem, suffix?: string) {
+  return (item.slot ? (suffix ? `${item.slot}-${suffix}` : item.slot) : (suffix ? `item-${suffix}` : 'item')) as keyof NavigationMenuSlots<T>
 }
 
-function getAccordionDefaultValue(list: NavigationMenuItem[], level = 0, listIndex = 0) {
-  const indexes = list.reduce((acc: string[], item, index) => {
-    if (item.defaultOpen || item.open) {
-      acc.push(getItemValue(item, index, level, listIndex))
-    }
-    return acc
-  }, [])
-
-  return props.type === 'single' ? indexes[0] : indexes
+function hasPanel(item: NavigationMenuLinkItem) {
+  return !!(item.children?.length || slots[slotName(item, 'content')])
 }
 
-const trailingClicks = new WeakSet<Event>()
+function isLink(item: NavigationMenuLinkItem) {
+  return !!(item.to || item.href)
+}
 
-function onLinkTrailingClick(e: Event, item: NavigationMenuItem, trailingTrigger?: boolean) {
-  if (!item.children?.length) {
+function tooltipOf(item: NavigationMenuLinkItem): TooltipProps | undefined {
+  // A disabled button can't be focused, so keyboard users would never reach its tooltip
+  if (item.disabled) {
     return
   }
-
-  if (props.orientation === 'horizontal') {
-    trailingClicks.add(e)
-  } else if (props.orientation === 'vertical' && !props.collapsed && trailingTrigger) {
-    e.preventDefault()
-    e.stopPropagation()
+  if (item.tooltip) {
+    return { ...(isCollapsed.value || iconOnly.value ? tooltipProps.value : {}), text: item.label, ...(typeof item.tooltip === 'object' ? item.tooltip : {}) }
+  }
+  if ((isCollapsed.value && props.tooltip) || iconOnly.value) {
+    return { ...tooltipProps.value, text: item.label }
   }
 }
 
-// Bound on the link so it runs after the trigger's click handler, which ignores prevented events,
-// and before `LinkBase` calls `navigate`.
-function onLinkClick(e: Event) {
-  if (trailingClicks.has(e)) {
-    e.preventDefault()
-  }
+// Wraps an item in a `UTooltip` when it has one
+const MaybeTooltip: FunctionalComponent<{ tooltip?: TooltipProps }> = (p, { slots: s }) => p.tooltip ? h(UTooltip, p.tooltip as Record<string, any>, s) : s.default?.()
+
+function itemClass(item: NavigationMenuLinkItem, active: boolean, extra: Record<string, unknown> = {}) {
+  return { active, disabled: !!item.disabled, ...extra }
 }
+
+function onLinkClick(item: NavigationMenuLinkItem, event: Event) {
+  item.onSelect?.(event)
+}
+
+function close() {
+  controller.value.close()
+}
+
+defineExpose({
+  /** The controller of the menu: `setValue(value)`, `getValue()`, `isOpen()`, `close()` and `focus()`. */
+  controller
+})
 </script>
 
 <template>
-  <DefineLinkTemplate v-slot="{ item, active, index, trailingTrigger }">
-    <slot :name="((item.slot || 'item') as keyof NavigationMenuSlots<T>)" :item="item" :index="index" :active="active" :ui="ui">
-      <slot :name="((item.slot ? `${item.slot}-leading` : 'item-leading') as keyof NavigationMenuSlots<T>)" :item="item" :active="active" :index="index" :ui="ui">
+  <!-- What a link or a trigger shows: leading, label, trailing -->
+  <DefineLabelTemplate v-slot="{ item, index, active, inLink, chevron }">
+    <slot :name="slotName(item)" :item="(item as any)" :index="index" :active="active" :ui="ui">
+      <slot :name="slotName(item, 'leading')" :item="(item as any)" :index="index" :active="active" :ui="ui">
         <UAvatar v-if="item.avatar" size="3xs" v-bind="item.avatar" data-slot="navigation-menu-link-leading-avatar" :class="ui.linkLeadingAvatar({ class: [props.ui?.linkLeadingAvatar, item.ui?.linkLeadingAvatar], active, disabled: !!item.disabled })" />
         <UChip
           v-else-if="item.icon && item.chip"
@@ -379,32 +336,26 @@ function onLinkClick(e: Event) {
           data-slot="navigation-menu-link-leading-chip"
           :class="ui.linkLeadingChip({ class: [props.ui?.linkLeadingChip, item.ui?.linkLeadingChip] })"
         >
-          <UIcon :name="item.icon" data-slot="navigation-menu-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon], active, disabled: !!item.disabled })" />
+          <UIcon :name="item.icon" data-slot="navigation-menu-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, item.ui?.linkIcon], active, disabled: !!item.disabled })" />
         </UChip>
-        <UIcon v-else-if="item.icon" :name="item.icon" data-slot="navigation-menu-link-leading-icon" :class="ui.linkLeadingIcon({ class: [props.ui?.linkLeadingIcon, item.ui?.linkLeadingIcon], active, disabled: !!item.disabled })" />
+        <LinkIcon v-else-if="item.icon && inLink" :mirror="item.mirror" :class="ui.linkIcon({ class: [props.ui?.linkIcon, item.ui?.linkIcon], active, disabled: !!item.disabled })">
+          <template #render="{ props: partProps }">
+            <UIcon :name="item.icon" v-bind="partProps" />
+          </template>
+        </LinkIcon>
+        <UIcon v-else-if="item.icon" :name="item.icon" data-slot="navigation-menu-link-icon" :class="ui.linkIcon({ class: [props.ui?.linkIcon, item.ui?.linkIcon], active, disabled: !!item.disabled })" />
       </slot>
 
-      <span
-        v-if="get(item, props.labelKey as string) || !!slots[(item.slot ? `${item.slot}-label` : 'item-label') as keyof NavigationMenuSlots<T>]"
-        data-slot="navigation-menu-link-label"
-        :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })"
-      >
-        <slot :name="((item.slot ? `${item.slot}-label` : 'item-label') as keyof NavigationMenuSlots<T>)" :item="item" :active="active" :index="index">
-          {{ get(item, props.labelKey as string) }}
+      <span v-if="item.label || !!slots[slotName(item, 'label')]" data-slot="navigation-menu-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
+        <slot :name="slotName(item, 'label')" :item="(item as any)" :index="index" :active="active">
+          {{ item.label }}
         </slot>
 
-        <UIcon v-if="item.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-menu-link-label-external-icon" :class="ui.linkLabelExternalIcon({ class: [props.ui?.linkLabelExternalIcon, item.ui?.linkLabelExternalIcon], active })" />
+        <UIcon v-if="item.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-menu-link-label-external-icon" :class="ui.linkLabelExternalIcon({ class: [props.ui?.linkLabelExternalIcon, item.ui?.linkLabelExternalIcon] })" />
       </span>
 
-      <component
-        :is="props.orientation === 'vertical' && item.children?.length && !props.collapsed && trailingTrigger ? AccordionTrigger : 'span'"
-        v-if="(item.badge || item.badge === 0) || (props.orientation === 'horizontal' && (item.children?.length || !!slots[(item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>])) || (props.orientation === 'vertical' && item.children?.length) || item.trailingIcon || !!slots[(item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof NavigationMenuSlots<T>]"
-        :as="props.orientation === 'vertical' && item.children?.length && !props.collapsed && trailingTrigger ? 'span' : undefined"
-        data-slot="navigation-menu-link-trailing"
-        :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, item.ui?.linkTrailing] })"
-        @click="(e: Event) => onLinkTrailingClick(e, item, trailingTrigger)"
-      >
-        <slot :name="((item.slot ? `${item.slot}-trailing` : 'item-trailing') as keyof NavigationMenuSlots<T>)" :item="item" :active="active" :index="index" :ui="ui">
+      <span v-if="(item.badge || item.badge === 0) || chevron || item.trailingIcon || !!slots[slotName(item, 'trailing')]" data-slot="navigation-menu-link-trailing" :class="ui.linkTrailing({ class: [props.ui?.linkTrailing, item.ui?.linkTrailing] })">
+        <slot :name="slotName(item, 'trailing')" :item="(item as any)" :index="index" :active="active" :ui="ui">
           <UBadge
             v-if="item.badge || item.badge === 0"
             color="neutral"
@@ -415,180 +366,177 @@ function onLinkClick(e: Event) {
             :class="ui.linkTrailingBadge({ class: [props.ui?.linkTrailingBadge, item.ui?.linkTrailingBadge] })"
           />
 
-          <UIcon v-if="(props.orientation === 'horizontal' && (item.children?.length || !!slots[(item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>])) || (props.orientation === 'vertical' && item.children?.length)" :name="item.trailingIcon || props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-menu-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon], active })" />
-          <UIcon v-else-if="item.trailingIcon" :name="item.trailingIcon" data-slot="navigation-menu-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon], active })" />
+          <UIcon v-if="chevron || item.trailingIcon" :name="item.trailingIcon || (chevron ? props.trailingIcon || appConfig.ui.icons.chevronDown : '')" data-slot="navigation-menu-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })" />
         </slot>
-      </component>
+      </span>
     </slot>
-  </DefineLinkTemplate>
+  </DefineLabelTemplate>
 
-  <DefineItemTemplate v-slot="{ item, index, level = 0, listIndex = 0 }">
-    <component
-      :is="(props.orientation === 'vertical' && !props.collapsed) ? AccordionItem : NavigationMenuItem"
-      as="li"
-      v-bind="(props.orientation === 'vertical' && !props.collapsed) ? { disabled: !!item.disabled } : {}"
-      :value="getItemValue(item, index, level, listIndex)"
+  <!-- A panel: the item's `content` slot, or its children as links, in a nested menu when one of them has children -->
+  <DefinePanelTemplate v-slot="{ item, index, active }">
+    <slot
+      :name="slotName(item, 'content')"
+      :item="(item as any)"
+      :index="index"
+      :active="active"
+      :ui="ui"
+      :close="close"
     >
-      <div v-if="props.orientation === 'vertical' && item.type === 'label' && !props.collapsed" data-slot="navigation-menu-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label, item.class] })">
-        <ReuseLinkTemplate :item="item" :index="index" :trailing-trigger="true" />
-      </div>
-      <ULink v-else-if="item.type !== 'label'" v-slot="{ active, ...slotProps }" v-bind="(props.orientation === 'vertical' && item.children?.length && !props.collapsed && item.type === 'trigger') ? {} : pickLinkProps(item as Omit<NavigationMenuItem, 'type'>)" custom>
+      <component
+        :is="item.children?.some(child => child.children?.length) ? Root : 'div'"
+        :orientation="item.children?.some(child => child.children?.length) ? 'vertical' : undefined"
+        :class="prefix('contents')"
+      >
         <component
-          :is="(props.orientation === 'horizontal' && (item.children?.length || !!slots[(item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>])) ? NavigationMenuTrigger : ((props.orientation === 'vertical' && item.children?.length && !props.collapsed && !(slotProps as any).href) ? AccordionTrigger : NavigationMenuLink)"
-          as-child
-          :active="active || item.active"
-          :disabled="item.disabled"
-          @select="item.onSelect"
-        >
-          <UPopover v-if="props.orientation === 'vertical' && props.collapsed && item.children?.length && (!!props.popover || !!item.popover)" v-bind="{ ...popoverProps, ...(typeof item.popover === 'boolean' ? {} : item.popover || {}) }" :ui="{ content: ui.content({ class: [props.ui?.content, item.ui?.content] }) }">
-            <ULinkBase v-bind="slotProps" data-slot="navigation-menu-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: active || item.active, disabled: !!item.disabled, level: level > 0 })">
-              <ReuseLinkTemplate :item="item" :active="active || item.active" :index="index" :trailing-trigger="!!(slotProps as any).href" />
-            </ULinkBase>
-
-            <template #content="{ close }">
-              <slot
-                :name="((item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>)"
-                :item="item"
-                :active="active || item.active"
-                :index="index"
-                :ui="ui"
-                :close="close"
-              >
-                <ul data-slot="navigation-menu-child-list" :class="ui.childList({ class: [props.ui?.childList, item.ui?.childList] })">
-                  <li data-slot="navigation-menu-child-label" :class="ui.childLabel({ class: [props.ui?.childLabel, item.ui?.childLabel] })">
-                    {{ get(item, props.labelKey as string) }}
-                  </li>
-                  <li v-for="(childItem, childIndex) in item.children" :key="childIndex" data-slot="navigation-menu-child-item" :class="ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem] })">
-                    <ULink v-slot="{ active: childActive, ...childSlotProps }" v-bind="pickLinkProps(childItem)" custom>
-                      <NavigationMenuLink as-child :active="childActive" @select="childItem.onSelect">
-                        <ULinkBase v-bind="childSlotProps" data-slot="navigation-menu-child-link" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, childItem.class], active: childActive })">
-                          <UIcon v-if="childItem.icon" :name="childItem.icon" data-slot="navigation-menu-child-link-icon" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon], active: childActive })" />
-
-                          <span data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: childActive })">
-                            {{ get(childItem, props.labelKey as string) }}
-
-                            <UIcon v-if="childItem.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-menu-child-link-label-external-icon" :class="ui.childLinkLabelExternalIcon({ class: [props.ui?.childLinkLabelExternalIcon, item.ui?.childLinkLabelExternalIcon], active: childActive })" />
-                          </span>
-                        </ULinkBase>
-                      </NavigationMenuLink>
-                    </ULink>
-                  </li>
-                </ul>
-              </slot>
-            </template>
-          </UPopover>
-          <UTooltip v-else-if="(props.orientation === 'vertical' && props.collapsed && (!!props.tooltip || !!item.tooltip)) || (props.orientation === 'horizontal' && !!item.tooltip)" :text="get(item, props.labelKey as string)" v-bind="{ ...tooltipProps, ...(typeof item.tooltip === 'boolean' ? {} : item.tooltip || {}) }">
-            <ULinkBase v-bind="slotProps" data-slot="navigation-menu-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: active || item.active, disabled: !!item.disabled, level: level > 0 })" @click="onLinkClick">
-              <ReuseLinkTemplate :item="item" :active="active || item.active" :index="index" :trailing-trigger="!!(slotProps as any).href" />
-            </ULinkBase>
-          </UTooltip>
-          <ULinkBase v-else v-bind="slotProps" data-slot="navigation-menu-link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: active || item.active, disabled: !!item.disabled, level: props.orientation === 'horizontal' || level > 0 })" @click="onLinkClick">
-            <ReuseLinkTemplate :item="item" :active="active || item.active" :index="index" :trailing-trigger="!!(slotProps as any).href" />
-          </ULinkBase>
-        </component>
-
-        <NavigationMenuContent v-if="props.orientation === 'horizontal' && (item.children?.length || !!slots[(item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>])" v-bind="contentProps" data-slot="navigation-menu-content" :class="ui.content({ class: [props.ui?.content, item.ui?.content] })">
-          <slot :name="((item.slot ? `${item.slot}-content` : 'item-content') as keyof NavigationMenuSlots<T>)" :item="item" :active="active || item.active" :index="index" :ui="ui">
-            <ul data-slot="navigation-menu-child-list" :class="ui.childList({ class: [props.ui?.childList, item.ui?.childList] })">
-              <li v-for="(childItem, childIndex) in item.children" :key="childIndex" data-slot="navigation-menu-child-item" :class="ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem] })">
-                <ULink v-slot="{ active: childActive, ...childSlotProps }" v-bind="pickLinkProps(childItem)" custom>
-                  <NavigationMenuLink as-child :active="childActive" @select="childItem.onSelect">
-                    <ULinkBase v-bind="childSlotProps" data-slot="navigation-menu-child-link" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, childItem.class], active: childActive })">
-                      <UIcon v-if="childItem.icon" :name="childItem.icon" data-slot="navigation-menu-child-link-icon" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon], active: childActive })" />
-
-                      <div data-slot="navigation-menu-child-link-wrapper" :class="ui.childLinkWrapper({ class: [props.ui?.childLinkWrapper, item.ui?.childLinkWrapper] })">
-                        <p data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: childActive })">
-                          {{ get(childItem, props.labelKey as string) }}
-
-                          <UIcon v-if="childItem.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-menu-child-link-label-external-icon" :class="ui.childLinkLabelExternalIcon({ class: [props.ui?.childLinkLabelExternalIcon, item.ui?.childLinkLabelExternalIcon], active: childActive })" />
-                        </p>
-                        <p v-if="childItem.description" data-slot="navigation-menu-child-link-description" :class="ui.childLinkDescription({ class: [props.ui?.childLinkDescription, item.ui?.childLinkDescription], active: childActive })">
-                          {{ childItem.description }}
-                        </p>
-                      </div>
-                    </ULinkBase>
-                  </NavigationMenuLink>
-                </ULink>
-              </li>
-            </ul>
-          </slot>
-        </NavigationMenuContent>
-      </ULink>
-
-      <AccordionContent v-if="props.orientation === 'vertical' && item.children?.length && !props.collapsed" data-slot="navigation-menu-content" :class="ui.content({ class: [props.ui?.content, item.ui?.content] })">
-        <AccordionRoot
-          v-bind="({
-            ...childAccordionProps,
-            defaultValue: getAccordionDefaultValue(item.children, level + 1, listIndex)
-          } as AccordionRootProps)"
-          as="ul"
+          :is="item.children?.some(child => child.children?.length) ? List : 'ul'"
           data-slot="navigation-menu-child-list"
           :class="ui.childList({ class: [props.ui?.childList, item.ui?.childList] })"
         >
-          <ReuseItemTemplate
-            v-for="(childItem, childIndex) in item.children"
-            :key="childIndex"
-            :item="childItem"
-            :index="childIndex"
-            :level="level + 1"
-            :list-index="listIndex"
-            data-slot="navigation-menu-child-item"
-            :class="ui.childItem({ class: [props.ui?.childItem, childItem.ui?.childItem] })"
-          />
-        </AccordionRoot>
-      </AccordionContent>
-    </component>
-  </DefineItemTemplate>
+          <li v-if="vertical && item.label" data-slot="navigation-menu-child-label" :class="ui.childLabel({ class: [props.ui?.childLabel, item.ui?.childLabel] })">
+            {{ item.label }}
+          </li>
 
-  <NavigationMenuRoot
+          <component
+            :is="item.children?.some(child => child.children?.length) ? Item : 'li'"
+            v-for="(child, childIndex) in item.children"
+            :key="child.value ?? childIndex"
+            :value="item.children?.some(c => c.children?.length) ? (child.value ?? String(childIndex)) : undefined"
+            data-slot="navigation-menu-child-item"
+            :class="ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem, child.ui?.childItem] })"
+          >
+            <template v-if="child.children?.length">
+              <Trigger v-bind="getActionAttrs(child)" :disabled="child.disabled" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: false })">
+                <UIcon v-if="child.icon" :name="child.icon" data-slot="navigation-menu-child-link-icon" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon], active: false })" />
+                <span data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: false })">{{ child.label }}</span>
+                <UIcon :name="appConfig.ui.icons.chevronRight" data-slot="navigation-menu-child-trailing-icon" :class="ui.childTrailingIcon({ class: [props.ui?.childTrailingIcon, item.ui?.childTrailingIcon] })" />
+              </Trigger>
+
+              <Content v-bind="props.content" :class="ui.childContent({ class: [props.ui?.childContent, item.ui?.childContent] })">
+                <ReusePanelTemplate :item="child" :index="childIndex" :active="false" />
+              </Content>
+            </template>
+
+            <ULink v-else v-slot="{ active: childActive, ...linkProps }" v-bind="pickLinkProps(child as Omit<NavigationMenuLinkItem, 'type'>)" custom>
+              <Link :current="childActive || child.active" :close-on-select="child.closeOnSelect">
+                <template #render="{ props: partProps }">
+                  <ULinkBase v-bind="mergeProps(linkProps, partProps, { onClick: (event: Event) => onLinkClick(child, event) })" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: childActive || child.active })">
+                    <LinkIcon v-if="child.icon" :mirror="child.mirror" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon, child.ui?.childLinkIcon], active: childActive || child.active })">
+                      <template #render="{ props: iconProps }">
+                        <UIcon :name="child.icon" v-bind="iconProps" />
+                      </template>
+                    </LinkIcon>
+
+                    <div data-slot="navigation-menu-child-link-wrapper" :class="ui.childLinkWrapper({ class: [props.ui?.childLinkWrapper, item.ui?.childLinkWrapper] })">
+                      <p data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: childActive || child.active })">
+                        {{ child.label }}
+
+                        <UIcon v-if="child.target === '_blank' && props.externalIcon !== false" :name="typeof props.externalIcon === 'string' ? props.externalIcon : appConfig.ui.icons.external" data-slot="navigation-menu-child-link-label-external-icon" :class="ui.childLinkLabelExternalIcon({ class: [props.ui?.childLinkLabelExternalIcon, item.ui?.childLinkLabelExternalIcon] })" />
+                      </p>
+                      <p v-if="child.description && !vertical" data-slot="navigation-menu-child-link-description" :class="ui.childLinkDescription({ class: [props.ui?.childLinkDescription, item.ui?.childLinkDescription], active: childActive || child.active })">
+                        {{ child.description }}
+                      </p>
+                    </div>
+                  </ULinkBase>
+                </template>
+              </Link>
+            </ULink>
+          </component>
+        </component>
+      </component>
+    </slot>
+  </DefinePanelTemplate>
+
+  <!-- A top-level item: a link, a trigger with its panel, or both -->
+  <DefineEntryTemplate v-slot="{ item, index, value }">
+    <ULink v-slot="{ active: linkActive, ...linkProps }" v-bind="isLink(item) ? pickLinkProps(item as Omit<NavigationMenuLinkItem, 'type'>) : {}" custom>
+      <Item :value="value" data-slot="navigation-menu-item" :class="ui.item({ class: [props.ui?.item, item.ui?.item] })">
+        <!-- A link, beside its trigger when it opens a panel too -->
+        <MaybeTooltip v-if="isLink(item) && !(hasPanel(item) && isCollapsed)" :tooltip="tooltipOf(item)">
+          <Link :current="linkActive || item.active" :close-on-select="item.closeOnSelect">
+            <template #render="{ props: partProps }">
+              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(linkProps, partProps, { onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, linkActive || !!item.active) })">
+                <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :in-link="true" />
+              </ULinkBase>
+            </template>
+          </Link>
+        </MaybeTooltip>
+
+        <template v-if="hasPanel(item)">
+          <Trigger
+            v-if="isLink(item) && !isCollapsed"
+            :disabled="item.disabled"
+            :aria-label="t('navigationMenu.more', { label: item.label ?? '' })"
+            :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger], ...itemClass(item, false, { split: true }) })"
+          >
+            <UIcon :name="props.trailingIcon || appConfig.ui.icons.chevronDown" data-slot="navigation-menu-link-trailing-icon" :class="ui.linkTrailingIcon({ class: [props.ui?.linkTrailingIcon, item.ui?.linkTrailingIcon] })" />
+          </Trigger>
+
+          <MaybeTooltip v-else :tooltip="tooltipOf(item)">
+            <Trigger v-bind="getActionAttrs(item)" :disabled="item.disabled" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], ...itemClass(item, linkActive || !!item.active) })">
+              <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :chevron="true" />
+            </Trigger>
+          </MaybeTooltip>
+
+          <Content v-bind="contentProps" :class="ui.content({ class: [props.ui?.content, item.ui?.content] })">
+            <ReusePanelTemplate :item="item" :index="index" :active="linkActive || !!item.active" />
+          </Content>
+        </template>
+
+        <MaybeTooltip v-else-if="!isLink(item)" :tooltip="tooltipOf(item)">
+          <Link :current="!!item.active" :close-on-select="item.closeOnSelect">
+            <template #render="{ props: partProps }">
+              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(getActionAttrs(item), partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
+                <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :in-link="true" />
+              </ULinkBase>
+            </template>
+          </Link>
+        </MaybeTooltip>
+      </Item>
+    </ULink>
+  </DefineEntryTemplate>
+
+  <Root
+    ref="root"
+    v-bind="{ ...$attrs, ...rootProps }"
+    :controller="controller"
     data-slot="navigation-menu"
-    v-bind="{
-      ...rootProps,
-      ...(props.orientation === 'horizontal' ? {
-        modelValue: props.modelValue as string,
-        defaultValue: props.defaultValue as string
-      } : {}),
-      ...$attrs
-    }"
-    :data-collapsed="props.collapsed"
+    :data-collapsed="isCollapsed || undefined"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    @update:model-value="emits('update:modelValue', $event)"
+    @update:value="emits('update:value', $event)"
+    @value-change="(value: string | null, details: ChangeDetails<NavigationMenuValueChangeReason>) => emits('valueChange', value, details)"
+    @open-change-complete="emits('openChangeComplete', $event)"
   >
     <slot name="list-leading" />
 
-    <template v-for="(list, listIndex) in lists" :key="`list-${listIndex}`">
-      <component
-        v-bind="props.orientation === 'vertical' && !props.collapsed ? {
-          ...accordionProps,
-          modelValue: props.modelValue,
-          defaultValue: props.defaultValue ?? getAccordionDefaultValue(list, 0, listIndex)
-        } : {}"
-        :is="props.orientation === 'vertical' ? AccordionRoot : NavigationMenuList"
-        as="ul"
-        data-slot="navigation-menu-list"
-        :class="ui.list({ class: props.ui?.list })"
-      >
-        <ReuseItemTemplate
-          v-for="(item, index) in list"
-          :key="`list-${listIndex}-${index}`"
-          :item="item"
-          :index="index"
-          :list-index="listIndex"
-          data-slot="navigation-menu-item"
-          :class="ui.item({ class: [props.ui?.item, item.ui?.item] })"
-        />
-      </component>
+    <List data-slot="navigation-menu-list" :class="ui.list({ class: props.ui?.list })">
+      <template v-for="(entry, index) in props.items" :key="(entry as NavigationMenuLinkItem).value ?? index">
+        <li v-if="entry.type === 'separator'" aria-hidden="true" data-slot="navigation-menu-separator" :class="ui.separator({ class: [props.ui?.separator, entry.class] })" />
 
-      <div v-if="props.orientation === 'vertical' && listIndex < lists.length - 1" data-slot="navigation-menu-separator" :class="ui.separator({ class: props.ui?.separator })" />
-    </template>
+        <li v-else-if="entry.type === 'group'" data-slot="navigation-menu-group" :class="ui.group({ class: [props.ui?.group, entry.class] })">
+          <span v-if="entry.label" data-slot="navigation-menu-group-label" :class="ui.groupLabel({ class: props.ui?.groupLabel })">{{ entry.label }}</span>
+
+          <ul :aria-label="entry.label" data-slot="navigation-menu-group-list" :class="ui.groupList({ class: props.ui?.groupList })">
+            <ReuseEntryTemplate
+              v-for="(item, itemIndex) in entry.items"
+              :key="item.value ?? itemIndex"
+              :item="item"
+              :index="itemIndex"
+              :value="item.value ?? `${index}-${itemIndex}`"
+            />
+          </ul>
+        </li>
+
+        <ReuseEntryTemplate v-else :item="(entry as NavigationMenuLinkItem)" :index="index" :value="(entry as NavigationMenuLinkItem).value ?? String(index)" />
+      </template>
+    </List>
 
     <slot name="list-trailing" />
 
-    <div v-if="props.orientation === 'horizontal'" data-slot="navigation-menu-viewport-wrapper" :class="ui.viewportWrapper({ class: props.ui?.viewportWrapper })">
-      <NavigationMenuIndicator v-if="props.arrow" data-slot="navigation-menu-indicator" :class="ui.indicator({ class: props.ui?.indicator })">
-        <div data-slot="navigation-menu-arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
-      </NavigationMenuIndicator>
+    <Indicator v-if="props.arrow && !vertical" :class="ui.indicator({ class: props.ui?.indicator })">
+      <div data-slot="navigation-menu-arrow" :class="ui.arrow({ class: props.ui?.arrow })" />
+    </Indicator>
 
-      <NavigationMenuViewport v-bind="viewportProps" data-slot="navigation-menu-viewport" :class="ui.viewport({ class: props.ui?.viewport })" />
-    </div>
-  </NavigationMenuRoot>
+    <Viewport v-if="hasViewport" v-bind="viewportProps" :class="ui.viewport({ class: props.ui?.viewport })" />
+  </Root>
 </template>

@@ -15,6 +15,8 @@ links:
 
 The ColorModeSwitch component extends the [Switch](/docs/components/switch) component, so you can pass any property, like `color` or `size`.
 
+Screen readers name the switch `Dark`, from the `colorMode.dark` locale key, and its checked state says whether dark mode is on. Inside a [Field](/docs/components/field), its label names it. Pass an `aria-label` to name it yourself.
+
 :component-code{prefix="color-mode"}
 
 ## Examples

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const align = ref('left')
+const align = ref(['left'])
 const marks = ref(['bold'])
 
 const alignItems = [{
@@ -39,13 +39,13 @@ const periodItems = [{ label: 'Day', value: 'day' }, { label: 'Week', value: 'we
 
   <div class="flex flex-col gap-4">
     <UToggleGroup v-model="align" :items="alignItems" />
-    <UToggleGroup v-model="marks" type="multiple" :items="markItems" />
-    <UToggleGroup :items="periodItems" default-value="week" variant="outline" active-variant="subtle" />
-    <UToggleGroup :items="periodItems" default-value="week" variant="outline" active-variant="subtle" attached />
-    <UToggleGroup :items="periodItems" default-value="week" orientation="vertical" class="w-32" />
+    <UToggleGroup v-model="marks" multiple :items="markItems" />
+    <UToggleGroup :items="periodItems" :default-value="['week']" variant="outline" active-variant="subtle" />
+    <UToggleGroup :items="periodItems" :default-value="['week']" variant="outline" active-variant="subtle" attached />
+    <UToggleGroup :items="periodItems" :default-value="['week']" orientation="vertical" class="w-32" />
     <UToggleGroup
       :items="periodItems"
-      default-value="week"
+      :default-value="['week']"
       variant="outline"
       active-variant="subtle"
       orientation="vertical"

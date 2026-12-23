@@ -46,34 +46,7 @@ type CodeConfig = {
   prose?: boolean
 }
 
-const CAST_TEMPLATES: Record<string, (raw: any) => string> = {
-  'DateValue': (raw) => {
-    if (!raw || !Array.isArray(raw)) return 'null'
-    const [y, m, d] = raw
-    return `new CalendarDate(${y}, ${m}, ${d})`
-  },
-  'DateValue[]': (raw) => {
-    if (!Array.isArray(raw)) return '[]'
-    return `[${raw.map(([y, m, d]: number[]) => `new CalendarDate(${y}, ${m}, ${d})`).join(', ')}]`
-  },
-  'DateRange': (raw) => {
-    if (!raw?.start || !raw?.end) return '{ start: null, end: null }'
-    const [sy, sm, sd] = raw.start
-    const [ey, em, ed] = raw.end
-    return `{ start: new CalendarDate(${sy}, ${sm}, ${sd}), end: new CalendarDate(${ey}, ${em}, ${ed}) }`
-  },
-  'TimeValue': (raw) => {
-    if (!raw || !Array.isArray(raw)) return 'null'
-    const [h, m, s] = raw
-    return `new Time(${h}, ${m}, ${s})`
-  },
-  'TimeRangeValue': (raw) => {
-    if (!raw?.start || !raw?.end) return 'null'
-    const [sh, sm, ss] = raw.start
-    const [eh, em, es] = raw.end
-    return `{ start: new Time(${sh}, ${sm}, ${ss}), end: new Time(${eh}, ${em}, ${es}) }`
-  }
-}
+const CAST_TEMPLATES: Record<string, (raw: any) => string> = {}
 
 // Readable labels for the keys `useKbd` renders as glyphs or per platform.
 // Anything else (a letter, a digit, `/`) is its own label.
@@ -107,13 +80,7 @@ const KBD_LABELS: Record<string, string> = {
 // Inline components with nothing to say in markdown.
 const DROPPED_INLINE = new Set(['icon', 'prose-icon', 'u-color-mode-select'])
 
-const CAST_IMPORTS: Record<string, { name: string, from: string }> = {
-  'DateValue': { name: 'CalendarDate', from: '@internationalized/date' },
-  'DateValue[]': { name: 'CalendarDate', from: '@internationalized/date' },
-  'DateRange': { name: 'CalendarDate', from: '@internationalized/date' },
-  'TimeValue': { name: 'Time', from: '@internationalized/date' },
-  'TimeRangeValue': { name: 'Time', from: '@internationalized/date' }
-}
+const CAST_IMPORTS: Record<string, { name: string, from: string }> = {}
 
 function stringifyValue(value: any, quote: string = '"'): string {
   return json5.stringify(value, { quote, space: 2 })?.replace(/,([ |\t\n]+[}|\]])/g, '$1') ?? ''

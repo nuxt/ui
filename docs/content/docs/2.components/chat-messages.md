@@ -417,7 +417,7 @@ Use the `#footer` slot to keep a [ChatPrompt](/docs/components/chat-prompt) stuc
 ```
 
 ::note
-The `#footer` slot replaces the deprecated `spacing-offset` prop for a sticky prompt, which needed its height by hand. Render `UChatMessages` even when there are no messages yet, so the prompt in its footer stays visible.
+The `#footer` slot measures the prompt's height itself, so the last message keeps room for it. Render `UChatMessages` even when there are no messages yet, so the prompt in its footer stays visible.
 ::
 
 ::tip
@@ -437,7 +437,7 @@ collapse: true
 
 ### Within a search
 
-Put ChatMessages in a scrolling container and a [ChatPrompt](/docs/components/chat-prompt) below it, and swap them for a [CommandPalette](/docs/components/command-palette) inside the same [Modal](/docs/components/modal) to answer a question when a user selects an item. Use the `compact` prop to fit the messages in the smaller space.
+Put ChatMessages in a scrolling container and a [ChatPrompt](/docs/components/chat-prompt) below it, and swap them for a [Command](/docs/components/command) inside the same [Dialog](/docs/components/dialog) to answer a question when a user selects an item. Use the `compact` prop to fit the messages in the smaller space.
 
 ::component-example
 ---

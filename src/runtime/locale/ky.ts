@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Жабуу'
     },
+    alertDialog: {
+      cancel: 'Жокко чыгаруу',
+      confirm: 'Улантуу',
+      pending: 'Жүктөлүүдө'
+    },
     authForm: {
-      hidePassword: 'Сырсөздү жашыруу',
-      showPassword: 'Сырсөздү көрсөтүү',
       submit: 'Улантуу'
+    },
+    autocomplete: {
+      clear: 'Тазалоо',
+      loading: 'Жүктөлүүдө',
+      noData: 'Маалымат жок',
+      noMatch: 'Эч нерсе табылган жок',
+      results: '{count} жыйынтык',
+      trigger: 'Варианттарды көрсөтүү'
     },
     banner: {
       close: 'Жабуу'
     },
+    blogPost: {
+      link: 'Пост шилтемеси'
+    },
     breadcrumb: {
       label: 'навигациялык жол'
     },
+    button: {
+      pending: 'Жүктөлүүдө'
+    },
     calendar: {
-      label: 'Иш-чаранын күнү',
       monthPicker: 'Айды тандоо',
       nextMonth: 'Кийинки ай',
       nextYear: 'Кийинки жыл',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Версия шилтемеси'
+    },
+    chart: {
+      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Жүктөлүүдө',
@@ -60,28 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Ойлонду',
       thoughtFor: '{duration} ойлонду'
     },
+    checkboxGroup: {
+      selectAll: 'Баарын тандоо'
+    },
     colorMode: {
       dark: 'Караңгы',
+      label: 'Түс режими',
       light: 'Жарык',
       switchToDark: 'Караңгы режимге өтүү',
       switchToLight: 'Жарык режимге өтүү',
       system: 'Система'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Көк',
+      brightness: 'Жарыктык',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома жана ачыктык',
+      green: 'Жашыл',
+      hue: 'Түс өңү',
+      lightness: 'Ачыктык',
+      red: 'Кызыл',
+      redGreen: 'Кызыл жана жашыл',
+      saturation: 'Каныктык',
+      saturationBrightness: 'Каныктык жана жарыктык',
+      saturationLightness: 'Каныктык жана ачыктык'
+    },
+    command: {
       back: 'Артка',
       close: 'Жабуу',
       filterPlaceholder: 'Буйрук киргизиңиз же издеңиз…',
+      loading: 'Жүктөлүүдө',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
-
-      results: 'Жыйынтыктар'
+      pending: 'Жүктөлүүдө',
+      results: '{count} жыйынтык'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Издөө…',
-      noMatch: 'Эч нерсе табылган жок'
+    pageCard: {
+      link: 'Карта шилтемеси'
+    },
+    pageFeature: {
+      link: 'Мүмкүнчүлүк шилтемеси'
     },
     drawer: {
-      close: 'Жабуу'
+      close: 'Жабуу',
+      pending: 'Жүктөлүүдө',
+      resize: 'Өлчөмүн өзгөртүү'
+    },
+    editorDragHandle: {
+      label: 'Жылдыруу үчүн сүйрөңүз'
     },
     editorEmojiMenu: {
       label: 'Эмодзилер'
@@ -95,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Башкы бетке кайтуу'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} өчүрүү'
     },
     header: {
       close: 'Менюну жабуу',
       open: 'Менюну ачуу'
     },
-    inputDate: {
-      day: 'күн',
-      dayPeriod: 'AM/PM',
-      empty: 'Бош',
-      era: 'заман',
-      hour: 'саат',
-      minute: 'мүнөт',
-      month: 'ай',
-      second: 'секунд',
-      timeZoneName: 'убакыт алкагы',
-      year: 'жыл'
+    datePicker: {
+      clear: 'Күндү тазалоо',
+      trigger: 'Күндү тандоо',
+      triggerRange: 'Күндөрдү тандоо'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Тазалоо',
       create: '"{label}" жасоо',
+      filterPlaceholder: 'Издөө…',
+      loading: 'Жүктөлүүдө',
       noData: 'Маалымат жок',
       noMatch: 'Эч нерсе табылган жок',
+      remove: '{label} өчүрүү',
+      removed: '{label} өчүрүлдү',
+      results: '{count} жыйынтык',
+      selectAll: 'Баарын тандоо',
       trigger: 'Варианттарды көрсөтүү'
     },
-    inputNumber: {
+    input: {
+      clear: 'Тазалоо'
+    },
+    numberInput: {
       decrement: 'Азайтуу',
       increment: 'Кошуу',
       roledescription: 'сандык талаа'
     },
-    inputRating: {
-      rate: '{length} ичинен {value} деп баалоо'
+    rating: {
+      rate: '{length} ичинен {value} деп баалоо',
+      rated: '{length} ичинен {value} деп бааланган'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'саат',
-      minute: 'мүнөт',
-      second: 'секунд',
-      timeZoneName: 'убакыт алкагы'
+    resizable: {
+      resize: 'Өлчөмүн өзгөртүү'
+    },
+    menu: {
+      pending: 'Жүктөлүүдө'
+    },
+    navigationMenu: {
+      more: '{label}: дагы барактар'
     },
     listbox: {
-      filterPlaceholder: 'Издөө…',
-      noData: 'Маалымат жок',
-      noMatch: 'Эч нерсе табылган жок'
+      noData: 'Маалымат жок'
     },
-    modal: {
-      close: 'Жабуу'
+    localeSelect: {
+      label: 'Тил'
+    },
+    dialog: {
+      close: 'Жабуу',
+      pending: 'Жүктөлүүдө'
     },
     navbar: {
       close: 'Каптал тилкесин жабуу',
@@ -158,13 +215,18 @@ export default defineLocale<Messages>({
       page: '{page}-бет',
       prev: 'Алдыңкы бет'
     },
-    pinInput: {
-      input: 'PIN код, {length} ичинен {index}-белги'
+    passwordInput: {
+      show: 'Сырсөздү көрсөтүү'
     },
     pricingTable: {
-      caption: 'Баалардын салыштыруу таблицасы'
+      caption: 'Баалардын салыштыруу таблицасы',
+      included: 'Кирет',
+      notIncluded: 'Кирбейт'
     },
     prose: {
+      card: {
+        link: 'Карта шилтемеси'
+      },
       codeCollapse: {
         closeText: 'жыйноо',
         label: '{name} {text}',
@@ -177,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'Касиеттерди',
         openText: 'көрсөтүү'
       },
+      field: {
+        required: 'милдеттүү'
+      },
       pre: {
         copy: 'Кодду алмашуу буферине көчүрүү'
       },
@@ -187,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Жабуу',
+      title: 'Навигация',
       toggle: 'Ачуу/жабуу'
     },
-    selectMenu: {
-      create: '"{label}" жасоо',
+    select: {
+      clear: 'Тазалоо',
       filterPlaceholder: 'Издөө…',
+      loading: 'Жүктөлүүдө',
+      more: 'дагы {count}',
       noData: 'Маалымат жок',
-      noMatch: 'Эч нерсе табылган жок'
+      noMatch: 'Эч нерсе табылган жок',
+      results: '{count} жыйынтык',
+      selectAll: 'Баарын тандоо'
     },
     skeleton: {
       label: 'жүктөлүүдө'
-    },
-    slideover: {
-      close: 'Жабуу'
     },
     slider: {
       max: 'Максимум',
@@ -208,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{total} ичинен {index}-маани'
     },
     stepper: {
-      announcement: '{total} ичинен {step}-кадам',
       label: 'прогресс'
     },
     table: {
@@ -218,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Жабуу'
     },
     toaster: {
-      label: 'Билдирме',
+      region: 'Билдирмелер',
       viewport: 'Билдирмелер ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Жыйналган',
+      expanded: 'Кеңейтилген',
+      loadFailed: '{label} жүктөлгөн жок.',
+      loading: 'Жүктөлүүдө',
+      pending: 'Жүктөлүүдө'
+    },
+    triggerMenu: {
+      loading: 'Жүктөлүүдө',
+      noMatch: 'Эч нерсе табылган жок',
+      pending: 'Жүктөлүүдө',
+      results: '{count} жыйынтык'
     }
   }
 })

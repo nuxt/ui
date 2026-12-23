@@ -7,8 +7,8 @@ keywords:
   - horizontal rule
 links:
   - label: Separator
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/separator
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/separator
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Separator.vue
@@ -130,6 +130,45 @@ class: 'p-8'
 props:
   size: lg
 ---
+::
+
+### Decorative
+
+Use the `decorative` prop when the Separator only adds visual space. It renders with the `none` role, so screen readers skip it.
+
+::component-code
+---
+class: 'p-8'
+props:
+  decorative: true
+---
+::
+
+::note
+Use the `as` prop to render the Separator as another element, like a `li` in a list. The Separator renders its lines inside it, so keep an element that holds children: a void element like `hr` can't.
+::
+
+## Parts
+
+The Separator renders a label, an icon or an avatar from its props. To put anything else between its borders, import its parts from `@nuxt/ui/separator`. Each one comes with the classes of the Separator theme, and the root takes the props of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/separator).
+
+::component-example
+---
+name: 'separator-parts-example'
+---
+::
+
+| Part | Renders |
+| ---- | ---- |
+| `Separator`{lang="ts-type"} | A `div` with the `separator` role. Takes the variants, `decorative`, `ui` and `class`. |
+| `SeparatorBorder`{lang="ts-type"} | A `div`, the line on each side. |
+| `SeparatorContainer`{lang="ts-type"} | A `div` around the content. |
+| `SeparatorLabel`{lang="ts-type"} | A `span`. |
+| `SeparatorIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `SeparatorAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+
+::note
+The module also exports `unstyled`, the same root without a class.
 ::
 
 ## API

@@ -82,7 +82,7 @@ props:
 Use the `date` prop to display the date of the BlogPost.
 
 ::tip
-The date is automatically formatted to the [current locale](/docs/getting-started/integrations/i18n/nuxt#locale). You can either pass a `Date` object or a string.
+The date is automatically formatted to the [current locale](/docs/getting-started/integrations/i18n/nuxt#locale). You can either pass a `Date` object or a string. It is read in UTC and shown in the Gregorian calendar.
 ::
 
 ::component-code
@@ -264,6 +264,8 @@ props:
 
 You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
+With `onClick` and no `to`, a `button` covers the BlogPost instead, so it can be reached with the keyboard.
+
 ::component-code
 ---
 prettier: true
@@ -315,7 +317,7 @@ props:
 ::
 
 ::note
-The styling will be different wether you provide a `to` prop or an `image`.
+The styling will be different whether you provide a `to` prop or an `image`.
 ::
 
 ### Orientation

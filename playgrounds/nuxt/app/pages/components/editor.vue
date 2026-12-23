@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
 import { refDebounced } from '@vueuse/core'
-import type { EditorToolbarItem, EditorEmojiMenuItem, DropdownMenuItem, EditorSuggestionMenuItem, EditorCustomHandlers } from '@nuxt/ui'
+import type { EditorToolbarItem, EditorEmojiMenuItem, MenuItem, EditorSuggestionMenuItem, EditorCustomHandlers } from '@nuxt/ui'
 import type { JSONContent } from '@tiptap/vue-3'
 import { mapEditorItems } from '@nuxt/ui/utils/editor'
 import { Emoji, gitHubEmojis } from '@tiptap/extension-emoji'
@@ -13,7 +13,7 @@ const editorRef = useTemplateRef('editorRef')
 const content = ref(`# Nuxt UI: A Modern UI Library
 
 Welcome to **Nuxt UI**, a comprehensive UI library for *Nuxt 3* applications.
-Built with [Tailwind CSS](https://tailwindcss.com) and [Reka UI](https://reka-ui.com), it provides a complete set of components for building beautiful interfaces.
+Built with [Tailwind CSS](https://tailwindcss.com) and [UI SDK](https://ui-sdk.dev), it provides a complete set of components for building beautiful interfaces.
 
 ![Image](https://ui.nuxt.com/placeholder.jpeg)
 
@@ -24,7 +24,7 @@ Nuxt UI combines the best of modern web development
 - **Fully typed** with TypeScript support
 - *Customizable* theme system with semantic colors
 - <u>Accessible</u> components following ARIA guidelines
-- Built on top of \`Reka UI\` primitives
+- Built on top of \`UI SDK\` components
 - Support for ~~legacy browsers~~ modern standards
 
 ### Getting Started
@@ -42,7 +42,7 @@ npx nuxi@latest module add ui
 1. Layout components (Container, Card, Accordion)
 2. Form components (Input, Select, Checkbox)
 3. Navigation (Navbar, Sidebar, Breadcrumb)
-4. Feedback (Alert, Toast, Modal)
+4. Feedback (Alert, Toast, Dialog)
 
 #### Code Example
 
@@ -85,7 +85,7 @@ const customHandlers = {
   ...aiHandlers
 } satisfies EditorCustomHandlers
 
-const toolbarItems = computed(() => [[{
+const toolbarItems = computed(() => [{
   kind: 'undo',
   icon: 'i-lucide-undo',
   tooltip: { text: 'Undo' }
@@ -93,14 +93,16 @@ const toolbarItems = computed(() => [[{
   kind: 'redo',
   icon: 'i-lucide-redo',
   tooltip: { text: 'Redo' }
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-sparkles',
   label: 'Improve',
   activeColor: 'neutral',
   activeVariant: 'ghost',
   loading: aiLoading.value,
-  content: {
-    align: 'start'
+  menu: {
+    content: {
+      align: 'start'
+    }
   },
   items: [{
     kind: 'aiFix',
@@ -129,7 +131,8 @@ const toolbarItems = computed(() => [[{
   }, {
     icon: 'i-lucide-languages',
     label: 'Translate',
-    children: [{
+    type: 'submenu' as const,
+    items: [{
       kind: 'aiTranslate',
       language: 'English',
       label: 'English'
@@ -147,7 +150,7 @@ const toolbarItems = computed(() => [[{
       label: 'German'
     }]
   }]
-}], [{
+}, { type: 'separator' as const }, {
   kind: 'suggestion',
   icon: 'i-lucide-square-slash'
 }, {
@@ -156,7 +159,7 @@ const toolbarItems = computed(() => [[{
 }, {
   kind: 'emoji',
   icon: 'i-lucide-smile-plus'
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-heading',
   tooltip: { text: 'Headings' },
   items: [{
@@ -208,7 +211,7 @@ const toolbarItems = computed(() => [[{
   kind: 'paragraph',
   icon: 'i-lucide-type',
   tooltip: { text: 'Paragraph' }
-}], [{
+}, { type: 'separator' as const }, {
   kind: 'mark',
   mark: 'bold',
   icon: 'i-lucide-bold',
@@ -233,18 +236,20 @@ const toolbarItems = computed(() => [[{
   mark: 'code',
   icon: 'i-lucide-code',
   tooltip: { text: 'Code' }
-}], [{
+}, { type: 'separator' as const }, {
   slot: 'link' as const,
   icon: 'i-lucide-link'
 }, {
   kind: 'imageUpload',
   icon: 'i-lucide-image',
   tooltip: { text: 'Image' }
-}], [{
+}, { type: 'separator' as const }, {
   icon: 'i-lucide-align-justify',
   tooltip: { text: 'Text Align' },
-  content: {
-    align: 'end'
+  menu: {
+    content: {
+      align: 'end'
+    }
   },
   items: [{
     kind: 'textAlign',
@@ -267,12 +272,12 @@ const toolbarItems = computed(() => [[{
     icon: 'i-lucide-align-justify',
     label: 'Align Justify'
   }]
-}]] satisfies EditorToolbarItem<typeof customHandlers>[][])
+}] satisfies EditorToolbarItem<typeof customHandlers>[])
 
-const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers>[][] => {
+const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers>[] => {
   const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
-  return [[{
+  return [{
     icon: 'i-lucide-download',
     to: node?.attrs?.src,
     download: true,
@@ -291,7 +296,7 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).insertContentAt(pos, { type: 'imageUpload' }).run()
       }
     }
-  }], [{
+  }, { type: 'separator' as const }, {
     icon: 'i-lucide-trash',
     tooltip: { text: 'Delete' },
     onClick: () => {
@@ -305,25 +310,24 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
         editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run()
       }
     }
-  }]]
+  }]
 }
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()
 
-const handleItems = (editor: any): DropdownMenuItem[][] => {
+const handleItems = (editor: any): MenuItem[] => {
   if (!selectedNode.value?.node?.type) {
     return []
   }
 
-  return mapEditorItems(editor, [[
-    {
-      type: 'label',
-      label: upperFirst(selectedNode.value.node.type)
-    },
-    {
+  return mapEditorItems(editor, [{
+    type: 'group',
+    label: upperFirst(selectedNode.value.node.type),
+    items: [{
+      type: 'submenu',
       label: 'Turn into',
       icon: 'i-lucide-repeat-2',
-      children: [
+      items: [
         { kind: 'paragraph', label: 'Paragraph', icon: 'i-lucide-type' },
         { kind: 'heading', level: 1, label: 'Heading 1', icon: 'i-lucide-heading-1' },
         { kind: 'heading', level: 2, label: 'Heading 2', icon: 'i-lucide-heading-2' },
@@ -334,121 +338,121 @@ const handleItems = (editor: any): DropdownMenuItem[][] => {
         { kind: 'blockquote', label: 'Blockquote', icon: 'i-lucide-text-quote' },
         { kind: 'codeBlock', label: 'Code Block', icon: 'i-lucide-square-code' }
       ]
-    },
-    {
+    }, {
       kind: 'clearFormatting',
       pos: selectedNode.value?.pos,
       label: 'Reset formatting',
       icon: 'i-lucide-rotate-ccw'
-    }
-  ], [
-    {
-      kind: 'duplicate',
-      pos: selectedNode.value?.pos,
-      label: 'Duplicate',
-      icon: 'i-lucide-copy'
-    },
-    {
-      label: 'Copy to clipboard',
-      icon: 'i-lucide-clipboard',
-      onSelect: async () => {
-        if (!selectedNode.value) return
+    }]
+  }, {
+    type: 'separator'
+  }, {
+    kind: 'duplicate',
+    pos: selectedNode.value?.pos,
+    label: 'Duplicate',
+    icon: 'i-lucide-copy'
+  }, {
+    label: 'Copy to clipboard',
+    icon: 'i-lucide-clipboard',
+    onSelect: async () => {
+      if (!selectedNode.value) return
 
-        const pos = selectedNode.value.pos
-        const node = editor.state.doc.nodeAt(pos)
-        if (node) {
-          await navigator.clipboard.writeText(node.textContent)
-        }
+      const pos = selectedNode.value.pos
+      const node = editor.state.doc.nodeAt(pos)
+      if (node) {
+        await navigator.clipboard.writeText(node.textContent)
       }
     }
-  ], [
-    {
-      kind: 'moveUp',
-      pos: selectedNode.value?.pos,
-      label: 'Move up',
-      icon: 'i-lucide-arrow-up'
-    },
-    {
-      kind: 'moveDown',
-      pos: selectedNode.value?.pos,
-      label: 'Move down',
-      icon: 'i-lucide-arrow-down'
-    }
-  ], [
-    {
-      kind: 'delete',
-      pos: selectedNode.value?.pos,
-      label: 'Delete',
-      icon: 'i-lucide-trash'
-    }
-  ]], customHandlers) as DropdownMenuItem[][]
+  }, {
+    type: 'separator'
+  }, {
+    kind: 'moveUp',
+    pos: selectedNode.value?.pos,
+    label: 'Move up',
+    icon: 'i-lucide-arrow-up'
+  }, {
+    kind: 'moveDown',
+    pos: selectedNode.value?.pos,
+    label: 'Move down',
+    icon: 'i-lucide-arrow-down'
+  }, {
+    type: 'separator'
+  }, {
+    kind: 'delete',
+    pos: selectedNode.value?.pos,
+    label: 'Delete',
+    icon: 'i-lucide-trash'
+  }], customHandlers) as MenuItem[]
 }
 
-const suggestionItems = [[{
-  type: 'label',
-  label: 'AI'
+const suggestionItems = [{
+  type: 'group',
+  label: 'AI',
+  items: [{
+    kind: 'aiContinue',
+    label: 'Continue writing',
+    icon: 'i-lucide-sparkles'
+  }]
 }, {
-  kind: 'aiContinue',
-  label: 'Continue writing',
-  icon: 'i-lucide-sparkles'
-}], [{
-  type: 'label',
-  label: 'Style'
+  type: 'group',
+  label: 'Style',
+  items: [{
+    kind: 'paragraph',
+    label: 'Paragraph',
+    icon: 'i-lucide-type'
+  }, {
+    kind: 'heading',
+    level: 1,
+    label: 'Heading 1',
+    icon: 'i-lucide-heading-1'
+  }, {
+    kind: 'heading',
+    level: 2,
+    label: 'Heading 2',
+    icon: 'i-lucide-heading-2'
+  }, {
+    kind: 'heading',
+    level: 3,
+    label: 'Heading 3',
+    icon: 'i-lucide-heading-3'
+  }, {
+    kind: 'bulletList',
+    label: 'Bullet List',
+    icon: 'i-lucide-list'
+  }, {
+    kind: 'orderedList',
+    label: 'Numbered List',
+    icon: 'i-lucide-list-ordered'
+  }, {
+    kind: 'blockquote',
+    label: 'Blockquote',
+    icon: 'i-lucide-text-quote'
+  }, {
+    kind: 'codeBlock',
+    label: 'Code Block',
+    icon: 'i-lucide-square-code'
+  }]
 }, {
-  kind: 'paragraph',
-  label: 'Paragraph',
-  icon: 'i-lucide-type'
-}, {
-  kind: 'heading',
-  level: 1,
-  label: 'Heading 1',
-  icon: 'i-lucide-heading-1'
-}, {
-  kind: 'heading',
-  level: 2,
-  label: 'Heading 2',
-  icon: 'i-lucide-heading-2'
-}, {
-  kind: 'heading',
-  level: 3,
-  label: 'Heading 3',
-  icon: 'i-lucide-heading-3'
-}, {
-  kind: 'bulletList',
-  label: 'Bullet List',
-  icon: 'i-lucide-list'
-}, {
-  kind: 'orderedList',
-  label: 'Numbered List',
-  icon: 'i-lucide-list-ordered'
-}, {
-  kind: 'blockquote',
-  label: 'Blockquote',
-  icon: 'i-lucide-text-quote'
-}, {
-  kind: 'codeBlock',
-  label: 'Code Block',
-  icon: 'i-lucide-square-code'
-}], [{
-  type: 'label',
-  label: 'Insert'
-}, {
-  kind: 'mention',
-  label: 'Mention',
-  icon: 'i-lucide-at-sign'
-}, {
-  kind: 'emoji',
-  label: 'Emoji',
-  icon: 'i-lucide-smile-plus'
-}, {
-  kind: 'imageUpload',
-  label: 'Image',
-  icon: 'i-lucide-image'
-}, {
-  kind: 'horizontalRule',
-  label: 'Horizontal Rule',
-  icon: 'i-lucide-separator-horizontal'
-}]] satisfies EditorSuggestionMenuItem<typeof customHandlers>[][]
+  type: 'group',
+  label: 'Insert',
+  items: [{
+    kind: 'mention',
+    label: 'Mention',
+    icon: 'i-lucide-at-sign'
+  }, {
+    kind: 'emoji',
+    label: 'Emoji',
+    icon: 'i-lucide-smile-plus'
+  }, {
+    kind: 'imageUpload',
+    label: 'Image',
+    icon: 'i-lucide-image'
+  }, {
+    kind: 'horizontalRule',
+    label: 'Horizontal Rule',
+    icon: 'i-lucide-separator-horizontal'
+  }]
+}] satisfies EditorSuggestionMenuItem<typeof customHandlers>[]
 
 const searchTerm = ref('')
 const searchTermDebounced = refDebounced(searchTerm, 200)
@@ -520,7 +524,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
 
     <UEditorSuggestionMenu :editor="editor" :items="suggestionItems" />
 
-    <UEditorMentionMenu v-model:search-term="searchTerm" :editor="editor" :items="mentionItems" ignore-filter />
+    <UEditorMentionMenu :editor="editor" :items="mentionItems" :filter="false" @query-change="query => searchTerm = query" />
 
     <UEditorEmojiMenu :editor="editor" :items="emojiItems" />
 
@@ -539,12 +543,11 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
         }"
       />
 
-      <UDropdownMenu
+      <UMenu
         v-slot="{ open }"
-        :modal="false"
         :items="handleItems(editor)"
         :content="{ side: 'left' }"
-        :ui="{ content: 'w-48', label: 'text-xs' }"
+        :ui="{ content: 'w-48', groupLabel: 'text-xs' }"
         @update:open="editor.chain().setMeta('lockDragHandle', $event).run()"
       >
         <UButton
@@ -556,7 +559,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
           :active="open"
           :class="ui.handle()"
         />
-      </UDropdownMenu>
+      </UMenu>
     </UEditorDragHandle>
   </UEditor>
 </template>

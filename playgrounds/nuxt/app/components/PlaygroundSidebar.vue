@@ -57,7 +57,7 @@ watch(() => route.fullPath, () => {
       >
         <template v-if="state === 'expanded'" #trailing>
           <div class="flex items-center gap-0.5 ms-auto">
-            <UKbd value="meta" variant="subtle" />
+            <UKbd value="mod" variant="subtle" />
             <UKbd value="k" variant="subtle" />
           </div>
         </template>

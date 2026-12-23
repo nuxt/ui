@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Uždaryti'
     },
+    alertDialog: {
+      cancel: 'Atšaukti',
+      confirm: 'Tęsti',
+      pending: 'Įkeliama'
+    },
     authForm: {
-      hidePassword: 'Slėpti slaptažodį',
-      showPassword: 'Rodyti slaptažodį',
       submit: 'Tęsti'
+    },
+    autocomplete: {
+      clear: 'Išvalyti',
+      loading: 'Įkeliama',
+      noData: 'Nėra duomenų',
+      noMatch: 'Nėra atitinkančių duomenų',
+      results: 'Rezultatai: {count}',
+      trigger: 'Rodyti parinktis'
     },
     banner: {
       close: 'Uždaryti'
     },
+    blogPost: {
+      link: 'Įrašo nuoroda'
+    },
     breadcrumb: {
       label: 'naršymo kelias'
     },
+    button: {
+      pending: 'Įkeliama'
+    },
     calendar: {
-      label: 'Įvykio data',
       monthPicker: 'Mėnesio parinkiklis',
       nextMonth: 'Kitas mėnuo',
       nextYear: 'Kiti metai',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karuselė',
       slide: 'skaidrė',
       slideLabel: '{slide} iš {total}'
+    },
+    changelogVersion: {
+      link: 'Versijos nuoroda'
+    },
+    chart: {
+      label: 'Diagrama'
     },
     chatAttachment: {
       uploading: 'Įkeliama',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Pamąstė',
       thoughtFor: 'Mąstė {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Pasirinkti viską'
+    },
     colorMode: {
       dark: 'Tamsus',
+      label: 'Spalvų režimas',
       light: 'Šviesus',
       switchToDark: 'Perjungti į tamsų režimą',
       switchToLight: 'Perjungti į šviesų režimą',
       system: 'Sistema'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Mėlyna',
+      brightness: 'Ryškumas',
+      chroma: 'Chroma',
+      chromaLightness: 'Chroma ir šviesumas',
+      green: 'Žalia',
+      hue: 'Atspalvis',
+      lightness: 'Šviesumas',
+      red: 'Raudona',
+      redGreen: 'Raudona ir žalia',
+      saturation: 'Sodrumas',
+      saturationBrightness: 'Sodrumas ir ryškumas',
+      saturationLightness: 'Sodrumas ir šviesumas'
+    },
+    command: {
       back: 'Atgal',
       close: 'Uždaryti',
       filterPlaceholder: 'Įveskite komandą arba ieškokite…',
+      loading: 'Įkeliama',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
-      results: 'Rezultatai'
+      pending: 'Įkeliama',
+      results: 'Rezultatai: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Ieškoti…',
-      noMatch: 'Nėra atitinkančių duomenų'
+    pageCard: {
+      link: 'Kortelės nuoroda'
+    },
+    pageFeature: {
+      link: 'Funkcijos nuoroda'
     },
     drawer: {
-      close: 'Uždaryti'
+      close: 'Uždaryti',
+      pending: 'Įkeliama',
+      resize: 'Keisti dydį'
+    },
+    editorDragHandle: {
+      label: 'Vilkite, kad perkeltumėte'
     },
     editorEmojiMenu: {
       label: 'Jaustukai'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Grįžti į pradžią'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Pašalinti {filename}'
     },
     header: {
       close: 'Uždaryti meniu',
       open: 'Atidaryti meniu'
     },
-    inputDate: {
-      day: 'diena',
-      dayPeriod: 'AM/PM',
-      empty: 'Tuščia',
-      era: 'era',
-      hour: 'valanda',
-      minute: 'minutė',
-      month: 'mėnuo',
-      second: 'sekundė',
-      timeZoneName: 'laiko juosta',
-      year: 'metai'
+    datePicker: {
+      clear: 'Išvalyti datą',
+      trigger: 'Pasirinkti datą',
+      triggerRange: 'Pasirinkti datas'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Išvalyti',
       create: 'Sukurti „{label}“',
+      filterPlaceholder: 'Ieškoti…',
+      loading: 'Įkeliama',
       noData: 'Nėra duomenų',
       noMatch: 'Nėra atitinkančių duomenų',
+      remove: 'Pašalinti {label}',
+      removed: 'Pašalinta: {label}',
+      results: 'Rezultatai: {count}',
+      selectAll: 'Pasirinkti viską',
       trigger: 'Rodyti parinktis'
     },
-    inputNumber: {
+    input: {
+      clear: 'Išvalyti'
+    },
+    numberInput: {
       decrement: 'Sumažinti',
       increment: 'Padidinti',
       roledescription: 'skaičių laukas'
     },
-    inputRating: {
-      rate: 'Įvertinti {value} iš {length}'
+    rating: {
+      rate: 'Įvertinti {value} iš {length}',
+      rated: 'Įvertinta {value} iš {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'valanda',
-      minute: 'minutė',
-      second: 'sekundė',
-      timeZoneName: 'laiko juosta'
+    resizable: {
+      resize: 'Keisti dydį'
+    },
+    menu: {
+      pending: 'Įkeliama'
+    },
+    navigationMenu: {
+      more: 'Daugiau puslapių: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Ieškoti…',
-      noData: 'Nėra duomenų',
-      noMatch: 'Nėra atitinkančių duomenų'
+      noData: 'Nėra duomenų'
     },
-    modal: {
-      close: 'Uždaryti'
+    localeSelect: {
+      label: 'Kalba'
+    },
+    dialog: {
+      close: 'Uždaryti',
+      pending: 'Įkeliama'
     },
     navbar: {
       close: 'Uždaryti šoninę juostą',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Puslapis {page}',
       prev: 'Ankstesnis puslapis'
     },
-    pinInput: {
-      input: 'PIN kodas, simbolis {index} iš {length}'
+    passwordInput: {
+      show: 'Rodyti slaptažodį'
     },
     pricingTable: {
-      caption: 'Kainų planų palyginimas'
+      caption: 'Kainų planų palyginimas',
+      included: 'Įtraukta',
+      notIncluded: 'Neįtraukta'
     },
     prose: {
+      card: {
+        link: 'Kortelės nuoroda'
+      },
       codeCollapse: {
         closeText: 'Suskleisti',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'savybes',
         openText: 'Rodyti'
       },
+      field: {
+        required: 'privaloma'
+      },
       pre: {
         copy: 'Kopijuoti kodą į iškarpinę'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Uždaryti',
+      title: 'Naršymas',
       toggle: 'Perjungti'
     },
-    selectMenu: {
-      create: 'Sukurti „{label}“',
+    select: {
+      clear: 'Išvalyti',
       filterPlaceholder: 'Ieškoti…',
+      loading: 'Įkeliama',
+      more: 'Dar {count}',
       noData: 'Nėra duomenų',
-      noMatch: 'Nėra atitinkančių duomenų'
+      noMatch: 'Nėra atitinkančių duomenų',
+      results: 'Rezultatai: {count}',
+      selectAll: 'Pasirinkti viską'
     },
     skeleton: {
       label: 'įkeliama'
-    },
-    slideover: {
-      close: 'Uždaryti'
     },
     slider: {
       max: 'Maksimumas',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Reikšmė {index} iš {total}'
     },
     stepper: {
-      announcement: '{step} žingsnis iš {total}',
       label: 'eiga'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Uždaryti'
     },
     toaster: {
-      label: 'Pranešimas',
+      region: 'Pranešimai',
       viewport: 'Pranešimai ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Suskleista',
+      expanded: 'Išskleista',
+      loadFailed: 'Nepavyko įkelti: {label}.',
+      loading: 'Įkeliama',
+      pending: 'Įkeliama'
+    },
+    triggerMenu: {
+      loading: 'Įkeliama',
+      noMatch: 'Nėra atitinkančių duomenų',
+      pending: 'Įkeliama',
+      results: 'Rezultatai: {count}'
     }
   }
 })

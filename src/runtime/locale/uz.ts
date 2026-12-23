@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Yopish'
     },
+    alertDialog: {
+      cancel: 'Bekor qilish',
+      confirm: 'Davom etish',
+      pending: 'Yuklanmoqda'
+    },
     authForm: {
-      hidePassword: 'Parolni yashirish',
-      showPassword: 'Parolni koʻrsatish',
       submit: 'Davom etish'
+    },
+    autocomplete: {
+      clear: 'Tozalash',
+      loading: 'Yuklanmoqda',
+      noData: 'Maʼlumot yoʻq',
+      noMatch: 'Mos keluvchi natija topilmadi',
+      results: '{count} ta natija',
+      trigger: 'Variantlarni koʻrsatish'
     },
     banner: {
       close: 'Yopish'
     },
+    blogPost: {
+      link: 'Post havolasi'
+    },
     breadcrumb: {
       label: 'navigatsiya zanjiri'
     },
+    button: {
+      pending: 'Yuklanmoqda'
+    },
     calendar: {
-      label: 'Tadbir sanasi',
       monthPicker: 'Oy tanlash',
       nextMonth: 'Keyingi oy',
       nextYear: 'Keyingi yil',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karusel',
       slide: 'slayd',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Versiya havolasi'
+    },
+    chart: {
+      label: 'Diagramma'
     },
     chatAttachment: {
       uploading: 'Yuklanmoqda',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Oʻyladi',
       thoughtFor: '{duration} davomida oʻyladi'
     },
+    checkboxGroup: {
+      selectAll: 'Hammasini tanlash'
+    },
     colorMode: {
       dark: 'Qorongʻi',
+      label: 'Rang rejimi',
       light: 'Yorugʻ',
       switchToDark: 'Qorongʻi rejimga oʻtish',
       switchToLight: 'Yorugʻ rejimga oʻtish',
       system: 'Tizim'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Koʻk',
+      brightness: 'Yorqinlik',
+      chroma: 'Xroma',
+      chromaLightness: 'Xroma va yorugʻlik',
+      green: 'Yashil',
+      hue: 'Tus',
+      lightness: 'Yorugʻlik',
+      red: 'Qizil',
+      redGreen: 'Qizil va yashil',
+      saturation: 'Toʻyinganlik',
+      saturationBrightness: 'Toʻyinganlik va yorqinlik',
+      saturationLightness: 'Toʻyinganlik va yorugʻlik'
+    },
+    command: {
       back: 'Orqaga',
       close: 'Yopish',
       filterPlaceholder: 'Buyruq kiriting yoki qidiring…',
+      loading: 'Yuklanmoqda',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
-      results: 'Natijalar'
+      pending: 'Yuklanmoqda',
+      results: '{count} ta natija'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Qidirish…',
-      noMatch: 'Mos keluvchi natija topilmadi'
+    pageCard: {
+      link: 'Karta havolasi'
+    },
+    pageFeature: {
+      link: 'Imkoniyat havolasi'
     },
     drawer: {
-      close: 'Yopish'
+      close: 'Yopish',
+      pending: 'Yuklanmoqda',
+      resize: 'Oʻlchamini oʻzgartirish'
+    },
+    editorDragHandle: {
+      label: 'Koʻchirish uchun torting'
     },
     editorEmojiMenu: {
       label: 'Emojilar'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Bosh sahifaga qaytish'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename}ni oʻchirish'
     },
     header: {
       close: 'Menyuni yopish',
       open: 'Menyuni ochish'
     },
-    inputDate: {
-      day: 'kun',
-      dayPeriod: 'AM/PM',
-      empty: 'Boʻsh',
-      era: 'era',
-      hour: 'soat',
-      minute: 'daqiqa',
-      month: 'oy',
-      second: 'soniya',
-      timeZoneName: 'vaqt mintaqasi',
-      year: 'yil'
+    datePicker: {
+      clear: 'Sanani tozalash',
+      trigger: 'Sanani tanlash',
+      triggerRange: 'Sanalarni tanlash'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Tozalash',
       create: '"{label}" yaratish',
+      filterPlaceholder: 'Qidirish…',
+      loading: 'Yuklanmoqda',
       noData: 'Maʼlumot yoʻq',
       noMatch: 'Mos keluvchi natija topilmadi',
+      remove: '{label}ni oʻchirish',
+      removed: '{label} oʻchirildi',
+      results: '{count} ta natija',
+      selectAll: 'Hammasini tanlash',
       trigger: 'Variantlarni koʻrsatish'
     },
-    inputNumber: {
+    input: {
+      clear: 'Tozalash'
+    },
+    numberInput: {
       decrement: 'Kamaytirish',
       increment: 'Oshirish',
       roledescription: 'raqamli maydon'
     },
-    inputRating: {
-      rate: '{length} balldan {value} baho qoʻyish'
+    rating: {
+      rate: '{length} balldan {value} baho qoʻyish',
+      rated: '{length} balldan {value} baho qoʻyilgan'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'soat',
-      minute: 'daqiqa',
-      second: 'soniya',
-      timeZoneName: 'vaqt mintaqasi'
+    resizable: {
+      resize: 'Oʻlchamini oʻzgartirish'
+    },
+    menu: {
+      pending: 'Yuklanmoqda'
+    },
+    navigationMenu: {
+      more: '{label}: boshqa sahifalar'
     },
     listbox: {
-      filterPlaceholder: 'Qidirish…',
-      noData: 'Maʼlumot yoʻq',
-      noMatch: 'Mos keluvchi natija topilmadi'
+      noData: 'Maʼlumot yoʻq'
     },
-    modal: {
-      close: 'Yopish'
+    localeSelect: {
+      label: 'Til'
+    },
+    dialog: {
+      close: 'Yopish',
+      pending: 'Yuklanmoqda'
     },
     navbar: {
       close: 'Yon panelni yopish',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: '{page}-sahifa',
       prev: 'Oldingi sahifa'
     },
-    pinInput: {
-      input: 'PIN-kod, {index}-belgi, jami {length}'
+    passwordInput: {
+      show: 'Parolni koʻrsatish'
     },
     pricingTable: {
-      caption: 'Tarif rejalarini taqqoslash'
+      caption: 'Tarif rejalarini taqqoslash',
+      included: 'Kiritilgan',
+      notIncluded: 'Kiritilmagan'
     },
     prose: {
+      card: {
+        link: 'Karta havolasi'
+      },
       codeCollapse: {
         closeText: 'yigʻish',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'Xususiyatlarni',
         openText: 'koʻrsatish'
       },
+      field: {
+        required: 'majburiy'
+      },
       pre: {
         copy: 'Kodni buferga nusxalash'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Yopish',
+      title: 'Navigatsiya',
       toggle: 'Almashtirish'
     },
-    selectMenu: {
-      create: '"{label}" yaratish',
+    select: {
+      clear: 'Tozalash',
       filterPlaceholder: 'Qidirish…',
+      loading: 'Yuklanmoqda',
+      more: 'yana {count}',
       noData: 'Maʼlumot yoʻq',
-      noMatch: 'Mos keluvchi natija topilmadi'
+      noMatch: 'Mos keluvchi natija topilmadi',
+      results: '{count} ta natija',
+      selectAll: 'Hammasini tanlash'
     },
     skeleton: {
       label: 'yuklanmoqda'
-    },
-    slideover: {
-      close: 'Yopish'
     },
     slider: {
       max: 'Maksimum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{index}-qiymat, jami {total}'
     },
     stepper: {
-      announcement: '{step}-qadam, jami {total}',
       label: 'jarayon'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Yopish'
     },
     toaster: {
-      label: 'Bildirishnoma',
+      region: 'Bildirishnomalar',
       viewport: 'Bildirishnomalar ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Yigʻilgan',
+      expanded: 'Kengaytirilgan',
+      loadFailed: '{label} yuklanmadi.',
+      loading: 'Yuklanmoqda',
+      pending: 'Yuklanmoqda'
+    },
+    triggerMenu: {
+      loading: 'Yuklanmoqda',
+      noMatch: 'Mos keluvchi natija topilmadi',
+      pending: 'Yuklanmoqda',
+      results: '{count} ta natija'
     }
   }
 })

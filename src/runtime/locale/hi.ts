@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'बंद करें'
     },
+    alertDialog: {
+      cancel: 'रद्द करें',
+      confirm: 'जारी रखें',
+      pending: 'लोड हो रहा है'
+    },
     authForm: {
-      hidePassword: 'पासवर्ड छिपाएं',
-      showPassword: 'पासवर्ड दिखाएं',
       submit: 'जारी रखें'
+    },
+    autocomplete: {
+      clear: 'साफ़ करें',
+      loading: 'लोड हो रहा है',
+      noData: 'कोई डेटा नहीं',
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      results: '{count} परिणाम',
+      trigger: 'विकल्प दिखाएं'
     },
     banner: {
       close: 'बंद करें'
     },
+    blogPost: {
+      link: 'पोस्ट लिंक'
+    },
     breadcrumb: {
       label: 'ब्रेडक्रंब'
     },
+    button: {
+      pending: 'लोड हो रहा है'
+    },
     calendar: {
-      label: 'इवेंट की तारीख',
       monthPicker: 'महीना चयनकर्ता',
       nextMonth: 'अगला महीना',
       nextYear: 'अगला वर्ष',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'कैरोसेल',
       slide: 'स्लाइड',
       slideLabel: '{total} में से {slide}'
+    },
+    changelogVersion: {
+      link: 'संस्करण लिंक'
+    },
+    chart: {
+      label: 'चार्ट'
     },
     chatAttachment: {
       uploading: 'अपलोड हो रहा है',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'सोचा',
       thoughtFor: '{duration} सोचा'
     },
+    checkboxGroup: {
+      selectAll: 'सभी चुनें'
+    },
     colorMode: {
       dark: 'गहरा',
+      label: 'रंग मोड',
       light: 'हल्का',
       switchToDark: 'गहरे मोड में बदलें',
       switchToLight: 'हल्के मोड में बदलें',
       system: 'सिस्टम'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'अल्फा',
+      blue: 'नीला',
+      brightness: 'चमक',
+      chroma: 'क्रोमा',
+      chromaLightness: 'क्रोमा और हल्कापन',
+      green: 'हरा',
+      hue: 'ह्यू',
+      lightness: 'हल्कापन',
+      red: 'लाल',
+      redGreen: 'लाल और हरा',
+      saturation: 'संतृप्ति',
+      saturationBrightness: 'संतृप्ति और चमक',
+      saturationLightness: 'संतृप्ति और हल्कापन'
+    },
+    command: {
       back: 'वापस',
       close: 'बंद करें',
       filterPlaceholder: 'एक आदेश या खोज टाइप करें…',
+      loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
-      results: 'परिणाम'
+      pending: 'लोड हो रहा है',
+      results: '{count} परिणाम'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'खोजें…',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
+    pageCard: {
+      link: 'कार्ड लिंक'
+    },
+    pageFeature: {
+      link: 'फ़ीचर लिंक'
     },
     drawer: {
-      close: 'बंद करें'
+      close: 'बंद करें',
+      pending: 'लोड हो रहा है',
+      resize: 'आकार बदलें'
+    },
+    editorDragHandle: {
+      label: 'खिसकाने के लिए खींचें'
     },
     editorEmojiMenu: {
       label: 'इमोजी'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'होम पेज पर वापस जाएं'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} हटाएं'
     },
     header: {
       close: 'मेनू बंद करें',
       open: 'मेनू खोलें'
     },
-    inputDate: {
-      day: 'दिन',
-      dayPeriod: 'AM/PM',
-      empty: 'खाली',
-      era: 'युग',
-      hour: 'घंटा',
-      minute: 'मिनट',
-      month: 'महीना',
-      second: 'सेकंड',
-      timeZoneName: 'समय क्षेत्र',
-      year: 'वर्ष'
+    datePicker: {
+      clear: 'तारीख़ साफ़ करें',
+      trigger: 'तारीख़ चुनें',
+      triggerRange: 'तारीख़ें चुनें'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'साफ़ करें',
       create: '"{label}" बनाएँ',
+      filterPlaceholder: 'खोजें…',
+      loading: 'लोड हो रहा है',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मेल खाता डेटा नहीं',
+      remove: '{label} हटाएँ',
+      removed: '{label} हटाया गया',
+      results: '{count} परिणाम',
+      selectAll: 'सभी चुनें',
       trigger: 'विकल्प दिखाएं'
     },
-    inputNumber: {
+    input: {
+      clear: 'साफ़ करें'
+    },
+    numberInput: {
       decrement: 'घटाना',
       increment: 'बढ़ाना',
       roledescription: 'संख्या फ़ील्ड'
     },
-    inputRating: {
-      rate: '{length} में से {value} रेटिंग दें'
+    rating: {
+      rate: '{length} में से {value} रेटिंग दें',
+      rated: '{length} में से {value} रेटिंग मिली'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'घंटा',
-      minute: 'मिनट',
-      second: 'सेकंड',
-      timeZoneName: 'समय क्षेत्र'
+    resizable: {
+      resize: 'आकार बदलें'
+    },
+    menu: {
+      pending: 'लोड हो रहा है'
+    },
+    navigationMenu: {
+      more: '{label} के और पेज'
     },
     listbox: {
-      filterPlaceholder: 'खोजें…',
-      noData: 'कोई डेटा नहीं',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
+      noData: 'कोई डेटा नहीं'
     },
-    modal: {
-      close: 'बंद करें'
+    localeSelect: {
+      label: 'भाषा'
+    },
+    dialog: {
+      close: 'बंद करें',
+      pending: 'लोड हो रहा है'
     },
     navbar: {
       close: 'साइडबार बंद करें',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'पृष्ठ {page}',
       prev: 'पिछला पृष्ठ'
     },
-    pinInput: {
-      input: 'पिन कोड, {length} में से वर्ण {index}'
+    passwordInput: {
+      show: 'पासवर्ड दिखाएं'
     },
     pricingTable: {
-      caption: 'कीमत योजनाओं की तुलना'
+      caption: 'कीमत योजनाओं की तुलना',
+      included: 'शामिल',
+      notIncluded: 'शामिल नहीं'
     },
     prose: {
+      card: {
+        link: 'कार्ड लिंक'
+      },
       codeCollapse: {
         closeText: 'संकुचित करें',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'गुण',
         openText: 'दिखाएँ'
       },
+      field: {
+        required: 'आवश्यक'
+      },
       pre: {
         copy: 'कोड को क्लिपबोर्ड पर कॉपी करें'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'बंद करें',
+      title: 'नेविगेशन',
       toggle: 'टॉगल करें'
     },
-    selectMenu: {
-      create: '"{label}" बनाएँ',
+    select: {
+      clear: 'साफ़ करें',
       filterPlaceholder: 'खोजें…',
+      loading: 'लोड हो रहा है',
+      more: '{count} और',
       noData: 'कोई डेटा नहीं',
-      noMatch: 'कोई मेल खाता डेटा नहीं'
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      results: '{count} परिणाम',
+      selectAll: 'सभी चुनें'
     },
     skeleton: {
       label: 'लोड हो रहा है'
-    },
-    slideover: {
-      close: 'बंद करें'
     },
     slider: {
       max: 'अधिकतम',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{total} में से मान {index}'
     },
     stepper: {
-      announcement: '{total} में से चरण {step}',
       label: 'प्रगति'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'बंद करें'
     },
     toaster: {
-      label: 'सूचना',
+      region: 'सूचनाएं',
       viewport: 'सूचनाएं ({hotkey})'
+    },
+    tree: {
+      collapsed: 'संकुचित',
+      expanded: 'विस्तृत',
+      loadFailed: '{label} लोड नहीं हो सका।',
+      loading: 'लोड हो रहा है',
+      pending: 'लोड हो रहा है'
+    },
+    triggerMenu: {
+      loading: 'लोड हो रहा है',
+      noMatch: 'कोई मेल खाता डेटा नहीं',
+      pending: 'लोड हो रहा है',
+      results: '{count} परिणाम'
     }
   }
 })

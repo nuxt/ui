@@ -13,9 +13,9 @@ By the end of this tutorial, you'll have an admin dashboard with:
 - **A command palette** to jump between pages and switch the color mode
 - **A home page** with stats, a revenue chart and a date range picker
 - **A customers table** with sorting, filtering, pagination, row selection and row actions
-- **Modals** to add and delete customers, with a form validated by [Zod](https://zod.dev)
-- **An inbox** with a list of mails, where the selected mail opens in a slideover on mobile
-- **Notifications** in a slideover and **keyboard shortcuts** to move around
+- **Dialogs** to add and delete customers, with a form validated by [Zod](https://zod.dev)
+- **An inbox** with a list of mails, where the selected mail opens in a drawer on mobile
+- **Notifications** in a drawer and **keyboard shortcuts** to move around
 - **Settings pages** with forms, switches and a list of members
 
 ::callout{icon="i-simple-icons-github"}
@@ -84,14 +84,14 @@ Create the main CSS file to import Tailwind CSS and Nuxt UI:
 ```
 ::
 
-Nuxt UI requires wrapping your app with `UApp` for tooltips, toasts and overlays to work properly:
+Add a [`UToaster`](/docs/components/toast) once, to show the toasts sent with `useToast`:
 
 ::code-tree-intersection
 ```vue [app/app.vue]
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster />
 </template>
 ```
 ::
@@ -179,8 +179,6 @@ const links = [[{
   label: 'Settings',
   to: '/settings',
   icon: 'i-lucide-settings',
-  defaultOpen: true,
-  type: 'trigger',
   children: [{
     label: 'General',
     to: '/settings',
@@ -225,7 +223,6 @@ const links = [[{
           :items="links[0]"
           orientation="vertical"
           tooltip
-          popover
         />
 
         <UNavigationMenu
@@ -252,11 +249,11 @@ Here's how the layout works:
 
 **The sidebar**
 
-With `collapsible="icon"`, the sidebar collapses to its icons on desktop. On mobile, it opens in a slideover, and each link closes it with `onSelect`.
+With `collapsible="icon"`, the sidebar collapses to its icons on desktop. On mobile, it opens in a drawer, and each link closes it with `onSelect`.
 
 **The navigation**
 
-The slots of `USidebar` expose a `state`. Passed to [`UNavigationMenu`](/docs/components/navigation-menu) as `collapsed`, it hides the labels and shows them in a tooltip instead, while `popover` displays the children of the `Settings` item in a popover. The `trigger` type makes `Settings` expand its children instead of navigating.
+The slots of `USidebar` expose a `state`. Passed to [`UNavigationMenu`](/docs/components/navigation-menu) as `collapsed`, it hides the labels and shows them in a tooltip instead. In a vertical menu, the children of the `Settings` item open in a panel beside it, from the chevron next to its link.
 
 **The page**
 
@@ -267,13 +264,13 @@ The links to the other pages lead to a 404 for now. They're created in the next 
 Then wrap the pages with `NuxtLayout`:
 
 ::code-tree-intersection
-```vue [app/app.vue] {3-5}
+```vue [app/app.vue] {2-4}
 <template>
-  <UApp>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </UApp>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
+
+  <UToaster />
 </template>
 ```
 ::
@@ -300,14 +297,14 @@ const { isSidebarOpen } = useDashboard()
 
 ### Adding the team and user menus
 
-The header of the sidebar holds a team switcher built with a [`UDropdownMenu`](/docs/components/dropdown-menu):
+The header of the sidebar holds a team switcher built with a [`UMenu`](/docs/components/menu):
 
 ::code-tree-intersection
 :::code-collapse
 
 ```vue [app/components/TeamsMenu.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 defineProps<{
   collapsed?: boolean
@@ -334,27 +331,29 @@ const teams = ref([{
 }])
 const selectedTeam = ref(teams.value[0])
 
-const items = computed<DropdownMenuItem[][]>(() => {
-  return [teams.value.map(team => ({
+const items = computed<MenuItem[]>(() => {
+  return [...teams.value.map(team => ({
     ...team,
     onSelect() {
       selectedTeam.value = team
     }
-  })), [{
+  })), {
+    type: 'separator'
+  }, {
     label: 'Create team',
     icon: 'i-lucide-circle-plus'
   }, {
     label: 'Manage teams',
     icon: 'i-lucide-cog'
-  }]]
+  }]
 })
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :ui="{ content: collapsed ? 'w-40' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :ui="{ content: collapsed ? 'w-40' : 'w-(--anchor-width)' }"
   >
     <UButton
       v-bind="{
@@ -366,13 +365,13 @@ const items = computed<DropdownMenuItem[][]>(() => {
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-soft"
+      class="data-open:bg-soft"
       :class="[!collapsed && 'py-2']"
       :ui="{
         trailingIcon: 'text-faint'
       }"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 
@@ -386,7 +385,7 @@ And the footer holds a user menu with a color mode switch:
 
 ```vue [app/components/UserMenu.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 
 defineProps<{
   collapsed?: boolean
@@ -402,44 +401,46 @@ const user = ref({
   }
 })
 
-const items = computed<DropdownMenuItem[][]>(() => ([[{
-  type: 'label',
-  label: user.value.name
+const items = computed<MenuItem[]>(() => [{
+  type: 'group',
+  label: user.value.name,
+  items: [{
+    label: 'Profile',
+    icon: 'i-lucide-user'
+  }, {
+    label: 'Billing',
+    icon: 'i-lucide-credit-card'
+  }, {
+    label: 'Settings',
+    icon: 'i-lucide-settings',
+    to: '/settings'
+  }]
 }, {
-  label: 'Profile',
-  icon: 'i-lucide-user'
+  type: 'separator'
 }, {
-  label: 'Billing',
-  icon: 'i-lucide-credit-card'
-}, {
-  label: 'Settings',
-  icon: 'i-lucide-settings',
-  to: '/settings'
-}], [{
+  type: 'submenu',
   label: 'Appearance',
   icon: 'i-lucide-sun-moon',
-  children: [{
-    label: 'Light',
-    icon: 'i-lucide-sun',
-    type: 'checkbox',
-    checked: colorMode.value === 'light',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      colorMode.preference = 'light'
-    }
-  }, {
-    label: 'Dark',
-    icon: 'i-lucide-moon',
-    type: 'checkbox',
-    checked: colorMode.value === 'dark',
-    onSelect(e: Event) {
-      e.preventDefault()
-
-      colorMode.preference = 'dark'
+  items: [{
+    type: 'radio-group',
+    name: 'appearance',
+    value: colorMode.value,
+    items: [{
+      value: 'light',
+      label: 'Light',
+      icon: 'i-lucide-sun'
+    }, {
+      value: 'dark',
+      label: 'Dark',
+      icon: 'i-lucide-moon'
+    }],
+    onValueChange(value) {
+      colorMode.preference = value
     }
   }]
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Documentation',
   icon: 'i-lucide-book-open',
   to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
@@ -449,17 +450,19 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   icon: 'i-simple-icons-github',
   to: 'https://github.com/nuxt-ui-templates/dashboard',
   target: '_blank'
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Log out',
   icon: 'i-lucide-log-out'
-}]]))
+}])
 </script>
 
 <template>
-  <UDropdownMenu
+  <UMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :ui="{ content: collapsed ? 'w-48' : 'w-(--anchor-width)' }"
   >
     <UButton
       v-bind="{
@@ -471,38 +474,38 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       variant="ghost"
       block
       :square="collapsed"
-      class="data-[state=open]:bg-soft"
+      class="data-open:bg-soft"
       :ui="{
         trailingIcon: 'text-faint'
       }"
     />
-  </UDropdownMenu>
+  </UMenu>
 </template>
 ```
 
 :::
 ::
 
-Both menus receive the `collapsed` state to only show an avatar when the sidebar is collapsed. Otherwise the `w-(--reka-dropdown-menu-trigger-width)` class makes the menu as wide as the button. Calling `e.preventDefault()` in `onSelect` keeps the menu open when you switch the color mode.
+Both menus receive the `collapsed` state to only show an avatar when the sidebar is collapsed. Otherwise the `w-(--anchor-width)` class makes the menu as wide as the button. The color modes are a radio group in a submenu: picking one keeps the menu open.
 
 ### Adding the search
 
-The search is a [`UCommandPalette`](/docs/components/command-palette) in a [`UModal`](/docs/components/modal), with a group to switch the color mode:
+The search is a [`UCommand`](/docs/components/command) in a [`UDialog`](/docs/components/dialog), with a group to switch the color mode:
 
 ::code-tree-intersection
 ```vue [app/components/AppSearch.vue]
 <script setup lang="ts">
-import type { CommandPaletteGroup } from '@nuxt/ui'
+import type { CommandItem } from '@nuxt/ui'
 
 const props = defineProps<{
-  groups: CommandPaletteGroup[]
+  items: CommandItem[]
 }>()
 
 const { isSearchOpen } = useDashboard()
 const colorMode = useColorMode()
 
-const groups = computed(() => [...props.groups, {
-  id: 'theme',
+const items = computed<CommandItem[]>(() => [...props.items, {
+  type: 'group',
   label: 'Theme',
   items: [
     { label: 'System', value: 'system', icon: 'i-lucide-monitor' },
@@ -510,7 +513,6 @@ const groups = computed(() => [...props.groups, {
     { label: 'Dark', value: 'dark', icon: 'i-lucide-moon' }
   ].map(item => ({
     ...item,
-    active: colorMode.preference === item.value,
     onSelect: () => {
       colorMode.preference = item.value
     }
@@ -519,26 +521,26 @@ const groups = computed(() => [...props.groups, {
 </script>
 
 <template>
-  <UModal v-model:open="isSearchOpen" title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+  <UDialog v-model:open="isSearchOpen" title="Search" class="sm:max-w-3xl h-full sm:h-112">
     <template #content>
-      <UCommandPalette
-        :groups="groups"
+      <UCommand
+        :items="items"
         close
-        @update:model-value="isSearchOpen = false"
+        @action="isSearchOpen = false"
         @update:open="isSearchOpen = $event"
       />
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 ::
 
-Add its open state to the composable, with a :kbd{value="meta"} :kbd{value="k" class="ms-px"} shortcut that toggles it:
+Add its open state to the composable, with a :kbd{value="mod"} :kbd{value="k" class="ms-px"} shortcut that opens it:
 
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useDashboard.ts] {8,21-26,40}
+```ts [app/composables/useDashboard.ts] {8,21-23,37}
 import { createSharedComposable } from '@vueuse/core'
 
 // Same breakpoint as `USidebar`
@@ -560,10 +562,7 @@ const _useDashboard = () => {
   })
 
   defineShortcuts({
-    meta_k: {
-      usingInput: true,
-      handler: () => isSearchOpen.value = !isSearchOpen.value
-    }
+    'mod+k': () => isSearchOpen.value = true
   })
 
   // The menu covers the page on mobile, close it once a link is picked
@@ -590,12 +589,12 @@ export const useDashboard = createSharedComposable(_useDashboard)
 :::
 ::
 
-Add the menus to the `header` and `footer` slots of the sidebar, a button that opens the search, and the search with the links of the sidebar as a group:
+Add the menus to the `header` and `footer` slots of the sidebar, a button that opens the search, and the search with the links of the sidebar as a group. The children of `Settings` become a page of the search:
 
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/layouts/default.vue] {4,58-62,72-83,86-102,121-123,130}
+```vue [app/layouts/default.vue] {4,56-60,70-81,84-100,118-120,127}
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
@@ -621,8 +620,6 @@ const links = [[{
   label: 'Settings',
   to: '/settings',
   icon: 'i-lucide-settings',
-  defaultOpen: true,
-  type: 'trigger',
   children: [{
     label: 'General',
     to: '/settings',
@@ -653,10 +650,10 @@ const links = [[{
   target: '_blank'
 }]] satisfies NavigationMenuItem[][]
 
-const groups = [{
-  id: 'links',
+const searchItems = [{
+  type: 'group' as const,
   label: 'Go to',
-  items: links.flat()
+  items: links.flat().map(link => ({ ...link, items: 'children' in link ? link.children : undefined }))
 }]
 </script>
 
@@ -693,7 +690,7 @@ const groups = [{
         >
           <template v-if="state === 'expanded'" #trailing>
             <div class="flex items-center gap-0.5 ms-auto">
-              <UKbd value="meta" variant="subtle" />
+              <UKbd value="mod" variant="subtle" />
               <UKbd value="k" variant="subtle" />
             </div>
           </template>
@@ -704,7 +701,6 @@ const groups = [{
           :items="links[0]"
           orientation="vertical"
           tooltip
-          popover
         />
 
         <UNavigationMenu
@@ -725,7 +721,7 @@ const groups = [{
       <slot />
     </USidebarInset>
 
-    <AppSearch :groups="groups" />
+    <AppSearch :items="searchItems" />
   </div>
 </template>
 ```
@@ -743,23 +739,23 @@ The home page has a toolbar with a date range picker and a period select. The st
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @tanstack/charts @internationalized/date date-fns
+pnpm add @tanstack/charts @tanstack/vue-table @tanstack/table-core date-fns
 ```
 
 ```bash [yarn]
-yarn add @tanstack/charts @internationalized/date date-fns
+yarn add @tanstack/charts @tanstack/vue-table @tanstack/table-core date-fns
 ```
 
 ```bash [npm]
-npm install @tanstack/charts @internationalized/date date-fns
+npm install @tanstack/charts @tanstack/vue-table @tanstack/table-core date-fns
 ```
 
 ```bash [bun]
-bun add @tanstack/charts @internationalized/date date-fns
+bun add @tanstack/charts @tanstack/vue-table @tanstack/table-core date-fns
 ```
 ::
 
-The [`UChart`](/docs/components/chart) component is built on [TanStack Charts](https://tanstack.com/charts/v1), an optional peer dependency of Nuxt UI. The [`UCalendar`](/docs/components/calendar) component works with the date objects of `@internationalized/date`, and `date-fns` handles the date math.
+The [`UChart`](/docs/components/chart) component is built on [TanStack Charts](https://tanstack.com/charts/v1) and the [`UTable`](/docs/components/table) component on [TanStack Table](https://tanstack.com/table/v9), both optional peer dependencies of Nuxt UI. `date-fns` handles the date math.
 
 ### Defining the types
 
@@ -861,10 +857,10 @@ The date range picker opens a [`UPopover`](/docs/components/popover) with a list
 
 ```vue [app/components/home/HomeDateRangePicker.vue]
 <script setup lang="ts">
-import { DateFormatter, getLocalTimeZone, CalendarDate, today } from '@internationalized/date'
+import { format, isSameDay, parseISO, subDays, subMonths, subYears } from 'date-fns'
 import type { Range } from '~/types'
 
-const df = new DateFormatter('en-US', {
+const df = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium'
 })
 
@@ -879,90 +875,58 @@ const ranges = [
   { label: 'Last year', years: 1 }
 ]
 
-const toCalendarDate = (date: Date) => {
-  return new CalendarDate(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate()
-  )
-}
-
 const calendarRange = computed({
-  get: () => ({
-    start: selected.value.start ? toCalendarDate(selected.value.start) : undefined,
-    end: selected.value.end ? toCalendarDate(selected.value.end) : undefined
-  }),
-  set: (newValue: { start: CalendarDate | null, end: CalendarDate | null }) => {
+  get: (): [string, string] => [
+    format(selected.value.start, 'yyyy-MM-dd'),
+    format(selected.value.end, 'yyyy-MM-dd')
+  ],
+  set: (value: [string, string] | null) => {
+    if (!value) return
+
     selected.value = {
-      start: newValue.start ? newValue.start.toDate(getLocalTimeZone()) : new Date(),
-      end: newValue.end ? newValue.end.toDate(getLocalTimeZone()) : new Date()
+      start: parseISO(value[0]),
+      end: parseISO(value[1])
     }
   }
 })
 
-const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
-  if (!selected.value.start || !selected.value.end) return false
-
-  const currentDate = today(getLocalTimeZone())
-  let startDate = currentDate.copy()
+const getStartDate = (range: { days?: number, months?: number, years?: number }) => {
+  const today = new Date()
 
   if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
+    return subDays(today, range.days)
   } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
+    return subMonths(today, range.months)
   }
+  return subYears(today, range.years ?? 0)
+}
 
-  const selectedStart = toCalendarDate(selected.value.start)
-  const selectedEnd = toCalendarDate(selected.value.end)
-
-  return selectedStart.compare(startDate) === 0 && selectedEnd.compare(currentDate) === 0
+const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
+  return isSameDay(selected.value.start, getStartDate(range)) && isSameDay(selected.value.end, new Date())
 }
 
 const selectRange = (range: { days?: number, months?: number, years?: number }) => {
-  const endDate = today(getLocalTimeZone())
-  let startDate = endDate.copy()
-
-  if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
-  } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
-  }
-
   selected.value = {
-    start: startDate.toDate(getLocalTimeZone()),
-    end: endDate.toDate(getLocalTimeZone())
+    start: getStartDate(range),
+    end: new Date()
   }
 }
 </script>
 
 <template>
-  <UPopover :content="{ align: 'start' }" :modal="true">
+  <UPopover :content="{ align: 'start' }" modal>
     <UButton
       color="neutral"
       variant="ghost"
       icon="i-lucide-calendar"
-      class="data-[state=open]:bg-soft group"
+      class="data-open:bg-soft group"
     >
       <span class="truncate">
-        <template v-if="selected.start">
-          <template v-if="selected.end">
-            {{ df.format(selected.start) }} - {{ df.format(selected.end) }}
-          </template>
-          <template v-else>
-            {{ df.format(selected.start) }}
-          </template>
-        </template>
-        <template v-else>
-          Pick a date
-        </template>
+        {{ df.format(selected.start) }} - {{ df.format(selected.end) }}
       </span>
 
       <template #trailing>
-        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-faint size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+        <UIcon name="i-lucide-chevron-down" class="shrink-0 text-faint size-5 group-data-open:rotate-180 transition-transform duration-200" />
       </template>
     </UButton>
 
@@ -977,16 +941,15 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
             variant="ghost"
             class="rounded-none px-4"
             :class="[isRangeSelected(range) ? 'bg-soft' : 'hover:bg-tint']"
-            truncate
             @click="selectRange(range)"
           />
         </div>
 
         <UCalendar
           v-model="calendarRange"
+          mode="range"
+          :months="2"
           class="p-2"
-          :number-of-months="2"
-          range
         />
       </div>
     </template>
@@ -997,7 +960,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
 :::
 ::
 
-The model holds native `Date` objects, while `UCalendar` works with `CalendarDate` objects. The `calendarRange` computed converts between both. The presets are hidden on mobile to leave room for the calendar.
+The model holds native `Date` objects, while `UCalendar` works with ISO date strings like `'2026-12-14'`. The `calendarRange` computed converts between both. The presets are hidden on mobile to leave room for the calendar.
 
 The period select only offers the periods that make sense for the selected range, and falls back to the first one when the selected period is no longer available:
 
@@ -1050,8 +1013,7 @@ watch(periods, () => {
     v-model="model"
     :items="periods"
     variant="ghost"
-    class="data-[state=open]:bg-soft"
-    :ui="{ value: 'capitalize', itemLabel: 'capitalize' }"
+    :ui="{ trigger: 'data-open:bg-soft', value: 'capitalize', itemText: 'capitalize' }"
   />
 </template>
 ```
@@ -1147,7 +1109,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
         leading: 'p-2.5 rounded-full bg-primary/10 ring ring-inset ring-primary/25 flex-col',
         title: 'font-normal text-muted text-xs uppercase'
       }"
-      class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
+      class="lg:rounded-none first:rounded-s-lg last:rounded-e-lg hover:z-1"
     >
       <div class="flex items-center gap-2">
         <span class="text-2xl font-semibold text-strong">
@@ -1355,7 +1317,7 @@ const columns: TableColumn<Sale>[] = [
   },
   {
     accessorKey: 'amount',
-    header: () => h('div', { class: 'text-right' }, 'Amount'),
+    header: () => h('div', { class: 'text-end' }, 'Amount'),
     cell: ({ row }) => {
       const amount = Number.parseFloat(row.getValue('amount'))
 
@@ -1364,7 +1326,7 @@ const columns: TableColumn<Sale>[] = [
         currency: 'USD'
       }).format(amount)
 
-      return h('div', { class: 'text-right font-medium' }, formatted)
+      return h('div', { class: 'text-end font-medium' }, formatted)
     }
   }
 ]
@@ -1379,7 +1341,7 @@ const columns: TableColumn<Sale>[] = [
       base: 'table-fixed border-separate border-spacing-0',
       thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
       tbody: '[&>tr]:last:[&>td]:border-b-0',
-      th: 'first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
+      th: 'first:rounded-s-lg last:rounded-e-lg border-y border-default first:border-s last:border-e',
       td: 'border-b border-default'
     }"
   />
@@ -1401,12 +1363,12 @@ Add the components to the home page. A toolbar below the navbar displays the dat
 ```vue [app/pages/index.vue] {2-4,8-16,18-22,27-33,35-39,41-45}
 <script setup lang="ts">
 import { sub } from 'date-fns'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
 const { isSidebarOpen } = useDashboard()
 
-const items = [[{
+const items = [{
   label: 'New mail',
   icon: 'i-lucide-send',
   to: '/inbox'
@@ -1414,7 +1376,7 @@ const items = [[{
   label: 'New customer',
   icon: 'i-lucide-user-plus',
   to: '/customers'
-}]] satisfies DropdownMenuItem[][]
+}] satisfies MenuItem[]
 
 const range = shallowRef<Range>({
   start: sub(new Date(), { days: 14 }),
@@ -1427,9 +1389,9 @@ const period = ref<Period>('daily')
   <div class="flex flex-col flex-1 min-h-0">
     <UNavbar v-model:open="isSidebarOpen" title="Home">
       <template #end>
-        <UDropdownMenu :items="items">
+        <UMenu :items="items">
           <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UNavbar>
 
@@ -1457,27 +1419,27 @@ The range is a `shallowRef` since the date range picker always replaces it with 
 
 The customers page lists the customers in a [`UTable`](/docs/components/table) with sorting, filtering, pagination and row selection, all handled by [TanStack Table](https://tanstack.com/table/v9).
 
-### Installing the table dependencies
+### Installing the customers dependencies
 
 ::code-group{sync="pm"}
 ```bash [pnpm]
-pnpm add @tanstack/vue-table @tanstack/table-core scule zod
+pnpm add scule zod
 ```
 
 ```bash [yarn]
-yarn add @tanstack/vue-table @tanstack/table-core scule zod
+yarn add scule zod
 ```
 
 ```bash [npm]
-npm install @tanstack/vue-table @tanstack/table-core scule zod
+npm install scule zod
 ```
 
 ```bash [bun]
-bun add @tanstack/vue-table @tanstack/table-core scule zod
+bun add scule zod
 ```
 ::
 
-`@tanstack/vue-table` powers the [`UTable`](/docs/components/table) component and provides the pagination feature, `scule` formats the column names and `zod` validates the form to add a customer.
+`scule` formats the column names and `zod` validates the form to add a customer.
 
 ### Creating the customers API route
 
@@ -1608,9 +1570,9 @@ export default defineEventHandler(async () => {
 :::
 ::
 
-### Creating the modals
+### Creating the dialogs
 
-Create a [`UModal`](/docs/components/modal) with a [`UForm`](/docs/components/form) to add a customer. The button in the default slot opens the modal:
+Create a [`UDialog`](/docs/components/dialog) with a [`UForm`](/docs/components/form) to add a customer. The button in the default slot opens the dialog:
 
 ::code-tree-intersection
 :::code-collapse
@@ -1641,7 +1603,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <UModal v-model:open="open" title="New customer" description="Add a new customer to the database">
+  <UDialog v-model:open="open" title="New customer" description="Add a new customer to the database">
     <UButton label="New customer" icon="i-lucide-plus" />
 
     <template #body>
@@ -1651,12 +1613,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         class="space-y-4"
         @submit="onSubmit"
       >
-        <UFormField label="Name" name="name">
+        <UField label="Name" name="name">
           <UInput v-model="state.name" placeholder="John Doe" class="w-full" />
-        </UFormField>
-        <UFormField label="Email" name="email">
+        </UField>
+        <UField label="Email" name="email">
           <UInput v-model="state.email" placeholder="john.doe@example.com" class="w-full" />
-        </UFormField>
+        </UField>
         <div class="flex justify-end gap-2">
           <UButton
             label="Cancel"
@@ -1673,7 +1635,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         </div>
       </UForm>
     </template>
-  </UModal>
+  </UDialog>
 </template>
 ```
 
@@ -1682,11 +1644,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
 The form validates the state against the Zod schema and only calls `onSubmit` when it's valid, with the parsed data in `event.data`.
 
-Then a confirmation modal to delete the selected customers. Its default slot receives the button that opens it:
+Then a [`UAlertDialog`](/docs/components/alert-dialog) to confirm the deletion of the selected customers. Its default slot receives the button that opens it:
 
 ::code-tree-intersection
-:::code-collapse
-
 ```vue [app/components/customers/DeleteModal.vue]
 <script setup lang="ts">
 withDefaults(defineProps<{
@@ -1695,47 +1655,24 @@ withDefaults(defineProps<{
   count: 0
 })
 
-const open = ref(false)
-
-async function onSubmit() {
+async function onDelete() {
   await new Promise(resolve => setTimeout(resolve, 1000))
-  open.value = false
 }
 </script>
 
 <template>
-  <UModal
-    v-model:open="open"
+  <UAlertDialog
     :title="`Delete ${count} customer${count > 1 ? 's' : ''}`"
-    :description="`Are you sure, this action cannot be undone.`"
+    description="Are you sure, this action cannot be undone."
+    :confirm="{ label: 'Delete', color: 'error', onClick: onDelete }"
   >
     <slot />
-
-    <template #body>
-      <div class="flex justify-end gap-2">
-        <UButton
-          label="Cancel"
-          color="neutral"
-          variant="subtle"
-          @click="open = false"
-        />
-        <UButton
-          label="Delete"
-          color="error"
-          variant="solid"
-          loading-auto
-          @click="onSubmit"
-        />
-      </div>
-    </template>
-  </UModal>
+  </UAlertDialog>
 </template>
 ```
-
-:::
 ::
 
-With `loading-auto`, the `Delete` button shows a loading icon until the promise returned by `onSubmit` resolves.
+The Promise returned by `onDelete` keeps the dialog open, with a loading `Delete` button, until it resolves.
 
 ### Displaying the customers
 
@@ -1754,7 +1691,7 @@ import type { User } from '~/types'
 const UAvatar = resolveComponent('UAvatar')
 const UButton = resolveComponent('UButton')
 const UBadge = resolveComponent('UBadge')
-const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UMenu = resolveComponent('UMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
 const { isSidebarOpen } = useDashboard()
@@ -1776,19 +1713,21 @@ const { data, status } = await useFetch<User[]>('/api/customers', {
 function getRowItems(row: TableRow<User>) {
   return [
     {
-      type: 'label',
-      label: 'Actions'
-    },
-    {
-      label: 'Copy customer ID',
-      icon: 'i-lucide-copy',
-      onSelect() {
-        navigator.clipboard.writeText(row.original.id.toString())
-        toast.add({
-          title: 'Copied to clipboard',
-          description: 'Customer ID copied to clipboard'
-        })
-      }
+      type: 'group',
+      label: 'Actions',
+      items: [
+        {
+          label: 'Copy customer ID',
+          icon: 'i-lucide-copy',
+          onSelect() {
+            navigator.clipboard.writeText(row.original.id.toString())
+            toast.add({
+              title: 'Copied to clipboard',
+              description: 'Customer ID copied to clipboard'
+            })
+          }
+        }
+      ]
     },
     {
       type: 'separator'
@@ -1828,13 +1767,13 @@ const columns: TableColumn<User>[] = [
           : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
         'onUpdate:modelValue': (value: boolean | 'indeterminate') =>
           table.toggleAllPageRowsSelected(!!value),
-        'ariaLabel': 'Select all'
+        'aria-label': 'Select all'
       }),
     cell: ({ row }) =>
       h(UCheckbox, {
         'modelValue': row.getIsSelected(),
         'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
-        'ariaLabel': 'Select row'
+        'aria-label': 'Select row'
       })
   },
   {
@@ -1902,9 +1841,9 @@ const columns: TableColumn<User>[] = [
     cell: ({ row }) => {
       return h(
         'div',
-        { class: 'text-right' },
+        { class: 'text-end' },
         h(
-          UDropdownMenu,
+          UMenu,
           {
             content: {
               align: 'end'
@@ -1916,7 +1855,7 @@ const columns: TableColumn<User>[] = [
               icon: 'i-lucide-ellipsis-vertical',
               color: 'neutral',
               variant: 'ghost',
-              class: 'ml-auto'
+              class: 'ms-auto'
             })
         )
       )
@@ -1947,6 +1886,8 @@ const email = computed({
     table.value?.tableApi?.getColumn('email')?.setFilterValue(value || undefined)
   }
 })
+
+const features = { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }
 
 const pagination = ref({
   pageIndex: 0,
@@ -1999,20 +1940,18 @@ const pagination = ref({
             placeholder="Filter status"
             class="min-w-28"
           />
-          <UDropdownMenu
+          <UMenu
             :items="
               table?.tableApi
                 ?.getAllColumns()
                 .filter((column: any) => column.getCanHide())
                 .map((column: any) => ({
-                  label: upperFirst(column.id),
                   type: 'checkbox' as const,
+                  value: column.id,
+                  label: upperFirst(column.id),
                   checked: column.getIsVisible(),
-                  onUpdateChecked(checked: boolean) {
-                    table?.tableApi?.getColumn(column.id)?.toggleVisibility(!!checked)
-                  },
-                  onSelect(e?: Event) {
-                    e?.preventDefault()
+                  onCheckedChange(checked: boolean) {
+                    table?.tableApi?.getColumn(column.id)?.toggleVisibility(checked)
                   }
                 }))
             "
@@ -2024,7 +1963,7 @@ const pagination = ref({
               variant="outline"
               trailing-icon="i-lucide-settings-2"
             />
-          </UDropdownMenu>
+          </UMenu>
         </div>
       </div>
 
@@ -2043,7 +1982,7 @@ const pagination = ref({
           base: 'table-fixed border-separate border-spacing-0',
           thead: '[&>tr]:bg-tint [&>tr]:after:content-none',
           tbody: '[&>tr]:last:[&>td]:border-b-0',
-          th: 'py-2 first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
+          th: 'py-2 first:rounded-s-lg last:rounded-e-lg border-y border-default first:border-s last:border-e',
           td: 'border-b border-default',
           separator: 'h-0'
         }"
@@ -2057,8 +1996,8 @@ const pagination = ref({
 
         <div class="flex items-center gap-1.5">
           <UPagination
-            :default-page="(table?.tableApi?.atoms.pagination.get().pageIndex || 0) + 1"
-            :items-per-page="table?.tableApi?.atoms.pagination.get().pageSize"
+            :page="pagination.pageIndex + 1"
+            :page-size="pagination.pageSize"
             :total="table?.tableApi?.getFilteredRowModel().rows.length"
             @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
           />
@@ -2098,15 +2037,15 @@ The email input is bound to a computed that reads and writes the filter value of
 
 **The column visibility**
 
-The `Display` dropdown menu lists the columns that can be hidden as checkboxes. Calling `e.preventDefault()` keeps it open while you toggle them.
+The `Display` dropdown menu lists the columns that can be hidden as checkboxes. A checkbox item keeps the menu open while you toggle them.
 
 **The pagination**
 
 Client side pagination needs the `rowPaginationFeature` and its row model in the `features` prop. The [`UPagination`](/docs/components/pagination) component below the table changes the page through `tableApi`, which also gives the number of selected and filtered rows.
 
-**The modals**
+**The dialogs**
 
-The add modal sits in the navbar. The delete modal wraps a `Delete` button that only shows up when some rows are selected, with their count in a [`UKbd`](/docs/components/kbd).
+The add dialog sits in the navbar. The delete dialog wraps a `Delete` button that only shows up when some rows are selected, with their count in a [`UKbd`](/docs/components/kbd).
 
 With `lazy: true`, `useFetch` doesn't block the navigation, and the table shows a loading state with the `loading` prop until the data arrives.
 
@@ -2116,7 +2055,7 @@ The Table documentation has an example for each of these features, like row acti
 
 ## Building the inbox
 
-The inbox displays two panels side by side: a resizable list of mails, and the selected mail next to it. On mobile, the mail opens in a slideover instead.
+The inbox displays two panels side by side: a list of mails, and the selected mail next to it. On mobile, the mail opens in a drawer instead.
 
 ### Installing the VueUse module
 
@@ -2349,7 +2288,7 @@ defineShortcuts({
       :ref="(el) => { mailsRefs[mail.id] = el as Element | null }"
     >
       <div
-        class="p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
+        class="p-4 sm:px-6 text-sm cursor-pointer border-s-2 transition-colors"
         :class="[
           mail.unread ? 'text-strong' : 'text-default',
           selectedMail && selectedMail.id === mail.id
@@ -2402,19 +2341,21 @@ defineProps<{
 
 const emits = defineEmits(['close'])
 
-const dropdownItems = [[{
+const menuItems = [{
   label: 'Mark as unread',
   icon: 'i-lucide-check-circle'
 }, {
   label: 'Mark as important',
   icon: 'i-lucide-triangle-alert'
-}], [{
+}, {
+  type: 'separator' as const
+}, {
   label: 'Star thread',
   icon: 'i-lucide-star'
 }, {
   label: 'Mute thread',
   icon: 'i-lucide-circle-pause'
-}]]
+}]
 
 const toast = useToast()
 
@@ -2465,13 +2406,13 @@ function onSubmit() {
           <UButton icon="i-lucide-reply" color="neutral" variant="ghost" />
         </UTooltip>
 
-        <UDropdownMenu :items="dropdownItems">
+        <UMenu :items="menuItems">
           <UButton
             icon="i-lucide-ellipsis-vertical"
             color="neutral"
             variant="ghost"
           />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UNavbar>
 
@@ -2493,7 +2434,7 @@ function onSubmit() {
         </div>
       </div>
 
-      <p class="max-sm:pl-16 text-muted text-sm sm:mt-2">
+      <p class="max-sm:ps-16 text-muted text-sm sm:mt-2">
         {{ format(new Date(mail.date), 'dd MMM HH:mm') }}
       </p>
     </div>
@@ -2520,12 +2461,12 @@ function onSubmit() {
             color="neutral"
             variant="none"
             required
-            autoresize
+            auto-resize
             placeholder="Write your reply..."
             :rows="4"
             :disabled="loading"
             class="w-full"
-            :ui="{ base: 'p-0 resize-none' }"
+            :ui="{ root: 'p-0 resize-none' }"
           />
 
           <div class="flex items-center justify-between">
@@ -2634,7 +2575,7 @@ const isMobile = breakpoints.smaller('lg')
           <UTabs
             v-model="selectedTab"
             :items="tabItems"
-            :content="false"
+            :panel="false"
             size="xs"
           />
         </template>
@@ -2648,11 +2589,11 @@ const isMobile = breakpoints.smaller('lg')
     </div>
 
     <ClientOnly>
-      <USlideover v-if="isMobile" v-model:open="isMailPanelOpen">
+      <UDrawer v-if="isMobile" v-model:open="isMailPanelOpen" side="end" size="sm">
         <template #content>
           <InboxMail v-if="selectedMail" :mail="selectedMail" @close="selectedMail = null" />
         </template>
-      </USlideover>
+      </UDrawer>
     </ClientOnly>
   </div>
 </template>
@@ -2669,15 +2610,15 @@ The page has a single root, so Nuxt can transition between pages. The list takes
 
 **The tabs**
 
-The [`UTabs`](/docs/components/tabs) component in the navbar switches between all the mails and the unread ones. With `:content="false"`, it only renders the tabs.
+The [`UTabs`](/docs/components/tabs) component in the navbar switches between all the mails and the unread ones. With `:panel="false"`, it only renders the tabs.
 
 **On mobile**
 
-Below the `lg` breakpoint, the mail opens in a [`USlideover`](/docs/components/slideover) instead. Closing it through `isMailPanelOpen` clears the selection. The slideover is wrapped in `ClientOnly` since the breakpoints aren't known on the server.
+Below the `lg` breakpoint, the mail opens in a [`UDrawer`](/docs/components/drawer) instead. Closing it through `isMailPanelOpen` clears the selection. The drawer is wrapped in `ClientOnly` since the breakpoints aren't known on the server.
 
 ## Adding notifications and shortcuts
 
-The notifications open in a slideover from a bell button on the home page, or with the :kbd{value="n"} key. A few more shortcuts navigate between the pages.
+The notifications open in a drawer from a bell button on the home page, or with the :kbd{value="n"} key. A few more shortcuts navigate between the pages.
 
 ### Creating the notifications API route
 
@@ -2786,12 +2727,12 @@ export default defineEventHandler(async () => {
 
 ### Sharing the state
 
-The open state of the slideover is needed by the slideover itself and by the button that opens it. Add it to the composable, which also registers the shortcuts once for the whole app:
+The open state of the drawer is needed by the drawer itself and by the button that opens it. Add it to the composable, which also registers the shortcuts once for the whole app:
 
 ::code-tree-intersection
 :::code-collapse
 
-```ts [app/composables/useDashboard.ts] {8-9,24-29,43,49}
+```ts [app/composables/useDashboard.ts] {8-9,24-28,40,46}
 import { createSharedComposable } from '@vueuse/core'
 
 // Same breakpoint as `USidebar`
@@ -2800,7 +2741,7 @@ const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
 const _useDashboard = () => {
   const route = useRoute()
   const router = useRouter()
-  const isNotificationsSlideoverOpen = ref(false)
+  const isNotificationsDrawerOpen = ref(false)
   const isSearchOpen = ref(false)
 
   // One model for both states of the sidebar: expanded on desktop, the menu on mobile.
@@ -2815,15 +2756,12 @@ const _useDashboard = () => {
   })
 
   defineShortcuts({
-    'g-h': () => router.push('/'),
-    'g-i': () => router.push('/inbox'),
-    'g-c': () => router.push('/customers'),
-    'g-s': () => router.push('/settings'),
-    'n': () => isNotificationsSlideoverOpen.value = !isNotificationsSlideoverOpen.value,
-    'meta_k': {
-      usingInput: true,
-      handler: () => isSearchOpen.value = !isSearchOpen.value
-    }
+    'g then h': () => router.push('/'),
+    'g then i': () => router.push('/inbox'),
+    'g then c': () => router.push('/customers'),
+    'g then s': () => router.push('/settings'),
+    'n': () => isNotificationsDrawerOpen.value = !isNotificationsDrawerOpen.value,
+    'mod+k': () => isSearchOpen.value = true
   })
 
   // The menu covers the page on mobile, close it once a link is picked
@@ -2834,13 +2772,13 @@ const _useDashboard = () => {
   }
 
   watch(() => route.fullPath, () => {
-    isNotificationsSlideoverOpen.value = false
+    isNotificationsDrawerOpen.value = false
 
     closeSidebarOnMobile()
   })
 
   return {
-    isNotificationsSlideoverOpen,
+    isNotificationsDrawerOpen,
     isSearchOpen,
     isSidebarOpen,
     closeSidebarOnMobile
@@ -2853,29 +2791,32 @@ export const useDashboard = createSharedComposable(_useDashboard)
 :::
 ::
 
-The `g-h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} to go home. In the same way, :kbd{value="g"} followed by :kbd{value="i"}, :kbd{value="c"} or :kbd{value="s"} opens the inbox, the customers or the settings. The slideover closes when the route changes.
+The `g then h` syntax defines a sequence: press :kbd{value="g"} then :kbd{value="h"} to go home. In the same way, :kbd{value="g"} followed by :kbd{value="i"}, :kbd{value="c"} or :kbd{value="s"} opens the inbox, the customers or the settings. The drawer closes when the route changes.
 
 ### Displaying the notifications
 
-Create the slideover, with a [`UChip`](/docs/components/chip) on the avatar of each unread notification:
+Create the drawer, with a [`UChip`](/docs/components/chip) on the avatar of each unread notification:
 
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/components/NotificationsSlideover.vue]
+```vue [app/components/NotificationsDrawer.vue]
 <script setup lang="ts">
 import { formatTimeAgo } from '@vueuse/core'
 import type { Notification } from '~/types'
 
-const { isNotificationsSlideoverOpen } = useDashboard()
+const { isNotificationsDrawerOpen } = useDashboard()
 
 const { data: notifications } = await useFetch<Notification[]>('/api/notifications')
 </script>
 
 <template>
-  <USlideover
-    v-model:open="isNotificationsSlideoverOpen"
+  <UDrawer
+    v-model:open="isNotificationsDrawerOpen"
     title="Notifications"
+    side="end"
+    size="sm"
+    close
   >
     <template #body>
       <NuxtLink
@@ -2883,7 +2824,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
         :key="notification.id"
         to="/inbox"
         class="px-3 py-2.5 rounded-md hover:bg-tint flex items-center gap-3 relative -mx-3 first:-mt-3 last:-mb-3"
-        @click="isNotificationsSlideoverOpen = false"
+        @click="isNotificationsDrawerOpen = false"
       >
         <UChip
           color="error"
@@ -2914,7 +2855,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
         </div>
       </NuxtLink>
     </template>
-  </USlideover>
+  </UDrawer>
 </template>
 ```
 
@@ -2928,13 +2869,13 @@ Add it at the end of the layout in `app/layouts/default.vue`, so it's available 
       <slot />
     </USidebarInset>
 
-    <AppSearch :groups="groups" />
+    <AppSearch :items="searchItems" />
 
-    <NotificationsSlideover />
+    <NotificationsDrawer />
   </div>
 ```
 
-Then add the bell button to the navbar of the home page. The `kbds` prop of [`UTooltip`](/docs/components/tooltip) displays the key next to its text:
+Then add the bell button to the navbar of the home page. The `shortcut` prop of [`UTooltip`](/docs/components/tooltip) displays the key next to its text:
 
 ::code-tree-intersection
 :::code-collapse
@@ -2942,12 +2883,12 @@ Then add the bell button to the navbar of the home page. The `kbds` prop of [`UT
 ```vue [app/pages/index.vue] {6,29-40}
 <script setup lang="ts">
 import { sub } from 'date-fns'
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Period, Range } from '~/types'
 
-const { isSidebarOpen, isNotificationsSlideoverOpen } = useDashboard()
+const { isSidebarOpen, isNotificationsDrawerOpen } = useDashboard()
 
-const items = [[{
+const items = [{
   label: 'New mail',
   icon: 'i-lucide-send',
   to: '/inbox'
@@ -2955,7 +2896,7 @@ const items = [[{
   label: 'New customer',
   icon: 'i-lucide-user-plus',
   to: '/customers'
-}]] satisfies DropdownMenuItem[][]
+}] satisfies MenuItem[]
 
 const range = shallowRef<Range>({
   start: sub(new Date(), { days: 14 }),
@@ -2968,12 +2909,12 @@ const period = ref<Period>('daily')
   <div class="flex flex-col flex-1 min-h-0">
     <UNavbar v-model:open="isSidebarOpen" title="Home">
       <template #end>
-        <UTooltip text="Notifications" :kbds="['n']">
+        <UTooltip text="Notifications" shortcut="n">
           <UButton
             color="neutral"
             variant="ghost"
             square
-            @click="isNotificationsSlideoverOpen = true"
+            @click="isNotificationsDrawerOpen = true"
           >
             <UChip color="error" inset>
               <UIcon name="i-lucide-bell" class="size-5 shrink-0" />
@@ -2981,9 +2922,9 @@ const period = ref<Period>('daily')
           </UButton>
         </UTooltip>
 
-        <UDropdownMenu :items="items">
+        <UMenu :items="items">
           <UButton icon="i-lucide-plus" size="md" class="rounded-full" />
-        </UDropdownMenu>
+        </UMenu>
       </template>
     </UNavbar>
 
@@ -3020,7 +2961,7 @@ A `settings.vue` page next to a `settings` directory becomes the parent of the p
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-const links = [[{
+const links = [{
   label: 'General',
   icon: 'i-lucide-user',
   to: '/settings',
@@ -3037,12 +2978,14 @@ const links = [[{
   label: 'Security',
   icon: 'i-lucide-shield',
   to: '/settings/security'
-}], [{
+}, {
+  type: 'separator'
+}, {
   label: 'Documentation',
   icon: 'i-lucide-book-open',
   to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
   target: '_blank'
-}]] satisfies NavigationMenuItem[][]
+}] satisfies NavigationMenuItem[]
 
 const { isSidebarOpen } = useDashboard()
 </script>
@@ -3067,11 +3010,11 @@ const { isSidebarOpen } = useDashboard()
 :::
 ::
 
-The [`UNavigationMenu`](/docs/components/navigation-menu) is horizontal by default, and `highlight` underlines the active link. The `exact` option keeps `General` from being active on the other settings pages.
+The [`UNavigationMenu`](/docs/components/navigation-menu) is horizontal by default, and `highlight` underlines the active link. The `separator` item sets the documentation link apart. The `exact` option keeps `General` from being active on the other settings pages.
 
 ### Editing the profile
 
-The general settings page is a profile form. Each [`UFormField`](/docs/components/form-field) is laid out as a row, with its label and description next to the input:
+The general settings page is a profile form. Each [`UField`](/docs/components/field) is laid out as a row, with its label and description next to the input:
 
 ::code-tree-intersection
 :::code-collapse
@@ -3150,47 +3093,47 @@ function onFileClick() {
     </UPageCard>
 
     <UPageCard variant="subtle">
-      <UFormField
+      <UField
         name="name"
         label="Name"
         description="Will appear on receipts, invoices, and other communication."
-        required
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
           v-model="profile.name"
+          required
           autocomplete="off"
         />
-      </UFormField>
+      </UField>
       <USeparator />
-      <UFormField
+      <UField
         name="email"
         label="Email"
         description="Used to sign in, for email receipts and product updates."
-        required
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
           v-model="profile.email"
+          required
           type="email"
           autocomplete="off"
         />
-      </UFormField>
+      </UField>
       <USeparator />
-      <UFormField
+      <UField
         name="username"
         label="Username"
         description="Your unique username for logging in and your profile URL."
-        required
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
           v-model="profile.username"
+          required
           autocomplete="off"
         />
-      </UFormField>
+      </UField>
       <USeparator />
-      <UFormField
+      <UField
         name="avatar"
         label="Avatar"
         description="JPG, GIF or PNG. 1MB Max."
@@ -3215,9 +3158,9 @@ function onFileClick() {
             @change="onFileChange"
           >
         </div>
-      </UFormField>
+      </UField>
       <USeparator />
-      <UFormField
+      <UField
         name="bio"
         label="Bio"
         description="Brief description for your profile. URLs are hyperlinked."
@@ -3227,10 +3170,10 @@ function onFileClick() {
         <UTextarea
           v-model="profile.bio"
           :rows="5"
-          autoresize
+          auto-resize
           class="w-full"
         />
-      </UFormField>
+      </UField>
     </UPageCard>
   </UForm>
 </template>
@@ -3239,7 +3182,7 @@ function onFileClick() {
 :::
 ::
 
-The [`UPageCard`](/docs/components/page-card) with `variant="naked"` and `orientation="horizontal"` serves as a section header, with the save button on the right. The avatar uses a hidden file input, and `URL.createObjectURL` previews the picked image.
+The [`UPageCard`](/docs/components/page-card) with `variant="naked"` and `orientation="horizontal"` serves as a section header, with the save button at the end. The avatar uses a hidden file input, and `URL.createObjectURL` previews the picked image.
 
 ### Listing the members
 
@@ -3323,7 +3266,7 @@ Each member is displayed with a [`USelect`](/docs/components/select) for their r
 
 ```vue [app/components/settings/MembersList.vue]
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { MenuItem } from '@nuxt/ui'
 import type { Member } from '~/types'
 
 defineProps<{
@@ -3337,7 +3280,7 @@ const items = [{
   label: 'Remove member',
   color: 'error' as const,
   onSelect: () => console.log('Remove member')
-}] satisfies DropdownMenuItem[]
+}] satisfies MenuItem[]
 </script>
 
 <template>
@@ -3371,13 +3314,13 @@ const items = [{
           :ui="{ value: 'capitalize', item: 'capitalize' }"
         />
 
-        <UDropdownMenu :items="items" :content="{ align: 'end' }">
+        <UMenu :items="items" :content="{ align: 'end' }">
           <UButton
             icon="i-lucide-ellipsis-vertical"
             color="neutral"
             variant="ghost"
           />
-        </UDropdownMenu>
+        </UMenu>
       </div>
     </li>
   </ul>
@@ -3506,7 +3449,7 @@ async function onChange() {
     />
 
     <UPageCard variant="subtle" :ui="{ container: 'divide-y divide-default' }">
-      <UFormField
+      <UField
         v-for="field in section.fields"
         :key="field.name"
         :name="field.name"
@@ -3518,7 +3461,7 @@ async function onChange() {
           v-model="state[field.name]"
           @update:model-value="onChange"
         />
-      </UFormField>
+      </UField>
     </UPageCard>
   </div>
 </template>
@@ -3572,23 +3515,23 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
       :validate="validate"
       class="flex flex-col gap-4 max-w-xs"
     >
-      <UFormField name="current">
+      <UField name="current">
         <UInput
           v-model="password.current"
           type="password"
           placeholder="Current password"
           class="w-full"
         />
-      </UFormField>
+      </UField>
 
-      <UFormField name="new">
+      <UField name="new">
         <UInput
           v-model="password.new"
           type="password"
           placeholder="New password"
           class="w-full"
         />
-      </UFormField>
+      </UField>
 
       <UButton label="Update" class="w-fit" type="submit" />
     </UForm>
@@ -3646,7 +3589,7 @@ You've built an admin dashboard with:
 - **A collapsible layout** with `USidebar`
 - **A command palette and keyboard shortcuts** to move around
 - **Charts and tables** with `UChart` and `UTable`, built on TanStack
-- **Forms, modals and slideovers** to add, edit and delete data
+- **Forms, dialogs and drawers** to add, edit and delete data
 
 **Resources:**
 

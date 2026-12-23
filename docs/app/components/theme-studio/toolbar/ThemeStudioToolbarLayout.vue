@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { upperFirst } from 'scule'
-import { keepPanels, toolbarPanelClass } from '../../../utils/theme/studio'
+import { keepPanelsOpen, toolbarPanelClass } from '../../../utils/theme/studio'
 import type { Density, LayoutField } from '../../../utils/theme/engine/extras'
 import { CONTROL_COLUMNS, CONTROL_SIZES, DENSITIES, LAYOUT_FIELDS, controlBase, controlVariable } from '../../../utils/theme/engine/extras'
 
@@ -96,7 +96,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
 </script>
 
 <template>
-  <UPopover v-model:open="open" :content="{ align: 'center', onInteractOutside: keepPanels }" :ui="{ content }">
+  <UPopover v-model:open="open" :content="{ align: 'center' }" :ui="{ content }" @open-change="keepPanelsOpen">
     <ThemeStudioToolbarTrigger
       label="Variables"
       :icon="studioIcons.spacing"
@@ -123,7 +123,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
       <ThemeStudioSection label="Controls" section-key="controls">
         <template #actions>
           <UPopover v-model:open="scaleEditor" :content="editorContent" :ui="{ content: 'max-w-[calc(100vw-2rem)] p-3' }">
-            <UTooltip text="Edit scale" ignore-non-keyboard-focus>
+            <UTooltip text="Edit scale">
               <UButton
                 :icon="studioIcons.options"
                 color="neutral"
@@ -158,7 +158,7 @@ const editorContent = { side: 'right' as const, align: 'start' as const, alignOf
                       inputmode="decimal"
                       variant="soft"
                       size="xs"
-                      :ui="{ base: ['px-1 text-center font-mono', layout.scale?.[cell.variable] !== undefined ? 'text-strong' : 'text-muted'] }"
+                      :ui="{ root: ['px-1 text-center font-mono', layout.scale?.[cell.variable] !== undefined ? 'text-strong' : 'text-muted'] }"
                       :aria-label="cell.variable"
                       @change="setCell(cell.variable, $event.target as HTMLInputElement)"
                     />

@@ -1,12 +1,13 @@
-import { fieldGroupVariantWithHiddenInput } from './field-group'
+import { buttonGroupVariant } from './button-group'
 import { defineTheme } from '../utils/theme'
 
-// Reka renders a hidden input after the items when the group has a `name`, so the rounding skips it like `Select`.
-// The pressed item is lifted above its neighbors so its border shows, and the focused one above both.
+// Attached, the pressed toggle is lifted above its neighbors so its border shows, and the focused one above both
 export default defineTheme({
   slots: {
     root: 'relative',
-    item: ''
+    toggle: '',
+    // Sized like the icon of the Button the toggle is
+    icon: 'inline-flex shrink-0 size-(--ui-control-icon-size) *:size-full'
   },
   variants: {
     orientation: {
@@ -17,15 +18,18 @@ export default defineTheme({
         root: 'flex flex-col gap-1'
       }
     },
-    fieldGroup: {
+    buttonGroup: {
       horizontal: {
         root: 'gap-0 -space-x-px',
-        item: `${fieldGroupVariantWithHiddenInput.fieldGroup.horizontal.base} data-[state=on]:z-1 focus-visible:z-2`
+        toggle: `${buttonGroupVariant.buttonGroup.horizontal.base} data-pressed:z-1 focus-visible:z-2`
       },
       vertical: {
         root: 'gap-0 -space-y-px',
-        item: `${fieldGroupVariantWithHiddenInput.fieldGroup.vertical.base} data-[state=on]:z-1 focus-visible:z-2`
+        toggle: `${buttonGroupVariant.buttonGroup.vertical.base} data-pressed:z-1 focus-visible:z-2`
       }
     }
+  },
+  defaultVariants: {
+    orientation: 'horizontal'
   }
 })

@@ -25,7 +25,6 @@ export interface ProseH4Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
 import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
@@ -39,17 +38,15 @@ defineSlots<ProseH4Slots>()
 const props = useComponentProps('prose.h4', _props, theme)
 
 const overrides = useComponentOverrides((ui: ProseH4['AppConfig']['ui']) => ui.prose?.h4)
-// `@nuxt/content` sets `mdc.headings.anchorLinks` from its `renderer.anchorLinks`
-const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.anchorLinks === 'boolean' ? headings.anchorLinks : headings?.anchorLinks?.h4) ?? false))
+const generate = computed(() => !!props.id && !!props.anchor)
 </script>
 
 <template>
-  <h4 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
+  <h4 :id="props.id" :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <slot />
     </a>

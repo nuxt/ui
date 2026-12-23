@@ -37,5 +37,7 @@ const value = ref('Model value')
     <UInput icon="i-lucide-folder" type="file" v-bind="props" />
     <UInput icon="i-lucide-calendar" type="date" :model-value="new Date().toISOString().substring(0, 10)" v-bind="props" />
     <UInput icon="i-lucide-lock" type="password" model-value="password" v-bind="props" />
+    <UInput default-value="Clear me" clear v-bind="props" />
+    <UInput default-value="Read-only" read-only v-bind="props" />
   </Matrix>
 </template>

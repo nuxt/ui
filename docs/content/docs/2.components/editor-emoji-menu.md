@@ -3,6 +3,9 @@ title: EditorEmojiMenu
 description: "An emoji picker menu that displays emoji suggestions when typing the : character in the editor."
 category: editor
 links:
+  - label: TriggerMenu
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/trigger-menu
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/EditorEmojiMenu.vue
@@ -13,7 +16,7 @@ links:
 The EditorEmojiMenu component displays a menu of emoji suggestions when typing the `:` character in the editor and inserts the selected emoji. It works alongside the `@tiptap/extension-emoji` package to provide emoji support.
 
 ::note
-It uses the `useEditorMenu` composable built on top of TipTap's [Suggestion](https://tiptap.dev/docs/editor/api/utilities/suggestion) utility to filter items as you type and support keyboard navigation (arrow keys, enter to select, escape to close).
+It renders a [TriggerMenu](/docs/components/trigger-menu) on the editor, through the `useEditorMenu` composable. It filters items as you type and supports keyboard navigation (arrow keys, enter to select, escape to close).
 ::
 
 ::caution
@@ -42,11 +45,15 @@ Learn more about the Emoji extension in the TipTap documentation.
 Use the `items` prop as an array of objects with the following properties:
 
 - `name: string`{lang="ts-type"}
-- `emoji: string`{lang="ts-type"}
-- `shortcodes?: string[]`{lang="ts-type"}
-- `tags?: string[]`{lang="ts-type"}
+- `emoji?: string`{lang="ts-type"}
+- `shortcodes: string[]`{lang="ts-type"}
+- `tags: string[]`{lang="ts-type"}
 - `group?: string`{lang="ts-type"}
 - `fallbackImage?: string`{lang="ts-type"}
+
+The query matches the `name`, `shortcodes` and `tags` of an item, and the menu shows the first 42 matches.
+
+An item without `emoji`, like a custom emoji, inserts an `emoji` node by its `name`. The Emoji extension renders it with its `fallbackImage`. Without the extension, it inserts the `:shortcode:` as text.
 
 ::component-example
 ---
@@ -55,10 +62,6 @@ collapse: true
 name: 'editor-emoji-menu-items-example'
 class: 'p-8'
 ---
-::
-
-::note
-You can also pass an array of arrays to the `items` prop to create separated groups of items.
 ::
 
 ### Char
@@ -73,11 +76,9 @@ Use the `char` prop to change the trigger character. Defaults to `:`{lang="ts-ty
 </template>
 ```
 
-### Suggestion :badge{label="4.7+" class="align-middle"}
+### Boundary
 
-Use the `suggestion` prop to customize TipTap's [Suggestion matching behavior](https://tiptap.dev/docs/editor/api/utilities/suggestion#settings).
-
-This is useful when the trigger character should open directly after other characters instead of requiring the default whitespace prefix.
+Use the `boundary` prop to choose where the trigger character may start. Defaults to `'word'`{lang="ts-type"}: the start of the text, after a space, a bracket or a quote. Set it to `'anywhere'`{lang="ts-type"} to open the menu right after other characters.
 
 ```vue
 <template>
@@ -85,17 +86,15 @@ This is useful when the trigger character should open directly after other chara
     <UEditorEmojiMenu
       :editor="editor"
       :items="items"
-      :suggestion="{
-        allowedPrefixes: null
-      }"
+      boundary="anywhere"
     />
   </UEditor>
 </template>
 ```
 
-### Options
+### Content
 
-Use the `options` prop to customize the positioning behavior using [Floating UI options](https://floating-ui.com/docs/computeposition#options).
+Use the `content` prop to control how the menu is positioned relative to the caret.
 
 ```vue
 <template>
@@ -103,9 +102,9 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
     <UEditorEmojiMenu
       :editor="editor"
       :items="items"
-      :options="{
-        placement: 'bottom-start',
-        offset: 4
+      :content="{
+        side: 'top',
+        sideOffset: 4
       }"
     />
   </UEditor>
@@ -120,7 +119,7 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
 
 ## Theme
 
-:component-theme
+The menu is a [TriggerMenu](/docs/components/trigger-menu#theme), so its `ui` prop and `app.config.ui.triggerMenu` take the TriggerMenu theme keys.
 
 ## Changelog
 

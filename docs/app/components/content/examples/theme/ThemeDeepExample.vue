@@ -6,7 +6,7 @@ import MyButton from './MyButton.vue'
   <UTheme
     :ui="{
       button: {
-        base: 'rounded-full'
+        root: 'rounded-full'
       }
     }"
   >

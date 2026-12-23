@@ -7,11 +7,9 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { aggregationFn_sum, cellSelectionFeature, filterFn_includesString, sortFn_text, cellSpanningFeature, columnGroupingFeature, columnOrderingFeature, createGroupedRowModel, rowAggregationFeature, stockFeatures } from '@tanstack/vue-table'
 import { upperFirst } from 'scule'
 import { renderEach } from '../component-render'
-import { UCheckbox, UButton, UBadge, UDropdownMenu } from '#components'
+import { UCheckbox, UButton, UBadge, UMenu } from '#components'
 import Table from '../../src/runtime/components/Table.vue'
 import type { TableColumn, TableRow } from '../../src/runtime/components/Table.vue'
-import type { Virtualizer } from '@tanstack/vue-virtual'
-import theme from '#build/ui/table'
 
 async function triggerKeydown(element: Element, init: KeyboardEventInit) {
   const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })
@@ -20,10 +18,22 @@ async function triggerKeydown(element: Element, init: KeyboardEventInit) {
   return event
 }
 
-describe('Table', () => {
-  const loadingColors = Object.keys(theme.variants.loadingColor) as any
-  const loadingAnimations = Object.keys(theme.variants.loadingAnimation) as any
+// jsdom has no layout: the table's root is `height` pixels tall, and each row as tall as `rowHeight` gives it
+function stubLayout(height: number, rowHeight: (el: HTMLElement) => number = () => 40) {
+  const clientHeight = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.dataset.slot === 'table' ? height : 0
+  })
+  const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const size = this.tagName === 'TR' ? rowHeight(this as HTMLElement) : 0
+    return { x: 0, y: 0, top: 0, left: 0, right: 1000, bottom: size, width: 1000, height: size, toJSON: () => ({}) } as DOMRect
+  })
+  return () => {
+    clientHeight.mockRestore()
+    rect.mockRestore()
+  }
+}
 
+describe('Table', () => {
   const data = [{
     id: 'm5gr84i9',
     amount: 316,
@@ -53,14 +63,14 @@ describe('Table', () => {
 
   const columns: TableColumn<typeof data[number]>[] = [{
     id: 'select',
-    header: ({ table }) => h(UCheckbox<boolean>, {
+    header: ({ table }) => h(UCheckbox, {
       'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
-      'onUpdate:modelValue': value => table.toggleAllPageRowsSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
       'label': 'Select all'
     }),
-    cell: ({ row }) => h(UCheckbox<boolean>, {
+    cell: ({ row }) => h(UCheckbox, {
       'modelValue': row.getIsSelected(),
-      'onUpdate:modelValue': value => row.toggleSelected(!!value),
+      'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
       'aria-label': 'Select row'
     }),
     enableSorting: false,
@@ -146,12 +156,13 @@ describe('Table', () => {
     },
     cell: ({ row }) => {
       const items = [{
-        type: 'label',
-        label: 'Actions'
-      }, {
-        label: 'Copy payment ID'
-      }, {
-        label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        type: 'group',
+        label: 'Actions',
+        items: [{
+          label: 'Copy payment ID'
+        }, {
+          label: row.getIsExpanded() ? 'Collapse' : 'Expand'
+        }]
       }, {
         type: 'separator'
       }, {
@@ -160,7 +171,7 @@ describe('Table', () => {
         label: 'View payment details'
       }]
 
-      return h<any>(UDropdownMenu, {
+      return h<any>(UMenu, {
         content: {
           align: 'end'
         },
@@ -186,8 +197,6 @@ describe('Table', () => {
     ['with sticky', { props: { ...props, sticky: true } }],
     ['with loading', { props: { ...props, loading: true } }],
     ['with loading without data', { props: { columns, loading: true } }],
-    ...loadingColors.map((loadingColor: string) => [`with loading color ${loadingColor}`, { props: { ...props, loading: true, loadingColor } }]),
-    ...loadingAnimations.map((loadingAnimation: string) => [`with loading animation ${loadingAnimation}`, { props: { ...props, loading: true, loadingAnimation } }]),
     ['with meta prop', { props: { ...props, meta: { class: { tr: 'custom-row-class' }, style: { tr: { backgroundColor: 'lightgray' } } } } }],
     ['with meta field on columns', { props: { ...props, columns: columns.map(c => ({ ...c, meta: { class: { th: 'custom-heading-class', td: 'custom-cell-class' }, style: { th: { backgroundColor: 'black' }, td: { backgroundColor: 'lightgray' } } } })) } }],
     ['with virtualize', { props: { ...props, virtualize: true } }],
@@ -208,7 +217,7 @@ describe('Table', () => {
     ['with caption slot', { props, slots: { caption: () => 'Caption slot' } }],
     ['with body-top slot', { props, slots: { 'body-top': () => 'Body top slot' } }],
     ['with body-bottom slot', { props, slots: { 'body-bottom': () => 'Body bottom slot' } }]
-  ])
+  ] as any[])
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Table, {
@@ -364,6 +373,74 @@ describe('Table', () => {
     expect(spaceEvent.defaultPrevented).toBe(false)
 
     expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not call select from a control whose content re-renders on click', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'toggle',
+          header: 'Toggle',
+          // Like a checkbox's indicator, the clicked element leaves the DOM before the click reaches the row.
+          cell: () => h('button', { type: 'button', onClick: (e: MouseEvent) => (e.currentTarget as Element).replaceChildren() }, [h('span', 'Icon')])
+        }] as any,
+        onSelect
+      }
+    })
+
+    // Browsers fix the path when the event fires, happy-dom builds it when it is read.
+    const span = wrapper.find('tbody tr button span').element
+    const path: EventTarget[] = []
+    for (let node: Node | null = span; node; node = node.parentNode) {
+      path.push(node)
+    }
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    Object.defineProperty(event, 'composedPath', { value: () => path })
+    span.dispatchEvent(event)
+    await flushPromises()
+
+    expect(span.isConnected).toBe(false)
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('does not call select or contextmenu from a popup in the row', async () => {
+    const onSelect = vi.fn()
+    const onContextmenu = vi.fn()
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        ...props,
+        columns: [{
+          id: 'actions',
+          header: 'Actions',
+          cell: () => h('div', { popover: 'manual' }, [h('div', { role: 'menuitem' }, 'Edit')])
+        }] as any,
+        onSelect,
+        onContextmenu
+      }
+    })
+
+    const item = wrapper.find('tbody tr [role="menuitem"]')
+    await item.trigger('click')
+    await item.trigger('contextmenu')
+    expect(onSelect).not.toHaveBeenCalled()
+    expect(onContextmenu).not.toHaveBeenCalled()
+
+    await wrapper.find('tbody tr td').trigger('click')
+    await wrapper.find('tbody tr td').trigger('contextmenu')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onContextmenu).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls select on the rows of a table inside a popup', async () => {
+    const onSelect = vi.fn()
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h('div', { popover: 'manual' }, [h(Table as any, { ...props, onSelect })])
+    }))
+
+    await wrapper.find('tbody tr td').trigger('click')
+    expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
   it('sets aria-sort on sortable th elements', async () => {
@@ -712,12 +789,13 @@ describe('Table', () => {
   })
 
   it('renders pinned rows around a virtualized table', async () => {
+    const restore = stubLayout(500)
     const wrapper = await mountSuspended(Table, {
       props: {
         data,
         getRowId: (row: any) => row.id,
         rowPinning: { top: [data[2]!.id], bottom: [data[0]!.id] },
-        virtualize: { observeElementRect: (_: any, cb: any) => cb({ width: 1000, height: 500 }) }
+        virtualize: true
       },
       attachTo: document.body
     })
@@ -729,6 +807,7 @@ describe('Table', () => {
     expect(rows.at(-1)!.attributes('data-pinned')).toBe('bottom')
     expect(rows.filter(row => row.attributes('data-index') !== undefined)).toHaveLength(data.length - 2)
     wrapper.unmount()
+    restore()
   })
 
   it('keeps pinned rows when no other row matches', async () => {
@@ -886,6 +965,40 @@ describe('Table', () => {
     wrapper.unmount()
   })
 
+  it('leaves the cell selection alone from a popup in a cell', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data: data.slice(0, 2),
+        columns: [{ accessorKey: 'id' }, {
+          id: 'actions',
+          cell: () => h('div', { popover: 'manual' }, [h('div', { role: 'menuitem', tabindex: -1 }, 'Edit')])
+        }] as any,
+        features: { cellSelectionFeature }
+      },
+      attachTo: document.body
+    })
+    const tableApi = (wrapper.vm as any).tableApi
+    const item = wrapper.find('tbody tr [role="menuitem"]')
+    ;(item.element as HTMLElement).focus()
+
+    await item.trigger('mousedown', { button: 0 })
+    await item.trigger('keydown', { key: 'ArrowDown' })
+    await item.trigger('keydown', { key: 'a', ctrlKey: true })
+    expect(tableApi.getSelectedCellCount()).toBe(0)
+    expect(document.activeElement).toBe(item.element)
+
+    // A drag that started on a cell doesn't extend into a popup either
+    const cells = () => wrapper.findAll('tbody td')
+    await cells()[0]!.trigger('mousedown', { button: 0 })
+    const extend = new MouseEvent('mouseenter', { button: 0, buttons: 1 })
+    Object.defineProperty(extend, 'composedPath', { value: () => [item.element, item.element.parentElement, cells()[1]!.element] })
+    cells()[1]!.element.dispatchEvent(extend)
+    await flushPromises()
+    expect(tableApi.getSelectedCellCount()).toBe(1)
+
+    wrapper.unmount()
+  })
+
   it('makes a cell focused from code the active cell', async () => {
     const wrapper = await mountSuspended(Table, {
       props: { data: data.slice(0, 2), columns: [{ accessorKey: 'id' }, { accessorKey: 'email' }] as any, features: { cellSelectionFeature } },
@@ -955,7 +1068,7 @@ describe('Table', () => {
         data: [{ category: 'A', name: 'One', note: 'x' }, { category: 'A', name: 'Two', note: 'y' }],
         columns: [{ accessorKey: 'category', spanRows: true }, { accessorKey: 'name', spanColumns: 2 }, { accessorKey: 'note' }] as any,
         features: { cellSpanningFeature },
-        virtualize: { observeElementRect: (_: unknown, cb: (rect: { width: number, height: number }) => void) => cb({ width: 1000, height: 500 }) }
+        virtualize: true
       }
     })
 
@@ -1237,152 +1350,106 @@ describe('Table', () => {
     expect(wrapper.find('[data-slot="table-empty"]').text()).toBe('There is no data')
   })
 
-  it.each([
-    ['default index attribute', undefined, 'data-index'],
-    ['custom index attribute', 'data-row-index', 'data-row-index']
-  ])('measures virtualized rows with %s', async (_name: string, indexAttribute: string | undefined, attribute: string) => {
-    const measureElement = vi.fn(() => 50)
-
-    const wrapper = await mountSuspended(Table, {
-      props: {
-        data,
-        // jsdom has no layout, so give the virtualizer a viewport to render rows into
-        virtualize: { observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }), measureElement, indexAttribute }
-      },
-      attachTo: document.body
-    })
+  it('measures virtualized rows', async () => {
+    const restore = stubLayout(500)
+    const wrapper = await mountSuspended(Table, { props: { data, virtualize: true }, attachTo: document.body })
     await flushPromises()
 
-    const rows = wrapper.findAll(`tbody tr[${attribute}]`)
+    const rows = wrapper.findAll('tbody tr[data-index]')
 
-    expect(rows.length).toBe(data.length)
-    expect(rows.map(row => row.attributes(attribute))).toEqual(data.map((_, index) => String(index)))
+    expect(rows.map(row => row.attributes('data-index'))).toEqual(data.map((_, index) => String(index)))
     expect(rows.every(row => !row.attributes('style')?.includes('height'))).toBe(true)
-    expect(measureElement).toHaveBeenCalled()
+    expect(Element.prototype.getBoundingClientRect).toHaveBeenCalled()
 
     wrapper.unmount()
+    restore()
   })
 
-  it.each([
-    ['default item key', false],
-    ['custom item key', true]
-  ])('keeps measured heights with their rows when sorting virtualized rows with %s', async (_name: string, customKey: boolean) => {
-    // Give each row its own height, read from the id it renders
-    const heights = Object.fromEntries(data.map((row, index) => [row.id, 40 + index * 10]))
-    const measureElement = (el: Element) => heights[data.find(row => el.textContent?.includes(row.id))!.id]!
-    const sorted = data.map((row, index) => ({ ...row, index })).sort((a, b) => b.amount - a.amount)
-    // A custom key with a stable reference that reads the current order
-    let order = data.map((_, index) => index)
-    const getItemKey = customKey ? (index: number) => `key-${order[index]}` : undefined
-    let virtualizer: Virtualizer<Element, Element> | undefined
-
-    const wrapper = await mountSuspended(Table, {
-      props: {
-        data,
-        virtualize: {
-          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
-          measureElement,
-          getItemKey,
-          onChange: (instance) => {
-            virtualizer = instance
-          }
-        }
-      },
-      attachTo: document.body
-    })
+  it('renders the rows in view and spacers for the rest, from the measured heights', async () => {
+    // 100px of table, rows of 40px past an estimate of 65px: three rows show
+    const restore = stubLayout(100)
+    const wrapper = await mountSuspended(Table, { props: { data, virtualize: { overscan: 0 } }, attachTo: document.body })
     await flushPromises()
 
-    order = sorted.map(row => row.index)
+    expect(wrapper.findAll('tbody tr[data-index]').map(row => row.attributes('data-index'))).toEqual(['0', '1', '2'])
+    const spacers = wrapper.findAll('tbody tr[aria-hidden="true"]')
+    expect(spacers.map(spacer => spacer.attributes('style'))).toEqual([`height: ${(data.length - 3) * 65}px;`])
+
+    wrapper.unmount()
+    restore()
+  })
+
+  it('keeps measured heights with their rows when sorting virtualized rows', async () => {
+    // Each row has its own height, read from the id it renders
+    const heights = Object.fromEntries(data.map((row, index) => [row.id, 40 + index * 10]))
+    const restore = stubLayout(1000, el => heights[data.find(row => el.textContent?.includes(row.id))?.id ?? ''] ?? 0)
+    const wrapper = await mountSuspended(Table, { props: { data, virtualize: { overscan: 0 } }, attachTo: document.body })
+    await flushPromises()
+    const root = wrapper.find('[data-slot="table"]').element as HTMLElement
+    const sorted = [...data].sort((a, b) => b.amount - a.amount)
+
     await wrapper.setProps({ sorting: [{ id: 'amount', desc: true }] })
     await flushPromises()
+    // The table shrinks to the first row: the rows after it fit in the spacer, at the height each one measured
+    vi.spyOn(root, 'clientHeight', 'get').mockReturnValue(1)
+    root.dispatchEvent(new Event('scroll'))
+    await flushPromises()
 
-    const items = virtualizer!.getVirtualItems()
-
-    expect(items.map(item => item.key)).toEqual(sorted.map(row => customKey ? `key-${row.index}` : String(row.index)))
-    expect(items.map(item => item.size)).toEqual(sorted.map(row => heights[row.id]))
+    const spacer = wrapper.findAll('tbody tr[aria-hidden="true"]').at(-1)!
+    expect(spacer.attributes('style')).toBe(`height: ${sorted.slice(1).reduce((total, row) => total + heights[row.id]!, 0)}px;`)
 
     wrapper.unmount()
+    restore()
   })
 
-  it.each([
-    ['default measurement', undefined, 40],
-    ['custom measurement', (el: Element) => el.hasAttribute('data-index') ? 30 : 0, 30]
-  ])('measures the expanded row along with its virtualized row with %s', async (_name: string, measureElement: ((el: Element) => number) | undefined, rowHeight: number) => {
-    // happy-dom has no layout: rows are 40px tall, expanded rows 100px
-    const offsetHeight = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.tagName !== 'TR' ? 0 : this.hasAttribute('data-index') ? 40 : 100
-    })
-    let virtualizer: Virtualizer<Element, Element> | undefined
-
+  it('renders the expanded row as a row of its own in a virtualized table', async () => {
+    const restore = stubLayout(1000)
     const wrapper = await mountSuspended(Table, {
-      props: {
-        data,
-        expanded: { 0: true },
-        virtualize: {
-          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
-          measureElement,
-          onChange: (instance) => {
-            virtualizer = instance
-          }
-        }
-      },
+      props: { data, expanded: { 0: true }, virtualize: true },
       slots: { expanded: () => 'Expanded slot' },
       attachTo: document.body
     })
     await flushPromises()
+    const indexes = () => wrapper.findAll('tbody tr[data-index]').map(row => Number(row.attributes('data-index')))
 
-    const sizes = () => virtualizer!.getVirtualItems().map(item => item.size - rowHeight)
-
-    expect(sizes()).toEqual([100, 0, 0, 0, 0])
+    expect(indexes()).toEqual([0, 2, 3, 4, 5])
+    expect(wrapper.findAll('tbody tr')[1]!.text()).toBe('Expanded slot')
 
     await wrapper.setProps({ expanded: { 2: true } })
     await flushPromises()
-
-    expect(sizes()).toEqual([0, 0, 100, 0, 0])
+    expect(indexes()).toEqual([0, 1, 2, 4, 5])
 
     await wrapper.setProps({ expanded: {} })
     await flushPromises()
-
-    expect(sizes()).toEqual([0, 0, 0, 0, 0])
+    expect(indexes()).toEqual([0, 1, 2, 3, 4])
 
     wrapper.unmount()
-    offsetHeight.mockRestore()
+    restore()
   })
 
   it('does not re-render virtualized rows when the visible range is unchanged', async () => {
+    const restore = stubLayout(500)
     const renderCell = vi.fn(() => 'cell')
-    let onScroll: ((offset: number, isScrolling: boolean) => void) | undefined
-    let virtualizer: Virtualizer<Element, Element> | undefined
 
     const wrapper = await mountSuspended(Table, {
-      props: {
-        data,
-        virtualize: {
-          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
-          observeElementOffset: (_, cb) => {
-            onScroll = cb
-          },
-          onChange: (instance) => {
-            virtualizer = instance
-          }
-        }
-      },
+      props: { data, virtualize: true },
       slots: { 'id-cell': renderCell },
       attachTo: document.body
     })
     await flushPromises()
-
-    const range = virtualizer!.getVirtualItems().map(item => item.index)
+    const root = wrapper.find('[data-slot="table"]').element as HTMLElement
+    const range = wrapper.findAll('tbody tr[data-index]').map(row => row.attributes('data-index'))
     renderCell.mockClear()
 
-    // Starting to scroll notifies the virtualizer's listeners without changing the rendered rows
-    onScroll!(5, true)
+    root.scrollTop = 5
+    root.dispatchEvent(new Event('scroll'))
     await flushPromises()
 
-    expect(virtualizer!.getVirtualItems().map(item => item.index)).toEqual(range)
+    expect(wrapper.findAll('tbody tr[data-index]').map(row => row.attributes('data-index'))).toEqual(range)
     expect(renderCell).not.toHaveBeenCalled()
 
     wrapper.unmount()
+    restore()
   })
 
   it.each([

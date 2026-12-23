@@ -35,6 +35,7 @@ export interface ProseFieldSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides } from '../../composables/useComponentProps'
+import { useLocale } from '../../composables/useLocale'
 import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -44,6 +45,8 @@ const _props = defineProps<ProseFieldProps>()
 const slots = defineSlots<ProseFieldSlots>()
 
 const props = useComponentProps('prose.field', _props, theme)
+
+const { t } = useLocale()
 
 const overrides = useComponentOverrides((ui: ProseField['AppConfig']['ui']) => ui.prose?.field)
 
@@ -64,7 +67,7 @@ const ui = computed(() => tv(theme, overrides.value)())
         </span>
 
         <span v-if="props.required" :class="ui.required({ class: props.ui?.required })">
-          required
+          {{ t('prose.field.required') }}
         </span>
       </div>
     </div>

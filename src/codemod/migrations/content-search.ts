@@ -16,7 +16,7 @@ const THEME_KEYS = ['contentSearch', 'contentSearchButton']
 function run(ctx: Context) {
   const themeKeys = (object: Node | undefined) => {
     for (const [key, property] of properties(object)) {
-      if (key && THEME_KEYS.includes(key)) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, move these classes to the Modal and CommandPalette that replace it`)
+      if (key && THEME_KEYS.includes(key)) report(ctx, SECTION, property.start, `\`${key}\` is removed with its component, move these classes to the Dialog and Command that replace it`)
     }
   }
 
@@ -26,7 +26,7 @@ function run(ctx: Context) {
         if (attribute.kind === 'bind' && ['ui', 'props'].includes(attribute.name)) themeKeys(attribute.expression)
       }
     } else if (COMPONENTS.includes(component)) {
-      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+      report(ctx, SECTION, element.loc.start.offset, `${ctx.prefix}${component} is removed, build the search with ${ctx.prefix}Dialog and ${ctx.prefix}Command`)
     }
   })
 
@@ -46,7 +46,7 @@ function run(ctx: Context) {
   for (const statement of statements) {
     for (const specifier of statement.specifiers) {
       const name = statement.type === 'ImportDeclaration' ? importedName(specifier) : specifier.type === 'ExportSpecifier' ? specifier.local.name ?? specifier.local.value : undefined
-      if (name && imported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+      if (name && imported.test(name)) report(ctx, SECTION, specifier.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Dialog and ${ctx.prefix}Command`)
     }
   }
 
@@ -71,7 +71,7 @@ function run(ctx: Context) {
         report(ctx, SECTION, node.start, `\`${text}\` is removed with its component, the labels of the search that replaces it are the app's own`)
       }
       for (const [name, target] of namespaceNames(node, namespaces)) {
-        if (imported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+        if (imported.test(name)) report(ctx, SECTION, target.start, `\`${name}\` is removed, build the search with ${ctx.prefix}Dialog and ${ctx.prefix}Command`)
       }
     })
   }
@@ -81,9 +81,9 @@ function run(ctx: Context) {
     report(ctx, SECTION, match.index, `\`data-slot="${match[1]}"\` is removed with its component, target the markup that replaces it`)
   }
 
-  // The v4 search modal was `data-slot="modal"`, which no slot has anymore: the selector would match every Modal root
+  // The v4 search modal was `data-slot="modal"`, which no slot has anymore
   for (const match of ctx.code.matchAll(/(?:\[\s*data-slot\s*|data-\[slot)=\s*\\?["']?modal(?![\w-])/g)) {
-    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch and DashboardSearch modal, both removed. If it targeted them, target the Modal that replaces them')
+    report(ctx, SECTION, match.index, '`data-slot="modal"` was the ContentSearch and DashboardSearch modal, both removed. If it targeted them, target the Dialog that replaces them')
   }
 
   // A name of the library, not one of the app's own components
@@ -92,7 +92,7 @@ function run(ctx: Context) {
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (isString(node) && isComponent(node.value)) {
-        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, build the search with ${ctx.prefix}Modal and ${ctx.prefix}CommandPalette`)
+        report(ctx, SECTION, node.start, `\`${node.value}\` is removed, build the search with ${ctx.prefix}Dialog and ${ctx.prefix}Command`)
       }
     })
   }

@@ -38,7 +38,7 @@ const ui = computed(() => tv(theme, overrides.value)())
 </script>
 
 <template>
-  <UBadge color="primary" variant="subtle" v-bind="omitObjectAttrs($attrs)" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <UBadge color="primary" variant="subtle" v-bind="omitObjectAttrs($attrs)" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot mdc-unwrap="p" />
   </UBadge>
 </template>

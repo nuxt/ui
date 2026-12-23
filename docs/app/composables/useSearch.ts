@@ -1,63 +1,58 @@
 export function useSearch() {
-  // Whether the docs search is open, shared by the header button, the shortcuts and the modal
+  // Whether the docs search is open, shared by the header button, the shortcuts and the dialog
   const open = useState('search-open', () => false)
-  const route = useRoute()
   const { frameworks } = useFrameworks()
   const { track } = useAnalytics()
   const { open: chatOpen, ask } = useChat()
   // the ⌘K link glyphs follow the applied icon pack
   const studioIcons = useStudioIcons()
 
-  const searchTerm = ref('')
+  const query = ref('')
 
   function onSelect() {
-    track('AI Chat Opened', { source: 'search', hasSearchTerm: !!searchTerm.value })
+    track('AI Chat Opened', { source: 'search', hasSearchTerm: !!query.value })
 
-    if (searchTerm.value) {
-      ask(searchTerm.value)
+    if (query.value) {
+      ask(query.value)
     } else {
       chatOpen.value = true
     }
   }
 
   const links = computed(() => [{
+    value: 'ask',
     label: 'Ask',
     icon: 'i-custom-nuxi',
-    kbds: ['meta', 'i'],
+    shortcut: 'mod+i',
     ui: {
-      itemLeadingIcon: 'group-data-highlighted:not-group-data-disabled:text-primary'
+      itemIcon: 'group-data-highlighted:not-group-data-disabled:text-primary'
     },
     onSelect
   }, {
     label: 'Get Started',
     description: 'Learn how to install and configure the library.',
     icon: studioIcons.squarePlay,
-    to: '/docs/getting-started',
-    active: route.path.startsWith('/docs/getting-started')
+    to: '/docs/getting-started'
   }, {
     label: 'Components',
     description: 'Explore all available components.',
     icon: studioIcons.squareCode,
-    to: '/docs/components',
-    active: route.path.startsWith('/docs/components')
+    to: '/docs/components'
   }, {
     label: 'Composables',
     description: 'Learn how to use the available composables.',
     icon: studioIcons.squareFunction,
-    to: '/docs/composables',
-    active: route.path.startsWith('/docs/composables')
+    to: '/docs/composables'
   }, {
     label: 'Typography',
     description: 'Discover typography features and customization options.',
     icon: studioIcons.squarePilcrow,
-    to: '/docs/typography',
-    active: route.path.startsWith('/docs/typography')
+    to: '/docs/typography'
   }, {
     label: 'Releases',
     description: 'Stay up to date with the latest changes.',
     icon: studioIcons.rocket,
-    to: '/docs/releases',
-    active: route.path.startsWith('/docs/releases')
+    to: '/docs/releases'
   }, {
     label: 'Theme',
     description: 'Customize the theme and preview it live.',
@@ -67,8 +62,7 @@ export function useSearch() {
     label: 'Templates',
     description: 'Explore official starter templates.',
     icon: studioIcons.templates,
-    to: '/templates',
-    active: route.path.startsWith('/templates')
+    to: '/templates'
   }, {
     label: 'Showcase',
     description: 'Discover websites built with the library.',
@@ -109,35 +103,31 @@ export function useSearch() {
     target: '_blank'
   }])
 
-  const groups = computed(() => [{
-    id: 'framework',
+  // The AI group only shows while searching, and its label holds the query so the search always keeps it
+  const items = computed(() => [{
+    type: 'group' as const,
     label: 'Framework',
     items: frameworks.value
-  }, {
-    id: 'ai',
-    label: 'AI',
-    ignoreFilter: true,
-    postFilter: (searchTerm: string, items: any[]) => {
-      if (!searchTerm) {
-        return []
-      }
-
-      return items
-    },
-    items: [{
-      label: 'Ask',
-      icon: 'i-custom-nuxi',
-      ui: {
-        itemLeadingIcon: 'group-data-highlighted:not-group-data-disabled:text-primary'
-      },
-      onSelect
-    }]
-  }])
+  }, ...(query.value
+    ? [{
+        type: 'group' as const,
+        label: 'AI',
+        items: [{
+          value: 'ask-ai',
+          label: `Ask "${query.value}"`,
+          icon: 'i-custom-nuxi',
+          ui: {
+            itemIcon: 'group-data-highlighted:not-group-data-disabled:text-primary'
+          },
+          onSelect
+        }]
+      }]
+    : [])])
 
   return {
     open,
     links,
-    groups,
-    searchTerm
+    items,
+    query
   }
 }

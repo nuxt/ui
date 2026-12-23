@@ -4,8 +4,8 @@ description: Display a collapsible AI tool invocation status.
 category: chat
 links:
   - label: Collapsible
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/collapsible
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/collapsible
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/ChatTool.vue
@@ -217,7 +217,7 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.err
 
 #vue
 :::tip{to="/docs/getting-started/integrations/icons/vue#theme"}
-You can customize this icon globally in your `vite.config.ts` under `ui.icons.error` key.
+You can customize this icon globally in your `vite.config.ts` under `icons.error` key.
 :::
 ::
 
@@ -336,6 +336,14 @@ slots:
 
     $ pnpm run lint
 ---
+::
+
+### Keep Mounted
+
+A closed ChatTool keeps its content in the page as `hidden="until-found"`, so the browser's find in page matches its text and opens it. Set `:hidden-until-found="false"` to unmount it when closed, and add the `keep-mounted` prop with it to keep it in the page with `display: none` instead.
+
+::note{to="https://ui-sdk.dev/docs/vue/components/collapsible"}
+The ChatTool is built on UI SDK's Collapsible. `@open-change` gives the reason of each change, and `details.cancel()` stops it.
 ::
 
 ## Examples
@@ -576,6 +584,18 @@ const { messages, status, addToolApprovalResponse } = useChat({
 ### Emits
 
 :component-emits
+
+### Expose
+
+When accessing the component through a template ref, you can use the following:
+
+| Name | Type |
+| ---- | ---- |
+| `controller`{lang="ts-type"} | `CollapsibleController`{lang="ts-type"}, with `isOpen()`, `setOpen(open)`, `open()`, `close()`, `toggle()` and `focus()` |
+
+::tip
+You can also pass your own controller to the `controller` prop, created with `createCollapsibleController()`, to open and close the ChatTool from anywhere.
+::
 
 ## Theme
 

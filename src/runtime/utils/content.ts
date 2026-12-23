@@ -25,6 +25,12 @@ export function mapContentNavigationItem(item: ContentNavigationItem, options?: 
     link.children = []
   }
 
+  // A directory without a page of its own opens its children instead of linking to itself.
+  // Without children, it stays a link: the app may redirect its path, like a docs section to its first page
+  if (item.page === false && (link.children as unknown[]).length) {
+    delete link.to
+  }
+
   return link
 }
 

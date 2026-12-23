@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'বন্ধ করুন'
     },
+    alertDialog: {
+      cancel: 'বাতিল',
+      confirm: 'চালিয়ে যান',
+      pending: 'লোড হচ্ছে'
+    },
     authForm: {
-      hidePassword: 'পাসওয়ার্ড লুকান',
-      showPassword: 'পাসওয়ার্ড দেখান',
       submit: 'চালিয়ে যান'
+    },
+    autocomplete: {
+      clear: 'মুছুন',
+      loading: 'লোড হচ্ছে',
+      noData: 'কোনো তথ্য নেই',
+      noMatch: 'কোনো মিল পাওয়া যায়নি',
+      results: '{count}টি ফলাফল',
+      trigger: 'বিকল্পগুলি দেখান'
     },
     banner: {
       close: 'বন্ধ করুন'
     },
+    blogPost: {
+      link: 'পোস্টের লিংক'
+    },
     breadcrumb: {
       label: 'ব্রেডক্রাম্ব'
     },
+    button: {
+      pending: 'লোড হচ্ছে'
+    },
     calendar: {
-      label: 'ইভেন্টের তারিখ',
       monthPicker: 'মাস নির্বাচক',
       nextMonth: 'পরবর্তী মাস',
       nextYear: 'পরবর্তী বছর',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'ক্যারোসেল',
       slide: 'স্লাইড',
       slideLabel: '{total} এর মধ্যে {slide}'
+    },
+    changelogVersion: {
+      link: 'সংস্করণের লিংক'
+    },
+    chart: {
+      label: 'চার্ট'
     },
     chatAttachment: {
       uploading: 'আপলোড হচ্ছে',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'ভেবেছে',
       thoughtFor: '{duration} ভেবেছে'
     },
+    checkboxGroup: {
+      selectAll: 'সব নির্বাচন করুন'
+    },
     colorMode: {
       dark: 'গাঢ়',
+      label: 'রঙের মোড',
       light: 'হালকা',
       switchToDark: 'গাঢ় মোডে পরিবর্তন করুন',
       switchToLight: 'হালকা মোডে পরিবর্তন করুন',
       system: 'সিস্টেম'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'আলফা',
+      blue: 'নীল',
+      brightness: 'ব্রাইটনেস',
+      chroma: 'ক্রোমা',
+      chromaLightness: 'ক্রোমা ও উজ্জ্বলতা',
+      green: 'সবুজ',
+      hue: 'হিউ',
+      lightness: 'লাইটনেস',
+      red: 'লাল',
+      redGreen: 'লাল ও সবুজ',
+      saturation: 'স্যাচুরেশন',
+      saturationBrightness: 'স্যাচুরেশন ও ব্রাইটনেস',
+      saturationLightness: 'স্যাচুরেশন ও লাইটনেস'
+    },
+    command: {
       back: 'ফিরে যান',
       close: 'বন্ধ করুন',
       filterPlaceholder: 'কমান্ড টাইপ করুন বা অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
-      results: 'ফলাফল'
+      pending: 'লোড হচ্ছে',
+      results: '{count}টি ফলাফল'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'অনুসন্ধান করুন…',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
+    pageCard: {
+      link: 'কার্ডের লিংক'
+    },
+    pageFeature: {
+      link: 'ফিচারের লিংক'
     },
     drawer: {
-      close: 'বন্ধ করুন'
+      close: 'বন্ধ করুন',
+      pending: 'লোড হচ্ছে',
+      resize: 'আকার পরিবর্তন'
+    },
+    editorDragHandle: {
+      label: 'সরাতে টেনে আনুন'
     },
     editorEmojiMenu: {
       label: 'ইমোজি'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'হোম পেজে ফিরে যান'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: '{filename} সরান'
     },
     header: {
       close: 'মেনু বন্ধ করুন',
       open: 'মেনু খুলুন'
     },
-    inputDate: {
-      day: 'দিন',
-      dayPeriod: 'AM/PM',
-      empty: 'খালি',
-      era: 'যুগ',
-      hour: 'ঘণ্টা',
-      minute: 'মিনিট',
-      month: 'মাস',
-      second: 'সেকেন্ড',
-      timeZoneName: 'সময় অঞ্চল',
-      year: 'বছর'
+    datePicker: {
+      clear: 'তারিখ মুছুন',
+      trigger: 'তারিখ বেছে নিন',
+      triggerRange: 'তারিখগুলি বেছে নিন'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'মুছুন',
       create: '"{label}" তৈরি করুন',
+      filterPlaceholder: 'অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
       noData: 'কোনো তথ্য নেই',
       noMatch: 'কোনো মিল পাওয়া যায়নি',
+      remove: '{label} সরান',
+      removed: '{label} সরানো হয়েছে',
+      results: '{count}টি ফলাফল',
+      selectAll: 'সব নির্বাচন করুন',
       trigger: 'বিকল্পগুলি দেখান'
     },
-    inputNumber: {
+    input: {
+      clear: 'মুছুন'
+    },
+    numberInput: {
       decrement: 'হ্রাস করুন',
       increment: 'বৃদ্ধি করুন',
       roledescription: 'সংখ্যা ক্ষেত্র'
     },
-    inputRating: {
-      rate: '{length}-এর মধ্যে {value} রেটিং দিন'
+    rating: {
+      rate: '{length}-এর মধ্যে {value} রেটিং দিন',
+      rated: '{length}-এর মধ্যে {value} রেটিং পেয়েছে'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'ঘণ্টা',
-      minute: 'মিনিট',
-      second: 'সেকেন্ড',
-      timeZoneName: 'সময় অঞ্চল'
+    resizable: {
+      resize: 'আকার পরিবর্তন'
+    },
+    menu: {
+      pending: 'লোড হচ্ছে'
+    },
+    navigationMenu: {
+      more: '{label}-এর আরও পৃষ্ঠা'
     },
     listbox: {
-      filterPlaceholder: 'অনুসন্ধান করুন…',
-      noData: 'কোনো তথ্য নেই',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
+      noData: 'কোনো তথ্য নেই'
     },
-    modal: {
-      close: 'বন্ধ করুন'
+    localeSelect: {
+      label: 'ভাষা'
+    },
+    dialog: {
+      close: 'বন্ধ করুন',
+      pending: 'লোড হচ্ছে'
     },
     navbar: {
       close: 'সাইডবার বন্ধ করুন',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'পৃষ্ঠা {page}',
       prev: 'পূর্ববর্তী পৃষ্ঠা'
     },
-    pinInput: {
-      input: 'পিন কোড, {length}-এর মধ্যে অক্ষর {index}'
+    passwordInput: {
+      show: 'পাসওয়ার্ড দেখান'
     },
     pricingTable: {
-      caption: 'প্রাইসিং প্ল্যানের তুলনা'
+      caption: 'প্রাইসিং প্ল্যানের তুলনা',
+      included: 'অন্তর্ভুক্ত',
+      notIncluded: 'অন্তর্ভুক্ত নয়'
     },
     prose: {
+      card: {
+        link: 'কার্ডের লিংক'
+      },
       codeCollapse: {
         closeText: 'সংকুচিত করুন',
         label: '{name} {text}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'বৈশিষ্ট্যসমূহ',
         openText: 'দেখান'
       },
+      field: {
+        required: 'আবশ্যক'
+      },
       pre: {
         copy: 'কোড ক্লিপবোর্ডে কপি করুন'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'বন্ধ করুন',
+      title: 'নেভিগেশন',
       toggle: 'টগল করুন'
     },
-    selectMenu: {
-      create: '"{label}" তৈরি করুন',
+    select: {
+      clear: 'মুছুন',
       filterPlaceholder: 'অনুসন্ধান করুন…',
+      loading: 'লোড হচ্ছে',
+      more: 'আরও {count}টি',
       noData: 'কোনো তথ্য নেই',
-      noMatch: 'কোনো মিল পাওয়া যায়নি'
+      noMatch: 'কোনো মিল পাওয়া যায়নি',
+      results: '{count}টি ফলাফল',
+      selectAll: 'সব নির্বাচন করুন'
     },
     skeleton: {
       label: 'লোড হচ্ছে'
-    },
-    slideover: {
-      close: 'বন্ধ করুন'
     },
     slider: {
       max: 'সর্বোচ্চ',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: '{total}-এর মধ্যে মান {index}'
     },
     stepper: {
-      announcement: '{total}-এর মধ্যে ধাপ {step}',
       label: 'অগ্রগতি'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'বন্ধ করুন'
     },
     toaster: {
-      label: 'বিজ্ঞপ্তি',
+      region: 'বিজ্ঞপ্তিসমূহ',
       viewport: 'বিজ্ঞপ্তিসমূহ ({hotkey})'
+    },
+    tree: {
+      collapsed: 'সংকুচিত',
+      expanded: 'প্রসারিত',
+      loadFailed: '{label} লোড করা যায়নি।',
+      loading: 'লোড হচ্ছে',
+      pending: 'লোড হচ্ছে'
+    },
+    triggerMenu: {
+      loading: 'লোড হচ্ছে',
+      noMatch: 'কোনো মিল পাওয়া যায়নি',
+      pending: 'লোড হচ্ছে',
+      results: '{count}টি ফলাফল'
     }
   }
 })

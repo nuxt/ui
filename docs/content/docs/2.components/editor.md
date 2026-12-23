@@ -239,7 +239,7 @@ const value = ref('<h1>Hello World</h1>\n')
     v-model="value"
     :starter-kit="{
       blockquote: false,
-      headings: {
+      heading: {
         levels: [1, 2, 3, 4]
       },
       dropcursor: {
@@ -468,7 +468,7 @@ class: 'p-8'
 
 This example demonstrates how to create an image upload feature using the `extensions` prop to register a custom TipTap node and the `handlers` prop to define how the toolbar button triggers the upload flow.
 
-1. Create a Vue component that uses the [FileUpload](/docs/components/file-upload) component:
+1. Create a Vue component that uses the [FileInput](/docs/components/file-input) component:
 
 ::component-example
 ---

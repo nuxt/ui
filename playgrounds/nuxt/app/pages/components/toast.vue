@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import theme from '#build/ui/toaster'
 import { useAppConfig } from '#imports'
 
-const positions = Object.keys(theme.variants.position)
+const positions = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
 
 const { toasts, add, update, remove } = useToast()
 const appConfig = useAppConfig()
@@ -126,7 +125,6 @@ function removeToast() {
 
 <template>
   <Navbar>
-    <USwitch v-model="appConfig.toaster.disableSwipe" label="Disable swipe" />
     <UCheckbox v-model="appConfig.toaster.expand" label="Expand" />
     <USelect v-model="appConfig.toaster.position" :items="positions" placeholder="Position" />
     <UInput v-model="appConfig.toaster.duration" placeholder="Duration" type="number" />
@@ -137,5 +135,6 @@ function removeToast() {
     <UButton label="Add new" color="neutral" variant="outline" @click="addToast" />
     <UButton label="Update last" color="neutral" variant="outline" @click="updateToast" />
     <UButton label="Remove last" color="neutral" variant="outline" @click="removeToast" />
+    <UButton label="Add top center" color="neutral" variant="outline" @click="add({ title: 'Top center', position: 'top-center' })" />
   </div>
 </template>

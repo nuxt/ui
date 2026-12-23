@@ -1,6 +1,10 @@
 ---
 title: defineShortcuts
 description: 'A composable to define keyboard shortcuts in your app.'
+links:
+  - label: Shortcuts
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/utilities/shortcuts
 ---
 
 ## Usage
@@ -12,16 +16,17 @@ Use the auto-imported `defineShortcuts` composable to define keyboard shortcuts.
 const open = ref(false)
 
 defineShortcuts({
-  meta_k: () => {
-    open.value = !open.value
+  'mod+k': () => {
+    open.value = true
   }
 })
 </script>
 ```
 
-- Shortcuts are automatically adjusted for non-macOS platforms, converting `meta` to `ctrl`.
-- The composable uses VueUse's [`useEventListener`](https://vueuse.org/core/useEventListener/) to handle keydown events.
-- For a complete list of available shortcut keys, refer to the [`KeyboardEvent.key`](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) API documentation. Keys in the config are case-insensitive, so `meta_k` and `meta_K` are equivalent.
+- Shortcuts are registered in the same registry as the shortcuts of the components, like a `Menu` item's `shortcut`, and removed when the component unmounts.
+- `mod` is `⌘ Command` on Apple platforms and `Ctrl` elsewhere.
+- Page shortcuts pause while a modal `Dialog` or `Drawer` is open, and the topmost open layer wins when two share the same keys.
+- Plain keys wait while focus is in a text field, shortcuts with `mod`, `ctrl`, `meta` or `alt` run there too.
 
 ::tip{to="/docs/components/kbd"}
 Learn how to display shortcuts in components in the **Kbd** component documentation.
@@ -29,35 +34,16 @@ Learn how to display shortcuts in components in the **Kbd** component documentat
 
 ## API
 
-`defineShortcuts(config: MaybeRef<ShortcutsConfig>, options?: ShortcutsOptions): () => void`{lang="ts-type"}
+`defineShortcuts(config: MaybeRefOrGetter<ShortcutsConfig>): () => void`{lang="ts-type"}
 
-Define keyboard shortcuts for your application. Returns a function that removes the listener, in case you need to stop the shortcuts before the component unmounts.
+Define keyboard shortcuts for your application. Returns a function that removes them, in case you need to stop the shortcuts before the component unmounts.
 
 ### Parameters
 
 ::field-group
 
-  ::field{name="config" type="MaybeRef<ShortcutsConfig>" required}
-  An object where keys are shortcut definitions and values are either handler functions or shortcut configuration objects. Pass a `ref` to update the shortcuts reactively. A value of `false`, `null` or `undefined` skips that shortcut, which is how you enable one conditionally.
-  ::
-
-  ::field{name="options" type="ShortcutsOptions"}
-  Optional configuration for the shortcuts behavior.
-
-    ::collapsible
-
-      ::field-group
-        ::field{name="chainDelay" type="number"}
-        The delay between key presses to consider the shortcut as chained. Defaults to `800`.
-        ::
-
-        ::field{name="layoutIndependent" type="boolean"}
-        When enabled, shortcuts work consistently across different keyboard layouts (Arabic, Hebrew) by matching physical key positions rather than character values.
-        - `false` (default): Uses `e.key` for character-based matching (Layout specific)
-        - `true`: Uses `e.code` for physical key matching (Layout agnostic)
-        ::
-      ::
-    ::
+  ::field{name="config" type="MaybeRefOrGetter<ShortcutsConfig>" required}
+  An object where keys are shortcut definitions and values are either handler functions or shortcut configuration objects. Pass a `ref` or a getter to update the shortcuts reactively. A value of `false`, `null` or `undefined` skips that shortcut, which is how you enable one conditionally.
   ::
 ::
 
@@ -65,16 +51,21 @@ Define keyboard shortcuts for your application. Returns a function that removes 
 
 Shortcuts are defined using the following format:
 
-- Single key: `'a'`, `'b'`, `'1'`, `'?'`, etc.
-- Key combinations: Use `_` to separate keys, like `'meta_k'`, `'ctrl_shift_f'`.
-- Key sequences: Use `-` to define a sequence, like `'g-d'`.
+- Single key, like `'a'`, `'1'`, `'?'` or `'escape'`.
+- Key combinations: Use `+` to join keys, like `'mod+k'` or `'ctrl+shift+f'`.
+- Several keys for one action: Use a space between them, like `'mod+shift+z mod+y'`.
+
+Key sequences, like `'g then d'`, are not supported yet.
 
 ### Modifiers
 
-- `meta` / `command`: Represents `⌘ Command` on macOS and `Ctrl` on other platforms
+- `mod`: Represents `⌘ Command` on Apple platforms and `Ctrl` on other platforms
+- `meta` / `cmd`: Represents `⌘ Command` on Apple platforms and the Windows key elsewhere
 - `ctrl`: Represents `Ctrl` on all platforms
-- `shift`: Used for alphabetic keys when Shift is required
-- `alt` / `option`: Represents `⌥ Option` on macOS and `Alt` on other platforms. Matched by physical key position, since Option rewrites the character on macOS
+- `shift`: Used for alphabetic keys when Shift is required. A symbol like `?` matches whichever way the keyboard types it
+- `alt` / `option`: Represents `⌥ Option` on Apple platforms and `Alt` on other platforms. Letters, digits and punctuation held with it match by physical key, since Option rewrites the character on macOS
+
+Letters and digits also match by physical key when the keyboard layout types another alphabet, like Arabic or Hebrew.
 
 ### Special keys
 
@@ -82,30 +73,51 @@ Use these names to match special keys.
 
 - `escape`: Triggers on Esc key
 - `enter`: Triggers on Enter key
-- `arrowleft`, `arrowright`, `arrowup`, `arrowdown`: Trigger on respective arrow keys
+- `up`, `down`, `left`, `right`: Trigger on respective arrow keys
 - `tab`: Triggers on Tab key
 - `backspace`: Triggers on Backspace key
 - `delete`: Triggers on Delete key
-- `space`: Triggers on the space bar. Requires `layoutIndependent` unless combined with `alt`
+- `space`: Triggers on the space bar
+- `home`, `end`, `pageup`, `pagedown`: Trigger on respective navigation keys
 
 ### Shortcut configuration
 
 Each shortcut can be defined as a function or an object with the following properties:
 
-`interface ShortcutConfig { handler: (e?: KeyboardEvent) => void; usingInput?: boolean | string }`{lang="ts-type"}
+`interface ShortcutConfig { handler: (event: KeyboardEvent) => void; allowInInput?: boolean | 'modifier'; when?: () => boolean; scope?: string; layer?: MaybeRefOrGetter<Element | null | undefined>; repeat?: boolean; description?: string }`{lang="ts-type"}
 
 #### Parameters
 
 ::field-group
-  ::field{name="handler" type="(e?: KeyboardEvent) => void" required}
-  Function to be executed when the shortcut is triggered. It receives the originating `KeyboardEvent`.
+  ::field{name="handler" type="(event: KeyboardEvent) => void" required}
+  Function to be executed when the shortcut is triggered. It receives the originating `KeyboardEvent`, already marked as handled.
   ::
 
-  ::field{name="usingInput" type="boolean | string"}
-  Controls when the shortcut should trigger based on input focus:
-  - `false` (default): Shortcut only triggers when no input is focused
-  - `true`: Shortcut triggers even when any input is focused
-  - `string`: Shortcut only triggers when the specified input (by name) is focused
+  ::field{name="allowInInput" type="boolean | 'modifier'"}
+  Controls whether the shortcut runs while focus is in a text field:
+  - `'modifier'` (default): Only when its keys hold `mod`, `ctrl`, `meta` or `alt`
+  - `true`: Always
+  - `false`: Never, like an undo that leaves the field's own undo alone
+  ::
+
+  ::field{name="when" type="() => boolean"}
+  Checked each time the keys are pressed. The shortcut runs while it returns `true`, and the keys pass through to the browser the rest of the time.
+  ::
+
+  ::field{name="scope" type="string"}
+  A named scope. The shortcut runs only while that scope is on, see [Limit a shortcut to an area](#limit-a-shortcut-to-an-area).
+  ::
+
+  ::field{name="layer" type="MaybeRefOrGetter<Element | null | undefined>"}
+  An element inside a popup. The shortcut then belongs to that popup: it runs only while the popup is open, above a modal too.
+  ::
+
+  ::field{name="repeat" type="boolean"}
+  Whether it runs again while the keys are held down. Defaults to `false`.
+  ::
+
+  ::field{name="description" type="string"}
+  What the shortcut does, for a help screen that lists the shortcuts, see [List the shortcuts](#list-the-shortcuts).
   ::
 ::
 
@@ -117,15 +129,14 @@ Each shortcut can be defined as a function or an object with the following prope
 <script setup lang="ts">
 defineShortcuts({
   '?': () => openHelpModal(),
-  'meta_k': () => openCommandPalette(),
-  'g-d': () => navigateToDashboard()
+  'mod+k': () => openCommandPalette()
 })
 </script>
 ```
 
 ### With input focus handling
 
-Use `usingInput` to trigger a shortcut only when a specific input is focused.
+Use `allowInInput` to run a plain key in a text field, and `when` to limit it to one field.
 
 ```vue
 <template>
@@ -137,21 +148,92 @@ const query = ref('')
 
 defineShortcuts({
   enter: {
-    usingInput: 'queryInput',
+    allowInInput: true,
+    when: () => (document.activeElement as HTMLInputElement | null)?.name === 'queryInput',
     handler: () => performSearch()
   },
   escape: {
-    usingInput: true,
+    allowInInput: true,
     handler: () => clearSearch()
   }
 })
 </script>
 ```
 
-### Extracting shortcuts from menu items
+### Limit a shortcut to an area
 
-Use the `extractShortcuts` utility to automatically define shortcuts from menu items.
+Give shortcuts a `scope` and turn it on with `shortcuts.setScope` while their area has focus. Scope names are shared, so the shortcuts of one name turn on together.
 
-::tip{to="/docs/composables/extract-shortcuts"}
-Learn more about the **extractShortcuts** utility.
-::
+```vue
+<script setup lang="ts">
+import { shortcuts } from '@nuxt/ui/composables'
+
+const text = ref('')
+
+defineShortcuts({
+  escape: {
+    scope: 'note',
+    allowInInput: true,
+    handler: () => {
+      text.value = ''
+    }
+  }
+})
+
+onScopeDispose(() => shortcuts.setScope('note', false))
+</script>
+
+<template>
+  <UTextarea
+    v-model="text"
+    aria-label="Note"
+    @focus="shortcuts.setScope('note', true)"
+    @blur="shortcuts.setScope('note', false)"
+  />
+</template>
+```
+
+### List the shortcuts
+
+Call `shortcuts.list()` when a help screen opens. It returns the shortcuts that can run now, with their `keys`, the `hint` formatted for the platform and their `description`.
+
+```vue
+<script setup lang="ts">
+import { shortcuts } from '@nuxt/ui/composables'
+
+const open = ref(false)
+const list = ref<ReturnType<typeof shortcuts.list>>([])
+
+defineShortcuts({
+  '?': {
+    description: 'Show the shortcuts',
+    handler: () => {
+      list.value = shortcuts.list()
+      open.value = true
+    }
+  }
+})
+</script>
+```
+
+### Show the keys
+
+Use the auto-imported `useShortcutHint` to show the keys of a shortcut on a custom button. It returns the `text` formatted for the platform, like `⌘S` or `Ctrl+S`, and the matching `ariaKeyshortcuts`, as computed refs.
+
+```vue
+<script setup lang="ts">
+defineShortcuts({
+  'mod+s': () => save()
+})
+
+const { text, ariaKeyshortcuts } = useShortcutHint('mod+s')
+</script>
+
+<template>
+  <button type="button" :aria-keyshortcuts="ariaKeyshortcuts" @click="save">
+    Save <kbd aria-hidden="true">{{ text }}</kbd>
+  </button>
+</template>
+```
+
+Outside of a component, import `formatShortcut` for the text or `ariaKeyshortcuts` for the attribute from `@nuxt/ui/composables`.

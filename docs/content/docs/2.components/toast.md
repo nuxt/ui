@@ -7,8 +7,8 @@ keywords:
   - flash message
 links:
   - label: Toast
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/toast
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/toast
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Toast.vue
@@ -26,12 +26,8 @@ name: 'toast-example'
 ---
 ::
 
-::warning
-Wrap your app with the [`App`](/docs/components/app) component which uses our [`Toaster`](https://github.com/nuxt/ui/blob/v5/src/runtime/components/Toaster.vue) component which uses the [`ToastProvider`](https://reka-ui.com/docs/components/toast#provider) component from Reka UI.
-::
-
-::tip{to="/docs/components/app#props"}
-You can check the `App` component `toaster` prop to see how to configure the Toaster globally.
+::note
+Add `<UToaster />` once in your `app.vue`: it renders the toasts of `useToast()`, stacked the way [UI SDK](https://ui-sdk.dev/docs/vue/components/toast#stacking) does it.
 ::
 
 ### Title
@@ -127,6 +123,8 @@ name: 'toast-close-example'
 ---
 ::
 
+Its `onClick` runs before the toast closes. A Promise it returns keeps the toast open and the button loading until it settles, and a rejection keeps it open.
+
 ### Close Icon
 
 Pass a `closeIcon` field to customize the close button [Icon](/docs/components/icon). Defaults to `i-lucide-x`.
@@ -192,16 +190,23 @@ name: 'toast-duration-example'
 
 ### Progress
 
-Pass a `progress` field to customize or hide the [Progress](/docs/components/progress) bar (with `false` value).
-
-::tip
-The Progress bar inherits the Toast color by default, but you can override it using the `progress.color` field.
-::
+A toast that closes on its own shows a bar that runs out with its timer, and pauses with it. Pass a `progress` field set to `false` to hide it, or set the `progress` prop of `UToaster` to `false` to hide it on every toast.
 
 ::component-example
 ---
+options:
+  - name: 'progress'
+    label: 'progress'
+    default: false
+    items:
+      - true
+      - false
 name: 'toast-progress-example'
 ---
+::
+
+::note{to="https://ui-sdk.dev/docs/vue/components/toast" target="_blank"}
+The bar is UI SDK's `ToastProgress` part. An update to the toast takes it back to its start.
 ::
 
 ### Orientation
@@ -221,25 +226,68 @@ name: 'toast-orientation-example'
 ---
 ::
 
+### Type
+
+Pass a `type` field, or use the `success`, `info`, `warning`, `error` and `loading` shortcuts of `useToast`. The type sets the color and the icon when the toast doesn't, and how it's announced: errors right away, the others after a pause. A loading toast stays until it's updated.
+
+```ts
+const toast = useToast()
+
+toast.success('Changes saved')
+toast.error('Upload failed', { description: 'The file is larger than 10 MB.' })
+```
+
+### Async action
+
+An action whose `onClick` returns a promise keeps the toast open and the button loading until it settles. A rejection keeps the toast, so it can be retried.
+
+### Link
+
+Give an action a `to` to render it as a link. It keeps normal link behavior, including opening in a new tab.
+
+### Dismissal
+
+A toast can be swiped toward the side of its position, and toward the end it's aligned to unless it's centered. Escape on a focused toast and its close button dismiss it too. The `onDismiss` field says why, and `details.cancel()` keeps it open.
+
+Set the `dismissible` field to `false` for a toast the user has to act on: swiping and the escape key no longer close it. Its close button, its actions, its timer and `toast.remove()` still do.
+
+::component-example
+---
+name: 'toast-dismissible-example'
+---
+::
+
+### Keyboard shortcut
+
+F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaster` to use another key, or `null` to turn it off. The region label names the key, and none when it is off.
+
+::tip
+`UToaster` passes its other attributes to each region. Set `container` to render the toasts into another element, like a shadow root or an iframe, and `debug` to log every change of the queue to the console in development.
+::
+
 ## Examples
 
-::note{to="/docs/components/app"}
-Nuxt UI provides an **App** component that wraps your app to provide global configurations.
-::
+### Change global duration
+
+Set the `duration` prop on `UToaster` to change how long every toast shows, in milliseconds. Set it to `0` to keep them open until they're manually closed. A toast with its own `duration` keeps it.
+
+```vue [app.vue]
+<template>
+  <NuxtPage />
+
+  <UToaster :duration="8000" />
+</template>
+```
 
 ### Change global position
 
-Change the `toaster.position` prop on the [App](/docs/components/app#props) component to change the position of the toasts.
+Set the `position` prop on `UToaster` to change the position of the toasts. `start` and `end` follow the writing direction.
 
 ```vue [app.vue]
-<script setup lang="ts">
-const toaster = { position: 'bottom-end' }
-</script>
-
 <template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster position="bottom-end" />
 </template>
 ```
 
@@ -254,57 +302,30 @@ name: 'toast-example'
 ::
 
 
-### Change global duration
+### Position per toast
 
-Change the `toaster.duration` prop on the [App](/docs/components/app#props) component to change the duration of the toasts.
+Pass a `position` to `useToast` for every toast it adds, or a `position` field to a single toast. Each position gets its own stack, so toasts can show in several places at once.
 
-```vue [app.vue]
+```vue
 <script setup lang="ts">
-const toaster = { duration: 5000 }
-</script>
+const toast = useToast({ position: 'top-center' })
 
-<template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
-</template>
+function save() {
+  toast.add({ title: 'Saved' })
+  toast.add({ title: 'Synced', position: 'bottom-start' })
+}
+</script>
 ```
 
-::component-example
----
-prettier: true
-name: 'toast-example'
----
+### Change global max
 
-#options
-:toaster-duration-example
-::
-
-### Disable pausing on interaction
-
-By default, the toast timeout pauses while the viewport is hovered or focused, or while the window is blurred. Set `toaster.disableHoverPause` or `toaster.disableWindowBlurPause` to `true` on the [App](/docs/components/app#props) component to keep the timeout running during pointer hover or when the window is blurred. Focusing or pressing a toast still pauses the timeout.
+Set the `max` prop on `UToaster` to change how many toasts show at once. The others wait, with their timers stopped, until there is room.
 
 ```vue [app.vue]
 <template>
-  <UApp :toaster="{ disableHoverPause: true, disableWindowBlurPause: true }">
-    <NuxtPage />
-  </UApp>
-</template>
-```
+  <NuxtPage />
 
-### Change global max :badge{label="4.1+" class="align-middle"}
-
-Change the `toaster.max` prop on the [App](/docs/components/app#props) component to change the max number of toasts displayed at once.
-
-```vue [app.vue]
-<script setup lang="ts">
-const toaster = { max: 3 }
-</script>
-
-<template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <UToaster :max="3" />
 </template>
 ```
 
@@ -321,22 +342,18 @@ name: 'toast-example'
 
 ### Stacked toasts
 
-Toasts are stacked by default (inspired by [Sonner](https://sonner.emilkowal.ski/)). The stack shows the three most recent toasts, the older ones come back as those close. Set the `toaster.expand` prop to `true` on the [App](/docs/components/app#props) component to display them all at once.
+Toasts are stacked by default. The stack shows the three most recent toasts, the older ones wait their turn. Set the `expand` prop to `true` on `UToaster` to display them all at once.
 
 ```vue [app.vue]
-<script setup lang="ts">
-const toaster = { expand: false }
-</script>
-
 <template>
-  <UApp :toaster="toaster">
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
+
+  <UToaster :expand="true" />
 </template>
 ```
 
 ::tip
-You can hover over the stacked toasts to expand them. This also pauses their timers by default; set `toaster.disableHoverPause` to `true` to keep them running.
+You can hover over the stacked toasts to expand them. This will also pause the timer of the toasts.
 ::
 
 ::component-example
@@ -349,21 +366,26 @@ name: 'toast-example'
 :toaster-expand-example
 ::
 
+### Pause timers
 
-### Deduplicated toasts :badge{label="4.5+" class="align-middle"}
+Timers pause while the pointer rests on the toasts and while the window is inactive. Set the `pause-on-hover` or `pause-on-window-blur` prop to `false` on `UToaster` to let them run. Focus in the toasts and a hidden page always pause them.
 
-When calling `toast.add` with an `id` that already exists, the existing toast will pulse instead of creating a duplicate.
+```vue [app.vue]
+<template>
+  <NuxtPage />
 
-::component-example
----
-collapse: true
-name: 'toast-duplicate-example'
----
-::
+  <UToaster :pause-on-hover="false" :pause-on-window-blur="false" />
+</template>
+```
+
+
+### Update a toast
+
+When calling `toast.add` with an `id` that is still showing, the toast is updated in place.
 
 ### With callback
 
-Pass an `onUpdateOpen` field to execute a callback when the toast is closed (either by expiration or user dismissal).
+Pass an `onDismiss` field to execute a callback when the toast is closing, with `details.reason` saying why: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. Call `details.cancel()` to keep the toast open, then `toast.update()` to change it. A toast that has closed can't be updated.
 
 ::component-example
 ---
@@ -394,6 +416,63 @@ name: 'toast-html-example'
 ---
 ::
 
+## Parts
+
+`UToaster` renders each toast for you. To arrange the DOM of a toast yourself, import the parts from `@nuxt/ui/toast`. Each one comes with the classes of the Toast theme, and takes the props, slots and events of the [UI SDK part](https://ui-sdk.dev/docs/vue/components/toast) of the same name.
+
+`ToastRegion` is the region the toasts stack in, with the classes of the Toaster theme. It renders its default slot once per toast.
+
+```vue
+<script setup lang="ts">
+import { ToastRegion, Toast, ToastIcon, ToastWrapper, ToastTitle, ToastDescription, ToastActions, ToastClose } from '@nuxt/ui/toast'
+</script>
+
+<template>
+  <ToastRegion v-slot="{ toast }" aria-label="Notifications">
+    <Toast color="success">
+      <ToastIcon name="i-lucide-circle-check" />
+
+      <ToastWrapper>
+        <ToastTitle>{{ toast.title }}</ToastTitle>
+        <ToastDescription>{{ toast.description }}</ToastDescription>
+
+        <time class="mt-1 text-xs text-dimmed">Just now</time>
+      </ToastWrapper>
+
+      <ToastActions orientation="horizontal">
+        <ToastClose />
+      </ToastActions>
+    </Toast>
+  </ToastRegion>
+</template>
+```
+
+| Part | Renders |
+| ---- | ---- |
+| `ToastRegion`{lang="ts-type"} | The region. Takes `side`, `ui`, `class` and the options of UI SDK's region. |
+| `Toast`{lang="ts-type"} | A toast, placed in the stack. Takes the variants (`color`, `orientation`, `title`), `ui` and `class`. |
+| `ToastTitle`{lang="ts-type"}, `ToastDescription`{lang="ts-type"} | The texts that name and describe the toast. |
+| `ToastAction`{lang="ts-type"}, `ToastClose`{lang="ts-type"} | A [Button](/docs/components/button), with its props. Without a label, `ToastClose` is the close button of the toast. With a `#render` slot they bind to what you render. |
+| `ToastWrapper`{lang="ts-type"}, `ToastActions`{lang="ts-type"} | A `div` of the theme, for layout. |
+| `ToastIcon`{lang="ts-type"} | An [Icon](/docs/components/icon). |
+| `ToastAvatar`{lang="ts-type"} | An [Avatar](/docs/components/avatar). |
+| `ToastProgress`{lang="ts-type"} | The bar that runs out with the timer. Renders nothing on a toast that stays. |
+
+::note
+The module also exports `unstyled`, the same parts without a class.
+::
+
+`ToastRegion` shows the toasts of `useToast` by default. Use the auto-imported `createToaster()` to make a queue of your own, like for a panel or an editor, and pass it to a region with the `toaster` prop. Call it to show a toast, and put what your parts render in `data`.
+
+::component-example
+---
+collapse: true
+name: 'toast-create-toaster-example'
+---
+::
+
+It's [UI SDK's toaster](https://ui-sdk.dev/docs/vue/components/toast#update-and-dismiss), with `success`, `error`, `info`, `warning`, `loading`, `promise`, `update` and `dismiss`. Its `duration` is UI SDK's too: pass `Infinity` to keep a toast open, `0` only does that through `useToast` and `UToaster`.
+
 ## API
 
 ### Props
@@ -403,18 +482,6 @@ name: 'toast-html-example'
 ### Slots
 
 :component-slots
-
-### Emits
-
-:component-emits
-
-### Expose
-
-When accessing the component through a template ref, you can use the following:
-
-| Name | Type |
-| ---- | ---- |
-| `height`{lang="ts-type"} | `Ref<number>`{lang="ts-type"} |
 
 ## Theme
 

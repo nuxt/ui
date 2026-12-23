@@ -1,660 +1,286 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Toast > renders with actions correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
-        <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-start mt-2.5"><button type="button" data-slot="button" data-reka-toast-announce-exclude="" data-reka-toast-announce-alt="Action" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)">
+        <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-start mt-2.5"><button data-slot="toast-action" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)" type="button">
             <!--v-if--><span data-slot="button-label" class="truncate">Action</span>
             <!--v-if-->
           </button></div>
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with as correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <section data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
-      <!--v-if-->
-      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <!--v-if-->
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button>
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </section>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with avatar correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right"><span data-slot="toast-avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-11 text-[1.375rem] shrink-0"><img src="https://github.com/benjamincanac.png" width="44" height="44" data-slot="avatar-image" class="size-full rounded-[inherit] object-cover"></span>
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style=""><span data-slot="toast-avatar" data-loading-status="error" class="relative inline-flex items-center justify-center select-none rounded-full align-middle bg-opaque-accent-soft [--ui-accent:var(--ui-neutral)] size-11 text-[1.375rem] shrink-0"><img class="size-full rounded-[inherit] object-cover" width="44" height="44" src="https://github.com/benjamincanac.png" data-slot="avatar-image" data-loading-status="error" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"><span class="font-medium truncate text-accent-muted" data-slot="avatar-fallback" data-loading-status="error">&nbsp;</span>
+      <!--v-if--></span>
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with class correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start bg-tint" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start bg-tint pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with close slot correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
-      <!--v-if-->
-      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <!--v-if-->
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if-->Close slot
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with closeIcon correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:trash shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with color neutral correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-neutral)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-neutral)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-neutral)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with description correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <div data-slot="toast-description" class="text-sm text-muted mt-1">This is a toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
+        <div class="text-sm text-muted mt-1" data-slot="toast-description" id="ui-sdk-v-0-0-0-toast-description">This is a toast</div>
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with description slot correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
-      <!--v-if-->
-      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <div data-slot="toast-description" class="text-sm text-muted mt-1">Description slot</div>
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button>
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with icon correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right"><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style=""><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with leading slot correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">Leading slot<div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <!--v-if-->
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button>
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with orientation horizontal correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="horizontal" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-center" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right"><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="horizontal" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-center pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style=""><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <div data-slot="toast-description" class="text-sm text-muted mt-1">This is a toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
+        <div class="text-sm text-muted mt-1" data-slot="toast-description" id="ui-sdk-v-0-0-0-toast-description">This is a toast</div>
         <!--v-if-->
       </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center"><button type="button" data-slot="button" data-reka-toast-announce-exclude="" data-reka-toast-announce-alt="Action" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)">
+      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center"><button data-slot="toast-action" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)" type="button">
           <!--v-if--><span data-slot="button-label" class="truncate">Action</span>
           <!--v-if-->
-        </button><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        </button><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button></div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with orientation vertical correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right"><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style=""><span class="iconify i-lucide:rocket shrink-0 size-4 my-0.5 text-accent" aria-hidden="true" data-slot="toast-icon"></span>
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <div data-slot="toast-description" class="text-sm text-muted mt-1">This is a toast</div>
-        <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-start mt-2.5"><button type="button" data-slot="button" data-reka-toast-announce-exclude="" data-reka-toast-announce-alt="Action" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover disabled:bg-accent aria-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)">
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
+        <div class="text-sm text-muted mt-1" data-slot="toast-description" id="ui-sdk-v-0-0-0-toast-description">This is a toast</div>
+        <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-start mt-2.5"><button data-slot="toast-action" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height)" type="button">
             <!--v-if--><span data-slot="button-label" class="truncate">Action</span>
             <!--v-if-->
           </button></div>
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
+      <!---->
+    </li>
+  </ol>
+</section>"
+`;
+
+exports[`Toast > renders with progress correctly 1`] = `
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none; --toast-duration: 5000ms;" data-starting-style="">
+      <!--v-if-->
+      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
         <!--v-if-->
       </div>
+      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </button>
+      </div>
+      <div class="absolute inset-x-0 bottom-0 h-(--ui-control-thickness-md) bg-border-strong before:absolute before:inset-0 before:bg-accent before:origin-left rtl:before:origin-right before:animate-[toast-progress_var(--toast-duration)_linear_forwards] data-paused:before:[animation-play-state:paused]" data-slot="toast-progress" aria-hidden="true" style="--toast-duration: 5000ms;"></div>
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with title correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with title slot correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
-      <!--v-if-->
-      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Title slot</div>
-        <!--v-if-->
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button>
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
-`;
-
-exports[`Toast > renders with type correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
-      <!--v-if-->
-      <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
-        <!--v-if-->
-        <!--v-if-->
-      </div>
-      <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
-          <!--v-if-->
-          <!--v-if-->
-        </button>
-      </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
-    </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders with ui correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm text-strong font-bold">Toast</div>
+        <div class="text-sm text-strong font-bold" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <div data-slot="toast-actions" class="flex gap-1.5 shrink-0 items-center">
-        <!--v-if--><button type="button" data-slot="toast-close" data-reka-toast-announce-exclude="" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-(--ui-disabled-opacity) aria-disabled:opacity-(--ui-disabled-opacity) transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft disabled:bg-transparent aria-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if--><button data-slot="toast-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;
 
 exports[`Toast > renders without close correctly 1`] = `
-"<!--v-if-->
-<!--teleport start-->
-<!--teleport end-->
-<!--teleport start-->
-
-
-<div role="region" aria-label="Notifications (F8)" tabindex="-1"><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-  <ol tabindex="-1" data-expanded="false" style="--scale-factor: 0.05; --translate-factor: -1px; --gap: -16px; --front-height: 0px; --height: 0px;" data-slot="toaster-viewport" dir="ltr" class="fixed flex flex-col w-[calc(100%-2rem)] sm:w-96 z-100 data-[expanded=true]:h-(--height) focus:outline-none inset-e-4 bottom-4">
-    <li data-reka-collection-item="" tabindex="0" data-orientation="vertical" data-slot="toast" class="relative group overflow-hidden bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start" style="--height: 0; user-select: none; touch-action: none; --reka-toast-index: 0; --reka-toast-offset-y: 0px;" data-state="open" data-swipe-direction="right">
+"<section class="m-4 w-[calc(100%-2rem)] sm:w-96 h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] focus:outline-none" data-slot="toast-region" data-side="bottom" data-align="end" popover="manual" role="region" aria-label="Notifications (F6)" aria-keyshortcuts="F6">
+  <ol data-slot="toast-list">
+    <li data-orientation="vertical" class="relative group bg-overlay shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5 outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent [--ui-accent:var(--ui-primary)] items-start pointer-events-auto absolute! inset-x-0 z-[calc(100-var(--toast-index))] overflow-hidden h-(--toast-height) select-none [--y:calc(var(--dir)*var(--toast-index)*0.75rem)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] transition-[translate,scale,opacity,height] duration-400 ease-[ease] not-data-front:not-data-expanded:h-(--toast-front-height) not-data-front:not-data-expanded:*:opacity-0 *:transition-opacity *:duration-400 data-expanded:[--y:calc(var(--dir)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:scale-[1] data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--dir)*-100%)] data-starting-style:not-data-front:opacity-0 data-ending-style:opacity-0 data-swiping:transition-none motion-reduce:transition-opacity bottom-0 [--dir:-1]" data-slot="toast" tabindex="0" data-type="default" data-front="" style="touch-action: none;" data-starting-style="">
       <!--v-if-->
       <div data-slot="toast-wrapper" class="w-0 flex-1 flex flex-col">
-        <div data-slot="toast-title" class="text-sm font-medium text-strong">Toast</div>
+        <div class="text-sm font-medium text-strong" data-slot="toast-title" id="ui-sdk-v-0-0-0-toast-title">Toast</div>
         <!--v-if-->
         <!--v-if-->
       </div>
       <!--v-if-->
-      <div data-orientation="horizontal" data-slot="toast-progress" class="gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)] w-full flex flex-col absolute inset-x-0 bottom-0">
-        <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="progress-base" class="relative overflow-hidden rounded-xs bg-border-strong w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
-          <div data-state="complete" data-value="100" data-max="100" data-slot="progress-indicator" class="rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]" style="transform: translateX(-0%);"></div>
-        </div>
-        <!--v-if-->
-      </div>
+      <!---->
     </li>
-  </ol><span tabindex="0" style="position: fixed; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;"></span>
-</div>
-
-
-<!--teleport end-->"
+  </ol>
+</section>"
 `;

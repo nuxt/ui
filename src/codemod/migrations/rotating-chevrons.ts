@@ -8,6 +8,33 @@ const SECTION = 'rotating-chevrons'
 const COMPONENTS = ['Select', 'SelectMenu', 'InputMenu']
 const ROTATE = /(^|\s)group-data-\[state=open\]:rotate-180(?=\s|$)/g
 
+/** The `trailingIcon` objects of Select, SelectMenu and InputMenu, in templates and in the app config. */
+function chevronObjects(ctx: Context, enter: (ui: Node) => void, other?: (component: string, offset: number) => void) {
+  walkComponents(ctx, (element, component) => {
+    if (COMPONENTS.includes(component)) {
+      const ui = attributesOf(element).find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
+      if (isObject(ui?.expression)) enter(ui!.expression)
+      else if (ui) other?.(component, ui.prop.loc.start.offset)
+    }
+  })
+  for (const ui of configObjects(ctx)) {
+    for (const [name, config] of properties(ui)) {
+      if (['select', 'selectMenu', 'inputMenu'].includes(name)) enter(property(config.value, 'slots'))
+    }
+  }
+}
+
+/** Where `data-[state=open]` starts in each rotation this section drops, for `state-attributes` to leave it. */
+export function droppedRotations(ctx: Context): Set<number> {
+  const offsets = new Set<number>()
+  chevronObjects(ctx, (ui) => {
+    const icon = property(ui, 'trailingIcon')
+    if (icon?.type !== 'StringLiteral') return
+    for (const match of ctx.code.slice(icon.start + 1, icon.end - 1).matchAll(ROTATE)) offsets.add(icon.start + 1 + match.index + match[1]!.length + 'group-'.length)
+  })
+  return offsets
+}
+
 /** Drops `group-data-[state=open]:rotate-180` from `trailingIcon`: the chevron turns by itself. */
 function strip(ctx: Context, ui: Node) {
   const icon = property(ui, 'trailingIcon')
@@ -29,18 +56,7 @@ function strip(ctx: Context, ui: Node) {
 }
 
 function run(ctx: Context) {
-  walkComponents(ctx, (element, component) => {
-    if (COMPONENTS.includes(component)) {
-      const ui = attributesOf(element).find(attribute => attribute.name === 'ui' && attribute.kind === 'bind')
-      if (isObject(ui?.expression)) strip(ctx, ui!.expression)
-      else if (ui) report(ctx, SECTION, ui.prop.loc.start.offset, `The ${ctx.prefix}${component} chevron turns by itself while open: drop a \`rotate-180\` this \`ui\` gives \`trailingIcon\``)
-    }
-  })
-  for (const ui of configObjects(ctx)) {
-    for (const [name, config] of properties(ui)) {
-      if (['select', 'selectMenu', 'inputMenu'].includes(name)) strip(ctx, property(config.value, 'slots'))
-    }
-  }
+  chevronObjects(ctx, ui => strip(ctx, ui), (component, offset) => report(ctx, SECTION, offset, `The ${ctx.prefix}${component} chevron turns by itself while open: drop a \`rotate-180\` this \`ui\` gives \`trailingIcon\``))
 }
 
 export default {

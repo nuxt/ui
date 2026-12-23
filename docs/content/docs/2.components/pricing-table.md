@@ -159,7 +159,7 @@ Use the `sections` prop to organize features into logical groups. Each section r
 - `title: string`{lang="ts-type"} - The heading for the feature section
 - `features: PricingTableSectionFeature[]`{lang="ts-type"} - An array of features with their availability in each tier:
   - Each feature requires a `title` and a `tiers` object mapping tier IDs to values
-  - Boolean values (`true`/`false`) will display as checkmarks (✓) or minus icons (-)
+  - Boolean values (`true`/`false`) will display as checkmarks (✓) or minus icons (-), with a hidden "Included" or "Not included" for screen readers
   - String values will be shown as text (like "Unlimited", "Up to 5 users")
   - Numeric values will be displayed as is (like 10, 100)
 

@@ -3,6 +3,9 @@ title: EditorMentionMenu
 description: A mention menu that displays user suggestions when typing a trigger character in the editor.
 category: editor
 links:
+  - label: TriggerMenu
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/trigger-menu
   - label: GitHub
     icon: i-simple-icons-github
     to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/EditorMentionMenu.vue
@@ -13,7 +16,7 @@ links:
 The EditorMentionMenu component displays a menu of user suggestions when typing a trigger character (defaults to `@`) in the editor and inserts the selected mention using the `@tiptap/extension-mention` package. The trigger character is also used as the prefix when rendering the inserted mention.
 
 ::note
-It uses the `useEditorMenu` composable built on top of TipTap's [Suggestion](https://tiptap.dev/docs/editor/api/utilities/suggestion) utility to filter items as you type and support keyboard navigation (arrow keys, enter to select, escape to close).
+It renders a [TriggerMenu](/docs/components/trigger-menu) on the editor, through the `useEditorMenu` composable. It filters items as you type and supports keyboard navigation (arrow keys, enter to select, escape to close).
 ::
 
 ::caution
@@ -38,10 +41,14 @@ Learn more about the Mention extension in the TipTap documentation.
 Use the `items` prop as an array of objects with the following properties:
 
 - `label: string`{lang="ts-type"}
+- `id?: string | number`{lang="ts-type"}
+- `keywords?: string[]`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `icon?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
+
+An item with `type: 'group'` holds `items` under a `label`, and an item with `type: 'separator'` divides them.
 
 ::component-example
 ---
@@ -53,7 +60,7 @@ class: 'p-8'
 ::
 
 ::note
-You can also pass an array of arrays to the `items` prop to create separated groups of items.
+The inserted mention node gets the `id` of the item, or its `label` when it has none.
 ::
 
 ### Char
@@ -69,23 +76,21 @@ Use the `char` prop to change the trigger character. Defaults to `@`{lang="ts-ty
 ```
 
 ::note
-You can use multiple `EditorMentionMenu` components on the same editor with different `char` and `plugin-key` props to support different mention types.
+You can use multiple `EditorMentionMenu` components on the same editor with different `char` props to support different mention types.
 
 ```vue
 <template>
   <UEditor v-slot="{ editor }">
-    <UEditorMentionMenu :editor="editor" :items="users" plugin-key="mentionMenu" />
-    <UEditorMentionMenu :editor="editor" :items="tags" char="#" plugin-key="tagMenu" />
+    <UEditorMentionMenu :editor="editor" :items="users" />
+    <UEditorMentionMenu :editor="editor" :items="tags" char="#" />
   </UEditor>
 </template>
 ```
 ::
 
-### Suggestion :badge{label="4.7+" class="align-middle"}
+### Boundary
 
-Use the `suggestion` prop to customize TipTap's [Suggestion matching behavior](https://tiptap.dev/docs/editor/api/utilities/suggestion#settings).
-
-This is useful when the trigger character should open directly after other characters instead of requiring the default whitespace prefix.
+Use the `boundary` prop to choose where the trigger character may start. Defaults to `'word'`{lang="ts-type"}: the start of the text, after a space, a bracket or a quote. Set it to `'anywhere'`{lang="ts-type"} to open the menu right after other characters.
 
 ```vue
 <template>
@@ -94,17 +99,27 @@ This is useful when the trigger character should open directly after other chara
       :editor="editor"
       :items="items"
       char="#"
-      :suggestion="{
-        allowedPrefixes: null
-      }"
+      boundary="anywhere"
     />
   </UEditor>
 </template>
 ```
 
-### Options
+### Spaces
 
-Use the `options` prop to customize the positioning behavior using [Floating UI options](https://floating-ui.com/docs/computeposition#options).
+Use the `spaces` prop to let the query contain spaces, so `@Benjamin Canac` keeps the menu open. Set it to a number to allow up to that many words. Defaults to `false`{lang="ts-type"}.
+
+```vue
+<template>
+  <UEditor v-slot="{ editor }">
+    <UEditorMentionMenu :editor="editor" :items="items" :spaces="1" />
+  </UEditor>
+</template>
+```
+
+### Content
+
+Use the `content` prop to control how the menu is positioned relative to the caret.
 
 ```vue
 <template>
@@ -112,9 +127,9 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
     <UEditorMentionMenu
       :editor="editor"
       :items="items"
-      :options="{
-        placement: 'bottom-start',
-        offset: 4
+      :content="{
+        side: 'top',
+        sideOffset: 4
       }"
     />
   </UEditor>
@@ -123,15 +138,15 @@ Use the `options` prop to customize the positioning behavior using [Floating UI 
 
 ## Examples
 
-### With ignore filter :badge{label="4.4+" class="align-middle"}
+### Load items as you type
 
-You can set the `ignore-filter` prop to `true` to disable the internal search and use your own search logic. Use `v-model:search-term` to access the current search term and fetch items from an API.
+Set the `filter` prop to `false` when a server already filters the items, and listen to `@query-change` to fetch the ones that match the text after the trigger character. Set the `loading` prop while the request runs, so screen readers hear that results are loading.
 
 ::component-example
 ---
 elevated: true
 collapse: true
-name: 'editor-mention-menu-ignore-filter-example'
+name: 'editor-mention-menu-query-example'
 class: 'p-8'
 ---
 ::
@@ -146,9 +161,13 @@ This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/) to d
 
 :component-props
 
+### Emits
+
+:component-emits
+
 ## Theme
 
-:component-theme
+The menu is a [TriggerMenu](/docs/components/trigger-menu#theme), so its `ui` prop and `app.config.ui.triggerMenu` take the TriggerMenu theme keys.
 
 ## Changelog
 

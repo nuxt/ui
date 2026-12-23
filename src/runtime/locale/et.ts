@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulge'
     },
+    alertDialog: {
+      cancel: 'Tühista',
+      confirm: 'Jätka',
+      pending: 'Laadimine'
+    },
     authForm: {
-      hidePassword: 'Peida parool',
-      showPassword: 'Näita parooli',
       submit: 'Jätka'
+    },
+    autocomplete: {
+      clear: 'Tühjenda',
+      loading: 'Laadimine',
+      noData: 'Pole andmeid',
+      noMatch: 'Pole vastavaid andmeid',
+      results: '{count} tulemust',
+      trigger: 'Kuva valikud'
     },
     banner: {
       close: 'Sulge'
     },
+    blogPost: {
+      link: 'Postituse link'
+    },
     breadcrumb: {
       label: 'navigeerimisrada'
     },
+    button: {
+      pending: 'Laadimine'
+    },
     calendar: {
-      label: 'Sündmuse kuupäev',
       monthPicker: 'Kuu valik',
       nextMonth: 'Järgmine kuu',
       nextYear: 'Järgmine aasta',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'karussell',
       slide: 'slaid',
       slideLabel: '{slide} / {total}'
+    },
+    changelogVersion: {
+      link: 'Versiooni link'
+    },
+    chart: {
+      label: 'Diagramm'
     },
     chatAttachment: {
       uploading: 'Üleslaadimine',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Mõtles',
       thoughtFor: 'Mõtles {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Vali kõik'
+    },
     colorMode: {
       dark: 'Tume',
+      label: 'Värvirežiim',
       light: 'Hele',
       switchToDark: 'Lülitu tumedasse režiimi',
       switchToLight: 'Lülitu heledasse režiimi',
       system: 'Süsteem'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Sinine',
+      brightness: 'Eredus',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma ja heledus',
+      green: 'Roheline',
+      hue: 'Toon',
+      lightness: 'Heledus',
+      red: 'Punane',
+      redGreen: 'Punane ja roheline',
+      saturation: 'Küllastus',
+      saturationBrightness: 'Küllastus ja eredus',
+      saturationLightness: 'Küllastus ja heledus'
+    },
+    command: {
       back: 'Tagasi',
       close: 'Sulge',
       filterPlaceholder: 'Sisesta käsk või otsi…',
+      loading: 'Laadimine',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
-      results: 'Tulemused'
+      pending: 'Laadimine',
+      results: '{count} tulemust'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Otsi…',
-      noMatch: 'Pole vastavaid andmeid'
+    pageCard: {
+      link: 'Kaardi link'
+    },
+    pageFeature: {
+      link: 'Funktsiooni link'
     },
     drawer: {
-      close: 'Sulge'
+      close: 'Sulge',
+      pending: 'Laadimine',
+      resize: 'Muuda suurust'
+    },
+    editorDragHandle: {
+      label: 'Lohista teisaldamiseks'
     },
     editorEmojiMenu: {
       label: 'Emojid'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Tagasi avalehele'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Eemalda {filename}'
     },
     header: {
       close: 'Sulge menüü',
       open: 'Ava menüü'
     },
-    inputDate: {
-      day: 'päev',
-      dayPeriod: 'AM/PM',
-      empty: 'Tühi',
-      era: 'ajastu',
-      hour: 'tund',
-      minute: 'minut',
-      month: 'kuu',
-      second: 'sekund',
-      timeZoneName: 'ajavöönd',
-      year: 'aasta'
+    datePicker: {
+      clear: 'Tühjenda kuupäev',
+      trigger: 'Vali kuupäev',
+      triggerRange: 'Vali kuupäevad'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Tühjenda',
       create: 'Loo "{label}"',
+      filterPlaceholder: 'Otsi…',
+      loading: 'Laadimine',
       noData: 'Pole andmeid',
       noMatch: 'Pole vastavaid andmeid',
+      remove: 'Eemalda {label}',
+      removed: '{label} eemaldatud',
+      results: '{count} tulemust',
+      selectAll: 'Vali kõik',
       trigger: 'Kuva valikud'
     },
-    inputNumber: {
+    input: {
+      clear: 'Tühjenda'
+    },
+    numberInput: {
       decrement: 'Vähenda',
       increment: 'Suurenda',
       roledescription: 'numbriväli'
     },
-    inputRating: {
-      rate: 'Hinnang {value} {length}-st'
+    rating: {
+      rate: 'Hinnang {value} {length}-st',
+      rated: 'Hinnatud {value} {length}-st'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'tund',
-      minute: 'minut',
-      second: 'sekund',
-      timeZoneName: 'ajavöönd'
+    resizable: {
+      resize: 'Muuda suurust'
+    },
+    menu: {
+      pending: 'Laadimine'
+    },
+    navigationMenu: {
+      more: 'Rohkem lehti: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Otsi…',
-      noData: 'Pole andmeid',
-      noMatch: 'Pole vastavaid andmeid'
+      noData: 'Pole andmeid'
     },
-    modal: {
-      close: 'Sulge'
+    localeSelect: {
+      label: 'Keel'
+    },
+    dialog: {
+      close: 'Sulge',
+      pending: 'Laadimine'
     },
     navbar: {
       close: 'Sulge külgriba',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Lehekülg {page}',
       prev: 'Eelmine lehekülg'
     },
-    pinInput: {
-      input: 'PIN-kood, märk {index} {length}-st'
+    passwordInput: {
+      show: 'Näita parooli'
     },
     pricingTable: {
-      caption: 'Hinnaplaanide võrdlus'
+      caption: 'Hinnaplaanide võrdlus',
+      included: 'Sisaldub',
+      notIncluded: 'Ei sisaldu'
     },
     prose: {
+      card: {
+        link: 'Kaardi link'
+      },
       codeCollapse: {
         closeText: 'Ahenda',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'omadused',
         openText: 'Näita'
       },
+      field: {
+        required: 'kohustuslik'
+      },
       pre: {
         copy: 'Kopeeri kood lõikelauale'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Sulge',
+      title: 'Navigeerimine',
       toggle: 'Lülita'
     },
-    selectMenu: {
-      create: 'Loo "{label}"',
+    select: {
+      clear: 'Tühjenda',
       filterPlaceholder: 'Otsi…',
+      loading: 'Laadimine',
+      more: '{count} veel',
       noData: 'Pole andmeid',
-      noMatch: 'Pole vastavaid andmeid'
+      noMatch: 'Pole vastavaid andmeid',
+      results: '{count} tulemust',
+      selectAll: 'Vali kõik'
     },
     skeleton: {
       label: 'laadimine'
-    },
-    slideover: {
-      close: 'Sulge'
     },
     slider: {
       max: 'Maksimum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Väärtus {index} {total}-st'
     },
     stepper: {
-      announcement: 'Samm {step} {total}-st',
       label: 'edenemine'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Sulge'
     },
     toaster: {
-      label: 'Teavitus',
+      region: 'Teavitused',
       viewport: 'Teavitused ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Ahendatud',
+      expanded: 'Laiendatud',
+      loadFailed: '{label} laadimine ebaõnnestus.',
+      loading: 'Laadimine',
+      pending: 'Laadimine'
+    },
+    triggerMenu: {
+      loading: 'Laadimine',
+      noMatch: 'Pole vastavaid andmeid',
+      pending: 'Laadimine',
+      results: '{count} tulemust'
     }
   }
 })

@@ -2,7 +2,7 @@
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/plugin-shiki'
-import type { NavigationAccordionLink, PageSurroundLink, NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationAccordionItem, PageSurroundLink, NavigationMenuItem } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -10,33 +10,31 @@ const plugins = [shiki()]
 const appConfig = useAppConfig()
 const studioIcons = useStudioIcons()
 
-// Left aside. UNavigationAccordion is prop-driven, not content-coupled: it reads
-// `title`, and `active` forces the state without a route, so the tree is a
-// static array. Paths are empty so nothing navigates out of the studio: the
-// type wants the key, and both the mapper and ULink drop a falsy one.
-const navLinks = computed<NavigationAccordionLink[]>(() => [{
-  path: '',
-  title: 'Getting Started',
+// Left aside. `active` forces the state without a route, and the links have
+// no `to`, so nothing navigates out of the studio.
+const navLinks = computed<NavigationAccordionItem[]>(() => [{
+  label: 'Getting Started',
+  value: 'getting-started',
   children: [
-    { path: '', title: 'Introduction', icon: studioIcons.home },
-    { path: '', title: 'Installation', icon: studioIcons.download },
-    { path: '', title: 'Usage', icon: studioIcons.settings, active: true }
+    { label: 'Introduction', icon: studioIcons.home },
+    { label: 'Installation', icon: studioIcons.download },
+    { label: 'Usage', icon: studioIcons.settings, active: true }
   ]
 }, {
-  path: '',
-  title: 'Essentials',
+  label: 'Essentials',
+  value: 'essentials',
   children: [
-    { path: '', title: 'Markdown Syntax', icon: studioIcons.heading },
-    { path: '', title: 'Code Blocks', icon: studioIcons.code },
-    { path: '', title: 'Prose Components', icon: studioIcons.component },
-    { path: '', title: 'Images and Embeds', icon: studioIcons.image }
+    { label: 'Markdown Syntax', icon: studioIcons.heading },
+    { label: 'Code Blocks', icon: studioIcons.code },
+    { label: 'Prose Components', icon: studioIcons.component },
+    { label: 'Images and Embeds', icon: studioIcons.image }
   ]
 }, {
-  path: '',
-  title: 'AI',
+  label: 'AI',
+  value: 'ai',
   children: [
-    { path: '', title: 'MCP Server', icon: studioIcons.cpu },
-    { path: '', title: 'LLMs Integration', icon: appConfig.ui.icons.file }
+    { label: 'MCP Server', icon: studioIcons.cpu },
+    { label: 'LLMs Integration', icon: appConfig.ui.icons.file }
   ]
 }])
 
@@ -66,13 +64,16 @@ const tocLinks = [
   }
 ]
 
-const communityLinks = computed<NavigationMenuItem[]>(() => [
-  { label: 'Community', type: 'label' },
-  { label: 'Edit this page', icon: appConfig.ui.icons.external },
-  { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
-  { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
-  { label: 'Nuxt UI docs', icon: studioIcons.bookOpen }
-])
+const communityLinks = computed<NavigationMenuItem[]>(() => [{
+  type: 'group',
+  label: 'Community',
+  items: [
+    { label: 'Edit this page', icon: appConfig.ui.icons.external },
+    { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
+    { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
+    { label: 'Nuxt UI docs', icon: studioIcons.bookOpen }
+  ]
+}])
 
 /**
  * The template's `content/1.getting-started/3.usage.md`, verbatim. It renders
@@ -206,11 +207,11 @@ export default defineAppConfig({
         color="neutral"
         variant="outline"
         class="w-full"
-        :ui="{ base: 'text-faint hover:text-default font-normal', leadingIcon: 'size-4' }"
+        :ui="{ root: 'text-faint hover:text-default font-normal', leadingIcon: 'size-4' }"
       >
         <template #trailing>
           <div class="ms-auto hidden lg:flex items-center gap-0.5">
-            <UKbd size="sm" value="meta" />
+            <UKbd size="sm" value="mod" />
             <UKbd size="sm" value="K" />
           </div>
         </template>
@@ -232,7 +233,7 @@ export default defineAppConfig({
       <UPage>
         <template #start>
           <UPageAside>
-            <UNavigationAccordion highlight :navigation="navLinks" />
+            <UNavigationAccordion highlight multiple :default-value="['getting-started', 'essentials', 'ai']" :items="navLinks" />
           </UPageAside>
         </template>
 
@@ -284,7 +285,7 @@ export default defineAppConfig({
 
               <USeparator type="dashed" />
 
-              <UNavigationMenu orientation="vertical" variant="link" :items="communityLinks" :ui="{ label: 'px-0 text-sm', link: 'px-0' }" />
+              <UNavigationMenu orientation="vertical" variant="link" :items="communityLinks" :ui="{ groupLabel: 'px-0 text-sm', link: 'px-0' }" />
             </div>
           </template>
         </UPage>

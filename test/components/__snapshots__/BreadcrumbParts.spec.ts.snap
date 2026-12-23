@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Breadcrumb parts > renders the DOM the app arranges 1`] = `
+"<nav data-slot="breadcrumb" aria-label="Breadcrumb" class="relative min-w-0 [--ui-accent:var(--ui-primary)]">
+  <ol data-slot="breadcrumb-list" class="flex items-center gap-(--ui-control-gap-md)">
+    <li data-slot="breadcrumb-item" class="flex min-w-0"><a href="/docs" data-slot="breadcrumb-link" class="group relative flex items-center gap-(--ui-control-gap-md) text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) min-w-0 rounded-md outline-accent-focus focus-visible:outline-(length:--ui-focus-width) text-muted font-medium hover:text-default transition-colors"><span class="iconify i-lucide:book shrink-0 size-(--ui-control-icon-size-md)" aria-hidden="true" data-slot="breadcrumb-link-leading-icon"></span><span data-slot="breadcrumb-link-label" class="truncate">Docs</span></a></li>
+    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" class="flex"><span class="iconify i-lucide:chevron-right shrink-0 size-(--ui-control-icon-size-md) text-muted rtl:-scale-x-100" aria-hidden="true" data-slot="breadcrumb-separator-icon"></span></li>
+    <li data-slot="breadcrumb-item" class="flex min-w-0"><span data-slot="breadcrumb-link" aria-current="page" class="group relative flex items-center gap-(--ui-control-gap-md) text-(length:--ui-control-text-md)/(--ui-control-text-md--leading) min-w-0 rounded-md outline-accent-focus focus-visible:outline-(length:--ui-focus-width) font-semibold text-accent"><span data-slot="breadcrumb-link-label" class="truncate">Breadcrumb</span></span></li>
+  </ol>
+</nav>"
+`;

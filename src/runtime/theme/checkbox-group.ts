@@ -3,12 +3,23 @@ import { defineTheme } from '../utils/theme'
 // `table` is defined here rather than in checkbox.ts, so its focus ring is too
 import { focusCard } from './checkbox'
 
+// Each item is a field with the `checkbox` theme: the checkbox, its indicator, label and description
+// take their classes from there, so an app's checkbox overrides reach the items too. The empty
+// slots are the group's own hooks on the same elements.
 export default defineTheme({
   slots: {
     root: 'relative',
     fieldset: 'flex gap-x-2',
     legend: 'mb-1 block font-medium text-default',
-    item: ''
+    item: '',
+    container: '',
+    checkbox: '',
+    indicator: '',
+    icon: '',
+    wrapper: '',
+    label: '',
+    description: '',
+    selectAll: ''
   },
   variants: {
     orientation: {
@@ -28,8 +39,12 @@ export default defineTheme({
         fieldset: 'flex-wrap'
       },
       table: {
-        // Each item is a Checkbox, which writes the tokens of its size
-        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default has-aria-disabled:cursor-not-allowed hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-tint transition-colors ${focusCard} has-data-[state=checked]:bg-accent-soft has-data-[state=checked]:border-accent-strong has-data-[state=checked]:z-2`
+        // Each item is a field of the `checkbox` theme, which writes the tokens of its size
+        item: `px-(--ui-control-px) py-(--ui-control-py) border border-default data-disabled:cursor-not-allowed hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:bg-tint transition-colors ${focusCard} has-data-checked:bg-accent-soft has-data-checked:border-accent-strong has-data-checked:z-2`,
+        // Focus shows on the cell, not on the checkbox inside it
+        checkbox: 'focus-visible:outline-none',
+        // The label stretches over the cell, so a press anywhere toggles its checkbox
+        label: 'before:absolute before:inset-0'
       }
     },
     size: {
@@ -56,15 +71,12 @@ export default defineTheme({
     },
     required: {
       true: {
-        legend: `after:content-['*'] after:ms-0.5 after:text-error`
+        legend: `after:content-['*'/''] after:ms-0.5 after:text-error`
       }
     },
     highlight: {
       true: {},
       false: {}
-    },
-    disabled: {
-      true: {}
     }
   },
   compoundVariants: [
@@ -72,7 +84,7 @@ export default defineTheme({
       variant: 'table',
       highlight: false,
       class: {
-        item: 'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-strong hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:z-1'
+        item: 'hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:border-strong hover:not-has-data-disabled:not-has-focus-visible:not-has-data-checked:z-1'
       }
     },
     {
@@ -89,13 +101,6 @@ export default defineTheme({
       class: {
         item: 'first-of-type:rounded-t-lg last-of-type:rounded-b-lg',
         fieldset: 'gap-0 -space-y-px'
-      }
-    },
-    {
-      variant: 'table',
-      disabled: true,
-      class: {
-        item: 'cursor-not-allowed'
       }
     }
   ],

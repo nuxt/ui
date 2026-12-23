@@ -191,16 +191,16 @@ function onSubmit() {
 ## Key components
 
 - `UChatMessages` — scrollable message list with auto-scroll. Props: `messages`, `status`. Slots: `#part` (per part, unrendered parts fall back to the default output), `#content` (per message), `#actions`, `#indicator`.
-- `UChatMessage` — individual bubble. Props: `message`, `side` (`'start'`/`'end'`).
+- `UChatMessage` — individual bubble. Bind a message with `v-bind="message"` (`id`, `role`, `parts`), plus `side` (`'start'`/`'end'`).
 - `UChatReasoning` — collapsible reasoning block. Auto-opens during streaming, auto-closes when done. Use `isPartStreaming(part, streaming)` from `@nuxt/ui/utils/ai`, with `streaming` from the `#part` slot.
 - `UChatTool` — tool invocation status. Use `isToolStreaming(part, streaming)`. Variants: `'inline'` (default), `'card'`.
-- `UChatPrompt` — enhanced textarea for chat. Its typed API exposes a selected subset of `UTextarea` props, forwards additional attributes to the underlying textarea, and adds chat-specific props such as `error` and `submitOnEnter`.
+- `UChatPrompt` — enhanced textarea for chat. Its typed API exposes a selected subset of `UTextarea` props, forwards additional attributes to the underlying textarea, and adds chat-specific props such as `error` and `submitShortcut`.
 - `UChatPromptSubmit` — submit button with automatic status handling (send/stop/reload).
 
-## Chat in a modal
+## Chat in a dialog
 
 ```vue
-<UModal v-model:open="isOpen">
+<UDialog v-model:open="isOpen">
   <template #content>
     <div class="flex-1 flex flex-col min-h-0">
       <div class="overflow-y-auto flex-1 py-3">
@@ -212,7 +212,7 @@ function onSubmit() {
       </UChatPrompt>
     </div>
   </template>
-</UModal>
+</UDialog>
 ```
 
 ## With model selector

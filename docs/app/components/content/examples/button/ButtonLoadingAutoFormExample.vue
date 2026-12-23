@@ -13,9 +13,9 @@ async function validate(data: Partial<typeof state>) {
 
 <template>
   <UForm :state="state" :validate="validate" @submit="onSubmit">
-    <UFormField name="fullName" label="Full name">
+    <UField name="fullName" label="Full name">
       <UInput v-model="state.fullName" />
-    </UFormField>
+    </UField>
     <UButton type="submit" class="mt-2" loading-auto>
       Submit
     </UButton>

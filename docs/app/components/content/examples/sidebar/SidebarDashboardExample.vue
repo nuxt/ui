@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationAccordionItem } from '@nuxt/ui'
 import { useMediaQuery } from '@vueuse/core'
 
 // Same breakpoint as the Sidebar
@@ -15,7 +15,7 @@ watch(open, (value) => {
   }
 })
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -32,12 +32,7 @@ const items: NavigationMenuItem[] = [{
 <template>
   <div class="flex flex-1">
     <USidebar v-model:open="open" title="Navigation" collapsible="icon">
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        square
-        :ui="{ link: 'overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <USidebarInset>

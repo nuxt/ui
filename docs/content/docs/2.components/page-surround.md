@@ -22,7 +22,7 @@ props:
 
 ### Prev / Next
 
-Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon).
+Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon). They flip in right-to-left text, the `icon` of a link doesn't.
 
 ::component-code
 ---
@@ -41,7 +41,7 @@ props:
   - title: NavigationAccordion
     path: /docs/components/navigation-accordion
     stem: docs/2.components/navigation-accordion
-    description: An accordion-style navigation component for organizing page links.
+    description: A tree of links whose sections open below them, like a docs sidebar.
   - title: PageToc
     path: /docs/components/page-toc
     stem: docs/2.components/page-toc
@@ -55,7 +55,7 @@ props:
 
 Use the PageSurround component in a page to display the prev and next links:
 
-```vue [pages/\[...slug\\].vue]{19}
+```vue [pages/\[...slug\\].vue]{21}
 <script setup lang="ts">
 const route = useRoute()
 
@@ -63,6 +63,8 @@ const { data: page } = await useAsyncData(route.path, () => queryCollection('doc
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Page not found', fatal: true })
 }
+
+const { data: surround } = await useAsyncData(`${route.path}-surround`, () => queryCollectionItemSurroundings('docs', route.path, { fields: ['description'] }))
 </script>
 
 <template>

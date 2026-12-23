@@ -7,9 +7,10 @@ const value = ref(`This toolbar showcases **all available formatting options** u
 You can apply **bold**, *italic*, <u>underline</u>, ~~strikethrough~~, and \`inline code\` formatting to your text.
 `)
 
-const items: EditorToolbarItem[][] = [
-  // History controls
-  [{
+const items: EditorToolbarItem[] = [{
+  type: 'group',
+  label: 'History controls',
+  items: [{
     kind: 'undo',
     icon: 'i-lucide-undo',
     tooltip: { text: 'Undo' }
@@ -17,13 +18,17 @@ const items: EditorToolbarItem[][] = [
     kind: 'redo',
     icon: 'i-lucide-redo',
     tooltip: { text: 'Redo' }
-  }],
-  // Block types
-  [{
+  }]
+}, {
+  type: 'separator'
+}, {
+  type: 'group',
+  label: 'Block types',
+  items: [{
     icon: 'i-lucide-heading',
     tooltip: { text: 'Headings' },
-    content: {
-      align: 'start'
+    menu: {
+      content: { align: 'start' }
     },
     items: [{
       kind: 'heading',
@@ -49,8 +54,8 @@ const items: EditorToolbarItem[][] = [
   }, {
     icon: 'i-lucide-list',
     tooltip: { text: 'Lists' },
-    content: {
-      align: 'start'
+    menu: {
+      content: { align: 'start' }
     },
     items: [{
       kind: 'bulletList',
@@ -73,9 +78,13 @@ const items: EditorToolbarItem[][] = [
     kind: 'horizontalRule',
     icon: 'i-lucide-separator-horizontal',
     tooltip: { text: 'Horizontal Rule' }
-  }],
-  // Text formatting
-  [{
+  }]
+}, {
+  type: 'separator'
+}, {
+  type: 'group',
+  label: 'Text formatting',
+  items: [{
     kind: 'mark',
     mark: 'bold',
     icon: 'i-lucide-bold',
@@ -100,19 +109,27 @@ const items: EditorToolbarItem[][] = [
     mark: 'code',
     icon: 'i-lucide-code',
     tooltip: { text: 'Code' }
-  }],
-  // Link
-  [{
+  }]
+}, {
+  type: 'separator'
+}, {
+  type: 'group',
+  label: 'Link',
+  items: [{
     kind: 'link',
     icon: 'i-lucide-link',
     tooltip: { text: 'Link' }
-  }],
-  // Text alignment
-  [{
+  }]
+}, {
+  type: 'separator'
+}, {
+  type: 'group',
+  label: 'Text alignment',
+  items: [{
     icon: 'i-lucide-align-justify',
     tooltip: { text: 'Text Align' },
-    content: {
-      align: 'end'
+    menu: {
+      content: { align: 'end' }
     },
     items: [{
       kind: 'textAlign',
@@ -136,7 +153,7 @@ const items: EditorToolbarItem[][] = [
       label: 'Align Justify'
     }]
   }]
-]
+}]
 </script>
 
 <template>

@@ -28,7 +28,7 @@ export interface ProseCalloutSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { isUnsafeLink, omitObjectAttrs } from '../../utils'
+import { getSlotChildrenText, isUnsafeLink, omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import ULink from '../Link.vue'
 import UIcon from '../Icon.vue'
@@ -37,7 +37,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCalloutProps>()
 
-defineSlots<ProseCalloutSlots>()
+const slots = defineSlots<ProseCalloutSlots>()
 
 const props = useComponentProps('prose.callout', _props, theme)
 
@@ -55,12 +55,16 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 // eslint-disable-next-line vue/no-dupe-keys
 const target = computed(() => props.target || (!!to.value && typeof to.value === 'string' && to.value.startsWith('http') ? '_blank' : undefined))
+
+// The link covers the callout and holds no text of its own, it takes its name from the content
+const ariaLabel = computed(() => (slots.default && getSlotChildrenText(slots.default()).trim()) || undefined)
 </script>
 
 <template>
-  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <div v-bind="!to ? omitObjectAttrs($attrs) : {}" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <ULink
       v-if="to"
+      :aria-label="ariaLabel"
       v-bind="{ to, target, ...omitObjectAttrs($attrs) }"
       class="focus:outline-none"
       raw
@@ -68,8 +72,8 @@ const target = computed(() => props.target || (!!to.value && typeof to.value ===
       <span class="absolute inset-0" aria-hidden="true" />
     </ULink>
 
-    <UIcon v-if="props.icon" :name="props.icon" data-slot="icon" :class="ui.icon({ class: props.ui?.icon })" />
-    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="external-icon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
+    <UIcon v-if="props.icon" :name="props.icon" data-slot="prose-callout-icon" :class="ui.icon({ class: props.ui?.icon })" />
+    <UIcon v-if="!!to && target === '_blank'" :name="appConfig.ui.icons.external" data-slot="prose-callout-external-icon" :class="ui.externalIcon({ class: props.ui?.externalIcon })" />
 
     <slot mdc-unwrap="p" />
   </div>

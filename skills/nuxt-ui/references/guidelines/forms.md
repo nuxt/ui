@@ -2,7 +2,7 @@
 
 ## Basic pattern
 
-Nuxt UI forms use `UForm` + `UFormField` + Standard Schema validation (Zod, Valibot, Yup, or Joi).
+Nuxt UI forms use `UForm` + `UField` + Standard Schema validation (Zod, Valibot, Yup, or Joi).
 
 ```vue
 <script setup lang="ts">
@@ -24,13 +24,13 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <UFormField name="email" label="Email" required>
-      <UInput v-model="state.email" type="email" placeholder="you@example.com" />
-    </UFormField>
+    <UField name="email" label="Email">
+      <UInput v-model="state.email" type="email" placeholder="you@example.com" required />
+    </UField>
 
-    <UFormField name="password" label="Password" required>
-      <UInput v-model="state.password" type="password" placeholder="Min 8 characters" />
-    </UFormField>
+    <UField name="password" label="Password">
+      <UPasswordInput v-model="state.password" placeholder="Min 8 characters" required />
+    </UField>
 
     <UButton type="submit" label="Sign in" />
   </UForm>
@@ -39,21 +39,26 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ## Key rules
 
-- Always use `UFormField` around inputs — it connects validation errors via the `name` prop
-- The `name` prop on `UFormField` must match the schema field name exactly
+- Always use `UField` around inputs — it connects the label, description and validation errors via the `name` prop
+- The `name` prop on `UField` must match the schema field name exactly
+- Put `required` on the control, not the field. Inside a `UForm`, a `required` control blocks the submit with the browser's message before the schema runs
+- An empty value is `null`, not `undefined`: use `.nullable()` in the schema for optional selects
 - Use `reactive<Partial<Schema>>({})` for state — `Partial` allows empty initial values
 - `@submit` only fires when validation passes
+- A `<UButton type="reset">` puts each control back to its `default-value` and clears the errors, without validating. To reset from code, set the state back and call `form.clear()`
+- With `v-model`, a state value set back to `undefined` empties the control
 - For nested objects, use dot notation: `name="address.city"`
 
-## UFormField props
+## UField props
 
 | Prop | Purpose |
 |---|---|
 | `name` | Links to schema field for validation errors |
 | `label` | Visible label text |
-| `description` | Help text below the input |
-| `hint` | Right-aligned hint text (e.g., "Optional") |
-| `required` | Shows required indicator |
+| `description` | Help text below the label |
+| `help` | Help text below the input |
+| `hint` | Hint text at the end of the label (e.g., "Optional") |
+| `orientation` | `horizontal` puts the label and the input side by side |
 | `size` | Inherits to child input |
 
 ## Field layout patterns
@@ -62,41 +67,41 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ```vue
 <UForm :schema="schema" :state="state" class="space-y-4">
-  <UFormField name="name" label="Name">
+  <UField name="name" label="Name">
     <UInput v-model="state.name" />
-  </UFormField>
-  <UFormField name="email" label="Email">
+  </UField>
+  <UField name="email" label="Email">
     <UInput v-model="state.email" />
-  </UFormField>
+  </UField>
 </UForm>
 ```
 
-### Inline fields with UFieldGroup
+### Inline fields with UButtonGroup
 
 ```vue
-<UFieldGroup>
-  <UFormField name="firstName" label="First name">
+<UButtonGroup>
+  <UField name="firstName" label="First name">
     <UInput v-model="state.firstName" />
-  </UFormField>
-  <UFormField name="lastName" label="Last name">
+  </UField>
+  <UField name="lastName" label="Last name">
     <UInput v-model="state.lastName" />
-  </UFormField>
-</UFieldGroup>
+  </UField>
+</UButtonGroup>
 ```
 
 ### Grid layout
 
 ```vue
 <UForm :schema="schema" :state="state" class="grid grid-cols-2 gap-4">
-  <UFormField name="firstName" label="First name">
+  <UField name="firstName" label="First name">
     <UInput v-model="state.firstName" />
-  </UFormField>
-  <UFormField name="lastName" label="Last name">
+  </UField>
+  <UField name="lastName" label="Last name">
     <UInput v-model="state.lastName" />
-  </UFormField>
-  <UFormField name="email" label="Email" class="col-span-2">
+  </UField>
+  <UField name="email" label="Email" class="col-span-2">
     <UInput v-model="state.email" type="email" />
-  </UFormField>
+  </UField>
 </UForm>
 ```
 
@@ -105,23 +110,23 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Select
 
 ```vue
-<UFormField name="role" label="Role">
+<UField name="role" label="Role">
   <USelect v-model="state.role" :items="['Admin', 'Editor', 'Viewer']" placeholder="Choose role" />
-</UFormField>
+</UField>
 ```
 
 ### Checkbox
 
 ```vue
-<UFormField name="terms">
+<UField name="terms">
   <UCheckbox v-model="state.terms" label="I agree to the terms and conditions" />
-</UFormField>
+</UField>
 ```
 
 ### Radio group
 
 ```vue
-<UFormField name="plan" label="Plan">
+<UField name="plan" label="Plan">
   <URadioGroup
     v-model="state.plan"
     :items="[
@@ -129,49 +134,53 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
       { label: 'Pro', value: 'pro', description: 'For teams' }
     ]"
   />
-</UFormField>
+</UField>
 ```
 
 ### Switch
 
 ```vue
-<UFormField name="notifications" label="Email notifications">
+<UField name="notifications" label="Email notifications">
   <USwitch v-model="state.notifications" />
-</UFormField>
+</UField>
 ```
 
 ### Textarea
 
 ```vue
-<UFormField name="bio" label="Bio" description="Brief description for your profile.">
-  <UTextarea v-model="state.bio" :rows="3" autoresize :maxrows="6" />
-</UFormField>
+<UField name="bio" label="Bio" description="Brief description for your profile.">
+  <UTextarea v-model="state.bio" :rows="3" auto-resize :maxrows="6" />
+</UField>
 ```
 
 ### File upload
 
+The value is always a `File[]`, so validate it with `z.array(z.instanceof(File))`.
+
 ```vue
-<UFormField name="avatar" label="Avatar">
-  <UFileUpload v-model="state.avatar" accept="image/*" />
-</UFormField>
+<UField name="avatar" label="Avatar">
+  <UFileInput v-model="state.avatar" accept="image/*" />
+</UField>
 
 <!-- Or as a drop area -->
-<UFormField name="documents" label="Documents">
-  <UFileUpload v-model="state.documents" multiple variant="area" />
-</UFormField>
+<UField name="documents" label="Documents">
+  <UFileInput v-model="state.documents" multiple variant="area" />
+</UField>
 ```
 
 ### Date
 
+Dates are ISO strings like `'2026-12-14'`, and a range is a `[start, end]` tuple.
+
 ```vue
-<UFormField name="date" label="Date">
-  <UInputDate v-model="state.date" />
-</UFormField>
+<UField name="date" label="Date">
+  <UDatePicker v-model="state.date" />
+</UField>
 
 <!-- Date range -->
-<UFormField name="dateRange" label="Date range">
-  <UInputDate v-model="state.dateRange" range />
-</UFormField>
+<UField name="dateRange" label="Date range">
+  <UDatePicker v-model="state.dateRange" mode="range" />
+</UField>
 ```
 
 ## Programmatic validation
@@ -211,25 +220,25 @@ function resetErrors() {
 
 By default, `validate()` throws a `FormValidationException` when validation fails. Pass `{ silent: true }` when you want it to return `false` instead. Use `clear()` to remove validation errors.
 
-## Form in a modal
+## Form in a dialog
 
-Use `#footer="{ close }"` scoped slot for cancel/submit actions. Wrap the modal body in `UForm` with a `type="submit"` button in the footer so validation runs on submit.
+Use `#footer="{ close }"` scoped slot for cancel/submit actions. Wrap the dialog body in `UForm` with a `type="submit"` button in the footer so validation runs on submit.
 
 ```vue
-<UModal v-model:open="isOpen" title="Edit profile" description="Update your information." :ui="{ footer: 'justify-end' }">
+<UDialog v-model:open="isOpen" title="Edit profile" description="Update your information." :ui="{ footer: 'justify-end' }">
   <template #body>
     <UForm id="profile-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
-      <UFormField name="name" label="Name">
+      <UField name="name" label="Name">
         <UInput v-model="state.name" />
-      </UFormField>
-      <UFormField name="email" label="Email">
+      </UField>
+      <UField name="email" label="Email">
         <UInput v-model="state.email" type="email" />
-      </UFormField>
+      </UField>
     </UForm>
   </template>
   <template #footer="{ close }">
     <UButton label="Cancel" color="neutral" variant="outline" @click="close" />
     <UButton type="submit" form="profile-form" label="Save" />
   </template>
-</UModal>
+</UDialog>
 ```

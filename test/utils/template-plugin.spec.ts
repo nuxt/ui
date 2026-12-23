@@ -19,7 +19,7 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
     const plugin = TemplatePlugin({ ...defaultOptions, tailwindPrefix: 'tw' } as any, { ui: getDefaultConfig('tw') }, runtimeDir) as any
     const { resolve: { alias } } = await plugin.vite.config({ root }, { command: 'serve' })
     const uiCss = alias['#build/ui.css']
-    expect(readFileSync(uiCss, 'utf8')).not.toContain('grid-cols-7')
+    expect(readFileSync(uiCss, 'utf8')).not.toContain('border-spacing-1')
 
     const watcher = Object.assign(new EventEmitter(), { emit: vi.fn(EventEmitter.prototype.emit), add: vi.fn() })
     const detectedModule = {}
@@ -30,7 +30,7 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
     writeFileSync(file, '<template><UCalendar /></template>\n')
     watcher.emit('all', 'add', file)
 
-    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toContain('tw:grid-cols-7'), { timeout: 5000 })
+    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toContain('tw:border-spacing-1'), { timeout: 5000 })
     // Vite doesn't watch `node_modules`, so the plugin reports the change itself
     await vi.waitFor(() => expect(watcher.emit).toHaveBeenCalledWith('change', uiCss), { timeout: 5000 })
     // The dev warning's list comes through HMR

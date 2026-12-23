@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Meter parts > renders the DOM the app arranges 1`] = `
+"<div class="w-full grid grid-cols-[1fr_auto] items-center gap-2 [--ui-accent:var(--ui-primary)] [--ui-control-thickness:var(--ui-control-thickness-md)]" data-slot="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="68%" aria-labelledby="ui-sdk-v-0-0-0-label" style="--meter-value: 68%;">
+  <div class="col-span-full relative w-full h-(--ui-control-thickness) overflow-hidden rounded-xs bg-border-strong" data-slot="meter-track">
+    <div class="h-full rounded-xs bg-accent transition-[width] duration-200 ease-out motion-reduce:transition-none" data-slot="meter-indicator" style="inset-inline-start: 0; width: 68%;"></div>
+  </div><span class="min-w-0 truncate text-default font-medium text-sm" data-slot="meter-label" id="ui-sdk-v-0-0-0-label">Storage used</span><span class="col-start-2 text-muted tabular-nums text-sm" data-slot="meter-value" aria-hidden="true">68%</span>
+</div>"
+`;

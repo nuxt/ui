@@ -21,17 +21,17 @@ const form = useTemplateRef('form')
 
 <template>
   <UForm ref="form" :state="state" :schema="schema">
-    <UFormField id="emailField" name="email">
+    <UField id="emailField" name="email">
       <UInput id="email" v-model="state.email" />
-    </UFormField>
-    <UFormField id="passwordField" name="password">
+    </UField>
+    <UField id="passwordField" name="password">
       <UInput id="password" v-model="state.password" />
-    </UFormField>
+    </UField>
 
     <UForm v-if="showNested" ref="nestedForm" name="nested" :schema="nestedSchema" nested>
-      <UFormField id="nestedField" name="field">
+      <UField id="nestedField" name="field">
         <UInput id="nested" v-model="state.nested.field" />
-      </UFormField>
+      </UField>
     </UForm>
   </UForm>
 </template>

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Zatvori'
     },
+    alertDialog: {
+      cancel: 'Odustani',
+      confirm: 'Nastavi',
+      pending: 'Učitavanje'
+    },
     authForm: {
-      hidePassword: 'Sakrij lozinku',
-      showPassword: 'Prikaži lozinku',
       submit: 'Nastavi'
+    },
+    autocomplete: {
+      clear: 'Očisti',
+      loading: 'Učitavanje',
+      noData: 'Nema podataka',
+      noMatch: 'Nema odgovarajućih podataka',
+      results: 'Rezultati: {count}',
+      trigger: 'Prikaži opcije'
     },
     banner: {
       close: 'Zatvori'
     },
+    blogPost: {
+      link: 'Poveznica na objavu'
+    },
     breadcrumb: {
       label: 'navigacijski put'
     },
+    button: {
+      pending: 'Učitavanje'
+    },
     calendar: {
-      label: 'Datum događaja',
       monthPicker: 'Odabir mjeseca',
       nextMonth: 'Sljedeći mjesec',
       nextYear: 'Sljedeća godina',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'vrtuljak',
       slide: 'slajd',
       slideLabel: '{slide} od {total}'
+    },
+    changelogVersion: {
+      link: 'Poveznica na verziju'
+    },
+    chart: {
+      label: 'Grafikon'
     },
     chatAttachment: {
       uploading: 'Prijenos',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Razmislio',
       thoughtFor: 'Razmišljao {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Odaberi sve'
+    },
     colorMode: {
       dark: 'Tamno',
+      label: 'Način boja',
       light: 'Svijetlo',
       switchToDark: 'Prebaci na tamni način rada',
       switchToLight: 'Prebaci na svijetli način rada',
       system: 'Sustav'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alfa',
+      blue: 'Plava',
+      brightness: 'Sjajnost',
+      chroma: 'Kroma',
+      chromaLightness: 'Kroma i svjetlina',
+      green: 'Zelena',
+      hue: 'Nijansa',
+      lightness: 'Svjetlina',
+      red: 'Crvena',
+      redGreen: 'Crvena i zelena',
+      saturation: 'Zasićenost',
+      saturationBrightness: 'Zasićenost i sjajnost',
+      saturationLightness: 'Zasićenost i svjetlina'
+    },
+    command: {
       back: 'Natrag',
       close: 'Zatvori',
       filterPlaceholder: 'Upišite naredbu ili pretraživanje…',
+      loading: 'Učitavanje',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
-      results: 'Rezultati'
+      pending: 'Učitavanje',
+      results: 'Rezultati: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Pretraživanje…',
-      noMatch: 'Nema odgovarajućih podataka'
+    pageCard: {
+      link: 'Poveznica na karticu'
+    },
+    pageFeature: {
+      link: 'Poveznica na značajku'
     },
     drawer: {
-      close: 'Zatvori'
+      close: 'Zatvori',
+      pending: 'Učitavanje',
+      resize: 'Promijeni veličinu'
+    },
+    editorDragHandle: {
+      label: 'Povucite za premještanje'
     },
     editorEmojiMenu: {
       label: 'Emojiji'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Natrag na početnu'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Ukloni {filename}'
     },
     header: {
       close: 'Zatvori izbornik',
       open: 'Otvori izbornik'
     },
-    inputDate: {
-      day: 'dan',
-      dayPeriod: 'AM/PM',
-      empty: 'Prazno',
-      era: 'era',
-      hour: 'sat',
-      minute: 'minuta',
-      month: 'mjesec',
-      second: 'sekunda',
-      timeZoneName: 'vremenska zona',
-      year: 'godina'
+    datePicker: {
+      clear: 'Očisti datum',
+      trigger: 'Odaberi datum',
+      triggerRange: 'Odaberi datume'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Očisti',
       create: 'Stvori "{label}"',
+      filterPlaceholder: 'Pretraživanje…',
+      loading: 'Učitavanje',
       noData: 'Nema podataka',
       noMatch: 'Nema odgovarajućih podataka',
+      remove: 'Ukloni {label}',
+      removed: 'Uklonjeno: {label}',
+      results: 'Rezultati: {count}',
+      selectAll: 'Odaberi sve',
       trigger: 'Prikaži opcije'
     },
-    inputNumber: {
+    input: {
+      clear: 'Očisti'
+    },
+    numberInput: {
       decrement: 'Smanji',
       increment: 'Povećaj',
       roledescription: 'brojčano polje'
     },
-    inputRating: {
-      rate: 'Ocijeni {value} od {length}'
+    rating: {
+      rate: 'Ocijeni {value} od {length}',
+      rated: 'Ocijenjeno s {value} od {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'sat',
-      minute: 'minuta',
-      second: 'sekunda',
-      timeZoneName: 'vremenska zona'
+    resizable: {
+      resize: 'Promijeni veličinu'
+    },
+    menu: {
+      pending: 'Učitavanje'
+    },
+    navigationMenu: {
+      more: 'Više stranica: {label}'
     },
     listbox: {
-      filterPlaceholder: 'Pretraživanje…',
-      noData: 'Nema podataka',
-      noMatch: 'Nema odgovarajućih podataka'
+      noData: 'Nema podataka'
     },
-    modal: {
-      close: 'Zatvori'
+    localeSelect: {
+      label: 'Jezik'
+    },
+    dialog: {
+      close: 'Zatvori',
+      pending: 'Učitavanje'
     },
     navbar: {
       close: 'Zatvori bočnu traku',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Stranica {page}',
       prev: 'Prethodna stranica'
     },
-    pinInput: {
-      input: 'PIN kod, znak {index} od {length}'
+    passwordInput: {
+      show: 'Prikaži lozinku'
     },
     pricingTable: {
-      caption: 'Usporedba cjenovnih planova'
+      caption: 'Usporedba cjenovnih planova',
+      included: 'Uključeno',
+      notIncluded: 'Nije uključeno'
     },
     prose: {
+      card: {
+        link: 'Poveznica na karticu'
+      },
       codeCollapse: {
         closeText: 'Sažmi',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'svojstva',
         openText: 'Prikaži'
       },
+      field: {
+        required: 'obavezno'
+      },
       pre: {
         copy: 'Kopiraj kod u međuspremnik'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Zatvori',
+      title: 'Navigacija',
       toggle: 'Prebaci'
     },
-    selectMenu: {
-      create: 'Stvori "{label}"',
+    select: {
+      clear: 'Očisti',
       filterPlaceholder: 'Pretraživanje…',
+      loading: 'Učitavanje',
+      more: 'Još {count}',
       noData: 'Nema podataka',
-      noMatch: 'Nema odgovarajućih podataka'
+      noMatch: 'Nema odgovarajućih podataka',
+      results: 'Rezultati: {count}',
+      selectAll: 'Odaberi sve'
     },
     skeleton: {
       label: 'učitavanje'
-    },
-    slideover: {
-      close: 'Zatvori'
     },
     slider: {
       max: 'Maksimum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Vrijednost {index} od {total}'
     },
     stepper: {
-      announcement: 'Korak {step} od {total}',
       label: 'napredak'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Zatvori'
     },
     toaster: {
-      label: 'Obavijest',
+      region: 'Obavijesti',
       viewport: 'Obavijesti ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Sažeto',
+      expanded: 'Prošireno',
+      loadFailed: 'Nije moguće učitati {label}.',
+      loading: 'Učitavanje',
+      pending: 'Učitavanje'
+    },
+    triggerMenu: {
+      loading: 'Učitavanje',
+      noMatch: 'Nema odgovarajućih podataka',
+      pending: 'Učitavanje',
+      results: 'Rezultati: {count}'
     }
   }
 })

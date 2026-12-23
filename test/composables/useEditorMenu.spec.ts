@@ -1,149 +1,108 @@
-import { computed } from 'vue'
-import { beforeEach, describe, expect, it, vi, expectTypeOf } from 'vitest'
-import type { SuggestionOptions } from '@tiptap/suggestion'
-import { PluginKey } from '@tiptap/pm/state'
-import { useEditorMenu } from '../../src/runtime/composables/useEditorMenu'
-import type { EditorMenuOptions } from '../../src/runtime/composables/useEditorMenu'
-import type { EditorSuggestionMenuProps } from '../../src/runtime/components/EditorSuggestionMenu.vue'
-import type { EditorMentionMenuProps } from '../../src/runtime/components/EditorMentionMenu.vue'
-import type { EditorEmojiMenuProps } from '../../src/runtime/components/EditorEmojiMenu.vue'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
+import { Editor } from '@tiptap/vue-3'
+import StarterKit from '@tiptap/starter-kit'
+import Mention from '@tiptap/extension-mention'
+import type { EditorChange } from '@ui-sdk/vue/trigger-menu'
+import { editorAdapter } from '../../src/runtime/composables/useEditorMenu'
 
-const { suggestionMock } = vi.hoisted(() => ({
-  suggestionMock: vi.fn((config: any) => config)
-}))
-
-vi.mock('@tiptap/suggestion', () => ({
-  default: suggestionMock
-}))
-
-function createEditor() {
-  const dom = document.createElement('div')
-  const parent = document.createElement('div')
-  parent.appendChild(dom)
-
-  return {
-    isDestroyed: false,
-    view: {
-      dom,
-      state: {
-        tr: {
-          setMeta: vi.fn(() => ({}))
-        }
-      },
-      dispatch: vi.fn()
-    }
-  } as any
+function createEditor(content = '<p>Hello</p>', focused = true) {
+  const element = document.body.appendChild(document.createElement('div'))
+  const editor = new Editor({ element, content, extensions: [StarterKit, Mention] })
+  // happy-dom never focuses a contenteditable, so ProseMirror is told it has the focus
+  vi.spyOn(editor.view, 'hasFocus').mockReturnValue(focused)
+  onTestFinished(() => {
+    editor.destroy()
+    element.remove()
+  })
+  return editor
 }
 
-function createOptions(overrides: Partial<EditorMenuOptions<{ label: string }>> = {}): EditorMenuOptions<{ label: string }> {
-  return {
-    editor: createEditor(),
-    char: ':',
-    pluginKey: 'suggestion-menu',
-    items: [{ label: 'Alpha' }, { label: 'Beta' }],
-    onSelect: vi.fn(),
-    renderItem: vi.fn(() => []),
-    ui: computed(() => ({
-      content: () => '',
-      viewport: () => '',
-      group: () => '',
-      label: () => '',
-      separator: () => '',
-      item: () => '',
-      itemLeadingIcon: () => '',
-      itemWrapper: () => '',
-      itemLabel: () => '',
-      itemDescription: () => ''
-    })),
-    ...overrides
-  }
-}
-
-function getSuggestionConfig() {
-  if (suggestionMock.mock.calls.length !== 1) {
-    throw new Error(`Suggestion should be called exactly once, but was called ${suggestionMock.mock.calls.length} times`)
-  }
-
-  return suggestionMock.mock.calls[0]![0]
-}
-
-describe('useEditorMenu', () => {
-  beforeEach(() => {
-    suggestionMock.mockClear()
+describe('editorAdapter', () => {
+  it('reads nothing while unfocused', () => {
+    const adapter = editorAdapter(createEditor('<p>Hello</p>', false))
+    expect(adapter.textBefore(10)).toBeNull()
+    expect(adapter.selection()).toBeNull()
   })
 
-  it('forwards suggestion matching options', () => {
-    useEditorMenu(createOptions({
-      suggestion: {
-        allowedPrefixes: null,
-        allowSpaces: true,
-        startOfLine: true
-      }
-    }))
+  it('reads the text before the caret, from the start of its block as a new line', () => {
+    const editor = createEditor('<p>First</p><p>Hello</p>')
+    const adapter = editorAdapter(editor)
+    editor.commands.focus('end')
 
-    const config = getSuggestionConfig()
-
-    expect(config.allowedPrefixes).toBeNull()
-    expect(config.allowSpaces).toBe(true)
-    expect(config.startOfLine).toBe(true)
-    expect(config.char).toBe(':')
+    const caret = editor.state.selection.head
+    expect(adapter.selection()).toEqual({ start: caret, end: caret })
+    // The second paragraph starts at 8: its text is "Hello", and the block start reads as a new line
+    expect(adapter.textBefore(50)).toEqual({ text: '\nHello', offset: 7 })
+    expect(adapter.textBefore(3)).toEqual({ text: 'llo', offset: caret - 3 })
   })
 
-  it('keeps existing defaults when suggestion is omitted', () => {
-    useEditorMenu(createOptions())
+  it('reads a mention as one character', () => {
+    const editor = createEditor('<p>Hi <span data-type="mention" data-id="ben" data-label="Benjamin"></span> there</p>')
+    const adapter = editorAdapter(editor)
+    editor.commands.focus('end')
 
-    const config = getSuggestionConfig()
-    const items = config.items({ query: 'al' })
-
-    expect(config).not.toHaveProperty('allowedPrefixes')
-    expect(items).toEqual([{ label: 'Alpha' }])
+    expect(adapter.textBefore(50)?.text).toBe('\nHi ￼ there')
   })
 
-  it('keeps plugin identity fields authoritative over suggestion overrides', () => {
-    const wrongPluginKey = new PluginKey('wrong-plugin-key')
-    const wrongEditor = createEditor()
+  it('replaces a range with text as one undo step', () => {
+    const editor = createEditor('<p>Hi :smi</p>')
+    const adapter = editorAdapter(editor)
+    editor.commands.focus('end')
 
-    useEditorMenu(createOptions({
-      suggestion: {
-        pluginKey: wrongPluginKey,
-        editor: wrongEditor,
-        char: '@'
-      } as Partial<SuggestionOptions>
-    }))
-
-    const config = getSuggestionConfig()
-
-    expect(config.pluginKey).not.toBe(wrongPluginKey)
-    expect(config.editor).not.toBe(wrongEditor)
-    expect(config.char).toBe(':')
+    const end = editor.state.selection.head
+    adapter.replace({ start: end - 4, end }, '😄')
+    expect(editor.getText()).toBe('Hi 😄')
+    expect(editor.state.selection.head).toBe(end - 4 + '😄'.length)
   })
 
-  it('keeps menu callbacks authoritative over suggestion overrides', () => {
-    const suggestionItems = vi.fn(() => [])
-    const suggestionCommand = vi.fn()
-    const suggestionRender = vi.fn()
+  it('replaces a range with a mention node and a space', () => {
+    const editor = createEditor('<p>Hi @ben</p>')
+    const adapter = editorAdapter(editor)
+    editor.commands.focus('end')
 
-    useEditorMenu(createOptions({
-      suggestion: {
-        items: suggestionItems,
-        command: suggestionCommand,
-        render: suggestionRender
-      } as Partial<SuggestionOptions>
-    }))
+    const end = editor.state.selection.head
+    adapter.replace({ start: end - 4, end }, { type: 'mention', value: 'benjamin', label: 'Benjamin', data: { mentionSuggestionChar: '@' } })
 
-    const config = getSuggestionConfig()
-
-    expect(config.items).not.toBe(suggestionItems)
-    expect(config.command).not.toBe(suggestionCommand)
-    expect(config.render).not.toBe(suggestionRender)
+    const mention = editor.state.doc.firstChild!.child(1)
+    expect(mention.type.name).toBe('mention')
+    expect(mention.attrs).toMatchObject({ id: 'benjamin', label: 'Benjamin', mentionSuggestionChar: '@' })
+    expect(editor.getText()).toBe('Hi @Benjamin ')
   })
 
-  it('types suggestion options on the composable and component props', () => {
-    type ExpectedType = Omit<Partial<SuggestionOptions>, 'pluginKey' | 'editor' | 'char' | 'items' | 'command' | 'render'> | undefined
+  it('falls back to the label for a token the schema has no node for', () => {
+    const editor = createEditor('<p>#gen</p>')
+    const adapter = editorAdapter(editor)
+    editor.commands.focus('end')
 
-    expectTypeOf<EditorMenuOptions<{ label: string }>['suggestion']>().toEqualTypeOf<ExpectedType>()
-    expectTypeOf<EditorSuggestionMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
-    expectTypeOf<EditorMentionMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
-    expectTypeOf<EditorEmojiMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
+    const end = editor.state.selection.head
+    adapter.replace({ start: end - 4, end }, { type: 'channel', value: 'general', label: '#general' })
+    expect(editor.getText()).toBe('#general ')
+  })
+
+  it('reports edits, and its own as a program\'s', () => {
+    const editor = createEditor('<p></p>')
+    const adapter = editorAdapter(editor)
+    const changes: EditorChange[] = []
+    onTestFinished(adapter.subscribe(change => changes.push(change)))
+
+    editor.commands.focus()
+    editor.commands.insertContent('@')
+    expect(changes.find(change => change.type === 'input')).toMatchObject({ type: 'input', inserted: '@', range: { start: 1, end: 1 }, user: true })
+
+    changes.length = 0
+    adapter.replace({ start: 1, end: 2 }, 'x')
+    expect(changes.find(change => change.type === 'input')).toMatchObject({ inserted: 'x', user: false })
+    expect(changes.some(change => change.type === 'selection')).toBe(true)
+  })
+
+  it('stops reporting once cleaned up', () => {
+    const editor = createEditor('<p></p>')
+    const adapter = editorAdapter(editor)
+    const changes: EditorChange[] = []
+    adapter.subscribe(change => changes.push(change))()
+
+    editor.commands.focus()
+    editor.commands.insertContent('@')
+    expect(changes).toEqual([])
   })
 })

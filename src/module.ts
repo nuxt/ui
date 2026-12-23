@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
 import { defu } from 'defu'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, addComponentsDir, addImports, addPlugin, addPluginTemplate, addBuildPlugin, findPath, getLayerDirectories, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import { IconUsageScanner } from '@nuxt/icon/utils'
 import { createUnplugin } from 'unplugin'
 import type { ModuleDependencies } from '@nuxt/schema'
@@ -13,8 +13,10 @@ import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { getClientBundleIcons } from './utils/icons'
 import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
+import { getOptimizeDepsInclude } from './utils/optimize-deps'
 import { findTailwindPrefix } from './utils/tailwind'
 import OptionalDepsPlugin from './plugins/optional-deps'
+import UISDKLayerPlugin from './plugins/ui-sdk-layer'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -65,7 +67,7 @@ export interface ModuleOptions {
    * - `string[]`: detect them and always include these, for components resolved from a dynamic name
    * - `false`: generate the theme CSS of every component
    * @defaultValue true
-   * @example ['Modal', 'DropdownMenu']
+   * @example ['Dialog', 'Menu']
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#componentdetection
    */
   componentDetection?: boolean | string[]
@@ -183,14 +185,9 @@ export default defineNuxtModule<ModuleOptions>({
       }
     })
 
-    // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
-    const [uiRekaUi, ...layerRekaUis] = await Promise.all([
-      tryResolveModule('reka-ui', import.meta.url),
-      ...getLayerDirectories(nuxt).map(layer => tryResolveModule('reka-ui', directoryToURL(layer.root)))
-    ])
-    if (layerRekaUis.some(path => path && path !== uiRekaUi)) {
-      nuxt.options.build.transpile.push('reka-ui')
-    }
+    // Pre-bundle every UI SDK entry, so the app and `@ui-sdk/vue` share one copy of the core
+    nuxt.options.vite.optimizeDeps ||= {}
+    nuxt.options.vite.optimizeDeps.include = [...(nuxt.options.vite.optimizeDeps.include || []), ...getOptimizeDepsInclude(resolve('./runtime'), nuxt.options.rootDir)]
 
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
@@ -199,7 +196,8 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.hook('vite:extend', async ({ config }) => {
       const plugin = await import('@tailwindcss/vite').then(r => r.default)
       config.plugins ||= []
-      config.plugins.push(plugin())
+      // Before Tailwind CSS, which inlines the imports the layer plugin looks for
+      config.plugins.push(createUnplugin(UISDKLayerPlugin).vite(), plugin())
     })
     if (nuxt.options.builder !== '@nuxt/vite-builder') {
       nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
@@ -260,6 +258,9 @@ export default defineNuxtPlugin({
       prefix: options.prefix,
       ignore: ['color-mode/**', 'prose/**']
     })
+
+    // `useOverlay().create()` outside a component setup renders in the app this plugin remembers
+    addPlugin({ src: resolve('./runtime/plugins/overlay'), mode: 'client' })
 
     addImports(
       Object.entries(publicComposables).flatMap(([file, exports]) =>

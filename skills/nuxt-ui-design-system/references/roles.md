@@ -31,7 +31,7 @@ Aliases: `primary` (sky), `secondary` (violet), `success` (emerald), `info` (blu
 | `--ui-bg-tint` | Hovered rows and items, table heads | Unset: `bg-soft` at 50% | Same |
 | `--ui-bg-soft` | Highlighted items, `soft` neutral variant | `neutral-400` at 12% | `neutral-400` at 10% |
 | `--ui-bg-strong` | Active menu items, hovered `soft` and `subtle` neutral variants | `neutral-400` at 19% | `neutral-400` at 14% |
-| `--ui-bg-backdrop` | Behind Modal, Slideover, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | `bg-default` at 75% |
+| `--ui-bg-backdrop` | Behind Dialog, AlertDialog, Drawer | Unset: the color `bg-soft` paints on the page at 75%, `bg-default` at 75% once `--ui-bg-overlay` is set | `bg-default` at 75% |
 | `--ui-bg-overlay` | Menus, popovers, tooltips, modals, toasts | Unset: `bg-default` | `--ui-bg-default` with `neutral-400` mixed in at 10% |
 | `--ui-neutral-bg-hover` | Hovered `bg-neutral` | Unset: `--ui-neutral` at 90% | Same |
 
@@ -55,8 +55,8 @@ Unset by default, for every alias and added color. Set one only when the design 
 | --- | --- | --- |
 | `--ui-<color>-bg-hover` | Hovered `solid` | Color at 75%, 85% in dark |
 | `--ui-<color>-bg-tint` | Callouts, highlighted calendar days | Color at 5% |
-| `--ui-<color>-bg-soft` | `soft`, `subtle`, highlighted DropdownMenu and ContextMenu items | Color at 10% |
-| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle`, active DropdownMenu and ContextMenu items | Color at 15% |
+| `--ui-<color>-bg-soft` | `soft`, `subtle`, highlighted Menu items | Color at 10% |
+| `--ui-<color>-bg-strong` | Hovered `soft`, `subtle`, active Menu items | Color at 15% |
 | `--ui-<color>-text-strong` | `text-<color>`, prose links | `text-default` |
 | `--ui-<color>-text-default` | `soft`, `subtle`, `outline`, `ghost` labels | The color |
 | `--ui-<color>-text-muted` | `link` Button, Avatar fallback | Text at 75% |
@@ -78,9 +78,9 @@ The percentages are `--ui-accent-<role>-mix` on `:root` and `.dark` (`bg-tint`, 
 | `--ui-focus-width` | Focus outline width | `3px` |
 | `--ui-disabled-opacity` | Disabled components | `75%` |
 | `--ui-control-text-step` | Added to field text size, ChatPrompt sets its own | `0px` |
-| `--ui-control-<px\|py\|gap\|icon-size>-<size>`, `--ui-control-text-<size>`, `--ui-control-text-<size>--line-height`, `--ui-control-box-<size>` | Sizes of Button, the fields, Select, FileUpload, Tabs, Tree and the menu items | See Control sizes |
+| `--ui-control-<px\|py\|gap\|icon-size>-<size>`, `--ui-control-text-<size>`, `--ui-control-text-<size>--line-height`, `--ui-control-box-<size>` | Sizes of Button, the fields, Select, FileInput, Tabs, Tree and the menu items | See Control sizes |
 | `--ui-container-width` | Container max width | `80rem` |
-| `--ui-gutter` | Container side padding, Card/Modal/Slideover padding | `--spacing(4)`, `--spacing(6)` from `sm` |
+| `--ui-gutter` | Container side padding, Card/Dialog/Drawer padding | `--spacing(4)`, `--spacing(6)` from `sm` |
 | `--ui-header-height` | Header, Main height, PageAside offset | `4rem` |
 | `--font-heading` (in `@theme`) | `h1`–`h6`, component titles | Unset: body font |
 | `--ui-font-weight-heading` | Prose headings, component titles | Unset |
@@ -96,7 +96,7 @@ Shadows: menus, popovers, modals and toasts use `shadow-lg`, tooltips `shadow-sm
 
 ## Control sizes
 
-`--ui-control-px`, `--ui-control-py`, `--ui-control-gap`, `--ui-control-icon-size` are set by each component's `size` variants, so `:root` can't change them. On Button, Input, Textarea, InputMenu, InputNumber, InputTags, Select, SelectMenu, FileUpload, Tabs and Tree each size reads them from a scale, and so do the items of DropdownMenu, ContextMenu, Listbox, CommandPalette, EditorSuggestionMenu and the Select, SelectMenu and InputMenu menus, with `py` as their padding on every side. `:root` sets the scale, `--ui-control-<px|py|gap|icon-size>-<size>`, and the text of each size, `--ui-control-text-<size>` and `--ui-control-text-<size>--line-height` (a length), which the same components read along with InputDate, InputTime and PinInput. The group labels of those menus and the tags of InputTags and InputMenu take the text `0.125rem` smaller with the reading line `0.25rem` shorter, and a tag's delete icon is as large as the control text. `--ui-control-box-<size>` is the box of Checkbox and RadioGroup and the thumb of Switch, `--spacing(3)` at `xs` to `--spacing(5)` at `xl` by `0.5`, the Switch width is twice the thumb plus `--spacing(1)`:
+`--ui-control-px`, `--ui-control-py`, `--ui-control-gap`, `--ui-control-icon-size` are set by each component's `size` variants, so `:root` can't change them. On Button, Input, Textarea, Combobox, Autocomplete, NumberInput, Select, FileInput, Tabs and Tree each size reads them from a scale, and so do the items of Menu, Listbox, Command, EditorSuggestionMenu and the Select, Combobox and Autocomplete lists, with `py` as their padding on every side. `:root` sets the scale, `--ui-control-<px|py|gap|icon-size>-<size>`, and the text of each size, `--ui-control-text-<size>` and `--ui-control-text-<size>--line-height` (a length), which the same components read along with DateInput, TimeInput and OtpInput. The group labels of those menus and the chips of Combobox take the text `0.125rem` smaller with the reading line `0.25rem` shorter, and a tag's delete icon is as large as the control text. `--ui-control-box-<size>` is the box of Checkbox and RadioGroup and the thumb of Switch, `--spacing(3)` at `xs` to `--spacing(5)` at `xl` by `0.5`, the Switch width is twice the thumb plus `--spacing(1)`:
 
 | Size | Height | `py` | `px` | `gap` | Icon | Text / line height |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -106,11 +106,11 @@ Shadows: menus, popovers, modals and toasts use `shadow-lg`, tooltips `shadow-sm
 | `lg` | 36px | `--spacing(2.5)` | `--spacing(3)` | `--spacing(2)` | `--spacing(4)` | `--text-sm` / `--spacing(4)` |
 | `xl` | 40px | `--spacing(2.5)` | `--spacing(3)` | `--spacing(2)` | `--spacing(5)` | `--text-base` / `--spacing(5)` |
 
-The heights are those of Button and the fields: the text line height plus twice `py`, so `--ui-control-py-md: --spacing(1.5)` makes `md` 28px. The line height matches the icon, keep them equal so an icon-only button stays as tall as one with a label. Text that wraps or stacks reads `--ui-control-text-<size>--leading` (`--spacing(4)` at `xs` and `sm`, `--spacing(5)` at `md` and `lg`, `--spacing(6)` at `xl`): the labels and descriptions of Checkbox, RadioGroup and Switch, Textarea, FileUpload, menu item descriptions, and menu group labels and field tags (minus `0.25rem`). Textarea, FileUpload, group labels and tags take half the difference off `py`. Retune it with the line height so wrapped text stays readable. FileUpload reads the scale for its file items, its icon and the padding of its `button` variant, its `area` variant keeps `p-4` (`base` slot). InputDate and InputTime read the scale's padding and icon size, with gaps of their own that `--ui-control-gap-<size>` doesn't set, like PinInput's `gap-1.5` (retune those in the component's app config), NavigationMenu and Breadcrumb read its `md` values, and the PinInput and Calendar cells are as tall as a control of their size. The Calendar text keeps `text-*` classes on `cell`, `headCell` and `headingLabel`, retune it in the `calendar` app config. The other components keep their own values, retune a size in their app config: the slot is `base` on Badge and `root` on Checkbox, RadioGroup and Stepper:
+The heights are those of Button and the fields: the text line height plus twice `py`, so `--ui-control-py-md: --spacing(1.5)` makes `md` 28px. The line height matches the icon, keep them equal so an icon-only button stays as tall as one with a label. Text that wraps or stacks reads `--ui-control-text-<size>--leading` (`--spacing(4)` at `xs` and `sm`, `--spacing(5)` at `md` and `lg`, `--spacing(6)` at `xl`): the labels and descriptions of Checkbox, RadioGroup and Switch, Textarea, FileInput, menu item descriptions, and menu group labels and field tags (minus `0.25rem`). Textarea, FileInput, group labels and tags take half the difference off `py`. Retune it with the line height so wrapped text stays readable. FileInput reads the scale for its file items, its icon and the padding of its `button` variant, its `area` variant keeps `p-4` (`dropzone` slot). DateInput and TimeInput read the scale's padding and icon size, with gaps of their own that `--ui-control-gap-<size>` doesn't set, like OtpInput's `gap-1.5` (retune those in the component's app config), NavigationMenu and Breadcrumb read its `md` values, and the OtpInput and Calendar cells are as tall as a control of their size. The Calendar text keeps `text-*` classes on `cell`, `headCell` and `headingLabel`, retune it in the `calendar` app config. The other components keep their own values, retune a size in their app config: the slot is `base` on Badge and `root` on Checkbox, RadioGroup and Stepper:
 
 `badge`, `checkbox`, `radioGroup`, `stepper`. Retune the ones the app uses.
 
-The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, ProgressGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `progressGroup`, `separator`. The thickness of every size comes from `--ui-control-thickness-<size>` on `:root`, `1px`, `2px`, `4px`, `6px` and `8px` from `xs` to `xl`.
+The MCP `get-component-theme` tool lists the variables a component sets. Without it, read `node_modules/@nuxt/ui/dist/runtime/theme/<name>.js`. `--ui-control-size` (Calendar cells, Stepper indicators, the room around Timeline indicators) and `--ui-control-thickness` (Slider, Progress, MeterGroup, Separator) are set per size the same way, on `root`: `calendar`, `stepper`, `timeline`, `slider`, `progress`, `meterGroup`, `separator`. The thickness of every size comes from `--ui-control-thickness-<size>` on `:root`, `1px`, `2px`, `4px`, `6px` and `8px` from `xs` to `xl`.
 
 ## Names an added color can't take
 

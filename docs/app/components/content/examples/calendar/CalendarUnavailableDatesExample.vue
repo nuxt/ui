@@ -1,17 +1,7 @@
 <script setup lang="ts">
-import type { DateValue } from '@internationalized/date'
-import { CalendarDate } from '@internationalized/date'
-
-const modelValue = shallowRef({
-  start: new CalendarDate(2022, 1, 1),
-  end: new CalendarDate(2022, 1, 9)
-})
-
-const isDateUnavailable = (date: DateValue) => {
-  return date.day >= 10 && date.day <= 16
-}
+const modelValue = ref<[string, string] | null>(['2022-01-01', '2022-01-09'])
 </script>
 
 <template>
-  <UCalendar v-model="modelValue" :is-date-unavailable="isDateUnavailable" range />
+  <UCalendar v-model="modelValue" mode="range" :unavailable="[{ from: '2022-01-10', to: '2022-01-16' }, { weekday: [0] }]" />
 </template>

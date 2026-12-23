@@ -6,12 +6,12 @@ import theme from '../theme/breadcrumb'
 import type { AvatarProps } from './Avatar.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkProps } from './Link.vue'
-import type { DynamicSlots, GetItemKeys } from '../types/utils'
+import type { DynamicSlots, AriaDataAttributes, LooseItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Breadcrumb = ComponentConfig<typeof theme, AppConfig, 'breadcrumb'>
 
-export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'> {
+export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'>, AriaDataAttributes {
   label?: string
   /**
    * @IconifyIcon
@@ -24,7 +24,7 @@ export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'ui'>
   [key: string]: any
 }
 
-export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
+export interface BreadcrumbProps<T extends LooseItem<BreadcrumbItem> = BreadcrumbItem> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'nav'
@@ -33,6 +33,7 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
   items?: T[]
   /**
    * The icon to use as a separator.
+   * It flips in right-to-left text.
    * @defaultValue appConfig.ui.icons.chevronRight
    * @IconifyIcon
    */
@@ -41,18 +42,13 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
    * @defaultValue 'primary'
    */
   color?: Breadcrumb['variants']['color']
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
   class?: any
   ui?: Breadcrumb['slots']
 }
 
-type SlotProps<T extends BreadcrumbItem> = (props: { item: T, index: number, active: boolean, ui: Breadcrumb['ui'] }) => VNode[]
+type SlotProps<T extends LooseItem<BreadcrumbItem>> = (props: { item: T, index: number, active: boolean, ui: Breadcrumb['ui'] }) => VNode[]
 
-export type BreadcrumbSlots<T extends BreadcrumbItem = BreadcrumbItem> = {
+export type BreadcrumbSlots<T extends LooseItem<BreadcrumbItem> = BreadcrumbItem> = {
   'item'?: SlotProps<T>
   'item-leading'?: SlotProps<T>
   'item-label'?: (props: { item: T, index: number, active: boolean }) => VNode[]
@@ -64,12 +60,11 @@ export type BreadcrumbSlots<T extends BreadcrumbItem = BreadcrumbItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends BreadcrumbItem">
+<script setup lang="ts" generic="T extends LooseItem<BreadcrumbItem>">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import { get } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
 import UIcon from './Icon.vue'
@@ -78,19 +73,18 @@ import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
 
 const _props = withDefaults(defineProps<BreadcrumbProps<T>>(), {
-  as: 'nav',
-  labelKey: 'label'
+  as: 'nav'
 })
 const slots = defineSlots<BreadcrumbSlots<T>>()
 
 const props = useComponentProps<BreadcrumbProps<T>>('breadcrumb', _props, theme)
 
-const { dir, t } = useLocale()
+const { t } = useLocale()
 const appConfig = useThemeConfig() as Breadcrumb['AppConfig']
 const overrides = useComponentOverrides((ui: Breadcrumb['AppConfig']['ui']) => ui.breadcrumb)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const separatorIcon = computed(() => props.separatorIcon || (dir.value === 'rtl' ? appConfig.ui.icons.chevronLeft : appConfig.ui.icons.chevronRight))
+const separatorIcon = computed(() => props.separatorIcon || appConfig.ui.icons.chevronRight)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
@@ -111,9 +105,9 @@ const ui = computed(() => tv(theme, overrides.value)({
                   <UAvatar v-else-if="item.avatar" size="3xs" v-bind="item.avatar" data-slot="breadcrumb-link-leading-avatar" :class="ui.linkLeadingAvatar({ class: [props.ui?.linkLeadingAvatar, item.ui?.linkLeadingAvatar], active: item.active ?? (index === props.items!.length - 1) })" />
                 </slot>
 
-                <span v-if="get(item, props.labelKey as string) || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof BreadcrumbSlots<T>]" data-slot="breadcrumb-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
+                <span v-if="item.label || !!slots[(item.slot ? `${item.slot}-label`: 'item-label') as keyof BreadcrumbSlots<T>]" data-slot="breadcrumb-link-label" :class="ui.linkLabel({ class: [props.ui?.linkLabel, item.ui?.linkLabel] })">
                   <slot :name="((item.slot ? `${item.slot}-label`: 'item-label') as keyof DynamicSlots<T, 'label'>)" :item="(item as Extract<T, { slot: string; }>)" :active="item.active ?? (index === props.items!.length - 1)" :index="index">
-                    {{ get(item, props.labelKey as string) }}
+                    {{ item.label }}
                   </slot>
                 </span>
 

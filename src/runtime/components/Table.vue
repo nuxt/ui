@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { AriaAttributes, Ref, WatchOptions, ComponentPublicInstance, VNode } from 'vue'
+import type { AriaAttributes, Ref, WatchOptions, ComponentPublicInstance, VNode, PropType } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type {
   AggregationFnDef,
@@ -38,7 +38,6 @@ import type {
   VueTable,
   columnResizingState
 } from '@tanstack/vue-table'
-import type { Virtualizer, VirtualizerOptions } from '@tanstack/vue-virtual'
 import theme from '../theme/table'
 import type { TableHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
@@ -119,28 +118,33 @@ export interface TableProps<T extends TableData = TableData> extends TableOption
   caption?: string
   meta?: TableMeta<TableFeatures, T>
   /**
-   * Enable virtualization for large datasets.
-   * @see https://tanstack.com/virtual/v3/docs/api/virtualizer#options
+   * Render only the rows in view, for large datasets. Rows are measured as they render.
+   * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
    * @defaultValue false
    */
-  virtualize?: boolean | (Partial<Omit<VirtualizerOptions<Element, Element>, 'count' | 'estimateSize' | 'overscan'>> & {
+  virtualize?: boolean | {
+    /**
+     * Number of rows rendered past each edge.
+     * @defaultValue 12
+     */
+    overscan?: number
+    /**
+     * Estimated height of a row, in pixels, from its index among the rows shown, until the row is measured.
+     * @defaultValue () => 65
+     */
+    estimate?: (index: number) => number
     /**
      * Virtualize against an external scroll element instead of the table's own root.
      * Pair with `scrollMargin` set to the table's offset from the scroll element's start.
      * @defaultValue undefined
      */
-    getScrollElement?: () => Element | null
+    getScrollElement?: () => HTMLElement | null
     /**
-     * Number of items rendered outside the visible area
-     * @defaultValue 12
+     * Pixels in the scroll element before the first row, like the content above the table.
+     * @defaultValue 0
      */
-    overscan?: number
-    /**
-     * Estimated size (in px) of each item, or a function that returns the size for a given index
-     * @defaultValue 65
-     */
-    estimateSize?: number | ((index: number) => number)
-  })
+    scrollMargin?: number
+  }
   /**
    * The text to display when the table is empty.
    * @defaultValue t('table.noData')
@@ -202,8 +206,8 @@ export type TableSlots<T extends TableData = TableData> = {
 </script>
 
 <script setup lang="ts" generic="T extends TableData">
-import { computed, useTemplateRef, watch, toRef, onBeforeUnmount, h, isVNode, nextTick, useId } from 'vue'
-import { Primitive } from 'reka-ui'
+import { computed, shallowRef, useTemplateRef, watch, toRef, onBeforeUnmount, h, isVNode, nextTick, useId } from 'vue'
+import { Primitive } from '../utils/primitive'
 import { upperFirst } from 'scule'
 import { defu } from 'defu'
 import {
@@ -236,7 +240,8 @@ import {
   sortFn_datetime,
   sortFn_text
 } from '@tanstack/vue-table'
-import { useVirtualizer } from '@tanstack/vue-virtual'
+import { createVirtualizer } from '@ui-sdk/core'
+import { createMeasureDirective } from '../composables/useVirtualizer'
 import { createReusableTemplate, createRef } from '@vueuse/core'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -312,7 +317,8 @@ const ui = computed(() => tv(theme, overrides.value)({
 }))
 
 const [DefineTableTemplate, ReuseTableTemplate] = createReusableTemplate()
-const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ row: TableRow<T>, index?: number }>({
+// Virtualized, a row and its expanded row render apart, each with its index among the rows of the body: `part` picks one
+const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ row: TableRow<T>, index?: number, part?: 'row' | 'expanded' }>({
   props: {
     row: {
       type: Object,
@@ -320,6 +326,10 @@ const [DefineRowTemplate, ReuseRowTemplate] = createReusableTemplate<{ row: Tabl
     },
     index: {
       type: Number,
+      required: false
+    },
+    part: {
+      type: String as PropType<'row' | 'expanded'>,
       required: false
     }
   }
@@ -509,105 +519,68 @@ const topRows = computed(() => tableApi.getTopRows())
 const bottomRows = computed(() => tableApi.getBottomRows())
 const centerRows = computed(() => topRows.value.length || bottomRows.value.length ? tableApi.getCenterRows() : rows.value)
 
-const virtualizerProps = toRef(() => defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-  estimateSize: 65,
-  overscan: 12
+const virtualizeOptions = toRef(() => defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
+  estimate: (() => 65) as (index: number) => number,
+  overscan: 12,
+  scrollMargin: 0
 }))
 
-// Rows must carry the attribute the virtualizer reads their index from when measuring them.
-const indexAttribute = computed(() => virtualizerProps.value.indexAttribute ?? 'data-index')
+const getScrollElement = () => (isExternalScroll.value ? virtualizeOptions.value.getScrollElement?.() : rootRef.value?.$el as HTMLElement | undefined) ?? null
 
-const getScrollElement = () => (isExternalScroll.value ? virtualizerProps.value.getScrollElement?.() : rootRef.value?.$el) ?? null
-// Offset applied to the spacer rows: `scrollMargin` is the table's offset within the scroll element (0 unless set).
-const scrollMargin = computed(() => virtualizerProps.value.scrollMargin ?? 0)
+// Virtualized through UI SDK's `createVirtualizer`, the rows of the body are each center row and, under an expanded one,
+// its expanded row: each is measured on its own, keyed by the row's id so a measured height follows it through sorting and filtering.
+const bodyRows = computed(() => centerRows.value.flatMap((row, index) => row.getIsExpanded() && !!slots.expanded
+  ? [{ row, index, expanded: false }, { row, index, expanded: true }]
+  : [{ row, index, expanded: false }]))
 
-// Key measurements by row id so cached heights follow their rows through sorting and filtering.
-// The virtualizer memoizes measurements on the `getItemKey` reference, so a new function (wrapping a custom one too) is created for each set of rows.
-const getItemKey = computed(() => {
-  const rows = centerRows.value
-  const getKey = virtualizerProps.value.getItemKey
-  return getKey ? (index: number) => getKey(index) : (index: number) => rows[index]?.id ?? index
-})
+const virtualizer = props.virtualize
+  ? createVirtualizer({
+      count: () => bodyRows.value.length,
+      key: index => `${bodyRows.value[index]!.row.id}${bodyRows.value[index]!.expanded ? ':expanded' : ''}`,
+      estimate: index => virtualizeOptions.value.estimate(bodyRows.value[index]!.index),
+      get overscan() {
+        return virtualizeOptions.value.overscan
+      },
+      get scrollMargin() {
+        return virtualizeOptions.value.scrollMargin
+      }
+    })
+  : undefined
 
-const virtualizer = !!props.virtualize && useVirtualizer({
-  ...virtualizerProps.value,
-  get count() {
-    return centerRows.value.length
-  },
-  get scrollMargin() {
-    return scrollMargin.value
-  },
-  get getItemKey() {
-    return getItemKey.value
-  },
-  measureElement: measureRowElement,
-  getScrollElement,
-  estimateSize: (index: number) => {
-    const estimate = virtualizerProps.value.estimateSize
-    return typeof estimate === 'function' ? estimate(index) : estimate
-  }
-})
+const virtualItems = shallowRef(virtualizer?.items() ?? [])
+const virtualSize = shallowRef(virtualizer?.size() ?? 0)
 
-const virtualItems = computed(() => virtualizer ? virtualizer.value.getVirtualItems() : [])
+function syncVirtualizer() {
+  virtualItems.value = virtualizer!.items()
+  virtualSize.value = virtualizer!.size()
+}
 
-// `start`/`end` include `scrollMargin`; exclude it from the spacers so the rows sit inline below preceding content.
-const virtualPaddingTop = computed(() => (virtualItems.value[0]?.start ?? 0) - scrollMargin.value)
+if (virtualizer) {
+  onBeforeUnmount(virtualizer.subscribe(syncVirtualizer))
+
+  watch(getScrollElement, (el, _, onCleanup) => {
+    if (el) {
+      onCleanup(virtualizer.connect(el))
+    }
+  }, { immediate: true, flush: 'post' })
+
+  // New rows, sorted or filtered, are laid out again
+  watch(() => bodyRows.value.map(({ row, expanded }) => expanded ? `${row.id}:expanded` : row.id).join('\n'), () => {
+    virtualizer.refresh()
+    syncVirtualizer()
+  })
+}
+
+// The spacers above and below the rendered rows give the body the height of every row
+const virtualPaddingTop = computed(() => virtualItems.value[0]?.start ?? 0)
 
 const virtualPaddingBottom = computed(() => {
-  if (!virtualizer || !virtualItems.value.length) return 0
-  return virtualizer.value.getTotalSize() - (virtualItems.value[virtualItems.value.length - 1]?.end ?? 0) + scrollMargin.value
+  const last = virtualItems.value[virtualItems.value.length - 1]
+  return last ? virtualSize.value - last.start - last.size : 0
 })
 
-// The instance never changes: reading it once keeps the row template from subscribing to every virtualizer update (e.g. on scroll).
-const virtualizerInstance = virtualizer ? virtualizer.value : undefined
-
-// Register each rendered row with the virtualizer so its actual height is measured (and re-measured on resize).
-function measureRow(el: Element | ComponentPublicInstance | null) {
-  // Pinned rows have no index, they sit outside the virtualized range.
-  if (el instanceof Element && el.hasAttribute(indexAttribute.value)) {
-    virtualizerInstance?.measureElement(el)
-  }
-}
-
-const measureRowRef = virtualizerInstance ? measureRow : undefined
-
-// An expanded `<tr>` belongs to its row's virtual item, so its height is added to the row's (measured by a custom `measureElement` if given). Maps it to its row's `<tr>`.
-const expandedRows = new WeakMap<Element, Element>()
-let expandedRowsObserver: ResizeObserver | undefined
-
-function measureRowElement(el: Element, entry: ResizeObserverEntry | undefined, instance: Virtualizer<Element, Element>) {
-  const measure = virtualizerProps.value.measureElement
-  const height = measure ? measure(el, entry, instance) : entry?.borderBoxSize?.[0]?.blockSize ?? (el as HTMLElement).offsetHeight
-  const expanded = el.nextElementSibling
-  return Math.round(height + (expanded && expandedRows.get(expanded) === el ? (expanded as HTMLElement).offsetHeight : 0))
-}
-
-function remeasureRow(el: Element | null | undefined) {
-  if (!el?.isConnected || !virtualizer || !el.hasAttribute(indexAttribute.value)) return
-  const instance = virtualizer.value
-  instance.resizeItem(instance.indexFromElement(el), instance.options.measureElement(el, undefined, instance))
-}
-
-function onExpandedRowMounted({ el }: VNode) {
-  if (!virtualizer || !(el instanceof Element) || !el.previousElementSibling) return
-  expandedRows.set(el, el.previousElementSibling)
-  remeasureRow(el.previousElementSibling)
-  if (typeof ResizeObserver === 'undefined') return
-  // Keep the row's size in sync when the expanded content resizes (e.g. async content).
-  expandedRowsObserver ??= new ResizeObserver(entries => entries.forEach(entry => remeasureRow(expandedRows.get(entry.target))))
-  expandedRowsObserver.observe(el)
-}
-
-function onExpandedRowUnmounted({ el }: VNode) {
-  if (!(el instanceof Element)) return
-  const row = expandedRows.get(el)
-  expandedRows.delete(el)
-  expandedRowsObserver?.unobserve(el)
-  // Collapsed while its row stays rendered: shrink it back to the row's own height.
-  remeasureRow(row)
-}
-
-onBeforeUnmount(() => expandedRowsObserver?.disconnect())
+// Measures each rendered row, and its expanded row, as it renders and when it resizes
+const vMeasure = createMeasureDirective(() => virtualizer)
 
 // TanStack's `FlexRender` passes an array returned by a column template to `h()` as if it were a component, so arrays are returned as they are.
 // A `cell` renders like TanStack's `<FlexRender :cell>`: `aggregatedCell` on aggregated cells, nothing on placeholder ones.
@@ -634,7 +607,7 @@ function onRowSelect(e: Event, row: TableRow<T>) {
   if (!props.onSelect || !row.getCanSelect()) {
     return
   }
-  if (isInteractive(e.target)) {
+  if (isInteractive(e) || isInPopup(e)) {
     return
   }
 
@@ -657,7 +630,7 @@ function onRowHover(e: Event, row: TableRow<T> | null) {
 }
 
 function onRowContextmenu(e: Event, row: TableRow<T>) {
-  if (!props.onContextmenu) {
+  if (!props.onContextmenu || isInPopup(e)) {
     return
   }
 
@@ -681,14 +654,27 @@ function getCellSpan(span: number) {
   return span > 1 ? span : undefined
 }
 
-function isInteractive(target: EventTarget | null) {
-  return target instanceof Element && !!target.closest('a, button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), [role~="button"], [role~="checkbox"], [role~="radio"], [role~="switch"], [role~="slider"]')
+// The path is read up to the row or cell that listens, so a table rendered in a popover still selects its rows.
+// It is fixed when the event fires, so a control that re-renders on press, like a checkbox's indicator, still counts.
+function isWithin(e: Event, selector: string) {
+  const path = e.composedPath()
+  const end = path.indexOf(e.currentTarget!)
+  return path.slice(0, end === -1 ? undefined : end).some(el => el instanceof Element && el.matches(selector))
+}
+
+function isInteractive(e: Event) {
+  return isWithin(e, 'a, button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), [role~="button"], [role~="checkbox"], [role~="radio"], [role~="switch"], [role~="slider"]')
+}
+
+// Popups render in place, so a click or key inside a menu or popover opened from a cell bubbles to its row and cell.
+function isInPopup(e: Event) {
+  return isWithin(e, '[popover], dialog')
 }
 
 let isPointerFocus = false
 
 function onCellMousedown(e: MouseEvent, cell: Cell<TableFeatures, T, unknown>) {
-  if (e.button !== 0 || isInteractive(e.target)) {
+  if (e.button !== 0 || isInteractive(e) || isInPopup(e)) {
     return
   }
   // Keep the drag from selecting text, then focus the cell ourselves. The pointer already set the selection,
@@ -709,7 +695,7 @@ const cellSelectionKeys: Record<string, CellSelectionDirection> = {
 }
 
 function onCellKeydown(e: KeyboardEvent) {
-  if (isInteractive(e.target)) {
+  if (isInteractive(e) || isInPopup(e)) {
     return
   }
   // Focus stays where it is, so a virtualized table doesn't scroll to the first row.
@@ -747,10 +733,10 @@ function onCellKeydown(e: KeyboardEvent) {
 function focusSelectedCell() {
   const focus = () => tableRef.value?.querySelector<HTMLElement>(':scope > tbody > tr > td[tabindex="0"]')?.focus()
   const rowId = tableApi.getFocusedCell()?.row.id
-  const index = virtualizerInstance && rowId !== undefined ? centerRows.value.findIndex(row => row.id === rowId) : -1
+  const index = virtualizer && rowId !== undefined ? bodyRows.value.findIndex(({ row, expanded }) => !expanded && row.id === rowId) : -1
   if (index >= 0) {
     // `auto` only scrolls when the row is out of view, the row renders on the next frame.
-    virtualizerInstance!.scrollToIndex(index, { align: 'auto' })
+    virtualizer!.scrollToIndex(index, { align: 'auto' })
     requestAnimationFrame(() => nextTick(focus))
     return
   }
@@ -763,14 +749,14 @@ function getCellSelectionListeners(cell: Cell<TableFeatures, T, unknown>) {
   }
   return {
     mousedown: (e: MouseEvent) => onCellMousedown(e, cell),
-    mouseenter: cell.getSelectionExtendHandler(),
+    mouseenter: (e: MouseEvent) => !isInPopup(e) && cell.getSelectionExtendHandler()(e),
     keydown: onCellKeydown,
     focus: () => onCellFocus(cell)
   }
 }
 
 const renderedRows = computed(() => {
-  const center = virtualizer ? virtualItems.value.map(item => centerRows.value[item.index]) : centerRows.value
+  const center = virtualizer ? virtualItems.value.map(item => bodyRows.value[item.index]).filter(entry => entry && !entry.expanded).map(entry => entry!.row) : centerRows.value
   return [...topRows.value, ...center, ...bottomRows.value].filter(row => !!row)
 })
 
@@ -973,10 +959,11 @@ defineExpose({
 </script>
 
 <template>
-  <DefineRowTemplate v-slot="{ row, index }">
+  <DefineRowTemplate v-slot="{ row, index, part }">
     <tr
-      :ref="measureRowRef"
-      :[indexAttribute]="index"
+      v-if="part !== 'expanded'"
+      v-measure="index"
+      :data-index="index"
       :data-selected="row.getIsSelected()"
       :data-selectable="isRowSelectable(row)"
       :data-expanded="row.getIsExpanded()"
@@ -1029,11 +1016,10 @@ defineExpose({
     </tr>
 
     <tr
-      v-if="row.getIsExpanded() && !!slots.expanded"
+      v-if="part !== 'row' && row.getIsExpanded() && !!slots.expanded"
+      v-measure="part ? index : undefined"
       data-slot="table-tr"
       :class="ui.tr({ class: [props.ui?.tr] })"
-      @vue:mounted="onExpandedRowMounted"
-      @vue:unmounted="onExpandedRowUnmounted"
     >
       <td :colspan="row.getVisibleCells().length" data-slot="table-td" :class="ui.td({ class: [props.ui?.td] })">
         <slot name="expanded" :row="row" />
@@ -1120,11 +1106,12 @@ defineExpose({
             <tr v-if="virtualPaddingTop > 0" :style="{ height: `${virtualPaddingTop}px` }" aria-hidden="true">
               <td :colspan="tableApi.getVisibleLeafColumns().length" />
             </tr>
-            <template v-for="virtualRow in virtualItems" :key="centerRows[virtualRow.index]?.id ?? `virtual-${virtualRow.index}`">
+            <template v-for="virtualRow in virtualItems" :key="virtualRow.key">
               <ReuseRowTemplate
-                v-if="centerRows[virtualRow.index]"
-                :row="centerRows[virtualRow.index]!"
+                v-if="bodyRows[virtualRow.index]"
+                :row="bodyRows[virtualRow.index]!.row"
                 :index="virtualRow.index"
+                :part="bodyRows[virtualRow.index]!.expanded ? 'expanded' : 'row'"
               />
             </template>
             <tr v-if="virtualPaddingBottom > 0" :style="{ height: `${virtualPaddingBottom}px` }" aria-hidden="true">

@@ -110,6 +110,7 @@ const statusItems = computed((): { label: string, value: string }[] => [
       <USelect
         :model-value="(statusColumn?.getFilterValue() as string | undefined) ?? 'all'"
         :items="statusItems"
+        aria-label="Filter by status"
         class="w-48 capitalize"
         :ui="{ item: 'capitalize' }"
         @update:model-value="statusColumn?.setFilterValue($event === 'all' ? undefined : $event)"

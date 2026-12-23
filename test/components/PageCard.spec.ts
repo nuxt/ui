@@ -1,3 +1,4 @@
+import { ref } from 'vue'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -5,12 +6,22 @@ import { renderEach } from '../component-render'
 import PageCard from '../../src/runtime/components/PageCard.vue'
 import theme from '#build/ui/page-card'
 import { requestIdleCallback } from '../../src/runtime/utils/prefetch'
+import fr from '../../src/runtime/locale/fr'
 
 describe('PageCard', () => {
-  const variants = Object.keys(theme.variants.variant) as any
+  // First in the file and unmounted after: `useLocale` is shared on the client
+  it('names the link from the locale without a title', async () => {
+    const wrapper = await mountSuspended(PageCard, {
+      props: { to: '/docs', description: 'Description' },
+      global: { provide: { [Symbol.for('nuxt-ui.locale-context')]: ref(fr) } }
+    })
+
+    expect(wrapper.find('a').attributes('aria-label')).toBe('Lien de la carte')
+
+    wrapper.unmount()
+  })
+
   const orientations = Object.keys(theme.variants.orientation) as any
-  const highlightColors = Object.keys(theme.variants.highlightColor) as any
-  const spotlightColors = Object.keys(theme.variants.spotlightColor) as any
 
   const props = {
     title: 'Title',
@@ -26,16 +37,11 @@ describe('PageCard', () => {
     ['with title', { props: { title: 'Title' } }],
     ['with description', { props: { description: 'Description' } }],
     ['with to', { props: { to: 'https://github.com/benjamincanac' } }],
-    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { ...props, variant } }]),
-    ...variants.map((variant: string) => [`with variant ${variant} to`, { props: { ...props, variant, to: 'https://github.com/benjamincanac' } }]),
-    ...variants.map((variant: string) => [`with variant ${variant} highlight`, { props: { ...props, variant, highlight: true } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation}`, { props: { ...props, orientation } }]),
     ...orientations.map((orientation: string) => [`with orientation ${orientation} reverse`, { props: { ...props, orientation, reverse: true } }]),
     ['with highlight', { props: { ...props, highlight: true } }],
-    ...highlightColors.map((highlightColor: string) => [`with highlight color ${highlightColor}`, { props: { ...props, highlight: true, highlightColor } }]),
     ['with highlight color neutral', { props: { ...props, highlight: true, highlightColor: 'neutral' } }],
     ['with spotlight', { props: { ...props, spotlight: true } }],
-    ...spotlightColors.map((spotlightColor: string) => [`with spotlight color ${spotlightColor}`, { props: { ...props, spotlight: true, spotlightColor } }]),
     ['with spotlight color neutral', { props: { ...props, spotlight: true, spotlightColor: 'neutral' } }],
     ['with class', { props: { ...props, class: 'rounded-xl' } }],
     ['with ui', { props: { ...props, ui: { title: 'font-bold' } } }],
@@ -135,5 +141,22 @@ describe('PageCard', () => {
     })
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  it('renders a button over the card when `onClick` is set without `to`', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(PageCard, {
+      props: { title: 'Title', description: 'Description', onClick },
+      attrs: { 'aria-describedby': 'hint' }
+    })
+
+    const buttons = wrapper.findAll('button[type="button"]')
+    expect(buttons.length).toBeGreaterThan(0)
+    expect(buttons[0]!.attributes('aria-label')).toBe('Title')
+    expect(buttons[0]!.attributes('aria-describedby')).toBe('hint')
+    expect(wrapper.attributes('aria-describedby')).toBeUndefined()
+
+    await buttons[0]!.trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 })

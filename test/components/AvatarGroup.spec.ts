@@ -5,7 +5,6 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import AvatarGroup from '../../src/runtime/components/AvatarGroup.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
-import theme from '#build/ui/avatar-group'
 
 const AvatarGroupWrapper = defineComponent({
   components: {
@@ -20,14 +19,9 @@ const AvatarGroupWrapper = defineComponent({
 })
 
 describe('AvatarGroup', () => {
-  const sizes = Object.keys(theme.variants.size) as any
-  const colors = Object.keys(theme.variants.color) as any
-
   renderEach(AvatarGroupWrapper, [
     // Props
     ['with max', { props: { max: 2 } }],
-    ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
-    ...colors.map((color: string) => [`with color ${color}`, { props: { color, max: 1 } }]),
     ['with as', { props: { as: 'span' } }],
     ['with class', { props: { class: 'justify-start' } }],
     ['with ui', { props: { ui: { base: 'rounded-lg' } } }],

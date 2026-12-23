@@ -6,66 +6,75 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 
 | Need | Component | Why |
 |---|---|---|
-| Confirmation dialog, focused task, form | `UModal` | Blocks page interaction, centered, draws focus |
-| Detail panel, settings, secondary content | `USlideover` | Slides from edge, doesn't feel as interruptive as modal |
-| Mobile-first bottom sheet | `UDrawer` | Natural mobile pattern, swipe to dismiss |
+| Focused task, form | `UDialog` | Blocks page interaction, centered, draws focus |
+| Confirmation ("Are you sure?") | `UAlertDialog` | Cancel and confirm buttons, an async confirm keeps it open |
+| Detail panel, settings, secondary content | `UDrawer` with `side="end"` | Slides from the edge, less interruptive than a dialog |
+| Mobile-first bottom sheet | `UDrawer` | Natural mobile pattern, swipe to dismiss, snap points |
 | Contextual info attached to a trigger | `UPopover` | No backdrop, positioned relative to trigger |
+| Preview on hover | `UHoverCard` | Opens on hover or focus, for a link preview |
 | Simple hover hint | `UTooltip` | Non-interactive, hover/focus only |
 
 ### Rules
-- Use `UModal` for destructive confirmations ("Are you sure you want to delete?")
-- Use `USlideover` for detail views in dashboards (email preview, user profile)
+- Use `UAlertDialog` for destructive confirmations, with `:confirm="{ label: 'Delete', color: 'error', onClick }"`
+- Use `UDrawer side="end" size="sm" close` for detail views in dashboards (email preview, user profile)
 - Use `UDrawer` for mobile navigation or action sheets
-- Use `USidebar` with `mode="drawer"` for a drawer-based mobile menu; `UModal` and `USlideover` don't expose a `mode` prop
-- For programmatic overlays, use `useOverlay()` instead of `v-model:open`
+- `USidebar` opens a drawer on mobile by default (`mode="drawer"`), `mode="dialog"` opens a dialog
+- For programmatic overlays, use `useOverlay()` instead of `v-model:open`, or the `controller` of the overlay to open it from anywhere
+- Popups render in place, in the browser's top layer: no portal and no `z-index` to manage
 - Never put interactive content (buttons, links) inside `UTooltip`
 
 ## Navigation
 
 | Need | Component | Why |
 |---|---|---|
-| Primary site/app navigation | `UNavigationMenu` | Horizontal (header) or vertical (sidebar) |
+| Primary site/app navigation | `UNavigationMenu` | Horizontal (header) or vertical (sidebar), children open in a panel |
+| Docs sidebar with nested sections | `UNavigationAccordion` | Children expand inline below their parent |
 | Switch between views on same page | `UTabs` | Content stays on page, no route change needed |
 | Show current location in hierarchy | `UBreadcrumb` | Nested page structures |
-| Search + keyboard-driven navigation | `UCommandPalette` | Power users, global search |
-| Contextual actions on a trigger element | `UDropdownMenu` | Right-click menus, action buttons |
+| Search + keyboard-driven navigation | `UCommand` | Power users, global search |
+| Contextual actions on a trigger element | `UMenu` | Action buttons, and right-click menus with its `#context` slot |
 | Step-by-step process | `UStepper` | Multi-step forms, wizards |
 
 ### Rules
 - Use `UNavigationMenu` with `orientation="vertical"` in sidebars, default horizontal in headers
+- Use `UNavigationAccordion` for long nested trees like a docs sidebar
 - Use `UTabs` when switching views that don't need their own URL
 - Use route-based navigation (`to` prop) when views should have shareable URLs
-- `UCommandPalette` is typically opened via `Cmd+K` shortcut — use `defineShortcuts` to wire it up
+- `UCommand` is typically opened via `Cmd+K` shortcut — use `defineShortcuts` to wire it up
 
 ## Inputs
 
 | Need | Component | Why |
 |---|---|---|
-| Small fixed list (< 10 items) | `USelect` | Native-like, simple, lightweight |
-| Searchable list, multiple selection, groups | `USelectMenu` | Rich dropdown with search, multi-select, grouped items |
-| Autocomplete / combobox (type + select) | `UInputMenu` | User can type freely AND pick from suggestions |
-| Free text entry | `UInput` | Plain text, email, password, search |
-| Multi-line text | `UTextarea` | With `autoresize` and `maxrows` |
-| Numeric value with +/- controls | `UInputNumber` | Min/max/step constraints |
-| Date selection | `UInputDate` | Calendar dropdown, supports ranges |
-| Time selection | `UInputTime` | Hour/minute picker, 12/24 hour |
-| Tags / multi-value free text | `UInputTags` | Chip-style input with max limit |
-| Verification code | `UPinInput` | Fixed-length code entry |
+| Pick from a list | `USelect` | Add `input` for a search field, `multiple` for several values |
+| Type to filter and pick from a list | `UCombobox` | The input filters the list, `create` adds a missing value |
+| Free text with suggestions | `UAutocomplete` | The text is the value, suggestions fill it |
+| Free text entry | `UInput` | Plain text, email, search |
+| Password | `UPasswordInput` | Input with a show/hide button |
+| Multi-line text | `UTextarea` | With `auto-resize` and `maxrows` |
+| Numeric value with +/- controls | `UNumberInput` | Min/max/step constraints, `format` for currency |
+| Date selection | `UDatePicker` | Typed input with a calendar popup, `mode="range"` for ranges |
+| Inline calendar | `UCalendar` | Always visible, ISO date strings |
+| Date or time typed in segments | `UDateInput`, `UTimeInput` | Keyboard-first segments |
+| Tags / multi-value free text | `UCombobox` | `multiple` + `allow-custom-value` |
+| Verification code | `UOtpInput` | Fixed-length code entry, one string value |
 | Boolean toggle | `USwitch` | On/off, enable/disable |
 | Boolean checkbox | `UCheckbox` | Single option with label |
 | Multiple choices from a list | `UCheckboxGroup` | Multiple selection, vertical or horizontal |
 | Single choice from a list (visible) | `URadioGroup` | All options visible, one selected |
+| Single choice as buttons | `USegmentedControl` | Two to five short options in a row |
 | Range value | `USlider` | Min/max with visual track |
+| Rating | `URating` | Stars, `max` sets the count |
 | Color value | `UColorPicker` | Hex/RGB/HSL picker |
-| File upload | `UFileUpload` | Button or drop area variants |
+| File upload | `UFileInput` | Button or drop area, the value is always a `File[]` |
 
 ### Rules
 - Use `UAuthForm` for login/signup pages — handles fields, social providers, validation, and layout out of the box
-- Use `USelect` for short, known lists (country, status, role)
-- Use `USelectMenu` when the list is long or needs search
-- Use `UInputMenu` when the user might want to type a value that's not in the list
-- Wrap all form inputs in `UFormField` for labels, descriptions, hints, and validation errors
-- Group related inline inputs with `UFieldGroup`
+- Use `USelect` for short, known lists (country, status, role), and `input` when the list is long
+- Use `UCombobox` when the user types to filter, `UAutocomplete` when any text is a valid value
+- Items are flat: `{ type: 'group', label, items }` for groups and `{ type: 'separator' }` between them. They use `value` and `label`, map other field names first
+- Wrap all form inputs in `UField` for labels, descriptions, hints, and validation errors. Put `required` on the input, not the field
+- Group related inline inputs with `UButtonGroup`
 
 ## Feedback
 
@@ -76,13 +85,14 @@ Decision matrices for choosing the right component. When in doubt, use the MCP `
 | App-wide announcement | `UBanner` | Sticky top bar, dismissible |
 | Loading state | `USkeleton` | Placeholder shimmer while loading |
 | Progress indicator | `UProgress` | Determinate or indeterminate progress |
-| Breakdown of a total | `UProgressGroup` | One bar split into colored segments that add up to `max` |
+| Reading in a range | `UMeter` | Storage used, a quota or a battery level |
+| Breakdown of a total | `UMeterGroup` | One bar split into colored segments that add up to `max` |
 
 ### Rules
 - Use `useToast()` for action feedback: "Item saved", "Email sent", "Error occurred"
 - Use `UAlert` for contextual warnings in forms or sections
 - Use `UBanner` for site-wide messages (maintenance, new feature)
-- Never use a toast for information the user needs to act on — use an alert or modal instead
+- Never use a toast for information the user needs to act on — use an alert or dialog instead
 
 ## Markdown
 
@@ -115,7 +125,7 @@ When rendering Markdown (for instance with Comark), **prefer Prose components** 
 | Centered content wrapper | `UContainer` | Max-width container |
 | Collapsible section | `UCollapsible` | Animated expand/collapse |
 | Accordion (multiple collapsibles) | `UAccordion` | FAQ, grouped collapsible content |
-| Resizable side-by-side panes | `USplitter` | IDE-style layouts, resizable sidebars |
+| Resizable side-by-side panes | `UResizable` | IDE-style layouts, resizable sidebars |
 
 ### Rules
 - Don't overuse `UCard` — plain content with spacing is often better than wrapping everything in cards

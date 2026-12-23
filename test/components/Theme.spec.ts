@@ -4,7 +4,6 @@ import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.
 import Theme from '../../src/runtime/components/Theme.vue'
 import { renderEach, componentRender } from '../component-render'
 import { h, ref, nextTick, defineComponent } from 'vue'
-import { TooltipProvider } from 'reka-ui'
 import Button from '../../src/runtime/components/Button.vue'
 import Badge from '../../src/runtime/components/Badge.vue'
 import Alert from '../../src/runtime/components/Alert.vue'
@@ -12,11 +11,11 @@ import Input from '../../src/runtime/components/Input.vue'
 import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import CheckboxGroup from '../../src/runtime/components/CheckboxGroup.vue'
 import Progress from '../../src/runtime/components/Progress.vue'
-import FileUpload from '../../src/runtime/components/FileUpload.vue'
+import FileInput from '../../src/runtime/components/FileInput.vue'
 import Tooltip from '../../src/runtime/components/Tooltip.vue'
 import Form from '../../src/runtime/components/Form.vue'
-import FormField from '../../src/runtime/components/FormField.vue'
-import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
+import Field from '../../src/runtime/components/Field.vue'
+import ButtonGroup from '../../src/runtime/components/ButtonGroup.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import AvatarGroup from '../../src/runtime/components/AvatarGroup.vue'
 import type { ButtonProps } from '../../src/runtime/types'
@@ -41,7 +40,7 @@ describe('Theme', () => {
       [
         'with theme applied to button base slot',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
         slots: { default: () => [h(Button, { label: 'Button' })] }
       } satisfies CaseOptions,
       ['px-[1.234rem]', 'text-[#ff0]']
@@ -49,23 +48,23 @@ describe('Theme', () => {
       [
         'with ui prop taking priority over theme',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
-        slots: { default: () => [h(Button, { label: 'Button', ui: { base: 'px-[2.234rem]' } })] }
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
+        slots: { default: () => [h(Button, { label: 'Button', ui: { root: 'px-[2.234rem]' } })] }
       } satisfies CaseOptions,
       ['px-[2.234rem]']
       ],
       [
         'with nested theme overriding outer theme',
       {
-        props: { ui: { button: { label: 'text-[#ff0]', base: 'px-[1.234rem]' } } },
-        slots: { default: () => [h(Theme, { ui: { button: { label: 'text-[#000]', base: 'px-[2.234rem]' } } }, () => [h(Button, { label: 'Button' })])] }
+        props: { ui: { button: { label: 'text-[#ff0]', root: 'px-[1.234rem]' } } },
+        slots: { default: () => [h(Theme, { ui: { button: { label: 'text-[#000]', root: 'px-[2.234rem]' } } }, () => [h(Button, { label: 'Button' })])] }
       } satisfies CaseOptions,
       ['px-[2.234rem]', 'text-[#000]']
       ],
       [
         'with theme applied to badge',
       {
-        props: { ui: { badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { badge: { root: 'rounded-[1.234rem]' } } },
         slots: { default: () => [h(Badge, { label: 'Badge' })] }
       } satisfies CaseOptions,
       ['rounded-[1.234rem]']
@@ -81,7 +80,7 @@ describe('Theme', () => {
       [
         'with theme applied to multiple component types',
       {
-        props: { ui: { button: { base: 'px-[1.234rem]' }, badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { button: { root: 'px-[1.234rem]' }, badge: { root: 'rounded-[1.234rem]' } } },
         slots: {
           default: () => [
             h(Button, { label: 'Button' }),
@@ -94,7 +93,7 @@ describe('Theme', () => {
       [
         'with theme not affecting unrelated component',
       {
-        props: { ui: { badge: { base: 'rounded-[1.234rem]' } } },
+        props: { ui: { badge: { root: 'rounded-[1.234rem]' } } },
         slots: { default: () => [h(Button, { label: 'Button' })] }
       } satisfies CaseOptions,
       []
@@ -113,7 +112,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'test-theme-class' } }">
+        <Theme :ui="{ button: { root: 'test-theme-class' } }">
           <Button label="Themed" />
         </Theme>
       `
@@ -126,8 +125,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Button label="Themed" :ui="{ base: 'rounded-none' }" />
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Button label="Themed" :ui="{ root: 'rounded-none' }" />
         </Theme>
       `
     })
@@ -142,8 +141,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Theme :ui="{ button: { base: 'rounded-xl' } }">
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Theme :ui="{ button: { root: 'rounded-xl' } }">
             <Button label="Themed" />
           </Theme>
         </Theme>
@@ -160,9 +159,9 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full shadow-lg' } }">
-          <Theme :ui="{ button: { base: 'rounded-xl ring-2' } }">
-            <Theme :ui="{ button: { base: 'rounded-none' } }">
+        <Theme :ui="{ button: { root: 'rounded-full shadow-lg' } }">
+          <Theme :ui="{ button: { root: 'rounded-xl ring-2' } }">
+            <Theme :ui="{ button: { root: 'rounded-none' } }">
               <Button label="Themed" />
             </Theme>
           </Theme>
@@ -182,7 +181,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'p-3' } }">
+        <Theme :ui="{ button: { root: 'p-3' } }">
           <Button icon="i-lucide-plus" square />
         </Theme>
       `
@@ -197,8 +196,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'rounded-full' } }">
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-xl' } } } }">
+        <Theme :ui="{ button: { root: 'rounded-full' } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-xl' } } } }">
             <Button label="Soft" variant="soft" />
           </Theme>
         </Theme>
@@ -214,8 +213,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :props="{ button: { ui: { base: 'rounded-full shadow-lg' } } }">
-          <Button label="Themed" :ui="{ base: 'rounded-none' }" />
+        <Theme :props="{ button: { ui: { root: 'rounded-full shadow-lg' } } }">
+          <Button label="Themed" :ui="{ root: 'rounded-none' }" />
         </Theme>
       `
     })
@@ -229,7 +228,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :ui="{ button: { base: 'shared-theme-class' } }">
+        <Theme :ui="{ button: { root: 'shared-theme-class' } }">
           <Button label="First" />
           <Button label="Second" />
         </Theme>
@@ -247,7 +246,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button, Badge },
       template: `
-        <Theme :ui="{ button: { base: 'button-theme-class' }, badge: { base: 'badge-theme-class' } }">
+        <Theme :ui="{ button: { root: 'button-theme-class' }, badge: { root: 'badge-theme-class' } }">
           <Button label="Themed Button" />
           <Badge label="Themed Badge" />
         </Theme>
@@ -263,7 +262,7 @@ describe('Theme', () => {
       components: { Theme, Button },
       template: `
         <div>
-          <Theme :ui="{ button: { base: 'inside-theme-class' } }">
+          <Theme :ui="{ button: { root: 'inside-theme-class' } }">
             <Button label="Inside" class="inside-btn" />
           </Theme>
           <Button label="Outside" class="outside-btn" />
@@ -276,7 +275,7 @@ describe('Theme', () => {
   })
 
   test('reacts to theme prop changes', async () => {
-    const ui = ref<any>({ button: { base: 'initial-class' } })
+    const ui = ref<any>({ button: { root: 'initial-class' } })
 
     const wrapper = await mountSuspended({
       components: { Theme, Button },
@@ -290,7 +289,7 @@ describe('Theme', () => {
 
     expect(wrapper.find('button').classes()).toContain('initial-class')
 
-    ui.value = { button: { base: 'updated-class' } }
+    ui.value = { button: { root: 'updated-class' } }
     await nextTick()
 
     expect(wrapper.find('button').classes()).toContain('updated-class')
@@ -395,16 +394,14 @@ describe('Theme', () => {
   // tooltip defaults, and the inner's button override applies only locally.
   test('nested :props inherits across different components', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip, Button },
+      components: { Theme, Tooltip, Button },
       template: `
         <Theme :props="{ tooltip: { arrow: true }, button: { color: 'error', variant: 'soft' } }">
-          <TooltipProvider>
-            <Theme :props="{ button: { color: 'success' } }">
-              <Tooltip text="Inner tooltip" :open="true" :portal="false">
-                <Button label="Inner" class="inner-btn" />
-              </Tooltip>
-            </Theme>
-          </TooltipProvider>
+          <Theme :props="{ button: { color: 'success' } }">
+            <Tooltip text="Inner tooltip" :open="true">
+              <Button label="Inner" class="inner-btn" />
+            </Tooltip>
+          </Theme>
         </Theme>
       `
     })
@@ -447,7 +444,7 @@ describe('Theme', () => {
       template: `
         <Theme
           :props="{ button: { color: 'error', variant: 'soft' } }"
-          :ui="{ button: { base: 'rounded-full' } }"
+          :ui="{ button: { root: 'rounded-full' } }"
         >
           <Button label="Both" />
         </Theme>
@@ -492,18 +489,16 @@ describe('Theme', () => {
     expect(classes).not.toContain('rounded-full')
   })
 
-  // Boolean values supplied via `:props` must reach a Reka primitive root through
+  // Boolean values supplied via `:props` must reach a UI SDK root through
   // `useForwardProps`. This is the path where Vue's auto-casting of unset Boolean
   // props would otherwise turn the proxy result into `false` and silently swallow
   // the theme value — the test pins down that the proxy + forwarder cooperate.
-  test(':props forwards a boolean to a reka primitive root (tooltip arrow)', async () => {
+  test(':props forwards a boolean to a UI SDK root (tooltip arrow)', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip },
+      components: { Theme, Tooltip },
       template: `
         <Theme :props="{ tooltip: { arrow: true } }">
-          <TooltipProvider>
-            <Tooltip text="Themed" :open="true" :portal="false" />
-          </TooltipProvider>
+          <Tooltip text="Themed" :open="true" />
         </Theme>
       `
     })
@@ -512,16 +507,14 @@ describe('Theme', () => {
   })
 
   // Without a `<UTheme :props>` ancestor, an unset Boolean prop must stay unset
-  // so the underlying Reka primitive's own default applies. The proxy gates the
+  // so the underlying UI SDK root's own default applies. The proxy gates the
   // `_props` fallback on `withDefaults` having a real default, otherwise Vue's
   // auto-cast `false` would leak through.
-  test('bare component does not pass Vue auto-cast `false` to reka primitive', async () => {
+  test('bare component does not pass Vue auto-cast `false` to a UI SDK root', async () => {
     const wrapper = await mountSuspended({
-      components: { TooltipProvider, Tooltip },
+      components: { Tooltip },
       template: `
-        <TooltipProvider>
-          <Tooltip text="Bare" :open="true" :portal="false" />
-        </TooltipProvider>
+        <Tooltip text="Bare" :open="true" />
       `
     })
 
@@ -530,43 +523,43 @@ describe('Theme', () => {
 
   // `useFormField` must receive the raw `_props` rather than the
   // `useComponentProps` proxy, otherwise `<UTheme :props>` defaults would shadow
-  // values injected by `<UFormField>` (size, name, disabled, error...). This test
-  // locks down the precedence: explicit FormField context > `<UTheme :props>`.
-  test(':props on a child of <UFormField> still honors field injection', async () => {
+  // values injected by `<UField>` (size, name, disabled, error...). This test
+  // locks down the precedence: explicit Field context > `<UTheme :props>`.
+  test(':props on a child of <UField> still honors field injection', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, Checkbox },
+      components: { Theme, Field, Checkbox },
       template: `
         <Theme :props="{ checkbox: { color: 'success', size: 'xs' } }">
-          <FormField label="Accept" size="xl">
+          <Field label="Accept" size="xl">
             <Checkbox model-value />
-          </FormField>
+          </Field>
         </Theme>
       `
     })
 
     // theme `color` flows through the proxy onto the checkbox
     expect(wrapper.html()).toContain('[--ui-accent:var(--ui-success)]')
-    // FormField label is wired up
+    // Field label is wired up
     expect(wrapper.text()).toContain('Accept')
-    // FormField-injected `size` (xl) wins over `<UTheme :props>` size (xs).
+    // Field-injected `size` (xl) wins over `<UTheme :props>` size (xs).
     // `useFormField` reads `_props.size` (raw, undefined here) so it falls back
-    // to the FormField context — proving the proxy isn't shadowing field injection.
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).toContain('[--ui-control-box:var(--ui-control-box-xl)]')
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).not.toContain('[--ui-control-box:var(--ui-control-box-xs)]')
+    // to the Field context — proving the proxy isn't shadowing field injection.
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).toContain('[--ui-control-box:var(--ui-control-box-xl)]')
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).not.toContain('[--ui-control-box:var(--ui-control-box-xs)]')
   })
 
-  // FormField validation errors must always win over `<UTheme :props>` color.
+  // Field validation errors must always win over `<UTheme :props>` color.
   // `useFormField` reads raw `_props` and short-circuits to `'error'` when a
   // validation message is present, so the proxy fallback in
   // `color: color.value ?? props.color` never runs.
-  test('FormField validation error overrides :props color', async () => {
+  test('Field validation error overrides :props color', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, Checkbox },
+      components: { Theme, Field, Checkbox },
       template: `
         <Theme :props="{ checkbox: { color: 'success' } }">
-          <FormField label="Required" error="This field is required">
+          <Field label="Required" error="This field is required">
             <Checkbox model-value />
-          </FormField>
+          </Field>
         </Theme>
       `
     })
@@ -589,7 +582,7 @@ describe('Theme', () => {
       `
     })
 
-    expect(wrapper.find('[data-slot="checkbox"]').classes()).toContain('[--ui-accent:var(--ui-primary)]')
+    expect([...wrapper.find('[data-slot="checkbox-container"]').element.parentElement!.classList]).toContain('[--ui-accent:var(--ui-primary)]')
     expect(wrapper.find('button[role="checkbox"]').classes()).toContain('ring-accent')
     expect(wrapper.find('button[role="checkbox"]').classes()).not.toContain('ring-strong')
   })
@@ -599,17 +592,17 @@ describe('Theme', () => {
   // the template kept binding the raw `useFormField` ref.
   test(':props disabled disables a control instead of only styling it', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FileUpload },
+      components: { Theme, FileInput },
       template: `
-        <Theme :props="{ fileUpload: { disabled: true } }">
-          <FileUpload />
+        <Theme :props="{ fileInput: { disabled: true } }">
+          <FileInput />
         </Theme>
       `
     })
 
     expect(wrapper.html()).toContain('cursor-not-allowed')
     expect(wrapper.find('input[type="file"]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('[data-slot="file-upload-base"]').attributes('tabindex')).toBe('-1')
+    expect(wrapper.find('[data-slot="file-input-trigger"]').attributes('disabled')).toBeDefined()
   })
 
   // `<UForm disabled>` is the closer context and must keep winning over an
@@ -667,28 +660,28 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, CheckboxGroup },
       template: `
-        <Theme :props="{ checkboxGroup: { ui: { base: 'rounded-full' } } }">
-          <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :ui="{ base: 'shadow-lg' }" />
+        <Theme :props="{ checkboxGroup: { ui: { checkbox: 'rounded-full' } } }">
+          <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :ui="{ checkbox: 'shadow-lg' }" />
         </Theme>
       `
     })
 
-    const base = wrapper.find('[data-slot="checkbox-base"]').classes()
-    expect(base).toContain('rounded-full')
-    expect(base).toContain('shadow-lg')
+    const checkbox = wrapper.find('button[role="checkbox"]').classes()
+    expect(checkbox).toContain('rounded-full')
+    expect(checkbox).toContain('shadow-lg')
   })
 
-  // The group resolves `color` once and hands it to every child, so a FormField
+  // The group resolves `color` once and hands it to every child, so a Field
   // validation error has to beat `<UTheme :props>` on the items too, not just on
   // the group root.
-  test('FormField error overrides :props color on a checkbox group', async () => {
+  test('Field error overrides :props color on a checkbox group', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FormField, CheckboxGroup },
+      components: { Theme, Field, CheckboxGroup },
       template: `
         <Theme :props="{ checkboxGroup: { color: 'success' } }">
-          <FormField label="Pick one" error="This field is required">
+          <Field label="Pick one" error="This field is required">
             <CheckboxGroup :items="[{ label: 'A', value: 'a' }]" :model-value="['a']" />
-          </FormField>
+          </Field>
         </Theme>
       `
     })
@@ -697,19 +690,19 @@ describe('Theme', () => {
     expect(wrapper.html()).not.toContain('[--ui-accent:var(--ui-success)]')
   })
 
-  // `useFieldGroup` shares the same closer-context-wins fallback as
-  // `useFormField` (`_props.size ?? fieldGroup.size`). A child Button inside
-  // `<UFieldGroup>` must take its size from the wrapping group, not from
+  // `useButtonGroup` shares the same closer-context-wins fallback as
+  // `useFormField` (`_props.size ?? buttonGroup.size`). A child Button inside
+  // `<UButtonGroup>` must take its size from the wrapping group, not from
   // `<UTheme :props="{ button: { size } }">`. Regressed once when components
-  // were passing the proxy `props` to `useFieldGroup` instead of `_props`.
-  test('FieldGroup size wins over :props button size', async () => {
+  // were passing the proxy `props` to `useButtonGroup` instead of `_props`.
+  test('ButtonGroup size wins over :props button size', async () => {
     const wrapper = await mountSuspended({
-      components: { Theme, FieldGroup, Button },
+      components: { Theme, ButtonGroup, Button },
       template: `
         <Theme :props="{ button: { size: 'xs' } }">
-          <FieldGroup size="xl">
+          <ButtonGroup size="xl">
             <Button label="Save" />
-          </FieldGroup>
+          </ButtonGroup>
         </Theme>
       `
     })
@@ -742,17 +735,15 @@ describe('Theme', () => {
     })
   })
 
-  test('reactivity: toggling a boolean in :props re-renders the reka primitive', async () => {
+  test('reactivity: toggling a boolean in :props re-renders the UI SDK root', async () => {
     const themeProps = ref<{ tooltip: { arrow?: boolean } }>({ tooltip: { arrow: false } })
 
     const wrapper = await mountSuspended({
-      components: { Theme, TooltipProvider, Tooltip },
+      components: { Theme, Tooltip },
       setup: () => ({ themeProps }),
       template: `
         <Theme :props="themeProps">
-          <TooltipProvider>
-            <Tooltip text="Themed" :open="true" :portal="false" />
-          </TooltipProvider>
+          <Tooltip text="Themed" :open="true" />
         </Theme>
       `
     })
@@ -767,7 +758,7 @@ describe('Theme', () => {
 
   test(':variants and :icons are typed after the themes and the icon keys', () => {
     const variants: ThemeVariants = {
-      button: { variant: { soft: { base: 'rounded-full' } }, color: { tertiary: { base: '[--ui-accent:var(--ui-tertiary)]' } } }
+      button: { variant: { soft: { root: 'rounded-full' } }, color: { tertiary: { root: '[--ui-accent:var(--ui-tertiary)]' } } }
     }
     const icons: ThemeIcons = { close: 'i-lucide-circle-x', custom: 'i-lucide-star' }
 
@@ -781,7 +772,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' } } } }">
           <Button label="Soft" variant="soft" />
           <Button label="Solid" />
         </Theme>
@@ -797,7 +788,7 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { color: { tertiary: { base: '[--ui-accent:var(--ui-tertiary)]' } } } }">
+        <Theme :variants="{ button: { color: { tertiary: { root: '[--ui-accent:var(--ui-tertiary)]' } } } }">
           <Button label="Tertiary" color="tertiary" />
         </Theme>
       `
@@ -810,8 +801,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' }, outline: { base: 'rounded-none' } } } }">
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-xl' } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' }, outline: { root: 'rounded-none' } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-xl' } } } }">
             <Button label="Soft" variant="soft" />
             <Button label="Outline" variant="outline" />
           </Theme>
@@ -829,8 +820,8 @@ describe('Theme', () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button },
       template: `
-        <Theme :variants="{ button: { variant: { soft: { base: ['rounded-full', 'shadow-lg'] } } } }">
-          <Theme :variants="{ button: { variant: { soft: { base: ['rounded-xl'] } } } }">
+        <Theme :variants="{ button: { variant: { soft: { root: ['rounded-full', 'shadow-lg'] } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: ['rounded-xl'] } } } }">
             <Button label="Soft" variant="soft" />
           </Theme>
         </Theme>
@@ -848,7 +839,7 @@ describe('Theme', () => {
       components: { Theme, Button },
       template: `
         <div>
-          <Theme :variants="{ button: { variant: { soft: { base: 'rounded-full' } } } }">
+          <Theme :variants="{ button: { variant: { soft: { root: 'rounded-full' } } } }">
             <Button label="Inside" variant="soft" />
           </Theme>
           <Button label="Outside" variant="soft" />

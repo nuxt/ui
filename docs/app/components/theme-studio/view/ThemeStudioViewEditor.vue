@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuItem, EditorEmojiMenuItem, EditorMentionMenuItem, EditorSuggestionMenuItem, EditorToolbarItem } from '@nuxt/ui'
+import type { MenuItem, EditorEmojiMenuItem, EditorMentionMenuItem, EditorSuggestionMenuItem, EditorToolbarItem } from '@nuxt/ui'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 import { Emoji, gitHubEmojis } from '@tiptap/extension-emoji'
 import { upperFirst } from 'scule'
@@ -125,7 +125,7 @@ const markItems = [{
   tooltip: { text: 'Code' }
 }]
 
-const toolbarItems = computed<EditorToolbarItem[][]>(() => [[{
+const toolbarItems = computed<EditorToolbarItem[]>(() => [{
   kind: 'undo',
   icon: studioIcons.undo,
   tooltip: { text: 'Undo' }
@@ -133,50 +133,61 @@ const toolbarItems = computed<EditorToolbarItem[][]>(() => [[{
   kind: 'redo',
   icon: studioIcons.redo,
   tooltip: { text: 'Redo' }
-}], [{
+}, {
+  type: 'separator'
+}, {
   icon: studioIcons.heading,
   tooltip: { text: 'Headings' },
-  content: { align: 'start' },
+  menu: { content: { align: 'start' } },
   items: headingItems
-}, ...blockItems.value.map(({ label, ...item }) => ({ ...item, tooltip: { text: label } }))], markItems])
+}, ...blockItems.value.map(({ label, ...item }) => ({ ...item, tooltip: { text: label } })), {
+  type: 'separator'
+}, ...markItems])
 
-const bubbleToolbarItems = computed<EditorToolbarItem[][]>(() => [[{
+const bubbleToolbarItems = computed<EditorToolbarItem[]>(() => [{
   label: 'Turn into',
   trailingIcon: appConfig.ui.icons.chevronDown,
   activeColor: 'neutral',
   activeVariant: 'ghost',
   tooltip: { text: 'Turn into' },
-  content: { align: 'start' },
+  menu: { content: { align: 'start' } },
   ui: { label: 'text-xs' },
   items: [{
-    type: 'label',
-    label: 'Turn into'
-  }, {
+    type: 'group',
+    label: 'Turn into',
+    items: [{
+      kind: 'paragraph',
+      label: 'Paragraph',
+      icon: studioIcons.text
+    }, ...headingItems, ...blockItems.value]
+  }]
+}, {
+  type: 'separator'
+}, ...markItems, {
+  type: 'separator'
+}, {
+  slot: 'link' as const,
+  icon: studioIcons.link,
+  tooltip: { text: 'Link' }
+}])
+
+const suggestionItems = computed<EditorSuggestionMenuItem[]>(() => [{
+  type: 'group',
+  label: 'Style',
+  items: [{
     kind: 'paragraph',
     label: 'Paragraph',
     icon: studioIcons.text
   }, ...headingItems, ...blockItems.value]
-}], markItems, [{
-  slot: 'link' as const,
-  icon: studioIcons.link,
-  tooltip: { text: 'Link' }
-}]])
-
-const suggestionItems = computed<EditorSuggestionMenuItem[][]>(() => [[{
-  type: 'label',
-  label: 'Style'
 }, {
-  kind: 'paragraph',
-  label: 'Paragraph',
-  icon: studioIcons.text
-}, ...headingItems, ...blockItems.value], [{
-  type: 'label',
-  label: 'Insert'
-}, {
-  kind: 'horizontalRule',
-  label: 'Horizontal Rule',
-  icon: 'i-lucide-separator-horizontal'
-}]])
+  type: 'group',
+  label: 'Insert',
+  items: [{
+    kind: 'horizontalRule',
+    label: 'Horizontal Rule',
+    icon: 'i-lucide-separator-horizontal'
+  }]
+}])
 
 const mentionItems: EditorMentionMenuItem[] = [
   { label: 'benjamincanac', avatar: { src: 'https://github.com/benjamincanac.png', loading: 'lazy' as const } },
@@ -186,9 +197,6 @@ const mentionItems: EditorMentionMenuItem[] = [
 ]
 
 const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.name.startsWith('regional_indicator_'))
-
-// Both menus portal out of the pane, which otherwise clips them.
-const appendToBody = import.meta.client ? () => document.body : undefined
 
 // CollaborationUsers without the Y.js room: initials tinted per user. The
 // template squares these off with a hardcoded `rounded-md` in its app.config,
@@ -202,21 +210,25 @@ const collaborators = [
 
 const selectedNode = ref<{ node: JSONContent, pos: number }>()
 
-function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
+function dragHandleItems(editor: Editor): MenuItem[] {
   if (!selectedNode.value?.node?.type) {
     return []
   }
 
   const pos = selectedNode.value.pos
 
-  return mapEditorItems(editor, [[{
-    type: 'label',
-    label: upperFirst(selectedNode.value.node.type)
+  return mapEditorItems(editor, [{
+    type: 'group',
+    label: upperFirst(selectedNode.value.node.type),
+    items: [{
+      type: 'submenu',
+      label: 'Turn into',
+      icon: 'i-lucide-repeat-2',
+      items: [{ kind: 'paragraph', label: 'Paragraph', icon: studioIcons.text }, ...headingItems, ...blockItems.value]
+    }]
   }, {
-    label: 'Turn into',
-    icon: 'i-lucide-repeat-2',
-    children: [{ kind: 'paragraph', label: 'Paragraph', icon: studioIcons.text }, ...headingItems, ...blockItems.value]
-  }], [{
+    type: 'separator'
+  }, {
     kind: 'duplicate',
     pos,
     label: 'Duplicate',
@@ -231,12 +243,14 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
     pos,
     label: 'Move down',
     icon: appConfig.ui.icons.arrowDown
-  }], [{
+  }, {
+    type: 'separator'
+  }, {
     kind: 'delete',
     pos,
     label: 'Delete',
     icon: studioIcons.trash
-  }]]) as DropdownMenuItem[][]
+  }]) as MenuItem[]
 }
 </script>
 
@@ -313,9 +327,9 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
 
         <UEditorSuggestionMenu :editor="editor" :items="suggestionItems" />
 
-        <UEditorMentionMenu :editor="editor" :items="mentionItems" :append-to="appendToBody" />
+        <UEditorMentionMenu :editor="editor" :items="mentionItems" />
 
-        <UEditorEmojiMenu :editor="editor" :items="emojiItems" :append-to="appendToBody" />
+        <UEditorEmojiMenu :editor="editor" :items="emojiItems" />
 
         <UEditorDragHandle v-slot="{ ui, onClick }" :editor="editor" @node-change="selectedNode = $event">
           <UButton
@@ -332,12 +346,11 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
             }"
           />
 
-          <UDropdownMenu
+          <UMenu
             v-slot="{ open }"
-            :modal="false"
             :items="dragHandleItems(editor)"
             :content="{ side: 'left' }"
-            :ui="{ content: 'w-48', label: 'text-xs' }"
+            :ui="{ content: 'w-48', groupLabel: 'text-xs' }"
             @update:open="editor.chain().setMeta('lockDragHandle', $event).run()"
           >
             <UButton
@@ -350,7 +363,7 @@ function dragHandleItems(editor: Editor): DropdownMenuItem[][] {
               :class="ui.handle()"
               aria-label="Block actions"
             />
-          </UDropdownMenu>
+          </UMenu>
         </UEditorDragHandle>
       </UEditor>
 

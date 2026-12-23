@@ -24,11 +24,9 @@ const items = ref([
   }
 ] satisfies SelectItem[])
 
-const value = ref(items.value[0]?.value)
-
-const icon = computed(() => items.value.find(item => item.value === value.value)?.icon)
+const value = ref('backlog')
 </script>
 
 <template>
-  <USelect v-model="value" :items="items" value-key="value" :icon="icon" class="w-48" />
+  <USelect v-model="value" :items="items" aria-label="Status" value-icon class="w-48" />
 </template>

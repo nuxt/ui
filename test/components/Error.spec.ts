@@ -31,7 +31,6 @@ describe('Error', () => {
     ['with class', { props: { ...props, class: 'min-h-full' } }],
     ['with ui', { props: { ...props, ui: { links: 'mt-16' } } }],
     // Slots
-    ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with leading slot', { props, slots: { leading: () => 'Leading slot' } }],
     ['with statusCode slot', { props, slots: { statusCode: () => 'Status code slot' } }],
     ['with statusMessage slot', { props, slots: { statusMessage: () => 'Status message slot' } }],

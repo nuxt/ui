@@ -17,19 +17,19 @@ const items: StepperItem[] = [
   }
 ]
 
-const active = ref(0)
+const active = ref<string | null>('0')
 
 // Note: This is for demonstration purposes only. Don't do this at home.
 onMounted(() => {
   setInterval(() => {
-    active.value = (active.value + 1) % items.length
+    active.value = String((Number(active.value) + 1) % items.length)
   }, 2000)
 })
 </script>
 
 <template>
   <UStepper v-model="active" :items="items" class="w-full">
-    <template #content="{ item }">
+    <template #panel="{ item }">
       <Placeholder class="aspect-video">
         This is the {{ item?.title }} step.
       </Placeholder>

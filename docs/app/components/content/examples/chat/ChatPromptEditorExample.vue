@@ -31,9 +31,6 @@ const modes = [
   { label: 'Auto mode', value: 'auto', icon: 'i-lucide-zap' }
 ] satisfies SelectItem[]
 
-// SSR-safe target so the menus aren't clipped by overflow
-const appendToBody = import.meta.client ? () => document.body : undefined
-
 function onSubmit() {
   console.log('submit', input.value, attachments.value)
 
@@ -69,8 +66,8 @@ function onSubmit() {
           addKeyboardShortcuts: () => ({ Enter: () => (submit(), true) })
         })]"
       >
-        <UEditorMentionMenu :editor="editor" char="@" plugin-key="mention" :items="files" :append-to="appendToBody" />
-        <UEditorMentionMenu :editor="editor" char="/" plugin-key="command" :items="commands" :append-to="appendToBody" />
+        <UEditorMentionMenu :editor="editor" char="@" :items="files" />
+        <UEditorMentionMenu :editor="editor" char="/" :items="commands" />
       </UEditor>
     </template>
 
@@ -91,10 +88,10 @@ function onSubmit() {
           v-model="mode"
           :items="modes"
           :icon="modes.find(item => item.value === mode)?.icon"
+          aria-label="Mode"
           color="neutral"
           variant="ghost"
           size="sm"
-          square
         />
 
         <UChatPromptSubmit size="sm" :disabled="!input.trim() && !attachments.length" />

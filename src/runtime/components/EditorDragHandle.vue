@@ -54,6 +54,7 @@ import { reactiveOmit } from '@vueuse/core'
 import { defu } from 'defu'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { useLocale } from '../composables/useLocale'
 import { buildFloatingUIMiddleware } from '../utils/editor'
 import { transformUI } from '../utils'
 import { tv } from '../utils/tv'
@@ -69,6 +70,8 @@ const _props = withDefaults(defineProps<EditorDragHandleProps>(), {
 defineSlots<EditorDragHandleSlots>()
 const emit = defineEmits<EditorDragHandleEmits>()
 
+const { t } = useLocale()
+
 const props = useComponentProps('editorDragHandle', _props, theme)
 
 const dragHandleProps = useForwardProps(props, ['pluginKey', 'nested', 'nestedOptions', 'onElementDragEnd', 'onElementDragStart', 'getReferencedVirtualElement'])
@@ -79,6 +82,12 @@ const overrides = useComponentOverrides((ui: EditorDragHandle['AppConfig']['ui']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
+
+// `root` styles the drag handle itself, it must not reach the button's own `root`
+const buttonUi = computed(() => {
+  const { root: _root, ...rest } = transformUI(ui.value, props.ui)
+  return rest
+})
 
 const floatingUIOptions = computed(() => defu(props.options, {
   strategy: 'absolute' as Strategy,
@@ -162,12 +171,13 @@ function onClick() {
       <UButton
         v-bind="{
           ...buttonProps,
-          icon: props.icon || appConfig.ui.icons.drag,
+          'icon': props.icon || appConfig.ui.icons.drag,
+          'aria-label': t('editorDragHandle.label'),
           ...$attrs
         }"
         data-slot="editor-drag-handle-handle"
         :class="ui.handle({ class: [props.ui?.handle, props.class] })"
-        :ui="transformUI(ui, props.ui)"
+        :ui="buttonUi"
       />
     </slot>
   </DragHandle>

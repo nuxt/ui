@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const shortcuts = [
-  { label: 'Search', keys: ['meta', 'K'] },
-  { label: 'Quick actions', keys: ['meta', 'J'] },
-  { label: 'New file', keys: ['meta', 'N'] },
-  { label: 'Save', keys: ['meta', 'S'] },
-  { label: 'Toggle sidebar', keys: ['meta', 'B'] }
+  { label: 'Search', keys: ['mod', 'K'] },
+  { label: 'Quick actions', keys: ['mod', 'J'] },
+  { label: 'New file', keys: ['mod', 'N'] },
+  { label: 'Save', keys: ['mod', 'S'] },
+  { label: 'Toggle sidebar', keys: ['mod', 'B'] }
 ]
 </script>
 

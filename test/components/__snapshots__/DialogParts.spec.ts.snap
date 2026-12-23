@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Dialog parts > renders the DOM the app arranges 1`] = `
+"<button data-slot="dialog-trigger" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] px-(--ui-control-px) py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height)" id="ui-sdk-v-0-0-0-trigger" aria-haspopup="dialog" aria-controls="ui-sdk-v-0-0-0-content" data-open="" type="button">
+  <!--v-if-->Open
+  <!--v-if-->
+</button>
+<div class="fixed inset-0 bg-backdrop transition-opacity duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0" data-slot="dialog-backdrop" role="presentation" data-open=""></div>
+<div class="fixed inset-0 flex flex-col bg-overlay divide-y divide-default focus:outline-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-viewport:data-[presentation=dialog]:relative data-viewport:data-[presentation=dialog]:shrink-0 data-viewport:data-[presentation=dialog]:max-h-none transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-95 motion-safe:data-ending-style:scale-95 data-[presentation=sheet]:transition-none max-w-lg m-auto h-fit w-[calc(100vw-2rem)] max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden rounded-lg shadow-lg ring ring-default" data-slot="dialog-content" role="dialog" id="ui-sdk-v-0-0-0-content" tabindex="-1" data-open="" aria-labelledby="ui-sdk-v-0-0-0-title" aria-modal="true" data-presentation="dialog" style="--dialog-stack: 0;" aria-describedby="ui-sdk-v-0-0-0-description">
+  <div data-slot="dialog-header" class="group/header flex items-center gap-1.5 px-(--ui-gutter) py-4 min-h-(--ui-header-height) has-[>[data-slot$=-wrapper]>[data-slot$=-description]]:py-[calc((var(--ui-header-height)-1lh-1px)/2)]">
+    <div data-slot="dialog-actions" class="flex items-center gap-1.5 shrink-0 ms-auto min-h-lh group-has-[>[data-slot$=-wrapper]>[data-slot$=-description]]/header:self-start"><button data-slot="dialog-close" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-xs)/(--ui-control-text-xs--line-height) px-(--ui-control-py) -my-(--ui-control-py) -me-(--ui-control-py)" aria-label="Close" id="close" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+    <div data-slot="dialog-wrapper" class="min-w-0 flex-1">
+      <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold))" data-slot="dialog-title" id="ui-sdk-v-0-0-0-title">Title</h2>
+    </div>
+  </div>
+  <div data-slot="dialog-body" class="flex-1 p-(--ui-gutter) overflow-y-auto">
+    <p class="mt-1 text-muted text-sm" data-slot="dialog-description" id="ui-sdk-v-0-0-0-description">Description</p>
+  </div>
+  <div data-slot="dialog-footer" class="flex items-center gap-1.5 px-(--ui-gutter) py-4">Footer</div>
+</div>"
+`;

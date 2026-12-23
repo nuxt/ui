@@ -3,15 +3,13 @@ import type { Context, Node } from '../ast'
 import { configObjects, isObject, keyName, properties, property, record, report } from '../ast'
 import type { Migration } from '..'
 import { appendProperties, objectOption, propertyNode, removeProperty, sourceAt } from '../config'
-import { ROOT_COMPONENTS } from './root-slot'
+import { BASE_SLOT } from './root-slot'
 import { BOX } from './fields'
 
 const SECTION = 'theme-shape'
 
 /** Single-element components whose top-level `base` moves under `slots`. */
-const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PricingPlans', 'Skeleton']
-/** Components whose v4 `base` is `root` now: a plain class still styles the box. */
-const BASE_TO_ROOT = ['InputTags', 'InputDate', 'InputTime', 'EditorToolbar']
+const SINGLE = ['BlogPosts', 'ChatShimmer', 'Container', 'FieldGroup', 'Form', 'Kbd', 'Link', 'Main', 'PageBody', 'PricingPlans', 'Skeleton', 'Toggle']
 /** Fields whose v4 `base`, the box, is the native element now. */
 const BOX_FIELDS = ['Input', 'Textarea', 'InputNumber', 'InputMenu']
 
@@ -122,13 +120,15 @@ function run(ctx: Context) {
       if (key === 'prose') {
         for (const [name, prose] of properties(config)) {
           if (!isObject(prose.value)) continue
-          if (PROSE.includes(name)) moveBase(ctx, prose.value, 'base')
-          nameSlots(ctx, prose.value, 'base')
+          // The prose components but `pre` and `table` style `root`
+          const slot = ['pre', 'table'].includes(name) ? 'base' : 'root'
+          if (PROSE.includes(name)) moveBase(ctx, prose.value, slot)
+          nameSlots(ctx, prose.value, slot)
         }
         continue
       }
       const component = pascalCase(key)
-      const slot = ROOT_COMPONENTS.includes(component) || BASE_TO_ROOT.includes(component) ? 'root' : 'base'
+      const slot = BASE_SLOT[component] ?? 'base'
       if (SINGLE.includes(component)) moveBase(ctx, config, slot)
       nameSlots(ctx, config, slot, BOX_FIELDS.includes(component) ? `A plain class on ${ctx.prefix}${component} styled \`base\`: ${BOX}` : undefined)
     }

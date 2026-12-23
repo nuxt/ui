@@ -45,9 +45,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     class="gap-4 flex flex-col w-60"
     @submit="onSubmit"
   >
-    <UFormField label="Customer" name="customer">
+    <UField label="Customer" name="customer">
       <UInput v-model="state.customer" placeholder="Wonka Industries" />
-    </UFormField>
+    </UField>
 
     <UForm
       v-for="item, count in state.items"
@@ -57,12 +57,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       class="flex gap-2"
       nested
     >
-      <UFormField :label="!count ? 'Description' : undefined" name="description">
+      <UField :label="!count ? 'Description' : undefined" name="description">
         <UInput v-model="item.description" />
-      </UFormField>
-      <UFormField :label="!count ? 'Price' : undefined" name="price" class="w-20">
+      </UField>
+      <UField :label="!count ? 'Price' : undefined" name="price" class="w-20">
         <UInput v-model="item.price" type="number" />
-      </UFormField>
+      </UField>
     </UForm>
 
     <div class="flex gap-2">

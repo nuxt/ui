@@ -63,19 +63,25 @@ Recommended `.vscode/settings.json` for Tailwind IntelliSense autocomplete with 
 }
 ```
 
-## UApp wrapper
+## No app wrapper
 
-Always wrap your app in `UApp` — it provides:
-- Toast container (`useToast`)
-- Tooltip provider
-- Programmatic overlay context (`useOverlay`)
-- i18n locale support
+There is no `UApp`. Tooltips and programmatic overlays need no provider. Add `UToaster` once if you use `useToast`, and set the language with `provideLocale`:
 
 ```vue
-<UApp :locale="fr">
+<script setup lang="ts">
+import { fr } from '@nuxt/ui/locale'
+
+provideLocale(fr)
+</script>
+
+<template>
   <NuxtPage /> <!-- or <RouterView /> for Vue -->
-</UApp>
+
+  <UToaster />
+</template>
 ```
+
+Popups (Menu, Select, Popover, Tooltip, Dialog, Drawer) render in place, in the browser's top layer. There is no portal and no `z-index` to manage.
 
 ## Icons
 
@@ -110,7 +116,7 @@ export default defineNuxtConfig({
 
 ### Default icon overrides
 
-Components like `Modal`, `Select`, `Accordion`, etc. use default icons from `appConfig.ui.icons`. Override them globally:
+Components like `Dialog`, `Select`, `Accordion`, etc. use default icons from `appConfig.ui.icons`. Override them globally:
 
 ```ts
 // app.config.ts
@@ -135,45 +141,35 @@ Most components follow consistent slot naming:
 
 | Slot | Used by | Purpose |
 |---|---|---|
-| `#header` | Card, Modal, Slideover, Sidebar | Top section |
-| `#body` | Modal, Slideover | Scrollable content area |
-| `#footer` | Card, Modal, Slideover, Sidebar | Bottom section |
+| `#header` | Card, Dialog, Drawer, Sidebar | Top section |
+| `#body` | Dialog, Drawer | Scrollable content area |
+| `#footer` | Card, Dialog, Drawer, Sidebar | Bottom section |
 | `#start` | Page, Header, Navbar | Sidebar or content at the start |
 | `#end` | Page, Header, Navbar | Sidebar or content at the end |
 | `#leading` | Input, Button, Alert | Before main content (icon area) |
 | `#trailing` | Input, Button | After main content (icon area) |
-| `#content` | Modal, Slideover, Popover, Tooltip | Full content override |
-| `#default` | Most components | Main content area |
+| `#content` | Dialog, Drawer, Popover, Tooltip | Full content override |
+| `#default` | Most components | Main content area, or the trigger of an overlay |
 
 ## Items arrays
 
-Many components accept an `items` prop. Two patterns:
-
-**Flat array** — plain list:
+Many components accept an `items` prop: Select, Combobox, Autocomplete, Listbox, Command, Menu, NavigationMenu, NavigationAccordion and the editor menus. The list is always flat. Groups and separators are entries of their own:
 
 ```ts
 const items = [
-  { label: 'Edit', icon: 'i-lucide-pencil' },
+  { type: 'group', label: 'Actions', items: [
+    { label: 'Edit', icon: 'i-lucide-pencil' },
+    { label: 'Duplicate', icon: 'i-lucide-copy' }
+  ] },
+  { type: 'separator' },
   { label: 'Delete', icon: 'i-lucide-trash', color: 'error' }
 ]
 ```
 
-**Nested array** — groups with automatic separators between them:
-
-```ts
-const items = [
-  [
-    { label: 'Edit', icon: 'i-lucide-pencil' },
-    { label: 'Duplicate', icon: 'i-lucide-copy' }
-  ],
-  [
-    { label: 'Delete', icon: 'i-lucide-trash', color: 'error' }
-  ]
-]
-```
-
-Components supporting nested arrays: `UDropdownMenu`, `UContextMenu`, `UNavigationMenu`.
-`UCommandPalette` uses a `groups` prop instead, with an `items` array on each group.
+- Items use `value`, `label` and `description`. There is no `value-key` or `label-key`: map other data first, `users.map(user => ({ value: user.id, label: user.name }))`.
+- A submenu is `{ label, type: 'submenu', items }` in `UMenu`. In `UNavigationMenu` and `UNavigationAccordion`, a link has `children`.
+- A keyboard shortcut is a string: `shortcut: 'mod+s'`, where `mod` is Command on Apple platforms and Control elsewhere. `UMenu` and `UCommand` run it themselves.
+- An empty value is `null`, not `undefined`.
 
 ## Composables
 
@@ -197,64 +193,51 @@ toast.clear()
 
 ### useOverlay
 
-Programmatic modals, slideovers, drawers — no template `v-model` needed. See [overlays recipe](../recipes/overlays.md) for full patterns.
+Programmatic dialogs and drawers — no template `v-model` needed. See [overlays recipe](../recipes/overlays.md) for full patterns.
 
 ```ts
 const overlay = useOverlay()
-const modal = overlay.create(MyComponent)
-const instance = modal.open({ title: 'Confirm?' })
-if (await instance.result) { /* confirmed */ }
+const dialog = overlay.create(MyDialog)
+const instance = dialog.open({ title: 'Confirm?' })
+if (await instance) { /* confirmed */ }
 ```
 
 ### defineShortcuts
 
 ```ts
 defineShortcuts({
-  meta_k: () => openSearch(),
-  escape: () => close(),
-  meta_enter: {
+  'mod+k': () => openSearch(),
+  'escape': () => close(),
+  'mod+enter': {
     handler: () => submit(),
-    whenever: [isFormValid]
+    when: () => isFormValid.value
   }
 })
 ```
 
-Keys: `meta` (Cmd/Ctrl), `ctrl`, `alt`, `shift`. Separator: `_`.
+Keys: `mod` (Cmd on Apple, Ctrl elsewhere), `ctrl`, `meta`, `alt`, `shift`, joined with `+`. A space separates several keys for one action. Key sequences are not supported yet. Plain keys wait while a text field has focus (`allowInInput: true` to run there), and page shortcuts pause while a modal is open.
 
-### extractShortcuts
+### Shortcuts on items
 
-Wire up keyboard shortcuts from menu items:
-
-```ts
-const items = [
-  { label: 'New file', kbds: ['meta', 'n'], onSelect: () => newFile() },
-  { label: 'Save', kbds: ['meta', 's'], onSelect: () => save() }
-]
-
-defineShortcuts(extractShortcuts(items))
-```
+`UMenu` and `UCommand` register the `shortcut` of their items themselves, even while the menu is closed. Use `defineShortcuts` for the rest.
 
 ### Internationalization (i18n)
 
-Nuxt UI supports 50+ locales. Set the locale on `UApp` — all components inherit it.
+Nuxt UI supports 50+ locales. `provideLocale` sets the locale of every component and writes its `lang` and `dir` on `<html>`.
 
 #### Static locale
 
 ```vue
 <script setup lang="ts">
 import { fr } from '@nuxt/ui/locale'
-</script>
 
-<template>
-  <UApp :locale="fr">
-    <NuxtPage />
-  </UApp>
-</template>
+provideLocale(fr)
+</script>
 ```
 
 #### Extend a built-in locale
 
-`extendLocale` is auto-imported. Override specific messages or the `code` (affects date/time formatting in Calendar, InputDate, InputTime):
+`extendLocale` is auto-imported. Override specific messages or the `code` (affects date/time formatting in Calendar, DateInput, TimeInput):
 
 ```ts
 import { en } from '@nuxt/ui/locale'
@@ -262,7 +245,7 @@ import { en } from '@nuxt/ui/locale'
 const locale = extendLocale(en, {
   code: 'en-AU',
   messages: {
-    commandPalette: { placeholder: 'Search a component...' }
+    command: { placeholder: 'Search a component...' }
   }
 })
 ```
@@ -308,13 +291,11 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp>
-    <NuxtPage />
-  </UApp>
+  <NuxtPage />
 </template>
 ```
 
-With `@nuxtjs/i18n` installed, `UApp` follows the current i18n locale and only bundles the Nuxt UI locales matching `i18n.locales`. Don't use `import * as locales from '@nuxt/ui/locale'`: it bundles every locale. Use `useLocaleHead` to propagate `lang` and `dir` to the `<html>` element.
+With `@nuxtjs/i18n` installed, the components follow the current i18n locale and only bundles the Nuxt UI locales matching `i18n.locales`. Don't use `import * as locales from '@nuxt/ui/locale'`: it bundles every locale. Use `useLocaleHead` to propagate `lang` and `dir` to the `<html>` element.
 
 ## Color mode
 
@@ -368,7 +349,7 @@ npm create nuxt@latest -- -t ui/shop       # Shop (Shopify storefront)
 
 ## Responsive patterns
 
-- Dashboard sidebar hides on mobile, shows a slideover/drawer via the `USidebar` `mode` prop
+- Dashboard sidebar hides on mobile and opens in a drawer, or a dialog with `mode="dialog"` on `USidebar`
 - `UHeader` body slot is the mobile menu content (shown when hamburger is tapped)
 - Most components handle responsiveness automatically — avoid manual breakpoint classes unless needed
 - Use `UPageAside` for sidebars that should hide below `lg` breakpoint

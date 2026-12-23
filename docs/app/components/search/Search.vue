@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { CommandPaletteGroup, CommandPaletteItem } from '@nuxt/ui'
+import type { CommandItem } from '@nuxt/ui'
 
 const props = defineProps<{
   navigation?: ContentNavigationItem[]
@@ -11,22 +11,13 @@ const { status, search, init } = useSearchCollection('docs', {
   ignoredTags: ['style']
 })
 
-const { open, links, groups, searchTerm } = useSearch()
+const { open, links, items, query } = useSearch()
 const { track } = useAnalytics()
 const appConfig = useAppConfig()
 const colorMode = useColorMode()
 
-const fuse = {
-  resultLimit: 20,
-  fuseOptions: {
-    includeMatches: true,
-    useTokenSearch: false,
-    threshold: 0
-  }
-}
-
 // The index is the SQLite wasm and the whole docs dump, about 850 KB: it
-// loads on the first open, not on every page view. The modal mounts on that
+// loads on the first open, not on every page view. The dialog mounts on that
 // open too and stays mounted from then on, so the search keeps its state.
 const opened = ref(false)
 watch(open, (value) => {
@@ -38,13 +29,13 @@ watch(open, (value) => {
   }
 }, { immediate: true })
 
-watchDebounced(searchTerm, (term) => {
+watchDebounced(query, (term) => {
   if (term) {
     track('Search Performed', { term })
   }
 }, { debounce: 500 })
 
-const term = refDebounced(searchTerm, 100)
+const term = refDebounced(query, 100)
 
 // Reads `status`, so a query typed while the index loads runs again once it's ready
 const results = computedAsync(async () => {
@@ -52,7 +43,7 @@ const results = computedAsync(async () => {
     return []
   }
 
-  return search(term.value, { limit: fuse.resultLimit, snippet: { columns: ['content'], around: 20 } })
+  return search(term.value, { limit: 20, snippet: { columns: ['content'], around: 20 } })
 }, [])
 
 // The page of a result and its sections in the navigation, which only lists the current framework
@@ -64,78 +55,88 @@ function findPage(path: string, nodes: ContentNavigationItem[] = props.navigatio
   }
 }
 
-const resultItems = computed<CommandPaletteItem[]>(() => results.value.flatMap((result) => {
+const resultItems = computed(() => results.value.flatMap((result) => {
   // Without navigation, keep every result
   const found = props.navigation?.length ? findPage(result.id.split('#')[0]!) : { page: undefined, ancestors: [] }
   if (!found) return []
 
   const sections = found.ancestors.length ? found.ancestors : (found.page ? [found.page] : [])
-  const prefix = [...new Set([...sections.map(section => section.title), ...result.titles].filter(Boolean))]
+  const titles = [...new Set([...sections.map(section => section.title), ...result.titles, result.title].filter(Boolean))]
 
   return [{
-    label: result.title,
-    prefix: prefix.length ? `${prefix.join(' > ')} >` : undefined,
+    // Sections of different pages share titles, the path tells them apart
+    value: result.id,
+    label: titles.join(' > '),
     description: result.snippets?.content || result.content,
     icon: (found.page?.icon || found.ancestors.findLast(section => section.icon)?.icon || (result.level > 1 ? appConfig.ui.icons.hash : appConfig.ui.icons.file)) as string,
+    slot: 'result' as const,
     to: result.id
   }]
 }))
 
-const themeGroup = computed<CommandPaletteGroup>(() => ({
-  id: 'theme',
+const themeGroup = computed(() => ({
+  type: 'group' as const,
   label: 'Theme',
   items: (['system', 'light', 'dark'] as const).map(preference => ({
+    value: `color-mode-${preference}`,
     label: preference[0]!.toUpperCase() + preference.slice(1),
     icon: appConfig.ui.icons[preference],
-    active: colorMode.preference === preference,
     onSelect: () => {
       colorMode.preference = preference
     }
   }))
 }))
 
-const allGroups = computed<CommandPaletteGroup[]>(() => [
-  // Link descriptions sit inline, after the label
-  { id: 'links', label: 'Links', items: links.value.map(link => ({ ...link, suffix: link.description, description: undefined })) },
-  ...(searchTerm.value ? [{ id: 'search', label: 'Results', slot: 'result' as const, ignoreFilter: true, items: resultItems.value }] : []),
-  ...groups.value,
+const entries = computed<CommandItem[]>(() => [
+  { type: 'group', label: 'Links', items: links.value },
+  ...(query.value && resultItems.value.length ? [{ type: 'group' as const, label: 'Results', items: resultItems.value }] : []),
+  ...items.value,
   themeGroup.value
 ])
 
-function onSelect(item?: CommandPaletteItem) {
-  if (item?.disabled) return
+// The results are already matched by the index, the other commands are matched here
+const resultValues = computed(() => new Set(resultItems.value.map(item => item.value)))
 
-  open.value = false
-  searchTerm.value = ''
+function filter(item: { value: string, label: string, keywords?: string[] }, term: string) {
+  if (resultValues.value.has(item.value)) {
+    return true
+  }
+
+  const lower = term.toLowerCase()
+  return [item.label, ...(item.keywords || [])].some(text => text.toLowerCase().includes(lower))
 }
 
+// A command ran: the dialog closes and the search is cleared for the next time
+function onAction() {
+  open.value = false
+  query.value = ''
+}
+
+// A page shortcut, so it pauses while the dialog is open: Escape closes it
 defineShortcuts({
-  meta_k: {
-    usingInput: true,
-    handler: () => {
-      open.value = !open.value
-    }
+  'mod+k': () => {
+    open.value = true
   }
 })
 </script>
 
 <template>
-  <LazyUModal
+  <LazyUDialog
     v-if="opened"
     v-model:open="open"
     title="Search"
     :transition="false"
-    :unmount-on-hide="false"
-    :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }"
+    :content="{ keepMounted: true }"
+    class="sm:max-w-3xl h-full sm:h-112"
   >
     <template #content>
-      <LazyUCommandPalette
-        v-model:search-term="searchTerm"
-        :groups="allGroups"
-        :fuse="fuse"
+      <UCommand
+        v-model:query="query"
+        :items="entries"
+        :filter="filter"
         :loading="status === 'loading'"
         close
-        @update:model-value="onSelect"
+        @action="onAction"
         @update:open="open = $event"
       >
         <!-- Snippets wrap matches in `<mark>` around unescaped text: render them as text -->
@@ -147,7 +148,7 @@ defineShortcuts({
             </template>
           </template>
         </template>
-      </LazyUCommandPalette>
+      </UCommand>
     </template>
-  </LazyUModal>
+  </LazyUDialog>
 </template>

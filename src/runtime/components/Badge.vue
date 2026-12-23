@@ -41,8 +41,8 @@ export interface BadgeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
-import { useFieldGroup } from '../composables/useFieldGroup'
+import { Primitive } from '../utils/primitive'
+import { useButtonGroup } from '../composables/useButtonGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
@@ -58,23 +58,23 @@ const slots = defineSlots<BadgeSlots>()
 const props = useComponentProps('badge', _props, theme)
 
 const overrides = useComponentOverrides((ui: Badge['AppConfig']['ui']) => ui.badge)
-const { orientation, size: fieldGroupSize } = useFieldGroup<BadgeProps>(_props)
+const { orientation, size: buttonGroupSize } = useButtonGroup<BadgeProps>(_props)
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
-const avatarSize = computed(() => getAvatarSize(fieldGroupSize.value ?? props.size))
+const avatarSize = computed(() => getAvatarSize(buttonGroupSize.value ?? props.size))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)({
   color: props.color,
   variant: props.variant,
-  size: fieldGroupSize.value ?? props.size,
+  size: buttonGroupSize.value ?? props.size,
   square: props.square || (!slots.default && !props.label),
-  fieldGroup: orientation.value
+  buttonGroup: orientation.value
 }))
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="badge" :class="ui.base({ class: [props.ui?.base, props.class] })">
+  <Primitive :as="props.as" data-slot="badge" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot name="leading" :ui="ui">
       <UIcon v-if="isLeading && leadingIconName" :name="leadingIconName" data-slot="badge-leading-icon" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />
       <UAvatar v-else-if="!!props.avatar" :size="avatarSize" v-bind="props.avatar" data-slot="badge-leading-avatar" :class="ui.leadingAvatar({ class: props.ui?.leadingAvatar })" />

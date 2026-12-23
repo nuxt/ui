@@ -74,7 +74,7 @@ export default defineTheme({
     status: {
       idle: '',
       uploading: {
-        leading: 'has-data-[slot=image]:text-strong',
+        leading: 'has-data-[slot=chat-attachment-image]:text-strong',
         leadingIcon: 'animate-spin',
         image: 'opacity-50'
       },

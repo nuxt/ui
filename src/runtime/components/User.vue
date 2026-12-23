@@ -45,7 +45,7 @@ export interface UserSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
@@ -76,7 +76,7 @@ const ui = computed(() => tv(theme, overrides.value)({
 <template>
   <Primitive
     :as="props.as"
-    v-bind="!props.to ? $attrs : {}"
+    v-bind="!props.to && !props.onClick ? $attrs : {}"
     :data-orientation="props.orientation"
     :data-slot="($attrs['data-slot'] as string | undefined) ?? 'user'"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
@@ -106,6 +106,13 @@ const ui = computed(() => tv(theme, overrides.value)({
       >
         <span :class="prefix('absolute inset-0')" aria-hidden="true" />
       </ULink>
+      <button
+        v-else-if="props.onClick"
+        type="button"
+        :aria-label="props.name"
+        v-bind="{ ...$attrs, 'data-slot': undefined }"
+        :class="prefix('focus:outline-none peer absolute inset-0')"
+      />
 
       <slot>
         <p v-if="props.name || !!slots.name" data-slot="user-name" :class="ui.name({ class: props.ui?.name })">

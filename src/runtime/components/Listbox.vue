@@ -1,90 +1,86 @@
-<!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { VNode } from 'vue'
-import type { ListboxRootEmits, ListboxRootProps } from 'reka-ui'
+import type { ComputedRef, CSSProperties, VNode } from 'vue'
+import type { AriaDataAttributes, LooseItem } from '../types/utils'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { ListItem, ListGroup, ListSeparator, ListHighlightDetails, ListboxSharedOptions, ListboxItemState, ListboxValueChangeReason } from '@ui-sdk/vue/listbox'
 import theme from '../theme/listbox'
 import type { AvatarProps } from './Avatar.vue'
 import type { ChipProps } from './Chip.vue'
 import type { IconProps } from './Icon.vue'
 import type { InputProps } from './Input.vue'
 import type { ModelModifiers, ApplyModifiers } from '../types/input'
-import type { ArrayOrNested, GetItemKeys, GetModelValue, NestedItem } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Listbox = ComponentConfig<typeof theme, AppConfig, 'listbox'>
 
-export interface ListboxItem {
-  label?: string
+export type { ListboxValueChangeReason, ListboxChangeOptions, ListboxState, ListboxItemIconState, ListboxItemIndicatorState, ListboxItemState } from '@ui-sdk/vue/listbox'
+
+/**
+ * An item of the list: UI SDK's `ListItem` (`value`, `label`, `keywords`, `disabled`), with the fields Nuxt UI renders.
+ */
+interface ListboxItemBase<V = string> extends ListItem<V>, AriaDataAttributes {
+  type?: 'item'
   description?: string
   /**
    * @IconifyIcon
    */
   icon?: IconProps['name']
+  /** Flips the icon in right-to-left text, for icons that point a way, like arrows. */
+  mirror?: boolean
   avatar?: AvatarProps
   chip?: ChipProps
-  /**
-   * The item type.
-   * @defaultValue 'item'
-   */
-  type?: 'label' | 'separator' | 'item'
-  disabled?: boolean
-  onSelect?: (e: Event) => void
   class?: any
-  ui?: Partial<Pick<Listbox['slots'], 'label' | 'separator' | 'item' | 'itemLeadingIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemLabel' | 'itemDescription' | 'itemTrailing' | 'itemTrailingIcon'>>
-  [key: string]: any
+  ui?: Partial<Pick<Listbox['slots'], 'item' | 'itemIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemLabel' | 'itemDescription' | 'itemTrailing' | 'itemIndicator'>>
 }
 
-export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNested<ListboxItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends Pick<ListboxRootProps, 'by' | 'disabled' | 'highlightOnHover' | 'loop' | 'name' | 'orientation' | 'required' | 'selectionBehavior'> {
+/**
+ * An item with the custom fields `TMeta` adds, like `ListboxItemObject<string, { email: string }>`.
+ * They reach the item slots typed.
+ */
+export type ListboxItemObject<V = string, TMeta extends object = {}> = ListboxItemBase<V> & TMeta
+
+export interface ListboxGroup<V = string, TMeta extends object = {}> extends ListGroup<V, LooseItem<ListboxItemObject<V, TMeta>>> {
+  class?: any
+  ui?: Partial<Pick<Listbox['slots'], 'group' | 'groupLabel'>>
+}
+
+export interface ListboxSeparator extends ListSeparator {
+  class?: any
+}
+
+/**
+ * UI SDK's `ListData` entry: a string, an item, a group or a separator.
+ */
+export type ListboxItem<V = string, TMeta extends object = {}> = LooseItem<(V & string) | ListboxItemObject<V, TMeta> | ListboxGroup<V, TMeta> | ListboxSeparator>
+
+type EntryItem<I> = I extends { type: 'group', items: readonly (infer G)[] } ? G : I extends { type: 'separator' } ? never : I
+type EntryValue<I> = I extends string ? I : I extends { value: infer V } ? V : never
+export type ListboxItemValue<T extends readonly unknown[]> = EntryValue<EntryItem<T[number]>>
+export type ListboxModelValue<T extends readonly unknown[], M extends boolean = false> = M extends true ? ListboxItemValue<T>[] : ListboxItemValue<T> | null
+// In the slots a string item is an object too, `{ value, label }`
+type ToObject<I> = I extends string ? ListboxItemObject<I> : I
+type ItemOf<T extends readonly unknown[]> = ToObject<EntryItem<T[number]>>
+
+/**
+ * UI SDK's root options that don't depend on `multiple`, with their docs and defaults. The items are ours, for our item
+ * type, and the callbacks are emits.
+ */
+type ListboxRootProps<V> = Omit<ListboxSharedOptions<V>, 'items' | 'onHighlight'>
+
+export interface ListboxProps<T extends readonly ListboxItem<any>[] = ListboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> extends ListboxRootProps<ListboxItemValue<T>> {
   id?: string
-  /**
-   * The element or component this component should render as.
-   * @defaultValue 'div'
-   */
-  as?: any
-  /**
-   * @defaultValue 'primary'
-   */
-  color?: Listbox['variants']['color']
-  /**
-   * @defaultValue 'md'
-   */
-  size?: Listbox['variants']['size']
-  /**
-   * The items to display in the list.
-   */
+  /** The items as UI SDK's `ListData`: strings, items, `{ type: 'group' }` and `{ type: 'separator' }`. */
   items?: T
-  /**
-   * The controlled value of the Listbox. Can be bound with `v-model`.
-   */
-  modelValue?: ApplyModifiers<GetModelValue<T, VK, M>, Mod>
+  /** The controlled value of the Listbox. Can be bound with `v-model`. `null` selects nothing. */
+  modelValue?: ApplyModifiers<ListboxModelValue<T, M>, Mod>
+  /** The value of the Listbox when initially rendered, and after a form reset. */
+  defaultValue?: ApplyModifiers<ListboxModelValue<T, M>, Mod>
   modelModifiers?: Mod
-  /**
-   * The default value when not controlled.
-   */
-  defaultValue?: ApplyModifiers<GetModelValue<T, VK, M>, Mod>
-  /**
-   * Whether multiple items can be selected.
-   * @defaultValue false
-   */
+  /** Whether several items can be selected. The value is then a list, Shift selects ranges, and Ctrl or ⌘ with A selects every item. */
   multiple?: M & boolean
   /**
-   * When `items` is an array of objects, select the field to use as the value instead of the object itself.
-   * @defaultValue undefined
-   */
-  valueKey?: VK
-  /**
-   * The key used to get the label from the item.
-   * @defaultValue 'label'
-   */
-  labelKey?: GetItemKeys<T>
-  /**
-   * The key used to get the description from the item.
-   * @defaultValue 'description'
-   */
-  descriptionKey?: GetItemKeys<T>
-  /**
-   * Whether the list is in a loading state.
+   * Display a loading message in place of the list.
    */
   loading?: boolean
   /**
@@ -94,125 +90,104 @@ export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNest
    */
   loadingIcon?: IconProps['name']
   /**
-   * Whether to display a filter input or not.
-   * Can be an object to pass additional props to the input.
-   * `{ placeholder: t('listbox.filterPlaceholder'), variant: 'none' }`{lang="ts-type"}
-   * @defaultValue false
-   */
-  filter?: boolean | Omit<InputProps, 'modelValue' | 'defaultValue'>
-  /**
-   * The fields to filter by.
-   * @defaultValue [labelKey]
-   */
-  filterFields?: string[]
-  /**
-   * When `true`, disable the default filters, useful for custom filtering (useAsyncData, useFetch, etc.).
-   * @defaultValue false
-   */
-  ignoreFilter?: boolean
-  /**
    * The icon displayed when an item is selected.
    * @defaultValue appConfig.ui.icons.check
    * @IconifyIcon
    */
   selectedIcon?: IconProps['name']
   /**
-   * Enable virtualization for large lists.
+   * Render only the rows in view, for large lists. Groups are flattened. In a vertical list rows share one height.
    * @defaultValue false
    */
   virtualize?: boolean | {
     /**
-     * Number of items rendered outside the visible area
-     * @defaultValue 12
+     * Number of rows rendered past each edge.
+     * @defaultValue 4
      */
     overscan?: number
     /**
-     * Estimated size (in px) of each item, or a function that returns the size for a given index
-     * @defaultValue 32
+     * Size of a row, in pixels, from its index among the rows with groups flattened: its height, or its width when `orientation` is `horizontal`.
+     * Defaults to the item height of the `size`. A horizontal list without it measures each row.
+     * @see https://ui-sdk.dev/docs/core/behaviors/create-virtualizer
      */
-    estimateSize?: number | ((index: number) => number)
+    estimate?: (index: number) => number
   }
+  /**
+   * @defaultValue 'primary'
+   */
+  color?: Listbox['variants']['color']
+  /**
+   * @defaultValue 'md'
+   */
+  size?: Listbox['variants']['size']
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
   class?: any
   ui?: Listbox['slots']
 }
 
-export type ListboxEmits<T extends ArrayOrNested<ListboxItem> = ArrayOrNested<ListboxItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> = Pick<ListboxRootEmits, 'entryFocus' | 'highlight' | 'leave'> & {
+export interface ListboxEmits<T extends readonly ListboxItem<any>[], M extends boolean, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>> {
+  'update:modelValue': [value: ApplyModifiers<ListboxModelValue<T, M>, Mod>]
+  /** Runs before `update:modelValue`. `details.reason` says why, and `details.cancel()` stops it. */
+  'valueChange': [value: ListboxModelValue<T, M>, details: ChangeDetails<ListboxValueChangeReason>]
+  /** Runs when focus moves to another item, with its index among the items. */
+  'highlight': [value: ListboxItemValue<T> | null, details: ListHighlightDetails]
   'change': [event: Event]
-  'update:modelValue': [value: ApplyModifiers<GetModelValue<T, VK, M>, Mod>]
 }
 
-type SlotProps<T> = (props: { item: T, index: number, ui: Listbox['ui'] }) => VNode[]
+type ItemSlotProps<I> = { item: I, index: number } & ListboxItemState
 
-export type ListboxSlots<T extends ArrayOrNested<ListboxItem> = ArrayOrNested<ListboxItem>> = {
+export interface ListboxSlots<T extends readonly ListboxItem<any>[] = ListboxItem<any>[], I = ItemOf<T>> {
+  'empty'?(props?: {}): VNode[]
   'loading'?(props?: {}): VNode[]
-  'empty'?(props: { searchTerm: string }): VNode[]
-  'item'?: SlotProps<NestedItem<T>>
-  'item-leading'?: SlotProps<NestedItem<T>>
-  'item-label'?(props: { item: NestedItem<T>, index: number }): VNode[]
-  'item-description'?(props: { item: NestedItem<T>, index: number }): VNode[]
-  'item-trailing'?: SlotProps<NestedItem<T>>
+  'item'?(props: ItemSlotProps<I> & { ui: Listbox['ui'] }): VNode[]
+  'item-leading'?(props: ItemSlotProps<I> & { ui: Listbox['ui'] }): VNode[]
+  'item-label'?(props: ItemSlotProps<I>): VNode[]
+  'item-description'?(props: ItemSlotProps<I>): VNode[]
+  'item-trailing'?(props: ItemSlotProps<I> & { ui: Listbox['ui'] }): VNode[]
 }
-
 </script>
 
-<script setup lang="ts" generic="T extends ArrayOrNested<ListboxItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { computed, toRaw, toRef } from 'vue'
-import { ListboxRoot, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxVirtualizer, ListboxItem as RekaListboxItem, ListboxItemIndicator, ListboxFilter } from 'reka-ui'
-import { useForwardProps } from '../composables/useForwardProps'
+<script setup lang="ts" generic="T extends readonly ListboxItem<any>[], M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
+import { computed, ref, useAttrs, useTemplateRef } from 'vue'
+import { Listbox as ListboxRoot, ListboxGroup as ListboxGroupPart, ListboxGroupLabel, ListboxSeparator as ListboxSeparatorPart, ListboxItem as ListboxItemPart, ListboxItemIcon, ListboxItemIndicator } from '@ui-sdk/vue/listbox'
 import { createReusableTemplate } from '@vueuse/core'
-import { defu } from 'defu'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
-import { useFilter } from '../composables/useFilter'
+import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
-import { get, isArrayOfArray, looseToNumber, omit, pick } from '../utils'
-import { getEstimateSize } from '../utils/virtualizer'
+import { looseToNumber, omitUnsafeAttrs } from '../utils'
+import { getItemAttrs } from '../utils/attributes'
+import { warnMissingValue } from '../utils/items'
+import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
+import { getEstimateSize } from '../utils/virtualizer'
+import { useVirtualizer } from '../composables/useVirtualizer'
+import { useListboxParts } from '../parts/listbox'
 import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UChip from './Chip.vue'
-import UInput from './Input.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<ListboxProps<T, VK, M, Mod>>(), {
-  labelKey: 'label',
-  descriptionKey: 'description',
-  highlightOnHover: true,
-  filter: false,
-  virtualize: false
-})
-const emits = defineEmits<ListboxEmits<T, VK, M, Mod>>()
+const _props = defineProps<ListboxProps<T, M, Mod>>()
+const emits = defineEmits<ListboxEmits<T, M, Mod>>()
 const slots = defineSlots<ListboxSlots<T>>()
 
-const props = useComponentProps<ListboxProps<T, VK, M, Mod>>('listbox', _props, theme)
-
-const searchTerm = defineModel<string>('searchTerm', { default: '' })
+const props = useComponentProps<ListboxProps<T, M, Mod>>('listbox', _props, theme)
+const attrs = useAttrs()
 
 const { t } = useLocale()
 const appConfig = useThemeConfig() as Listbox['AppConfig']
 const overrides = useComponentOverrides((ui: Listbox['AppConfig']['ui']) => ui.listbox)
-const { filterGroups } = useFilter()
 
-// `role="listbox"` is on the content, not on the root.
-const labelAttrs = ['aria-label', 'aria-labelledby']
-const fieldAttrs = ['aria-describedby', 'aria-invalid']
+const rootProps: ComputedRef<Record<string, unknown>> = useForwardProps(props, ['defaultValue', 'multiple', 'activation', 'deselectable', 'orientation', 'loop', 'virtualFocus', 'keepInView', 'itemToValue', 'isItemEqualToValue', 'readOnly', 'required', 'form', 'controller', 'debug'])
 
-const rootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'multiple', 'selectionBehavior', 'highlightOnHover', 'loop', 'by', 'orientation', 'required'], emits)
+const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<InputProps>(_props)
 
-const virtualizerProps = toRef(() => {
-  if (!props.virtualize) return false
-
-  return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(filteredItems.value, size.value ?? 'md', props.descriptionKey as string, !!slots['item-description'])
-  })
-})
-const filterProps = toRef(() => defu(typeof props.filter === 'object' ? props.filter : {}, { placeholder: t('listbox.filterPlaceholder'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
-
-const { emitFormChange, emitFormInput, name, size: formFieldSize, color: formFieldColor, id, highlight: formFieldHighlight, disabled: formFieldDisabled, labelId, ariaAttrs } = useFormField<InputProps>(_props, { bind: false })
+// With `v-model` bound, a model set back to `undefined` empties the control
+const model = useModelValue(() => props.modelValue, () => props.multiple ? [] : null)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -223,19 +198,6 @@ const size = computed(() => formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
-const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: ListboxItem, index: number }>({
-  props: {
-    item: {
-      type: Object,
-      required: true
-    },
-    index: {
-      type: Number,
-      required: false
-    }
-  }
-})
-
 const avatarSize = computed(() => getAvatarSize(size.value))
 const itemSize = computed(() => getItemSize(size.value))
 
@@ -243,96 +205,156 @@ const itemSize = computed(() => getItemSize(size.value))
 const ui = computed(() => tv(theme, overrides.value)({
   color: color.value,
   size: size.value,
-  highlight: highlight.value,
-  disabled: disabled.value,
-  virtualize: !!props.virtualize
+  highlight: highlight.value
 }))
 
-function onUpdate(value: any) {
-  // An uncontrolled deselect emits `undefined` too, so only skip unchanged controlled values.
-  if (props.modelValue !== undefined && toRaw(props.modelValue) === value) {
+// The parts take the classes of their theme slot from here
+useListboxParts(ui, () => props.ui)
+
+type Item = ListboxItemObject<any>
+type Entry = Item | (Omit<ListboxGroup<any>, 'items'> & { items: Item[] }) | ListboxSeparator
+
+// A string is its own value and label: every item is an object from here on, in the template and in the slots
+function toItem(item: Item | string): Item {
+  if (typeof item === 'string') {
+    return { value: item, label: item }
+  }
+  warnMissingValue('Listbox', item)
+  return item
+}
+
+function flatten(entries: Entry[]) {
+  return entries.flatMap(entry => entry.type === 'group' ? entry.items : entry.type === 'separator' ? [] : [entry])
+}
+
+// Loading takes the place of the list: it holds no item meanwhile
+const entries = computed<Entry[]>(() => props.loading
+  ? []
+  : (props.items ?? []).map(entry => typeof entry === 'object' && entry.type === 'group' ? { ...entry, items: entry.items.map(toItem) } : typeof entry === 'object' && entry.type === 'separator' ? entry : toItem(entry as Item | string)))
+
+// The state of a part reads its fields lazily, so `v-bind` would spread nothing: the slots get them copied
+function itemState(state: ListboxItemState): ListboxItemState {
+  const { highlighted, selected, disabled } = state
+  return { highlighted, selected, disabled }
+}
+
+// The key UI SDK identifies a value by: `itemToValue`, an object's `value` or `id`, or the value itself
+function keyOf(value: any): string {
+  return props.itemToValue?.(value) ?? String(value !== null && typeof value === 'object' ? value.value ?? value.id : value)
+}
+
+function onValueChange(next: any, details: ChangeDetails<ListboxValueChangeReason>) {
+  emits('valueChange', next, details)
+  if (details.canceled) {
     return
   }
 
-  if (props.modelModifiers?.trim && (typeof value === 'string' || value === null || value === undefined)) {
-    value = value?.trim() ?? null
+  if (props.modelModifiers?.trim && typeof next === 'string') {
+    next = next.trim()
   }
-
   if (props.modelModifiers?.number) {
-    value = looseToNumber(value)
+    next = Array.isArray(next) ? next.map(looseToNumber) : looseToNumber(next)
+  }
+  if (props.modelModifiers?.optional && !props.modelModifiers?.nullable) {
+    next ??= undefined
   }
 
-  if (props.modelModifiers?.nullable) {
-    value ??= null
-  }
-
-  if (props.modelModifiers?.optional && !props.modelModifiers?.nullable && value !== null) {
-    value ??= undefined
-  }
+  emits('update:modelValue', next)
 
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
-  const event = new Event('change', { target: { value } })
-  emits('change', event)
-  emitFormChange()
-  emitFormInput()
+  emits('change', new Event('change', { target: { value: next } }))
+  // A form reset hides the errors, it doesn't validate
+  if (details.reason !== 'reset') {
+    emitFormChange()
+    emitFormInput()
+  }
 }
 
-function onSelect(e: Event, item: ListboxItem) {
-  if (item.disabled) {
-    e.preventDefault()
+const focused = ref(-1)
+
+// Virtualized through UI SDK's `createVirtualizer`: every item stays in `items`, only the rows in view render,
+// each with its `index`, and `@highlight` scrolls the list to the row.
+// A virtualized list renders one row per item: groups are flattened.
+const virtual = computed(() => {
+  if (!props.virtualize) {
     return
   }
-
-  item.onSelect?.(e)
-}
-
-const groups = computed<ListboxItem[][]>(() =>
-  props.items?.length
-    ? isArrayOfArray(props.items)
-      ? props.items
-      : [props.items]
-    : []
-)
-
-function isStructuralItem(item: ListboxItem): boolean {
-  return !!item.type && ['label', 'separator'].includes(item.type)
-}
-
-const filteredGroups = computed(() => {
-  if (props.ignoreFilter || !searchTerm.value) {
-    return groups.value
+  const options = typeof props.virtualize === 'object' ? props.virtualize : {}
+  const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
+  const height = getEstimateSize(size.value ?? 'md', described)
+  const horizontal = props.orientation === 'horizontal'
+  return {
+    overscan: options.overscan ?? 4,
+    estimate: options.estimate ?? (() => height),
+    horizontal,
+    // Side by side, the rows take the width of their label unless `estimate` sets it
+    measure: horizontal && !options.estimate,
+    height,
+    keep: focused.value
   }
-
-  const fields = Array.isArray(props.filterFields) ? props.filterFields : [props.labelKey] as string[]
-
-  return filterGroups(groups.value, searchTerm.value, {
-    fields,
-    isStructural: isStructuralItem
-  })
 })
-const filteredItems = computed(() => filteredGroups.value.flatMap(group => group) as NestedItem<T>[])
+
+// The row that holds the focus, from the position UI SDK writes on it
+function onFocusin(event: FocusEvent) {
+  focused.value = Number((event.target as HTMLElement).closest('[aria-posinset]')?.getAttribute('aria-posinset') ?? 0) - 1
+}
+
+const rootRef = useTemplateRef('rootRef')
+// Scrolled out of view, the focused row stays rendered, in its place: without it the focus drops to the page and the keyboard with it
+const { VirtualRows, scrollToIndex, vMeasure } = useVirtualizer(() => virtual.value, () => virtual.value ? listElement() : undefined)
+
+// UI SDK's root renders the list and its hidden inputs, so `$el` is the fragment's start anchor: the list follows it
+function listElement() {
+  let node = rootRef.value?.$el as Node | null | undefined
+  while (node && node.nodeType !== Node.ELEMENT_NODE) {
+    node = node.nextSibling
+  }
+  return node as HTMLElement | null | undefined
+}
+
+function onHighlight(value: any, details: ListHighlightDetails) {
+  emits('highlight', value, details)
+
+  if (virtual.value) {
+    scrollToIndex(details.index)
+  }
+}
+
+// The list is the control: a Field's label names it and its error describes it
+const rootAttrs = computed(() => ({
+  ...omitUnsafeAttrs(attrs)
+}))
+
+// `any`: the item slots are typed from `items`, which the template can't follow through a reusable template
+const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: any, index: number, row?: number, rowStyle?: CSSProperties }>({
+  props: {
+    item: { type: Object, required: true },
+    index: { type: Number, required: true },
+    row: { type: Number, required: false },
+    rowStyle: { type: Object, required: false }
+  }
+})
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DefineItemTemplate v-slot="{ item, index }">
-    <ListboxGroupLabel v-if="item.type === 'label'" data-slot="listbox-label" :class="ui.label({ class: [props.ui?.label, item.ui?.label, item.class] })">
-      {{ get(item, props.labelKey as string) }}
-    </ListboxGroupLabel>
-
-    <div v-else-if="item.type === 'separator'" role="separator" data-slot="listbox-separator" :class="ui.separator({ class: [props.ui?.separator, item.ui?.separator, item.class] })" />
-
-    <RekaListboxItem
-      v-else
-      :value="props.valueKey ? get(item, props.valueKey as string) : item"
+  <DefineItemTemplate v-slot="{ item, index, row, rowStyle }">
+    <ListboxItemPart
+      v-slot="{ state }"
+      v-measure="row"
+      v-bind="getItemAttrs(item)"
+      :value="item.value"
+      :label="item.label"
       :disabled="item.disabled"
-      data-slot="listbox-item"
-      :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"
-      @select="onSelect($event, item)"
+      :index="row"
+      :style="rowStyle"
+      :class="[item.ui?.item, item.class]"
     >
-      <slot name="item" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-        <slot name="item-leading" :item="(item as NestedItem<T>)" :index="index" :ui="ui">
-          <UIcon v-if="item.icon" :name="item.icon" data-slot="listbox-item-leading-icon" :class="ui.itemLeadingIcon({ class: [props.ui?.itemLeadingIcon, item.ui?.itemLeadingIcon] })" />
+      <slot name="item" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
+        <slot name="item-leading" :item="item" :index="index" v-bind="itemState(state)" :ui="ui">
+          <ListboxItemIcon v-if="item.icon" :mirror="item.mirror" :class="item.ui?.itemIcon">
+            <UIcon :name="item.icon" />
+          </ListboxItemIcon>
           <UAvatar v-else-if="item.avatar" :size="avatarSize" v-bind="item.avatar" data-slot="listbox-item-leading-avatar" :class="ui.itemLeadingAvatar({ class: [props.ui?.itemLeadingAvatar, item.ui?.itemLeadingAvatar] })" />
           <UChip
             v-else-if="item.chip"
@@ -345,86 +367,71 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
           />
         </slot>
 
-        <span v-if="get(item, props.labelKey as string) || get(item, props.descriptionKey as string) || !!slots['item-label'] || !!slots['item-description']" data-slot="listbox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
-          <span v-if="get(item, props.labelKey as string) || !!slots['item-label']" data-slot="listbox-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
-            <slot name="item-label" :item="(item as NestedItem<T>)" :index="index">
-              {{ get(item, props.labelKey as string) }}
+        <span data-slot="listbox-item-wrapper" :class="ui.itemWrapper({ class: [props.ui?.itemWrapper, item.ui?.itemWrapper] })">
+          <span data-slot="listbox-item-label" :class="ui.itemLabel({ class: [props.ui?.itemLabel, item.ui?.itemLabel] })">
+            <slot name="item-label" :item="item" :index="index" v-bind="itemState(state)">
+              {{ item.label }}
             </slot>
           </span>
 
-          <span v-if="get(item, props.descriptionKey as string) || !!slots['item-description']" data-slot="listbox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
-            <slot name="item-description" :item="(item as NestedItem<T>)" :index="index">
-              {{ get(item, props.descriptionKey as string) }}
+          <span v-if="item.description || !!slots['item-description']" data-slot="listbox-item-description" :class="ui.itemDescription({ class: [props.ui?.itemDescription, item.ui?.itemDescription] })">
+            <slot name="item-description" :item="item" :index="index" v-bind="itemState(state)">
+              {{ item.description }}
             </slot>
           </span>
         </span>
 
         <span data-slot="listbox-item-trailing" :class="ui.itemTrailing({ class: [props.ui?.itemTrailing, item.ui?.itemTrailing] })">
-          <slot name="item-trailing" :item="(item as NestedItem<T>)" :index="index" :ui="ui" />
+          <slot name="item-trailing" :item="item" :index="index" v-bind="itemState(state)" :ui="ui" />
 
-          <ListboxItemIndicator as-child>
-            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" data-slot="listbox-item-trailing-icon" :class="ui.itemTrailingIcon({ class: [props.ui?.itemTrailingIcon, item.ui?.itemTrailingIcon] })" />
+          <ListboxItemIndicator :class="item.ui?.itemIndicator">
+            <UIcon :name="props.selectedIcon || appConfig.ui.icons.check" />
           </ListboxItemIndicator>
         </span>
       </slot>
-    </RekaListboxItem>
+    </ListboxItemPart>
   </DefineItemTemplate>
 
   <ListboxRoot
-    :id="id"
-    data-slot="listbox"
-    v-bind="{ ...rootProps, ...omit($attrs, [...labelAttrs, ...fieldAttrs]) }"
-    :disabled="disabled"
+    :id="props.id"
+    ref="rootRef"
+    v-bind="{ ...rootProps, ...rootAttrs }"
+    :value="model"
+    :items="entries"
     :name="name"
-    :class="ui.root({ class: [props.ui?.root, props.class] })"
-    @update:model-value="onUpdate"
+    :disabled="disabled"
+    :class="props.class"
+    @value-change="onValueChange"
+    @highlight="onHighlight"
+    @focusin="onFocusin"
   >
-    <ListboxFilter v-if="props.filter" v-model="searchTerm" as-child>
-      <UInput
-        :size="size"
-        v-bind="filterProps"
-        data-slot="listbox-filter"
-        :class="ui.filter({ class: props.ui?.filter })"
-      />
-    </ListboxFilter>
+    <VirtualRows v-if="virtual && entries.length" v-slot="{ item, row, style }" :rows="flatten(entries)">
+      <ReuseItemTemplate :key="keyOf(item.value)" :item="item" :index="row.index" :row="row.index" :row-style="style" />
+    </VirtualRows>
 
-    <ListboxContent
-      v-if="!props.loading && filteredItems.length"
-      data-slot="listbox-content"
-      v-bind="{ ...pick($attrs, fieldAttrs), ...ariaAttrs }"
-      :aria-required="props.required || undefined"
-      :aria-label="($attrs['aria-label'] as string | undefined)"
-      :aria-labelledby="($attrs['aria-labelledby'] as string | undefined) ?? ($attrs['aria-label'] ? undefined : labelId)"
-      :class="ui.content({ class: props.ui?.content })"
-    >
-      <ListboxVirtualizer
-        v-if="!!props.virtualize"
-        v-slot="{ option: item, virtualItem }"
-        :options="(filteredItems as any[])"
-        :text-content="(item: any) => get(item, props.labelKey as string)"
-        v-bind="virtualizerProps"
-      >
-        <ReuseItemTemplate :item="item" :index="virtualItem.index" />
-      </ListboxVirtualizer>
+    <template v-for="(entry, index) in entries" v-else :key="index">
+      <ListboxSeparatorPart v-if="entry.type === 'separator'" :class="entry.class" />
 
-      <template v-else>
-        <ListboxGroup v-for="(group, groupIndex) in filteredGroups" :key="`group-${groupIndex}`" data-slot="listbox-group" :class="ui.group({ class: props.ui?.group })">
-          <ReuseItemTemplate v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`" :item="item" :index="index" />
-        </ListboxGroup>
-      </template>
-    </ListboxContent>
+      <ListboxGroupPart v-else-if="entry.type === 'group'" :class="[entry.ui?.group, entry.class]">
+        <ListboxGroupLabel v-if="entry.label" :class="entry.ui?.groupLabel">
+          {{ entry.label }}
+        </ListboxGroupLabel>
 
-    <div v-else data-slot="listbox-content" :class="ui.content({ class: props.ui?.content })">
-      <div v-if="props.loading" data-slot="listbox-loading" :class="ui.loading({ class: props.ui?.loading })">
-        <slot name="loading">
-          <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="listbox-loading-icon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
-        </slot>
-      </div>
-      <div v-else data-slot="listbox-empty" :class="ui.empty({ class: props.ui?.empty })">
-        <slot name="empty" :search-term="searchTerm">
-          {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
-        </slot>
-      </div>
-    </div>
+        <ReuseItemTemplate v-for="(item, itemIndex) in entry.items" :key="keyOf(item.value)" :item="item" :index="itemIndex" />
+      </ListboxGroupPart>
+
+      <ReuseItemTemplate v-else :key="keyOf(entry.value)" :item="entry" :index="index" />
+    </template>
   </ListboxRoot>
+
+  <div v-if="props.loading" data-slot="listbox-loading" :class="ui.loading({ class: [props.ui?.loading, props.class] })">
+    <slot name="loading">
+      <UIcon :name="props.loadingIcon || appConfig.ui.icons.loading" data-slot="listbox-loading-icon" :class="ui.loadingIcon({ class: props.ui?.loadingIcon })" />
+    </slot>
+  </div>
+  <div v-else-if="!entries.length" data-slot="listbox-empty" :class="ui.empty({ class: [props.ui?.empty, props.class] })">
+    <slot name="empty">
+      {{ t('listbox.noData') }}
+    </slot>
+  </div>
 </template>

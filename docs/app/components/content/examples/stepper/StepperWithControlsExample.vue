@@ -17,12 +17,16 @@ const items: StepperItem[] = [
 ]
 
 const stepper = useTemplateRef('stepper')
+
+// Steps without a `value` are named by their index
+const active = ref<string | null>('0')
+const index = computed(() => Number(active.value ?? 0))
 </script>
 
 <template>
   <div class="w-full">
-    <UStepper ref="stepper" :items="items">
-      <template #content="{ item }">
+    <UStepper ref="stepper" v-model="active" :items="items">
+      <template #panel="{ item }">
         <Placeholder class="aspect-video">
           {{ item.title }}
         </Placeholder>
@@ -32,16 +36,16 @@ const stepper = useTemplateRef('stepper')
     <div class="flex gap-2 justify-between mt-4">
       <UButton
         leading-icon="i-lucide-arrow-left"
-        :disabled="!stepper?.hasPrev"
-        @click="stepper?.prev()"
+        :disabled="index === 0"
+        @click="stepper?.controller.previous()"
       >
-        Prev
+        Back
       </UButton>
 
       <UButton
         trailing-icon="i-lucide-arrow-right"
-        :disabled="!stepper?.hasNext"
-        @click="stepper?.next()"
+        :disabled="index === items.length - 1"
+        @click="stepper?.controller.next()"
       >
         Next
       </UButton>

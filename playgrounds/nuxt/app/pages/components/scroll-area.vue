@@ -42,7 +42,7 @@ const virtualizeOptions = computed(() => {
   <Navbar>
     <USwitch v-model="virtualize" label="Virtualize" reverse />
 
-    <UFieldGroup>
+    <UButtonGroup>
       <UButton
         color="neutral"
         variant="outline"
@@ -61,7 +61,7 @@ const virtualizeOptions = computed(() => {
         icon="i-lucide-move-horizontal"
         @click="orientation = 'horizontal'"
       />
-    </UFieldGroup>
+    </UButtonGroup>
 
     <template v-if="virtualize">
       <UInput

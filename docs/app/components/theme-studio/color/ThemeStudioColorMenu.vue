@@ -66,7 +66,7 @@ function hover(color: string) {
   <UPopover
     v-model:open="open"
     :content="{ side: 'bottom', align: 'center' }"
-    :ui="{ content: 'p-2 grid grid-cols-3 gap-1 w-[calc(var(--reka-popover-trigger-width)+1rem)]' }"
+    :ui="{ content: 'p-2 grid grid-cols-3 gap-1 w-[calc(var(--anchor-width)+1rem)]' }"
   >
     <UButton
       color="neutral"
@@ -77,7 +77,7 @@ function hover(color: string) {
       :trailing-icon="appConfig.ui.icons.chevronDown"
       class="capitalize group"
       :style="{ '--swatch-color': swatchColor }"
-      :ui="{ trailingIcon: 'text-faint transition-transform duration-200 group-data-[state=open]:rotate-180' }"
+      :ui="{ trailingIcon: 'text-faint transition-transform duration-200 group-data-open:rotate-180' }"
     >
       <template #leading>
         <!-- the chip can't take an inline style, the var rides the button -->

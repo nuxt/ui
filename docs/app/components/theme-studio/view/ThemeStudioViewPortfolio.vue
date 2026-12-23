@@ -144,7 +144,7 @@ onUnmounted(() => clearTimeout(appearTimeout))
         class="pointer-events-auto bg-soft/80 backdrop-blur-sm rounded-full px-2 sm:px-4 border border-default/50 shadow-lg shadow-neutral-950/5"
         :ui="{
           link: 'px-2 py-1',
-          linkLeadingIcon: 'hidden'
+          linkIcon: 'hidden'
         }"
       >
         <template #list-trailing>
@@ -310,10 +310,12 @@ onUnmounted(() => clearTimeout(appearTimeout))
         <UCarousel
           v-slot="{ item }"
           :items="testimonials"
-          :autoplay="{ delay: 4000 }"
+          aria-label="Testimonials"
+          default-playing
+          :interval="4000"
           loop
           dots
-          :ui="{ viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-tint max-w-(--ui-container-width)' }"
+          :ui="{ viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-tint max-w-(--ui-container-width)', item: 'ps-0' }"
         >
           <UPageCTA
             :description="item.quote"
@@ -350,20 +352,20 @@ onUnmounted(() => clearTimeout(appearTimeout))
             root: 'flex items-center gap-4 w-full',
             list: 'relative flex bg-transparent dark:bg-transparent gap-2 px-0',
             indicator: 'absolute duration-200 ease-out focus:outline-none rounded-lg bg-soft/60',
-            trigger: 'px-3 py-2 rounded-lg hover:bg-tint data-[state=active]:text-strong data-[state=inactive]:text-muted',
+            tab: 'px-3 py-2 rounded-lg hover:bg-tint data-selected:text-strong not-data-selected:text-muted',
             label: 'truncate'
           }"
         >
-          <template #content="{ item }">
+          <template #panel="{ item }">
             <UAccordion
               :trailing-icon="appConfig.ui.icons.plus"
               :items="item.questions"
-              :unmount-on-hide="false"
+              keep-mounted
               :ui="{
                 item: 'border-none',
                 trigger: 'mb-2 border-0 group px-4 transform-gpu rounded-lg bg-soft/60 will-change-transform hover:bg-tint text-base',
                 body: 'px-4',
-                trailingIcon: 'group-data-[state=closed]:rotate-0 group-data-[state=open]:rotate-135 text-base text-muted'
+                trailingIcon: 'group-data-open:rotate-135 text-base text-muted'
               }"
             />
           </template>

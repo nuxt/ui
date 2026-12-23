@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Fermer'
     },
+    alertDialog: {
+      cancel: 'Annuler',
+      confirm: 'Continuer',
+      pending: 'Chargement'
+    },
     authForm: {
-      hidePassword: 'Masquer le mot de passe',
-      showPassword: 'Afficher le mot de passe',
       submit: 'Continuer'
+    },
+    autocomplete: {
+      clear: 'Effacer',
+      loading: 'Chargement',
+      noData: 'Aucune donnée',
+      noMatch: 'Aucune donnée correspondante',
+      results: '{count} résultats',
+      trigger: 'Afficher les options'
     },
     banner: {
       close: 'Fermer'
     },
+    blogPost: {
+      link: 'Lien de l\'article'
+    },
     breadcrumb: {
       label: 'fil d\'Ariane'
     },
+    button: {
+      pending: 'Chargement'
+    },
     calendar: {
-      label: 'Date de l\'événement',
       monthPicker: 'Sélecteur de mois',
       nextMonth: 'Mois suivant',
       nextYear: 'Année suivante',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'carrousel',
       slide: 'diapositive',
       slideLabel: '{slide} sur {total}'
+    },
+    changelogVersion: {
+      link: 'Lien de la version'
+    },
+    chart: {
+      label: 'Graphique'
     },
     chatAttachment: {
       uploading: 'Envoi en cours',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Réflexion',
       thoughtFor: 'Réflexion pendant {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Tout sélectionner'
+    },
     colorMode: {
       dark: 'Sombre',
+      label: 'Mode de couleur',
       light: 'Clair',
       switchToDark: 'Passer en mode sombre',
       switchToLight: 'Passer en mode clair',
       system: 'Système'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Alpha',
+      blue: 'Bleu',
+      brightness: 'Luminosité',
+      chroma: 'Chroma',
+      chromaLightness: 'Chroma et clarté',
+      green: 'Vert',
+      hue: 'Teinte',
+      lightness: 'Clarté',
+      red: 'Rouge',
+      redGreen: 'Rouge et vert',
+      saturation: 'Saturation',
+      saturationBrightness: 'Saturation et luminosité',
+      saturationLightness: 'Saturation et clarté'
+    },
+    command: {
       back: 'Retour',
       close: 'Fermer',
       filterPlaceholder: 'Tapez une commande ou recherchez…',
+      loading: 'Chargement',
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
-      results: 'Résultats'
+      pending: 'Chargement',
+      results: '{count} résultats'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Rechercher…',
-      noMatch: 'Aucune donnée correspondante'
+    pageCard: {
+      link: 'Lien de la carte'
+    },
+    pageFeature: {
+      link: 'Lien de la fonctionnalité'
     },
     drawer: {
-      close: 'Fermer'
+      close: 'Fermer',
+      pending: 'Chargement',
+      resize: 'Redimensionner'
+    },
+    editorDragHandle: {
+      label: 'Glisser pour déplacer'
     },
     editorEmojiMenu: {
       label: 'Émojis'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Retour à l\'accueil'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Supprimer {filename}'
     },
     header: {
       close: 'Fermer le menu',
       open: 'Ouvrir le menu'
     },
-    inputDate: {
-      day: 'jour',
-      dayPeriod: 'AM/PM',
-      empty: 'Vide',
-      era: 'ère',
-      hour: 'heure',
-      minute: 'minute',
-      month: 'mois',
-      second: 'seconde',
-      timeZoneName: 'fuseau horaire',
-      year: 'année'
+    datePicker: {
+      clear: 'Effacer la date',
+      trigger: 'Choisir une date',
+      triggerRange: 'Choisir des dates'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Effacer',
       create: 'Créer "{label}"',
+      filterPlaceholder: 'Rechercher…',
+      loading: 'Chargement',
       noData: 'Aucune donnée',
       noMatch: 'Aucune donnée correspondante',
+      remove: 'Retirer {label}',
+      removed: 'Retiré : {label}',
+      results: '{count} résultats',
+      selectAll: 'Tout sélectionner',
       trigger: 'Afficher les options'
     },
-    inputNumber: {
+    input: {
+      clear: 'Effacer'
+    },
+    numberInput: {
       decrement: 'Diminuer',
       increment: 'Augmenter',
       roledescription: 'champ numérique'
     },
-    inputRating: {
-      rate: 'Noter {value} sur {length}'
+    rating: {
+      rate: 'Noter {value} sur {length}',
+      rated: 'Noté {value} sur {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'heure',
-      minute: 'minute',
-      second: 'seconde',
-      timeZoneName: 'fuseau horaire'
+    resizable: {
+      resize: 'Redimensionner'
+    },
+    menu: {
+      pending: 'Chargement'
+    },
+    navigationMenu: {
+      more: 'Plus de pages {label}'
     },
     listbox: {
-      filterPlaceholder: 'Rechercher…',
-      noData: 'Aucune donnée',
-      noMatch: 'Aucune donnée correspondante'
+      noData: 'Aucune donnée'
     },
-    modal: {
-      close: 'Fermer'
+    localeSelect: {
+      label: 'Langue'
+    },
+    dialog: {
+      close: 'Fermer',
+      pending: 'Chargement'
     },
     navbar: {
       close: 'Fermer la barre latérale',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Page {page}',
       prev: 'Page précédente'
     },
-    pinInput: {
-      input: 'code PIN, caractère {index} sur {length}'
+    passwordInput: {
+      show: 'Afficher le mot de passe'
     },
     pricingTable: {
-      caption: 'Comparaison des plans de prix'
+      caption: 'Comparaison des plans de prix',
+      included: 'Inclus',
+      notIncluded: 'Non inclus'
     },
     prose: {
+      card: {
+        link: 'Lien de la carte'
+      },
       codeCollapse: {
         closeText: 'Réduire',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'les propriétés',
         openText: 'Afficher'
       },
+      field: {
+        required: 'requis'
+      },
       pre: {
         copy: 'Copier le code dans le presse-papiers'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Fermer',
+      title: 'Navigation',
       toggle: 'Basculer'
     },
-    selectMenu: {
-      create: 'Créer "{label}"',
+    select: {
+      clear: 'Effacer',
       filterPlaceholder: 'Rechercher…',
+      loading: 'Chargement',
+      more: '{count} de plus',
       noData: 'Aucune donnée',
-      noMatch: 'Aucune donnée correspondante'
+      noMatch: 'Aucune donnée correspondante',
+      results: '{count} résultats',
+      selectAll: 'Tout sélectionner'
     },
     skeleton: {
       label: 'chargement'
-    },
-    slideover: {
-      close: 'Fermer'
     },
     slider: {
       max: 'Maximum',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Valeur {index} sur {total}'
     },
     stepper: {
-      announcement: 'Étape {step} sur {total}',
       label: 'progression'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Fermer'
     },
     toaster: {
-      label: 'Notification',
+      region: 'Notifications',
       viewport: 'Notifications ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Réduit',
+      expanded: 'Développé',
+      loadFailed: 'Impossible de charger {label}.',
+      loading: 'Chargement',
+      pending: 'Chargement'
+    },
+    triggerMenu: {
+      loading: 'Chargement',
+      noMatch: 'Aucune donnée correspondante',
+      pending: 'Chargement',
+      results: '{count} résultats'
     }
   }
 })

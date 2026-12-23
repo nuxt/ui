@@ -124,7 +124,7 @@ slots:
 
 ### Repeat
 
-Use the `repeat` prop to specify how many times the content should be repeated in the animation.
+Use the `repeat` prop to specify how many times the content should be repeated in the animation. Only the first copy reaches screen readers and the keyboard, the others are `aria-hidden` and `inert`.
 
 ::component-code
 ---

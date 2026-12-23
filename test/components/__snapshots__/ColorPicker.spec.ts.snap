@@ -1,211 +1,222 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ColorPicker > renders with as correctly 1`] = `
-"<section data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with alpha correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(198.63 88.66% 48.43% / 0.502);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(198.63 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 94%, Brightness 91%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93.9914" data-area-thumb="" style="position: absolute; inset-inline-start: 93.99%; top: 8.63%; --area-x: 0.939914; --area-y: 0.913725;"></div>
   </div>
-</section>"
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 88.66% 48.43%), hsl(30 88.66% 48.43%), hsl(60 88.66% 48.43%), hsl(90 88.66% 48.43%), hsl(120 88.66% 48.43%), hsl(150 88.66% 48.43%), hsl(180 88.66% 48.43%), hsl(210 88.66% 48.43%), hsl(240 88.66% 48.43%), hsl(270 88.66% 48.43%), hsl(300 88.66% 48.43%), hsl(330 88.66% 48.43%), hsl(0 88.66% 48.43%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="199 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="198.6301" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 55.18%; --color-slider-thumb-position: 55.18%;"></div>
+  </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="alpha" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(198.63 88.66% 48.43% / 0), hsl(198.63 88.66% 48.43%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Alpha" aria-valuetext="50%" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50.1961" aria-orientation="vertical" data-orientation="vertical" data-channel="alpha" style="position: absolute; bottom: 50.2%; --color-slider-thumb-position: 50.2%;"></div>
+  </div><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e980">
+</div>"
+`;
+
+exports[`ColorPicker > renders with ariaLabel correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" aria-label="Brand color" data-slot="color-picker" role="group" style="--color-picker-color: hsl(0 0% 0%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 0%, Brightness 0%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-thumb="" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>
+  </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="0 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 0%; --color-slider-thumb-position: 0%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#000000">
+</div>"
 `;
 
 exports[`ColorPicker > renders with class correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity) w-96">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity) w-96" data-slot="color-picker" role="group" style="--color-picker-color: hsl(0 0% 0%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 0%, Brightness 0%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-thumb="" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="0 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 0%; --color-slider-thumb-position: 0%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#000000">
+</div>"
+`;
+
+exports[`ColorPicker > renders with defaultValue correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(198.63 88.66% 48.43%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(198.63 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 94%, Brightness 91%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93.9914" data-area-thumb="" style="position: absolute; inset-inline-start: 93.99%; top: 8.63%; --area-x: 0.939914; --area-y: 0.913725;"></div>
+  </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 88.66% 48.43%), hsl(30 88.66% 48.43%), hsl(60 88.66% 48.43%), hsl(90 88.66% 48.43%), hsl(120 88.66% 48.43%), hsl(150 88.66% 48.43%), hsl(180 88.66% 48.43%), hsl(210 88.66% 48.43%), hsl(240 88.66% 48.43%), hsl(270 88.66% 48.43%), hsl(300 88.66% 48.43%), hsl(330 88.66% 48.43%), hsl(0 88.66% 48.43%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="199 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="198.6301" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 55.18%; --color-slider-thumb-position: 55.18%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e9">
 </div>"
 `;
 
 exports[`ColorPicker > renders with disabled correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)" data-disabled="true">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;" data-disabled="true"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;" data-disabled="true"></div>
-    </div>
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" data-disabled="" style="--color-picker-color: hsl(0 0% 0%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" data-disabled="" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 0%, Brightness 0%" data-slot="color-picker-area-thumb" role="slider" tabindex="-1" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-disabled="true" data-area-thumb="" data-disabled="" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>
   </div>
-</div>"
-`;
-
-exports[`ColorPicker > renders with format cmyk correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #00FF8C;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00C16A; left: 100%; top: 24.310000000000002%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00FF8C; top: 42.48666666666667%;"></div>
-    </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-disabled="" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="0 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="-1" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-orientation="vertical" aria-disabled="true" data-disabled="" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 0%; --color-slider-thumb-position: 0%;"></div>
   </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" disabled="" value="#000000">
 </div>"
 `;
 
 exports[`ColorPicker > renders with format hex correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #00FF8C;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00C16A; left: 100%; top: 24.313726000000003%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00FF8C; top: 42.48704666666667%;"></div>
-    </div>
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(152.95 100% 37.84%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(152.95 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 100%, Brightness 76%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-area-thumb="" style="position: absolute; inset-inline-start: 100%; top: 24.31%; --area-x: 1; --area-y: 0.7568630000000001;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 100% 37.84%), hsl(30 100% 37.84%), hsl(60 100% 37.84%), hsl(90 100% 37.84%), hsl(120 100% 37.84%), hsl(150 100% 37.84%), hsl(180 100% 37.84%), hsl(210 100% 37.84%), hsl(240 100% 37.84%), hsl(270 100% 37.84%), hsl(300 100% 37.84%), hsl(330 100% 37.84%), hsl(0 100% 37.84%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="153 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="152.9534" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 42.49%; --color-slider-thumb-position: 42.49%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#00c16a">
 </div>"
 `;
 
 exports[`ColorPicker > renders with format hsl correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #00FF8C;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00C16A; left: 100%; top: 24.400000000000006%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00FF8C; top: 42.5%;"></div>
-    </div>
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(153 100% 37.8%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(153 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 100%, Brightness 76%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-area-thumb="" style="position: absolute; inset-inline-start: 100%; top: 24.4%; --area-x: 1; --area-y: 0.7559999999999999;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 100% 37.8%), hsl(30 100% 37.8%), hsl(60 100% 37.8%), hsl(90 100% 37.8%), hsl(120 100% 37.8%), hsl(150 100% 37.8%), hsl(180 100% 37.8%), hsl(210 100% 37.8%), hsl(240 100% 37.8%), hsl(270 100% 37.8%), hsl(300 100% 37.8%), hsl(330 100% 37.8%), hsl(0 100% 37.8%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="153 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="153" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 42.5%; --color-slider-thumb-position: 42.5%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="hsl(153 100% 37.8%)">
 </div>"
 `;
 
 exports[`ColorPicker > renders with format lab correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #00FF6F;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00C757; left: 100%; top: 22.031043999999994%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00FF6F; top: 40.609066111111105%;"></div>
-    </div>
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(152.27 100% 38.08%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(152.27 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 100%, Brightness 76%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-area-thumb="" style="position: absolute; inset-inline-start: 100%; top: 23.85%; --area-x: 1; --area-y: 0.761517;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 100% 38.08%), hsl(30 100% 38.08%), hsl(60 100% 38.08%), hsl(90 100% 38.08%), hsl(120 100% 38.08%), hsl(150 100% 38.08%), hsl(180 100% 38.08%), hsl(210 100% 38.08%), hsl(240 100% 38.08%), hsl(270 100% 38.08%), hsl(300 100% 38.08%), hsl(330 100% 38.08%), hsl(0 100% 38.08%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="152 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="152.273" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 42.3%; --color-slider-thumb-position: 42.3%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="lab(68.88 -60.41 32.55)">
 </div>"
 `;
 
-exports[`ColorPicker > renders with format rgb correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #00FF8C;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00C16A; left: 100%; top: 24.313726000000003%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #00FF8C; top: 42.48704666666667%;"></div>
-    </div>
+exports[`ColorPicker > renders with format oklch correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(147.87 80.33% 41.03%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(147.87 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 89%, Brightness 74%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89.094" data-area-thumb="" style="position: absolute; inset-inline-start: 89.09%; top: 26%; --area-x: 0.89094; --area-y: 0.739987;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 80.33% 41.03%), hsl(30 80.33% 41.03%), hsl(60 80.33% 41.03%), hsl(90 80.33% 41.03%), hsl(120 80.33% 41.03%), hsl(150 80.33% 41.03%), hsl(180 80.33% 41.03%), hsl(210 80.33% 41.03%), hsl(240 80.33% 41.03%), hsl(270 80.33% 41.03%), hsl(300 80.33% 41.03%), hsl(330 80.33% 41.03%), hsl(0 80.33% 41.03%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="148 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="147.8686" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 41.07%; --color-slider-thumb-position: 41.07%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="oklch(0.7 0.18 152)">
 </div>"
 `;
 
-exports[`ColorPicker > renders with size lg correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-44" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-44" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with format srgb correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(152.95 100% 37.84%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(152.95 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 100%, Brightness 76%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-area-thumb="" style="position: absolute; inset-inline-start: 100%; top: 24.31%; --area-x: 1; --area-y: 0.7568630000000001;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 100% 37.84%), hsl(30 100% 37.84%), hsl(60 100% 37.84%), hsl(90 100% 37.84%), hsl(120 100% 37.84%), hsl(150 100% 37.84%), hsl(180 100% 37.84%), hsl(210 100% 37.84%), hsl(240 100% 37.84%), hsl(270 100% 37.84%), hsl(300 100% 37.84%), hsl(330 100% 37.84%), hsl(0 100% 37.84%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="153 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="152.9534" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 42.49%; --color-slider-thumb-position: 42.49%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="rgb(0 193 106)">
 </div>"
 `;
 
-exports[`ColorPicker > renders with size md correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with modelValue correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(198.63 88.66% 48.43%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(198.63 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 94%, Brightness 91%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93.9914" data-area-thumb="" style="position: absolute; inset-inline-start: 93.99%; top: 8.63%; --area-x: 0.939914; --area-y: 0.913725;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 88.66% 48.43%), hsl(30 88.66% 48.43%), hsl(60 88.66% 48.43%), hsl(90 88.66% 48.43%), hsl(120 88.66% 48.43%), hsl(150 88.66% 48.43%), hsl(180 88.66% 48.43%), hsl(210 88.66% 48.43%), hsl(240 88.66% 48.43%), hsl(270 88.66% 48.43%), hsl(300 88.66% 48.43%), hsl(330 88.66% 48.43%), hsl(0 88.66% 48.43%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="199 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="198.6301" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 55.18%; --color-slider-thumb-position: 55.18%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e9">
 </div>"
 `;
 
-exports[`ColorPicker > renders with size sm correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-40" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-40" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with name correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(198.63 88.66% 48.43%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(198.63 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 94%, Brightness 91%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93.9914" data-area-thumb="" style="position: absolute; inset-inline-start: 93.99%; top: 8.63%; --area-x: 0.939914; --area-y: 0.913725;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 88.66% 48.43%), hsl(30 88.66% 48.43%), hsl(60 88.66% 48.43%), hsl(90 88.66% 48.43%), hsl(120 88.66% 48.43%), hsl(150 88.66% 48.43%), hsl(180 88.66% 48.43%), hsl(210 88.66% 48.43%), hsl(240 88.66% 48.43%), hsl(270 88.66% 48.43%), hsl(300 88.66% 48.43%), hsl(330 88.66% 48.43%), hsl(0 88.66% 48.43%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="199 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="198.6301" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 55.18%; --color-slider-thumb-position: 55.18%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" name="color" value="#0ea5e9">
 </div>"
 `;
 
-exports[`ColorPicker > renders with size xl correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-46" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-46" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with readOnly correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" data-readonly="" style="--color-picker-color: hsl(0 0% 0%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" data-readonly="" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 0%, Brightness 0%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-thumb="" aria-readonly="true" data-readonly="" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-readonly="" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="0 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-orientation="vertical" aria-readonly="true" data-readonly="" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 0%; --color-slider-thumb-position: 0%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#000000">
 </div>"
 `;
 
-exports[`ColorPicker > renders with size xs correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-4">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-38" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-38" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+exports[`ColorPicker > renders with space hsl correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: hsl(198.63 88.66% 48.43%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent, #fff), linear-gradient(to right, hsl(198.63 0% 50%), hsl(198.63 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and lightness" aria-valuetext="Saturation 89%, Lightness 48%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88.664" data-area-thumb="" style="position: absolute; inset-inline-start: 88.66%; top: 51.57%; --area-x: 0.88664; --area-y: 0.48431399999999997;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 88.66% 48.43%), hsl(30 88.66% 48.43%), hsl(60 88.66% 48.43%), hsl(90 88.66% 48.43%), hsl(120 88.66% 48.43%), hsl(150 88.66% 48.43%), hsl(180 88.66% 48.43%), hsl(210 88.66% 48.43%), hsl(240 88.66% 48.43%), hsl(270 88.66% 48.43%), hsl(300 88.66% 48.43%), hsl(330 88.66% 48.43%), hsl(360 88.66% 48.43%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(360 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="199 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="198.6301" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 55.18%; --color-slider-thumb-position: 55.18%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e9">
+</div>"
+`;
+
+exports[`ColorPicker > renders with space oklch correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: oklch(0.6847 0.1479 237.32);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none;"><canvas class="rounded-md" data-slot="color-picker-area-canvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Chroma and lightness" aria-valuetext="Chroma 0.148, Lightness 68.5%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="0.4" aria-valuenow="0.1479" data-area-thumb="" style="position: absolute; inset-inline-start: 36.97%; top: 31.53%; --area-x: 0.36974999999999997; --area-y: 0.6846869999999999;"></div>
+  </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, oklch(0.6847 0.1479 0), oklch(0.6847 0.1479 30), oklch(0.6847 0.1479 60), oklch(0.6847 0.1479 90), oklch(0.6847 0.1479 120), oklch(0.6847 0.1479 150), oklch(0.6847 0.1479 180), oklch(0.6847 0.1479 210), oklch(0.6847 0.1479 240), oklch(0.6847 0.1479 270), oklch(0.6847 0.1479 300), oklch(0.6847 0.1479 330), oklch(0.6847 0.1479 360)); --color-slider-spectrum: linear-gradient(to top, oklch(0.7 0.209 0), oklch(0.7 0.191 30), oklch(0.7 0.164 60), oklch(0.7 0.142 90), oklch(0.7 0.166 120), oklch(0.7 0.192 150), oklch(0.7 0.126 180), oklch(0.7 0.12 210), oklch(0.7 0.16 240), oklch(0.7 0.156 270), oklch(0.7 0.185 300), oklch(0.7 0.314 330), oklch(0.7 0.209 360));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="237 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="237.3225" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 65.92%; --color-slider-thumb-position: 65.92%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e9">
+</div>"
+`;
+
+exports[`ColorPicker > renders with space srgb correctly 1`] = `
+"<div class="flex gap-4 data-disabled:opacity-(--ui-disabled-opacity)" data-slot="color-picker" role="group" style="--color-picker-color: rgb(14 165 233);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none;"><canvas class="rounded-md" data-slot="color-picker-area-canvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Red and green" aria-valuetext="Red 14, Green 165" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="255" aria-valuenow="14" data-area-thumb="" style="position: absolute; inset-inline-start: 5.49%; top: 35.29%; --area-x: 0.054901960784313725; --area-y: 0.6470588235294118;"></div>
+  </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="blue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, rgb(14 165 0), rgb(14 165 63.75), rgb(14 165 127.5), rgb(14 165 191.25), rgb(14 165 255));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Blue" aria-valuetext="233" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="255" aria-valuenow="233" aria-orientation="vertical" data-orientation="vertical" data-channel="blue" style="position: absolute; bottom: 91.37%; --color-slider-thumb-position: 91.37%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#0ea5e9">
 </div>"
 `;
 
 exports[`ColorPicker > renders with ui correctly 1`] = `
-"<div data-v-c9a043d6="" data-slot="color-picker" class="data-disabled:opacity-(--ui-disabled-opacity)">
-  <div data-v-c9a043d6="" data-slot="color-picker-picker" class="flex gap-8">
-    <div data-v-c9a043d6="" data-slot="color-picker-selector" class="rounded-md touch-none size-42" style="background-color: #FF0000;">
-      <div data-v-c9a043d6="" data-slot="color-picker-selector-background" class="size-full relative rounded-md" data-color-picker-background="">
-        <div data-v-c9a043d6="" data-slot="color-picker-selector-thumb" class="-translate-1/2 absolute size-4 ring-2 ring-white rounded-full cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FFFFFF; left: 0%; top: 0%;"></div>
-      </div>
-    </div>
-    <div data-v-c9a043d6="" data-slot="color-picker-track" class="w-2 relative rounded-md touch-none h-42" data-color-picker-track="">
-      <div data-v-c9a043d6="" data-slot="color-picker-track-thumb" class="absolute transform -translate-y-1/2 -translate-x-1 rtl:translate-x-1 size-4 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed" style="background-color: #FF0000; top: 0%;"></div>
-    </div>
+"<div class="flex data-disabled:opacity-(--ui-disabled-opacity) gap-8" data-slot="color-picker" role="group" style="--color-picker-color: hsl(0 0% 0%);">
+  <div class="shrink-0 rounded-md bg-(image:--color-area-background) size-42" data-slot="color-picker-area" style="position: relative; touch-action: none; --color-area-background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(0 100% 50%));">
+    <!--v-if-->
+    <div class="size-4 -translate-1/2 rtl:translate-x-1/2 rounded-full ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width)" aria-label="Saturation and brightness" aria-valuetext="Saturation 0%, Brightness 0%" data-slot="color-picker-area-thumb" role="slider" tabindex="0" aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-area-thumb="" style="position: absolute; inset-inline-start: 0%; top: 100%; --area-x: 0; --area-y: 0;"></div>
   </div>
+  <div class="shrink-0 rounded-md bg-(image:--color-slider-background) data-[channel=hue]:bg-(image:--color-slider-spectrum) data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2 data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(var(--ui-bg-strong)_0_25%,var(--ui-bg-default)_0_50%)_0_0/8px_8px] data-[orientation=vertical]:h-42" data-slot="color-picker-slider" data-orientation="vertical" data-channel="hue" style="position: relative; touch-action: none; --color-slider-background: linear-gradient(to top, hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%), hsl(0 0% 0%)); --color-slider-spectrum: linear-gradient(to top, hsl(0 100% 50%), hsl(30 100% 50%), hsl(60 100% 50%), hsl(90 100% 50%), hsl(120 100% 50%), hsl(150 100% 50%), hsl(180 100% 50%), hsl(210 100% 50%), hsl(240 100% 50%), hsl(270 100% 50%), hsl(300 100% 50%), hsl(330 100% 50%), hsl(0 100% 50%));">
+    <div class="size-4 rounded-full bg-(--color-picker-color) ring-2 ring-white cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default outline-accent-focus focus-visible:outline-(length:--ui-focus-width) data-[orientation=horizontal]:top-1/2 data-[orientation=horizontal]:-translate-1/2 data-[orientation=horizontal]:rtl:translate-x-1/2 data-[orientation=vertical]:inset-s-1/2 data-[orientation=vertical]:-translate-x-1/2 data-[orientation=vertical]:rtl:translate-x-1/2 data-[orientation=vertical]:translate-y-1/2" aria-label="Hue" aria-valuetext="0 degrees" data-slot="color-picker-slider-thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-orientation="vertical" data-orientation="vertical" data-channel="hue" style="position: absolute; bottom: 0%; --color-slider-thumb-position: 0%;"></div>
+  </div>
+  <!--v-if--><input data-slot="color-picker-hidden-input" type="hidden" value="#000000">
 </div>"
 `;

@@ -1,32 +1,29 @@
 <script setup lang="ts">
-import type { CommandPaletteGroup } from '@nuxt/ui'
+import type { CommandItem } from '@nuxt/ui'
 
 defineProps<{
-  groups: CommandPaletteGroup[]
+  groups: CommandItem[]
 }>()
 
 const { searchOpen } = usePlaygroundSidebar()
 
+// A page shortcut, so it pauses while the dialog is open: Escape closes it
 defineShortcuts({
-  meta_k: {
-    usingInput: true,
-    handler: () => {
-      searchOpen.value = !searchOpen.value
-    }
+  'mod+k': () => {
+    searchOpen.value = true
   }
 })
 </script>
 
 <template>
-  <UModal v-model:open="searchOpen" title="Search" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+  <UDialog v-model:open="searchOpen" title="Search" class="sm:max-w-3xl h-full sm:h-112">
     <template #content>
-      <UCommandPalette
-        :groups="groups"
-        :fuse="{ resultLimit: 100 }"
+      <UCommand
+        :items="groups"
         close
-        @update:model-value="searchOpen = false"
+        @action="searchOpen = false"
         @update:open="searchOpen = $event"
       />
     </template>
-  </UModal>
+  </UDialog>
 </template>

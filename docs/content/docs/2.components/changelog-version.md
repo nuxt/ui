@@ -52,7 +52,7 @@ ui.container: 'max-w-lg'
 ::
 
 ::tip{to="/docs/components/changelog-versions"}
-Use the `ChangelogVersions` component to display multiple changelog versions in a timeline with an indicator bar on the left.
+Use the `ChangelogVersions` component to display multiple changelog versions in a timeline with an indicator bar on the start side.
 ::
 
 ### Title
@@ -102,7 +102,7 @@ props:
 Use the `date` prop to display the date of the ChangelogVersion.
 
 ::tip
-The date is automatically formatted to the [current locale](/docs/getting-started/integrations/i18n/nuxt#locale). You can either pass a `Date` object or a string.
+The date is automatically formatted to the [current locale](/docs/getting-started/integrations/i18n/nuxt#locale). You can either pass a `Date` object or a string. It is read in UTC and shown in the Gregorian calendar.
 ::
 
 ::component-code
@@ -180,7 +180,7 @@ props:
 
 ### Image
 
-Use the `image` prop to display an image in the BlogPost.
+Use the `image` prop to display an image in the ChangelogVersion.
 
 ::framework-only
 #nuxt
@@ -276,6 +276,8 @@ props:
 
 You can pass any property from the [`<NuxtLink>`](https://nuxt.com/docs/api/components/nuxt-link) component, like `to`, `target` or `rel`.
 
+With `onClick` and no `to`, a `button` covers the title and the image instead, so it can be reached with the keyboard.
+
 ::component-code
 ---
 prettier: true
@@ -303,7 +305,7 @@ props:
 
 ### Indicator
 
-Use the `indicator` prop to hide the indicator dot on the left. Defaults to `true`.
+Use the `indicator` prop to hide the indicator dot on the start side. Defaults to `true`.
 
 ::component-code
 ---

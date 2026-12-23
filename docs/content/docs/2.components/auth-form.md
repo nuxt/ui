@@ -29,11 +29,11 @@ The Form will construct itself based on the `fields` prop and the state will be 
 Use the `fields` prop as an array of objects with the following properties:
 
 - `name: string`{lang="ts-type"}
-- `type: 'checkbox' | 'select' | 'otp' | 'InputHTMLAttributes['type']'`{lang="ts-type"}
+- `type: 'checkbox' | 'select' | 'otp' | 'password' | 'InputHTMLAttributes['type']'`{lang="ts-type"}
 
-Each field must include a `type` property, which determines the input component and any additional props applied: `checkbox` fields use [Checkbox](/docs/components/checkbox#props) props, `select` fields use [SelectMenu](/docs/components/select-menu#props) props, `otp` fields use [PinInput](/docs/components/pin-input#props) props, and all other types use [Input](/docs/components/input#props) props.
+Each field must include a `type` property, which determines the input component and any additional props applied: `checkbox` fields use [Checkbox](/docs/components/checkbox#props) props, `select` fields use [Select](/docs/components/select#props) props, `otp` fields use [OtpInput](/docs/components/otp-input#props) props, `password` fields use [PasswordInput](/docs/components/password-input#props) props, and all other types use [Input](/docs/components/input#props) props.
 
-You can also pass any property from the [FormField](/docs/components/form-field#props) component to each field.
+You can also pass any property from the [Field](/docs/components/field#props) component to each field.
 
 ::component-code
 ---
@@ -73,7 +73,6 @@ props:
     - name: 'otp'
       type: 'otp'
       label: 'OTP'
-      length: 6
       placeholder: '○'
     - name: 'remember'
       type: 'checkbox'

@@ -8,19 +8,35 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Закрыть'
     },
+    alertDialog: {
+      cancel: 'Отмена',
+      confirm: 'Продолжить',
+      pending: 'Загрузка'
+    },
     authForm: {
-      hidePassword: 'Скрыть пароль',
-      showPassword: 'Показать пароль',
       submit: 'Продолжить'
+    },
+    autocomplete: {
+      clear: 'Очистить',
+      loading: 'Загрузка',
+      noData: 'Нет данных',
+      noMatch: 'Совпадений не найдено',
+      results: 'Результатов: {count}',
+      trigger: 'Показать варианты'
     },
     banner: {
       close: 'Закрыть'
     },
+    blogPost: {
+      link: 'Ссылка на запись'
+    },
     breadcrumb: {
       label: 'навигационная цепочка'
     },
+    button: {
+      pending: 'Загрузка'
+    },
     calendar: {
-      label: 'Дата события',
       monthPicker: 'Выбор месяца',
       nextMonth: 'Следующий месяц',
       nextYear: 'Следующий год',
@@ -35,6 +51,12 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд',
       slideLabel: '{slide} из {total}'
+    },
+    changelogVersion: {
+      link: 'Ссылка на версию'
+    },
+    chart: {
+      label: 'Диаграмма'
     },
     chatAttachment: {
       uploading: 'Загрузка',
@@ -60,27 +82,55 @@ export default defineLocale<Messages>({
       thought: 'Размышление завершено',
       thoughtFor: 'Размышление заняло {duration}'
     },
+    checkboxGroup: {
+      selectAll: 'Выбрать все'
+    },
     colorMode: {
       dark: 'Тёмная',
+      label: 'Цветовая схема',
       light: 'Светлая',
       switchToDark: 'Переключиться на тёмный режим',
       switchToLight: 'Переключиться на светлый режим',
       system: 'Системная'
     },
-    commandPalette: {
+    colorPicker: {
+      alpha: 'Альфа',
+      blue: 'Синий',
+      brightness: 'Яркость',
+      chroma: 'Хрома',
+      chromaLightness: 'Хрома и светлота',
+      green: 'Зелёный',
+      hue: 'Оттенок',
+      lightness: 'Светлота',
+      red: 'Красный',
+      redGreen: 'Красный и зелёный',
+      saturation: 'Насыщенность',
+      saturationBrightness: 'Насыщенность и яркость',
+      saturationLightness: 'Насыщенность и светлота'
+    },
+    command: {
       back: 'Назад',
       close: 'Закрыть',
       filterPlaceholder: 'Введите команду или выполните поиск…',
+      loading: 'Загрузка',
       noData: 'Нет данных',
       noMatch: 'Совпадений не найдено',
-      results: 'Результаты'
+      pending: 'Загрузка',
+      results: 'Результатов: {count}'
     },
-    dropdownMenu: {
-      filterPlaceholder: 'Поиск…',
-      noMatch: 'Совпадений не найдено'
+    pageCard: {
+      link: 'Ссылка на карточку'
+    },
+    pageFeature: {
+      link: 'Ссылка на функцию'
     },
     drawer: {
-      close: 'Закрыть'
+      close: 'Закрыть',
+      pending: 'Загрузка',
+      resize: 'Изменить размер'
+    },
+    editorDragHandle: {
+      label: 'Перетащите, чтобы переместить'
     },
     editorEmojiMenu: {
       label: 'Эмодзи'
@@ -94,53 +144,61 @@ export default defineLocale<Messages>({
     error: {
       clear: 'Вернуться на главную'
     },
-    fileUpload: {
+    fileInput: {
       removeFile: 'Удалить {filename}'
     },
     header: {
       close: 'Закрыть меню',
       open: 'Открыть меню'
     },
-    inputDate: {
-      day: 'день',
-      dayPeriod: 'AM/PM',
-      empty: 'Пусто',
-      era: 'эра',
-      hour: 'час',
-      minute: 'минута',
-      month: 'месяц',
-      second: 'секунда',
-      timeZoneName: 'часовой пояс',
-      year: 'год'
+    datePicker: {
+      clear: 'Очистить дату',
+      trigger: 'Выбрать дату',
+      triggerRange: 'Выбрать даты'
     },
-    inputMenu: {
+    combobox: {
+      clear: 'Очистить',
       create: 'Создать "{label}"',
+      filterPlaceholder: 'Поиск…',
+      loading: 'Загрузка',
       noData: 'Нет данных',
       noMatch: 'Совпадений не найдено',
+      remove: 'Удалить {label}',
+      removed: 'Удалено: {label}',
+      results: 'Результатов: {count}',
+      selectAll: 'Выбрать все',
       trigger: 'Показать варианты'
     },
-    inputNumber: {
+    input: {
+      clear: 'Очистить'
+    },
+    numberInput: {
       decrement: 'Уменьшить',
       increment: 'Увеличить',
       roledescription: 'числовое поле'
     },
-    inputRating: {
-      rate: 'Оценить на {value} из {length}'
+    rating: {
+      rate: 'Оценить на {value} из {length}',
+      rated: 'Оценено на {value} из {length}'
     },
-    inputTime: {
-      dayPeriod: 'AM/PM',
-      hour: 'час',
-      minute: 'минута',
-      second: 'секунда',
-      timeZoneName: 'часовой пояс'
+    resizable: {
+      resize: 'Изменить размер'
+    },
+    menu: {
+      pending: 'Загрузка'
+    },
+    navigationMenu: {
+      more: 'Ещё страницы раздела {label}'
     },
     listbox: {
-      filterPlaceholder: 'Поиск…',
-      noData: 'Нет данных',
-      noMatch: 'Совпадений не найдено'
+      noData: 'Нет данных'
     },
-    modal: {
-      close: 'Закрыть'
+    localeSelect: {
+      label: 'Язык'
+    },
+    dialog: {
+      close: 'Закрыть',
+      pending: 'Загрузка'
     },
     navbar: {
       close: 'Закрыть боковую панель',
@@ -157,13 +215,18 @@ export default defineLocale<Messages>({
       page: 'Страница {page}',
       prev: 'Предыдущая страница'
     },
-    pinInput: {
-      input: 'PIN-код, символ {index} из {length}'
+    passwordInput: {
+      show: 'Показать пароль'
     },
     pricingTable: {
-      caption: 'Сравнение тарифных планов'
+      caption: 'Сравнение тарифных планов',
+      included: 'Включено',
+      notIncluded: 'Не включено'
     },
     prose: {
+      card: {
+        link: 'Ссылка на карточку'
+      },
       codeCollapse: {
         closeText: 'Свернуть',
         label: '{text} {name}',
@@ -176,6 +239,9 @@ export default defineLocale<Messages>({
         name: 'свойства',
         openText: 'Показать'
       },
+      field: {
+        required: 'обязательно'
+      },
       pre: {
         copy: 'Скопировать код в буфер обмена'
       },
@@ -186,19 +252,21 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Закрыть',
+      title: 'Навигация',
       toggle: 'Переключить'
     },
-    selectMenu: {
-      create: 'Создать "{label}"',
+    select: {
+      clear: 'Очистить',
       filterPlaceholder: 'Поиск…',
+      loading: 'Загрузка',
+      more: 'Ещё {count}',
       noData: 'Нет данных',
-      noMatch: 'Совпадений не найдено'
+      noMatch: 'Совпадений не найдено',
+      results: 'Результатов: {count}',
+      selectAll: 'Выбрать все'
     },
     skeleton: {
       label: 'загрузка'
-    },
-    slideover: {
-      close: 'Закрыть'
     },
     slider: {
       max: 'Максимум',
@@ -207,7 +275,6 @@ export default defineLocale<Messages>({
       value: 'Значение {index} из {total}'
     },
     stepper: {
-      announcement: 'Шаг {step} из {total}',
       label: 'прогресс'
     },
     table: {
@@ -217,8 +284,21 @@ export default defineLocale<Messages>({
       close: 'Закрыть'
     },
     toaster: {
-      label: 'Уведомление',
+      region: 'Уведомления',
       viewport: 'Уведомления ({hotkey})'
+    },
+    tree: {
+      collapsed: 'Свёрнуто',
+      expanded: 'Развёрнуто',
+      loadFailed: 'Не удалось загрузить {label}.',
+      loading: 'Загрузка',
+      pending: 'Загрузка'
+    },
+    triggerMenu: {
+      loading: 'Загрузка',
+      noMatch: 'Совпадений не найдено',
+      pending: 'Загрузка',
+      results: 'Результатов: {count}'
     }
   }
 })

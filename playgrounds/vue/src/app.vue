@@ -27,29 +27,31 @@ useHead({
 const { components, groups, items } = useNavigation()
 
 provide('components', components)
+
+provideLocale(undefined, { dir: () => appConfig.dir as 'ltr' | 'rtl' })
 </script>
 
 <template>
   <Suspense>
-    <UApp :toaster="appConfig.toaster" :dir="appConfig.dir">
-      <div class="flex h-svh overflow-hidden">
-        <PlaygroundSidebar :items="items" :components="components" />
+    <div class="flex h-svh overflow-hidden">
+      <PlaygroundSidebar :items="items" :components="components" />
 
-        <RouterView v-if="route.path.startsWith('/components/sidebar')" />
-        <USidebarInset v-else>
-          <div
-            class="flex flex-col items-center justify-center-safe flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)"
-            :class="[
-              (route.path.startsWith('/components') || route.path === '/colors' || route.path === '/tokens') && 'mt-16',
-              route.path.startsWith('/components/scroll-area') && 'p-0!'
-            ]"
-          >
-            <RouterView />
-          </div>
-        </USidebarInset>
+      <RouterView v-if="route.path.startsWith('/components/sidebar')" />
+      <USidebarInset v-else>
+        <div
+          class="flex flex-col items-center justify-center-safe flex-1 overflow-y-auto overscroll-none p-(--ui-gutter)"
+          :class="[
+            (route.path.startsWith('/components') || route.path === '/colors' || route.path === '/tokens') && 'mt-16',
+            route.path.startsWith('/components/scroll-area') && 'p-0!'
+          ]"
+        >
+          <RouterView />
+        </div>
+      </USidebarInset>
 
-        <PlaygroundSearch :groups="groups" />
-      </div>
-    </UApp>
+      <PlaygroundSearch :groups="groups" />
+    </div>
   </Suspense>
+
+  <UToaster v-bind="appConfig.toaster" />
 </template>

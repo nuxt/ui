@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { NavigationAccordionItem } from '@nuxt/ui'
 
 const open = ref(false)
 const peek = ref(false)
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -43,11 +43,7 @@ const items: NavigationMenuItem[] = [{
         header: 'lg:ps-14'
       }"
     >
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        :ui="{ link: 'p-1.5 overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <div class="flex-1 flex flex-col">

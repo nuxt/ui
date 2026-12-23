@@ -68,7 +68,7 @@ props:
 
 ### Indicator
 
-Use the `indicator` prop to hide the indicator bar on the left. Defaults to `true`.
+Use the `indicator` prop to hide the indicator bar on the start side. Defaults to `true`.
 
 ::component-code
 ---
@@ -214,7 +214,7 @@ props:
 
 ### With scroll container :badge{label="4.4+" class="align-middle"}
 
-Pass an object with a `container` to the `indicator` prop to track the scroll of the container the component sits in. By default, the indicator tracks the scroll of the page.
+Pass an object with a `container` to the `indicator` prop to track the scroll of the nearest container the component sits in. Only its presence matters, the element itself isn't read. By default, the indicator tracks the scroll of the page.
 
 ```vue
 <script setup lang="ts">

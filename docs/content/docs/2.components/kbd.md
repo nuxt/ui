@@ -33,14 +33,15 @@ props:
 ---
 ::
 
-You can pass special keys to the `value` prop that goes through the [`useKbd`](https://github.com/nuxt/ui/blob/v5/src/runtime/composables/useKbd.ts) composable. For example, the `meta` key displays as `⌘` on macOS and `Ctrl` on other platforms.
+You can pass special keys to the `value` prop that goes through the [`useKbd`](https://github.com/nuxt/ui/blob/v5/src/runtime/composables/useKbd.ts) composable. The names follow [shortcuts](/docs/composables/define-shortcuts): `mod` displays as `⌘` on macOS and `Ctrl` on other platforms, `meta` as `⌘` and `Meta`.
 
 ::component-code
 ---
 props:
-  value: meta
+  value: mod
 items:
   value:
+    - mod
     - meta
     - win
     - command
@@ -109,7 +110,7 @@ slots:
 
 ### `class` prop
 
-Use the `class` prop to override the base styles of the Badge.
+Use the `class` prop to override the base styles of the Kbd.
 
 ::component-code
 ---

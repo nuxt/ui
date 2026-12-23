@@ -91,4 +91,23 @@ describe('PricingTable', () => {
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  it('names the included and not included cells for screen readers', async () => {
+    const wrapper = await mountSuspended(PricingTable, {
+      props: {
+        tiers,
+        sections: [{
+          title: 'Support',
+          features: [{
+            title: '24/7 support',
+            tiers: { free: false, pro: true }
+          }]
+        }]
+      }
+    })
+
+    const cells = wrapper.findAll('tbody [data-slot="pricing-table-feature-value"]')
+    expect(cells.map(cell => cell.text())).toEqual(['Not included', 'Included', 'Not included'])
+    expect(wrapper.findAll('[data-slot="pricing-table-feature"] [data-slot="pricing-table-feature-value"]').map(cell => cell.text())).toEqual(['Not included', 'Included', 'Not included'])
+  })
 })

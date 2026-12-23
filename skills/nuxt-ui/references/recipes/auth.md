@@ -2,7 +2,7 @@
 
 ## UAuthForm (recommended)
 
-`UAuthForm` provides a complete auth form with fields, providers, validation, and submit — no manual `UForm` + `UFormField` wiring needed. Wrap it in `UPageCard` for a polished look.
+`UAuthForm` provides a complete auth form with fields, providers, validation, and submit — no manual `UForm` + `UField` wiring needed. Wrap it in `UPageCard` for a polished look.
 
 ```vue [pages/login.vue]
 <script setup lang="ts">
@@ -96,7 +96,7 @@ function onSubmit(payload: FormSubmitEvent<Schema>) {
 
 ## Custom auth layout
 
-For layouts where `UAuthForm` is too opinionated, use `UCard` + `UForm` + `UFormField` directly.
+For layouts where `UAuthForm` is too opinionated, use `UCard` + `UForm` + `UField` directly.
 
 ```vue [pages/login.vue]
 <script setup lang="ts">
@@ -127,16 +127,16 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       </template>
 
       <UForm :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-        <UFormField name="email" label="Email">
+        <UField name="email" label="Email">
           <UInput v-model="state.email" type="email" placeholder="you@example.com" />
-        </UFormField>
+        </UField>
 
-        <UFormField name="password" label="Password">
+        <UField name="password" label="Password">
           <template #hint>
             <NuxtLink to="/forgot-password" class="text-sm text-primary">Forgot password?</NuxtLink>
           </template>
-          <UInput v-model="state.password" type="password" />
-        </UFormField>
+          <UPasswordInput v-model="state.password" />
+        </UField>
 
         <UButton type="submit" label="Sign in" block />
       </UForm>
@@ -158,5 +158,5 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 - Use `import * as z from 'zod'` and `z.email()` (Zod 4 syntax)
 - Type the submit handler: `function onSubmit(event: FormSubmitEvent<Schema>)` — access validated data via `event.data`
 - Center auth forms with `flex min-h-dvh items-center justify-center`
-- Place "Forgot password?" link as `#password-hint` slot on `UAuthForm`, or `#hint` slot on `UFormField`
+- Place "Forgot password?" link as `#password-hint` slot on `UAuthForm`, or `#hint` slot on `UField`
 - Social login buttons: use `providers` prop on `UAuthForm`, or add manually with `<USeparator label="or" />`

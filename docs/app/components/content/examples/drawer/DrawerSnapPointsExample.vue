@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { SnapPoint } from '@nuxt/ui'
+
 const { inset = false } = defineProps<{
   inset?: boolean
 }>()
 
-const snapPoints = ['20rem', 0.6, 1]
-const snapPoint = ref<number | string | null>('20rem')
+const snapPoints: SnapPoint[] = ['20rem', 0.6, 1]
+const snapPoint = ref<SnapPoint>('20rem')
 
 const places = [
   { name: 'Blue Bottle Coffee', category: 'Café', distance: '120 m', icon: 'i-lucide-coffee' },
@@ -28,7 +30,7 @@ const places = [
     handle
     title="Nearby places"
     description="Drag the drawer between a peek, most of the screen and full height."
-    :ui="{ container: 'max-w-xl mx-auto' }"
+    :ui="{ content: 'max-w-xl mx-auto' }"
   >
     <UButton label="Open" color="neutral" variant="subtle" />
 

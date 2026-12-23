@@ -21,7 +21,7 @@ const items: TabsItem[] = [{
         :items="items"
         default-value="all"
         class="w-40"
-        :content="false"
+        :panel="false"
       />
     </template>
   </UNavbar>

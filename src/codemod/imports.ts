@@ -101,3 +101,30 @@ export function moveSpecifiers(ctx: Context, statement: Node, pick: (specifier: 
   }
   return moved.length
 }
+
+/**
+ * Imports `name` from `source` for the template and script setup of a Vue file, or a script file:
+ * after the last import, or in a new `<script setup>`. False where it can't: a Vue file with a plain `<script>` only.
+ */
+export function addImport(ctx: Context, name: string, source: string): boolean {
+  if (importsFrom(ctx, source).some(statement => statement.specifiers.some((specifier: Node) => importedName(specifier) === name && specifier.local.name === name))) return true
+  const line = `import { ${name} } from '${source}'`
+  let program: Node
+  if (/\.vue$/.test(ctx.filename)) {
+    const open = /<script\s[^>]*\bsetup\b[^>]*>/.exec(ctx.code)
+    if (!open) {
+      if (/<script\b/.test(ctx.code)) return false
+      ctx.s.prepend(`<script setup lang="ts">\n${line}\n</script>\n\n`)
+      return true
+    }
+    program = ctx.scripts.find(script => script.start >= open.index + open[0].length - 1)
+    if (!program) return false
+  } else {
+    program = ctx.scripts[0]
+  }
+  const imports = program.body.filter((statement: Node) => statement.type === 'ImportDeclaration')
+  const last = imports[imports.length - 1]
+  if (last) ctx.s.appendLeft(last.end, `\n${line}`)
+  else ctx.s.appendLeft(program.body[0]?.start ?? program.end, `${line}\n${program.body.length ? '\n' : ''}`)
+  return true
+}

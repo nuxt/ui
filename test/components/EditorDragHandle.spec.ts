@@ -24,4 +24,16 @@ describe('EditorDragHandle', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  it('names the handle button', async () => {
+    const wrapper = await mountSuspended(EditorDragHandle, { props })
+
+    expect(wrapper.find('[data-slot="editor-drag-handle-handle"]').attributes('aria-label')).toBe('Drag to move')
+  })
+
+  it('lets an aria-label replace the name', async () => {
+    const wrapper = await mountSuspended(EditorDragHandle, { props, attrs: { 'aria-label': 'Move block' } })
+
+    expect(wrapper.find('[data-slot="editor-drag-handle-handle"]').attributes('aria-label')).toBe('Move block')
+  })
 })

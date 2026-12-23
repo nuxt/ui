@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { NavigationMenuItem, SidebarProps } from '@nuxt/ui'
+import type { NavigationAccordionItem, SidebarProps } from '@nuxt/ui'
 
 // Ignore the props for the example
 defineProps<Pick<SidebarProps, 'mode'>>()
 
 const open = ref(true)
 
-const items: NavigationMenuItem[] = [{
+const items: NavigationAccordionItem[] = [{
   label: 'Home',
   icon: 'i-lucide-house',
   active: true
@@ -23,12 +23,7 @@ const items: NavigationMenuItem[] = [{
 <template>
   <div class="flex flex-1">
     <USidebar v-model:open="open" :mode="mode" title="Navigation">
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        square
-        :ui="{ link: 'overflow-hidden' }"
-      />
+      <UNavigationAccordion :items="items" />
     </USidebar>
 
     <USidebarInset>

@@ -25,7 +25,6 @@ export interface ProseH2Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
 import { omitObjectAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
@@ -41,17 +40,15 @@ const props = useComponentProps('prose.h2', _props, theme)
 
 const appConfig = useThemeConfig() as ProseH2['AppConfig']
 const overrides = useComponentOverrides((ui: ProseH2['AppConfig']['ui']) => ui.prose?.h2)
-// `@nuxt/content` sets `mdc.headings.anchorLinks` from its `renderer.anchorLinks`
-const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())
 
-const generate = computed(() => props.id && (props.anchor ?? (typeof headings?.anchorLinks === 'boolean' ? headings.anchorLinks : headings?.anchorLinks?.h2) ?? false))
+const generate = computed(() => !!props.id && !!props.anchor)
 </script>
 
 <template>
-  <h2 :id="props.id" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="omitObjectAttrs($attrs)">
+  <h2 :id="props.id" :class="ui.root({ class: [props.ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <a v-if="props.id && generate" :href="`#${props.id}`" :class="ui.link({ class: props.ui?.link })">
       <span :class="ui.leading({ class: props.ui?.leading })">
         <UIcon :name="appConfig.ui.icons.hash" :class="ui.leadingIcon({ class: props.ui?.leadingIcon })" />

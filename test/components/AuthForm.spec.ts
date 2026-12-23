@@ -106,4 +106,19 @@ describe('AuthForm', () => {
       fields: [{ name: 'email', type: 'text' }, { name: 'rememberMe', type: 'checkbox' }]
     })).toEqualTypeOf<[FormSubmitEvent<{ email: string, rememberMe: boolean }>]>()
   })
+
+  it('starts each field from its default value without passing it to the control', async () => {
+    const wrapper = await mountSuspended(AuthForm, {
+      props: {
+        fields: [
+          { name: 'email', label: 'Email', type: 'text' as const, defaultValue: 'ada@example.com' },
+          { name: 'remember', label: 'Remember me', type: 'checkbox' as const, defaultValue: true }
+        ]
+      }
+    })
+
+    expect((wrapper.find('input[type="text"]').element as HTMLInputElement).value).toBe('ada@example.com')
+    expect(wrapper.find('[data-slot="checkbox"]').attributes('aria-checked')).toBe('true')
+    expect(wrapper.html()).not.toContain('defaultvalue')
+  })
 })

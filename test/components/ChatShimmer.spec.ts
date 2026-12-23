@@ -15,7 +15,7 @@ describe('ChatShimmer', () => {
     ['with duration', { props: { ...props, duration: 3 } }],
     ['with spread', { props: { ...props, spread: 4 } }],
     ['with class', { props: { ...props, class: 'font-bold' } }],
-    ['with ui', { props: { ...props, ui: { base: 'font-bold' } } }]
+    ['with ui', { props: { ...props, ui: { root: 'font-bold' } } }]
   ])
 
   it('passes accessibility tests', async () => {

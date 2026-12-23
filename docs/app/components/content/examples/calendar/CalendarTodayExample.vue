@@ -1,14 +1,20 @@
 <script setup lang="ts">
-import { getLocalTimeZone, today } from '@internationalized/date'
+import { todayDate } from '@nuxt/ui/calendar'
 
-const date = shallowRef(today(getLocalTimeZone()))
+const date = ref<string | null>(null)
+const month = ref<string>()
+
+function selectToday() {
+  date.value = todayDate()
+  month.value = date.value.slice(0, 7)
+}
 </script>
 
 <template>
   <div class="flex flex-col gap-4">
-    <UCalendar v-model="date" />
+    <UCalendar v-model="date" v-model:month="month" />
 
-    <UButton color="neutral" variant="outline" class="justify-center" @click="date = today(getLocalTimeZone())">
+    <UButton color="neutral" variant="outline" class="justify-center" @click="selectToday">
       Today
     </UButton>
   </div>

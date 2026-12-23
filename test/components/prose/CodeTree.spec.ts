@@ -85,7 +85,7 @@ describe('CodeTree', () => {
       }
     })
 
-    expect(wrapper.find('ul[role="group"]').exists()).toBe(true)
+    expect(wrapper.find('[role="group"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('index.vue')
   })
 
@@ -97,16 +97,16 @@ describe('CodeTree', () => {
       }
     })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(2)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(2)
 
-    const folderButton = wrapper.findAll('button').find(btn => btn.text().trim() === 'app')
+    const folderButton = wrapper.findAll('[data-slot="tree-label"]').find(label => label.text().trim() === 'app')
     await folderButton!.trigger('click')
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(0)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(0)
 
     await wrapper.setProps({ files: ['app/app.vue', 'app/pages/index.vue', 'server/api/hello.ts'] })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(4)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(4)
   })
 
   it('keeps the selected file visible when `expandAll` is turned off', async () => {
@@ -117,11 +117,11 @@ describe('CodeTree', () => {
       }
     })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(4)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(4)
 
     await wrapper.setProps({ codeTreeProps: { expandAll: false, defaultValue: 'app/pages/index.vue' } })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(2)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(2)
     expect(wrapper.text()).toContain('index.vue')
   })
 
@@ -133,11 +133,11 @@ describe('CodeTree', () => {
       }
     })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(0)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(0)
 
     await wrapper.setProps({ codeTreeProps: { expandAll: true } })
 
-    expect(wrapper.findAll('ul[role="group"]')).toHaveLength(2)
+    expect(wrapper.findAll('[role="group"]')).toHaveLength(2)
   })
 
   it('keeps the previously selected file content when a directory is clicked', async () => {
@@ -150,7 +150,7 @@ describe('CodeTree', () => {
 
     expect(wrapper.text()).toContain('content of app/app.vue')
 
-    const folderButton = wrapper.findAll('button').find(btn => btn.text().trim() === 'app')
+    const folderButton = wrapper.findAll('[data-slot="tree-label"]').find(label => label.text().trim() === 'app')
     await folderButton!.trigger('click')
 
     expect(wrapper.text()).toContain('content of app/app.vue')
@@ -167,7 +167,7 @@ describe('CodeTree', () => {
     expect(wrapper.text()).toContain('content of a.ts')
     expect(wrapper.text()).not.toContain('c.ts')
 
-    await wrapper.findAll('button').find(btn => btn.text().trim() === 'b.ts')!.trigger('click')
+    await wrapper.findAll('[data-slot="tree-label"]').find(label => label.text().trim() === 'b.ts')!.trigger('click')
 
     expect(wrapper.text()).toContain('content of b.ts')
   })

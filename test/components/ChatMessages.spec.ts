@@ -61,7 +61,7 @@ describe('ChatMessages', () => {
     wrapper.element.dispatchEvent(new Event('scroll'))
     await nextTick()
 
-    const button = wrapper.find('[data-slot="chat-messages-auto-scroll"]')
+    const button = wrapper.find('button[aria-label="Scroll to bottom"]')
     expect(button.attributes('aria-label')).toBe('Scroll to bottom')
     expect(await axe(wrapper.element)).toHaveNoViolations()
 
@@ -91,6 +91,30 @@ describe('ChatMessages', () => {
     expect(viewport.classes().includes('top-[86%]')).toBe(parent === 'chat-messages')
     // Out of the list's flow with a footer, so it doesn't add a gap while it shows
     expect(viewport.element.parentElement?.dataset.slot).toBe(parent)
+
+    wrapper.unmount()
+  })
+
+  it('removes the auto scroll button once its exit has played', async () => {
+    const Parent = defineComponent({
+      setup() {
+        return () => h('div', { style: 'overflow-y: auto' }, [h(ChatMessages, { ...props, shouldScrollToBottom: false })])
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent, { attachTo: document.body })
+    let scrollHeight = 1000
+    Object.defineProperties(wrapper.element, {
+      scrollHeight: { get: () => scrollHeight },
+      clientHeight: { value: 100 }
+    })
+    wrapper.element.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    expect(wrapper.find('[data-slot="chat-messages-viewport"]').exists()).toBe(true)
+
+    scrollHeight = 100
+    wrapper.element.dispatchEvent(new Event('scroll'))
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="chat-messages-viewport"]').exists()).toBe(false))
 
     wrapper.unmount()
   })
@@ -252,7 +276,7 @@ describe('ChatMessages', () => {
 
     const Parent = defineComponent({
       setup() {
-        return () => h(ChatMessages, { messages: messages.value, status: 'streaming', spacingOffset: tick.value })
+        return () => h(ChatMessages, { messages: messages.value, status: 'streaming', class: `tick-${tick.value}` })
       }
     })
 

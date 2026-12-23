@@ -4,9 +4,11 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'gap-2',
-    base: 'relative overflow-hidden rounded-xs bg-border-strong',
-    indicator: 'rounded-xs size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-accent',
-    status: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
+    label: 'text-default font-medium',
+    value: 'flex text-faint duration-200 ease-out motion-reduce:transition-none',
+    track: 'relative overflow-hidden rounded-xs bg-border-strong',
+    // UI SDK sets the width of the indicator inline, from the value, and none while indeterminate
+    indicator: 'rounded-xs duration-200 ease-out motion-reduce:transition-none motion-reduce:data-indeterminate:animate-pulse bg-accent',
     steps: 'grid items-end text-accent',
     step: 'truncate text-end row-start-1 col-start-1 transition-opacity ease-out'
   },
@@ -21,27 +23,32 @@ export default defineTheme({
     size: {
       xs: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-xs)]',
-        status: 'text-xs',
+        label: 'text-xs',
+        value: 'text-xs',
         steps: 'text-xs'
       },
       sm: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-sm)]',
-        status: 'text-sm',
+        label: 'text-sm',
+        value: 'text-sm',
         steps: 'text-sm'
       },
       md: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-md)]',
-        status: 'text-sm',
+        label: 'text-sm',
+        value: 'text-sm',
         steps: 'text-sm'
       },
       lg: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-lg)]',
-        status: 'text-sm',
+        label: 'text-sm',
+        value: 'text-sm',
         steps: 'text-sm'
       },
       xl: {
         root: '[--ui-control-thickness:var(--ui-control-thickness-xl)]',
-        status: 'text-base',
+        label: 'text-base',
+        value: 'text-base',
         steps: 'text-base'
       }
     },
@@ -62,18 +69,21 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'w-full flex flex-col',
-        base: 'w-full h-(--ui-control-thickness)',
-        status: 'flex-row items-center justify-end w-(--percent) min-w-fit transition-[width]'
+        track: 'w-full h-(--ui-control-thickness)',
+        indicator: 'h-full transition-[width] data-indeterminate:w-full',
+        value: 'flex-row items-center justify-end w-(--progress-value) min-w-fit transition-[width]'
       },
+      // UI SDK only fills a bar sideways: the height follows the value and the inline width is overridden
       vertical: {
         root: 'h-full flex flex-row-reverse',
-        base: 'h-full w-(--ui-control-thickness)',
-        status: 'flex-col justify-end h-(--percent) min-h-fit transition-[height]'
+        track: 'h-full w-(--ui-control-thickness) flex flex-col',
+        indicator: 'w-full! h-(--progress-value) transition-[height] data-indeterminate:h-full',
+        value: 'flex-col justify-end h-(--progress-value) min-h-fit transition-[height]'
       }
     },
     inverted: {
       true: {
-        status: 'self-end'
+        value: 'self-end'
       }
     }
   },
@@ -81,68 +91,71 @@ export default defineTheme({
     inverted: true,
     orientation: 'horizontal',
     class: {
+      indicator: 'ms-auto',
       step: 'text-start',
-      status: 'flex-row-reverse'
+      value: 'flex-row-reverse'
     }
   }, {
     inverted: true,
     orientation: 'vertical',
     class: {
+      indicator: 'mt-auto',
       steps: 'items-start',
-      status: 'flex-col-reverse'
+      value: 'flex-col-reverse'
     }
   }, {
     orientation: 'horizontal',
     animation: 'carousel',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[carousel_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-rtl_2s_linear_infinite]'
     }
   }, {
     orientation: 'vertical',
     animation: 'carousel',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[carousel-vertical_2s_linear_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[carousel-vertical_2s_linear_infinite]'
     }
   }, {
     orientation: 'horizontal',
     animation: 'carousel-inverse',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[carousel-inverse_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-inverse-rtl_2s_linear_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[carousel-inverse_2s_linear_infinite] motion-safe:data-indeterminate:rtl:animate-[carousel-inverse-rtl_2s_linear_infinite]'
     }
   }, {
     orientation: 'vertical',
     animation: 'carousel-inverse',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[carousel-inverse-vertical_2s_linear_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[carousel-inverse-vertical_2s_linear_infinite]'
     }
   }, {
     orientation: 'horizontal',
     animation: 'swing',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[swing_2s_var(--ease-in-out)_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[swing_2s_var(--ease-in-out)_infinite]'
     }
   }, {
     orientation: 'vertical',
     animation: 'swing',
     class: {
-      indicator: 'motion-safe:data-[state=indeterminate]:animate-[swing-vertical_2s_var(--ease-in-out)_infinite]'
+      indicator: 'motion-safe:data-indeterminate:animate-[swing-vertical_2s_var(--ease-in-out)_infinite]'
     }
   }, {
     orientation: 'horizontal',
     animation: 'elastic',
     class: {
-      indicator: 'relative motion-safe:data-[state=indeterminate]:animate-[elastic_2s_var(--ease-in-out)_infinite]'
+      indicator: 'relative motion-safe:data-indeterminate:animate-[elastic_2s_var(--ease-in-out)_infinite]'
     }
   }, {
     orientation: 'vertical',
     animation: 'elastic',
     class: {
-      indicator: 'relative motion-safe:data-[state=indeterminate]:animate-[elastic-vertical_2s_var(--ease-in-out)_infinite]'
+      indicator: 'relative motion-safe:data-indeterminate:animate-[elastic-vertical_2s_var(--ease-in-out)_infinite]'
     }
   }],
   defaultVariants: {
     animation: 'carousel',
     color: 'primary',
-    size: 'md'
+    size: 'md',
+    orientation: 'horizontal'
   }
 })
