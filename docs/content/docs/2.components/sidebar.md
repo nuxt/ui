@@ -12,7 +12,7 @@ links:
 The Sidebar component is a standalone, fixed sidebar that pushes the page content. On desktop, it renders inline and can be collapsed; on mobile, it opens a [Modal](/docs/components/modal), [Slideover](/docs/components/slideover) or [Drawer](/docs/components/drawer) component.
 
 ::tip{to="/docs/components/dashboard-sidebar"}
-**Sidebar vs DashboardSidebar**: This component is a simple, standalone sidebar you can drop anywhere (chat panel, settings, navigation). If you need drag-to-resize, state persistence and integration with [DashboardGroup](/docs/components/dashboard-group), use [DashboardSidebar](/docs/components/dashboard-sidebar) instead.
+**Sidebar vs DashboardSidebar**: This component is a simple, standalone sidebar you can drop anywhere (chat panel, settings, navigation). If you need integration with [DashboardGroup](/docs/components/dashboard-group), use [DashboardSidebar](/docs/components/dashboard-sidebar) instead.
 ::
 
 Use the `header`, `default` and `footer` slots to customize the sidebar content. The `v-model:open` directive is viewport-aware: on desktop it controls the expanded/collapsed state, on mobile it controls the menu.
@@ -189,9 +189,45 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Resizable :badge{label="Soon" class="align-text-top"}
+
+Use the `resizable` prop to let the user drag the rail to resize the sidebar. A click on the rail still toggles it, and dragging below half the minimum width collapses it. It has no effect when `collapsible` is `none`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - ui.container
+hide:
+  - ui
+  - class
+props:
+  resizable: true
+  collapsible: icon
+  title: Navigation
+  ui.container: h-full
+items:
+  resizable:
+    - true
+    - false
+slots:
+  default: |
+
+    <Placeholder class="h-full" />
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+
+:placeholder{class="h-full"}
+::
+
+::tip
+Pass an object to set the width range in rem, the default is `{ min: 12, max: 24 }`.
+::
+
 ### Peek :badge{label="Soon" class="align-text-top"}
 
-Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open.
+Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open. It's also `resizable` here, so dragging its edge while it peeks keeps it open at that width.
 
 ::component-example
 ---
@@ -386,6 +422,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 The only difference with the previous example is replacing `ref(true)` with `useLocalStorage('sidebar-open', true)`.
 ::
 
+### Persist width :badge{label="Soon" class="align-text-top"}
+
+Bind the `width` of a `resizable` sidebar with `v-model:width` to keep it across page reloads. The value is in rem and sets the `--sidebar-width` CSS variable.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-resizable-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Use [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `useLocalStorage` so the page renders with the saved width on the server.
+::
+
 ### With custom width
 
 The sidebar width is controlled by the `--sidebar-width` CSS variable (defaults to `16rem`). The collapsed icon width is controlled by `--sidebar-width-icon` (defaults to `4rem`).
@@ -420,7 +474,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 The `--ui-header-height` variable defaults to `4rem` and is used by the Header. Adjust it if your navbar uses a different height.
 ::
 
-### With AI chat
+### With chat
 
 Use the sidebar on the right side with [ChatMessages](/docs/components/chat-messages) and [ChatPrompt](/docs/components/chat-prompt) to create an AI chat panel.
 

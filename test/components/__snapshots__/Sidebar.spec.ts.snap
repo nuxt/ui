@@ -460,6 +460,24 @@ exports[`Sidebar > renders with rail correctly 1`] = `
 <!--v-if-->"
 `;
 
+exports[`Sidebar > renders with resizable correctly 1`] = `
+"<!-- Non-collapsible: simple inline sidebar -->
+<!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
+<aside data-slot="root" data-state="expanded" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block">
+  <!-- Gap spacer: reserves layout space for the fixed sidebar -->
+  <div data-slot="gap" data-state="expanded" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-(--sidebar-width-icon)"></div><!-- Fixed container: the actual visible sidebar -->
+  <div data-slot="container" data-state="expanded" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none lg:flex start-0 border-e border-default data-[state=collapsed]:w-(--sidebar-width-icon) data-peek:bg-default data-peek:shadow-lg">
+    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
+      <!--v-if-->
+      <div data-slot="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 group-data-[state=collapsed]/sidebar:overflow-hidden"></div>
+      <!--v-if-->
+    </div><button type="button" data-slot="rail" data-state="expanded" aria-label="Toggle" tabindex="-1" class="absolute inset-y-0 z-20 hidden w-4 after:absolute after:inset-y-0 after:left-1/2 after:w-px hover:after:bg-(--ui-border-accented) after:transition-colors lg:flex end-0 translate-x-1/2 rtl:-translate-x-1/2 cursor-col-resize touch-none"></button>
+  </div>
+</aside>
+<!-- Mobile menu -->
+<!--v-if-->"
+`;
+
 exports[`Sidebar > renders with side left correctly 1`] = `
 "<!-- Non-collapsible: simple inline sidebar -->
 <!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
@@ -593,6 +611,24 @@ exports[`Sidebar > renders with variant sidebar correctly 1`] = `
       <!--v-if-->
     </div>
     <!--v-if-->
+  </div>
+</aside>
+<!-- Mobile menu -->
+<!--v-if-->"
+`;
+
+exports[`Sidebar > renders with width correctly 1`] = `
+"<!-- Non-collapsible: simple inline sidebar -->
+<!-- Collapsible: fixed sidebar with gap spacer + mobile menu -->
+<aside data-slot="root" data-state="expanded" data-variant="sidebar" data-side="left" class="peer [--sidebar-width:16rem] [--sidebar-width-icon:4rem] group/sidebar hidden lg:block" style="--sidebar-width: 20rem;">
+  <!-- Gap spacer: reserves layout space for the fixed sidebar -->
+  <div data-slot="gap" data-state="expanded" class="relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-out motion-reduce:transition-none data-[state=collapsed]:w-0"></div><!-- Fixed container: the actual visible sidebar -->
+  <div data-slot="container" data-state="expanded" class="fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30 transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none lg:flex start-0 border-e border-default data-peek:bg-default data-peek:shadow-lg data-[state=collapsed]:-start-(--sidebar-width)">
+    <div data-slot="inner" class="flex size-full flex-col overflow-hidden divide-y divide-default">
+      <!--v-if-->
+      <div data-slot="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4"></div>
+      <!--v-if-->
+    </div><button type="button" data-slot="rail" data-state="expanded" aria-label="Toggle" tabindex="-1" class="absolute inset-y-0 z-20 hidden w-4 after:absolute after:inset-y-0 after:left-1/2 after:w-px hover:after:bg-(--ui-border-accented) after:transition-colors lg:flex end-0 translate-x-1/2 rtl:-translate-x-1/2 cursor-col-resize touch-none"></button>
   </div>
 </aside>
 <!-- Mobile menu -->

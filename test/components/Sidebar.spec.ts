@@ -28,6 +28,8 @@ describe('Sidebar', () => {
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
+    ['with resizable', { props: { resizable: true, collapsible: 'icon' as const } }],
+    ['with width', { props: { resizable: true, width: 20 } }],
     ['with peek', { props: { peek: true, open: false } }],
     ['with class', { props: { class: 'bg-elevated/50' } }],
     ['with ui', { props: { ui: { body: 'py-0' } } }],
@@ -81,6 +83,195 @@ describe('Sidebar', () => {
 
     expect(wrapper.props('open')).toBe(false)
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('resizes from the rail, toggles on click and collapses below half the minimum', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'breakpoint': 'sm' as const,
+        'collapsible': 'icon' as const,
+        'resizable': true,
+        'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    async function drag(to: number) {
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
+      await rail.trigger('lostpointercapture', { isPrimary: true })
+      await rail.trigger('click')
+      await flushPromises()
+    }
+
+    await drag(320)
+    expect(wrapper.props('width')).toBe(20)
+    expect(wrapper.props('open')).toBe(true)
+    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 20rem')
+
+    await drag(1000)
+    expect(wrapper.props('width')).toBe(24)
+
+    // Collapsing keeps the width from before the drag
+    await drag(40)
+    expect(wrapper.props('open')).toBe(false)
+    expect(wrapper.props('width')).toBe(24)
+
+    // A click without a drag toggles
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 10, button: 0 })
+    await rail.trigger('click')
+    expect(wrapper.props('open')).toBe(true)
+  })
+
+  it('grows towards the page on the right side', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'side': 'right' as const,
+        'resizable': true,
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 192, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(20)
+  })
+
+  it('resizes from its visible width while it peeks, and stays open or collapses', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'breakpoint': 'sm' as const,
+        'open': false,
+        'peek': true,
+        'resizable': true,
+        'onUpdate:peek': (peek: boolean | undefined) => wrapper.setProps({ peek }),
+        'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    // Below half the minimum
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 40, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('open')).toBe(false)
+    expect(wrapper.props('peek')).toBe(false)
+
+    await wrapper.setProps({ peek: true })
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 320, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(20)
+    expect(wrapper.props('open')).toBe(true)
+  })
+
+  it('brings the transition back after a drag that ends without a click', async () => {
+    const wrapper = await mountSuspended(Sidebar, { props: { breakpoint: 'sm' as const, resizable: true } })
+    const rail = wrapper.find('[data-slot="rail"]')
+    const classes = () => wrapper.find('[data-slot="container"]').classes().join(' ')
+    const before = classes()
+
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 320, pointerId: 1 }))
+    await flushPromises()
+    expect(classes()).not.toBe(before)
+
+    await rail.trigger('lostpointercapture', { isPrimary: true })
+    expect(classes()).toBe(before)
+  })
+
+  it('drops a drag when the rail goes away', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'resizable': true,
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const drag = async (to: number) => {
+      const rail = wrapper.find('[data-slot="rail"]')
+      vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
+      await flushPromises()
+    }
+
+    // Turning `resizable` off mid drag, the next drag still starts
+    await drag(300)
+    await wrapper.setProps({ resizable: false })
+    await wrapper.setProps({ resizable: true })
+    await drag(400)
+    expect(wrapper.props('width')).toBe(24)
+
+    // A drag that goes on after the rail stops resizing does nothing
+    await wrapper.setProps({ rail: true })
+    await drag(300)
+    await wrapper.setProps({ resizable: false, width: 16 })
+    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 400, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(16)
+    await wrapper.setProps({ resizable: true, rail: undefined })
+
+    // Neither does a second finger
+    await drag(300)
+    const width = wrapper.props('width')
+    await wrapper.find('[data-slot="rail"]').trigger('pointerdown', { isPrimary: false, clientX: 0, button: 0, pointerId: 2 })
+    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: false, buttons: 1, clientX: 400, pointerId: 2 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(width)
+
+    // Same for `collapsible: 'none'`
+    await drag(300)
+    await wrapper.setProps({ collapsible: 'none' })
+    await wrapper.setProps({ collapsible: 'offcanvas', width: undefined })
+    await drag(400)
+    expect(wrapper.props('width')).toBe(24)
+
+    // A plain press after a drag without a click toggles again
+    await wrapper.setProps({ resizable: false, rail: true })
+    const rail = wrapper.find('[data-slot="rail"]')
+    await rail.trigger('pointerdown', { isPrimary: true, button: 0, pointerId: 1 })
+    await rail.trigger('click')
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+  })
+
+  it('keeps the default limits for undefined ones and applies a zero width', async () => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: {
+        'collapsible': 'icon' as const,
+        'resizable': { min: 0, max: undefined },
+        'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
+      }
+    })
+    const rail = wrapper.find('[data-slot="rail"]')
+    vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
+
+    for (const to of [1000, 0]) {
+      await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+      rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
+      rail.element.dispatchEvent(new PointerEvent('pointerup', { clientX: to, pointerId: 1 }))
+      await flushPromises()
+      expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
+    }
+    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 0rem')
+
+    // A `min` above the default maximum
+    await wrapper.setProps({ resizable: { min: 26 } })
+    await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
+    rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 300, pointerId: 1 }))
+    await flushPromises()
+    expect(wrapper.props('width')).toBe(26)
+
+    // An unreadable saved width keeps the one of the theme
+    await wrapper.setProps({ width: Number.NaN })
+    expect(wrapper.find('[data-slot="root"]').attributes('style') ?? '').not.toContain('--sidebar-width')
   })
 
   it.each(['icon', 'offcanvas'] as const)('peeks over the page with collapsible %s', async (collapsible) => {

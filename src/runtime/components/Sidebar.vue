@@ -68,6 +68,12 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    */
   rail?: boolean
   /**
+   * Let the user drag the rail to resize the sidebar, between a `min` and `max` width in rem. Bind `v-model:width` to keep the width.
+   * Dragging below half the `min` width collapses the sidebar. Only works when `collapsible` is not `none`.
+   * @defaultValue false
+   */
+  resizable?: boolean | { min?: number, max?: number }
+  /**
    * Animate the sidebar when collapsing or expanding.
    * @defaultValue true
    */
@@ -205,7 +211,68 @@ watch(() => route.fullPath, () => {
   }
 })
 
-const { t } = useLocale()
+const { t, dir } = useLocale()
+
+// Width in rem, `undefined` keeps the `--sidebar-width` of the theme
+const width = defineModel<number>('width')
+const widthStyle = computed(() => Number.isFinite(width.value) ? { '--sidebar-width': `${width.value}rem` } : undefined)
+const drag = ref<{ x: number, width: number, saved?: number, moved: boolean, held: boolean }>()
+
+// Resizing can become unavailable mid drag
+watch(() => !!props.resizable && props.collapsible !== 'none' && !isMobile.value, () => {
+  drag.value = undefined
+})
+
+function onRailPointerDown({ button, clientX, pointerId, isPrimary, currentTarget }: PointerEvent) {
+  // A second finger doesn't take over the drag
+  if (!isPrimary) return
+  drag.value = undefined
+  if (!props.resizable || button !== 0) return
+  const rail = currentTarget as HTMLElement
+  rail.setPointerCapture?.(pointerId)
+  // A closed offcanvas sidebar keeps its width off screen
+  drag.value = { x: clientX, width: state.value === 'collapsed' && props.collapsible === 'offcanvas' ? 0 : rail.parentElement!.getBoundingClientRect().width, saved: width.value, moved: false, held: true }
+}
+
+function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
+  if (!isPrimary) return
+  // Released without a click
+  if (!buttons) drag.value = undefined
+  if (!drag.value) return
+
+  // Dragging away from the page grows the sidebar: right for a left sidebar in LTR
+  const delta = (clientX - drag.value.x) * ((props.side === 'right') === (dir.value === 'rtl') ? 1 : -1)
+  if (!drag.value.moved && Math.abs(delta) < 3) return
+  drag.value.moved = true
+
+  const { min = 12, max = Math.max(24, min) } = typeof props.resizable === 'object' ? props.resizable : {}
+  const next = (drag.value.width + delta) / Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+  open.value = next >= min / 2
+  if (next >= min / 2) {
+    width.value = Math.min(max, Math.max(min, Math.round(next * 4) / 4))
+  } else {
+    endPeek()
+  }
+}
+
+// A touch drag ends without a click
+function onRailRelease({ isPrimary }: PointerEvent) {
+  if (!isPrimary || !drag.value) return
+  drag.value.held = false
+  // Collapsed by the drag, reopens at the width from before it
+  if (drag.value.moved && !open.value) {
+    width.value = drag.value.saved
+  }
+}
+
+// A drag ends with a click on the rail: only a click without a drag toggles
+function onRailClick() {
+  if (!drag.value?.moved) {
+    open.value = !open.value
+  }
+  drag.value = undefined
+}
+
 const appConfig = useAppConfig() as Sidebar['AppConfig']
 
 // Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
@@ -261,7 +328,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.sidebar || {}) }
   variant: props.variant,
   collapsible: props.collapsible,
   breakpoint: props.breakpoint,
-  transition: props.transition,
+  transition: props.transition && !(drag.value?.moved && drag.value.held),
+  resizable: !!props.resizable,
   peek: peek.value !== undefined
 }))
 
@@ -349,6 +417,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
     v-bind="$attrs"
     :data-variant="props.variant"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
+    :style="widthStyle"
   >
     <ReuseInnerTemplate />
   </Primitive>
@@ -364,6 +433,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :data-variant="props.variant"
       :data-side="props.side"
       :class="ui.root({ class: [props.ui?.root, props.class] })"
+      :style="widthStyle"
     >
       <!-- Gap spacer: reserves layout space for the fixed sidebar -->
       <div
@@ -385,7 +455,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       >
         <ReuseInnerTemplate />
 
-        <slot v-if="props.rail" name="rail" :state="state" :ui="ui">
+        <slot v-if="props.rail || props.resizable" name="rail" :state="state" :ui="ui">
           <button
             type="button"
             data-slot="rail"
@@ -393,7 +463,10 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             :aria-label="t('sidebar.toggle')"
             :tabindex="-1"
             :class="ui.rail({ class: props.ui?.rail })"
-            @click="open = !open"
+            @pointerdown="onRailPointerDown"
+            @pointermove="onRailPointerMove"
+            @lostpointercapture="onRailRelease"
+            @click="onRailClick"
           />
         </slot>
       </div>
