@@ -281,7 +281,7 @@ const virtual = computed(() => {
   }
   const options = typeof props.virtualize === 'object' ? props.virtualize : {}
   const described = !!slots['item-description'] || flatten(entries.value).some(item => item.description)
-  const height = getEstimateSize([], size.value ?? 'md', undefined, described)(0)
+  const height = getEstimateSize(size.value ?? 'md', described)
   const horizontal = props.orientation === 'horizontal'
   return {
     overscan: options.overscan ?? 4,

@@ -424,8 +424,8 @@ const virtual = computed(() => {
   }
   const options = optionsOf(props.virtualize)
   // Read here, not in `size`, so a new `size` lays the rows out again
-  const short = getEstimateSize([], props.size ?? 'md', undefined, !!slots['item-description'])(0)
-  const tall = getEstimateSize([], props.size ?? 'md', undefined, true)(0)
+  const short = getEstimateSize(props.size ?? 'md', !!slots['item-description'])
+  const tall = getEstimateSize(props.size ?? 'md', true)
   return {
     overscan: options.overscan ?? 4,
     estimate: options.estimate,

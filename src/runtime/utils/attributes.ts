@@ -2,11 +2,11 @@ import { pick, omit } from './index'
 
 type MaybeArray<T> = T | T[]
 
-const hoverTriggerAttrs = ['onPointermove', 'onPointerenter', 'onPointerleave', 'data-grace-area-trigger']
+const hoverTriggerAttrs = ['onPointermove', 'onPointerenter', 'onPointerleave']
 
 /** Keep hover boundaries around the label, and focus, activation and ARIA on the control. */
 export function getFormControlAttrs(attrs: Record<string, unknown>, target: 'root' | 'base') {
-  return target === 'root' ? pick(attrs, hoverTriggerAttrs) : omit(attrs, ['data-state', ...hoverTriggerAttrs])
+  return target === 'root' ? pick(attrs, hoverTriggerAttrs) : omit(attrs, hoverTriggerAttrs)
 }
 
 /**
