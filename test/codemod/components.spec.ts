@@ -1227,6 +1227,12 @@ import type { UIMessage as Message } from 'ai'
 type Props = UI.ChatMessageProps<Meta>
 `, 'chat.ts').code).toContain('type Props = UI.ChatMessageProps<Message<Meta>>')
 
+    // A `UIMessage` used as the metadata
+    expect(run(`import type { ChatMessageProps } from '@nuxt/ui'
+import type { UIMessage } from 'ai'
+type Props = ChatMessageProps<UIMessage, Parts, Tools>
+`, 'chat.ts').code).toContain('type Props = ChatMessageProps<UIMessage<UIMessage, Parts, Tools>>')
+
     const own = `import type { ChatMessageProps } from '@nuxt/ui'
 import type { UIMessage } from './types'
 type Props = ChatMessageProps<Meta>

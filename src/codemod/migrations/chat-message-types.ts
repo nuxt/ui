@@ -53,8 +53,8 @@ function run(ctx: Context) {
   const local = uiMessageName(ctx)
   // Migrated already
   const pending = nodes.filter((node) => {
-    const [first] = (node.typeParameters ?? node.typeArguments).params
-    return !(local && first.type === 'TSTypeReference' && first.typeName.name === local)
+    const [first, ...rest] = (node.typeParameters ?? node.typeArguments).params
+    return !(local && !rest.length && first.type === 'TSTypeReference' && first.typeName.name === local)
   })
   if (!pending.length) return
 

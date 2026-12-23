@@ -300,13 +300,13 @@ function getQueuedFiles(item: T) {
 // A message from a chat library holds file parts, not the `File`s the prompt can take back
 function getQueuedFileParts(item: T) {
   const queued = item as QueuedMessage
-  return queued.files ? [] : (queued.parts ?? []).flatMap(part => isFilePart(part) ? [part] : [])
+  return queued.files?.length ? [] : (queued.parts ?? []).flatMap(part => isFilePart(part) ? [part] : [])
 }
 
 // Editing only takes back the text and the `File`s, any other part would be lost
 function hasOnlyText(item: T) {
   const queued = item as QueuedMessage
-  return !queued.parts?.some(part => part.type !== 'text' && !(queued.files && isFilePart(part)))
+  return !queued.parts?.some(part => part.type !== 'text' && !(queued.files?.length && isFilePart(part)))
 }
 
 function getQueuedLabel(item: T) {
