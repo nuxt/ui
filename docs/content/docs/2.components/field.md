@@ -211,7 +211,7 @@ slots:
 
 ### Disabled
 
-Use the `disabled` prop to disable the control inside the Field. Every part of the Field gets a `data-disabled` attribute.
+Use the `disabled` prop to disable the control inside the Field and dim its label, description, hint, help and error. Every part of the Field gets a `data-disabled` attribute.
 
 ::component-code
 ---
