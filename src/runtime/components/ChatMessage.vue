@@ -15,9 +15,21 @@ type MessageData<T extends Message> = Pick<T, 'id' | 'role' | 'parts' | 'metadat
 type FilePart<T extends ChatMessagePart> = string extends T['type'] ? T : Extract<T, { type: 'file' | 'image' | 'audio' | 'video' | 'document' }>
 
 export interface ChatMessageProps<T extends Message = Message> {
+  /**
+   * The unique identifier of the message.
+   */
   id: T['id']
+  /**
+   * The role of the author of the message.
+   */
   role: T['role']
+  /**
+   * The parts of the message, like its text, files, reasoning or tool calls.
+   */
   parts: T['parts']
+  /**
+   * The custom data of the message, available in the slots.
+   */
   metadata?: T['metadata']
   /**
    * The element or component this component should render as.

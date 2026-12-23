@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const messages = [{
+import type { ChatMessage, ChatMessageProps } from '@nuxt/ui'
+
+interface Message extends ChatMessage, Pick<ChatMessageProps, 'avatar'> {
+  name: string
+}
+
+const messages: Message[] = [{
   id: '1',
   role: 'grace',
   name: 'Grace',

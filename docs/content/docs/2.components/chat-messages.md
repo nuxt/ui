@@ -437,7 +437,7 @@ collapse: true
 
 ### Between people
 
-A message only needs an `id`, a `role` and its `parts`, so it doesn't have to come from an AI. Give the current user the `user` role and any other role to the rest. A message can also hold its own `avatar`, `side`, `variant` or `color`, and the other fields are available through the `message` of each slot.
+A message only needs an `id`, a `role` and its `parts`, so it doesn't have to come from an AI. Give the current user the `user` role and any other role to the rest. A message can also hold its own `avatar`, `side`, `variant` or `color`, extend the `ChatMessage` type with the ones you use. Any other field is available through the `message` of each slot.
 
 ::component-example
 ---
