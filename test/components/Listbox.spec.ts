@@ -323,6 +323,17 @@ describe('Listbox', () => {
     wrapper.unmount()
   })
 
+  it('warns once about an item without a `value`', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const items = [{ label: 'Ada' }, { label: 'Grace' }] as any
+
+    mount(Listbox, { props: { items } })
+    mount(Listbox, { props: { items } })
+
+    expect(warn.mock.calls.filter(([message]) => String(message).includes('Listbox: an item has no `value`'))).toHaveLength(1)
+    warn.mockRestore()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Listbox, {
       props: {

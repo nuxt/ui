@@ -273,6 +273,7 @@ import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { looseToNumber, omit, omitUnsafeAttrs } from '../utils'
 import { getItemAttrs } from '../utils/attributes'
+import { warnMissingValue } from '../utils/items'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
 import { getAvatarSize, getItemSize } from '../utils/size'
@@ -370,7 +371,11 @@ type Entry = Item | (Omit<SelectGroup<any>, 'items'> & { items: Item[] }) | Sele
 
 // A string is its own value and label: every item is an object from here on, in the template and in the slots
 function toItem(item: Item | string): Item {
-  return typeof item === 'string' ? { value: item, label: item } : item
+  if (typeof item === 'string') {
+    return { value: item, label: item }
+  }
+  warnMissingValue('Select', item)
+  return item
 }
 
 function toEntries(entries: readonly SelectItem<any>[] | undefined): Entry[] | undefined {
