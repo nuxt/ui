@@ -136,6 +136,10 @@ describe('AutoForm', () => {
     expect(fieldsFromSchema(z.object({ agree: z.boolean().nullable().default(null) }))?.[0]?.defaultValue).toBeNull()
   })
 
+  it('keeps a null default on a nullable format', () => {
+    expect(fieldsFromSchema(z.object({ email: z.email().nullable().default(null) }))?.[0]?.defaultValue).toBeNull()
+  })
+
   it('fills the state from default values', async () => {
     const wrapper = await mountSuspended(AutoForm, { props: { schema } })
 
