@@ -123,8 +123,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageFeature` | Feature item |
 | `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
-| `UPageAnchors` | Simple anchor links |
-| `UPageLinks` | Related resource links |
 | `UPageToc` | Table of contents |
 | `UPageSurround` | Prev/next navigation |
 
