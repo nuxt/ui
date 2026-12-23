@@ -424,7 +424,7 @@ const groups = computed<InputMenuItem[][]>(() =>
     : []
 )
 
-const { lookupItems, onUpdate: cacheSelection } = useSelectedItemsCache(items, props)
+const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {
@@ -489,7 +489,7 @@ watch(() => props.modelValue, (newValue) => {
 })
 
 function onUpdate(value: any) {
-  cacheSelection(value)
+  trackValue(value)
 
   if (toRaw(props.modelValue) === value) {
     return
@@ -595,16 +595,19 @@ function onCreate(e: Event) {
 }
 
 function onSelect(e: Event, item: InputMenuItem) {
-  if (!isInputItem(item)) {
-    return
+  if (isInputItem(item)) {
+    if (item.disabled) {
+      e.preventDefault()
+      return
+    }
+
+    item.onSelect?.(e)
   }
 
-  if (item.disabled) {
-    e.preventDefault()
-    return
+  // Remember the item before the search term is reset, which can remove it from `items`.
+  if (!e.defaultPrevented) {
+    cacheItem(item as T)
   }
-
-  item.onSelect?.(e)
 }
 
 function isInputItem(item: InputMenuItem): item is Exclude<InputMenuItem, InputMenuValue> {

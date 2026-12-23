@@ -1,4 +1,6 @@
 import { describe, it, expect, test } from 'vitest'
+import type { Component } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -516,6 +518,76 @@ describe('InputMenu', () => {
       await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', [1, 2])
       await wrapper.setProps({ items: [] })
       expect(tags(wrapper)).toEqual(['Alice', 'Bob'])
+    })
+
+    test('keeps the tag label of a deselected item selected again', async () => {
+      const wrapper = mount(InputMenu, { props: { ...baseProps, multiple: true, modelValue: [1] } })
+
+      await wrapper.setProps({ modelValue: [2] })
+      await wrapper.setProps({ items: [users[2]] })
+      expect(tags(wrapper)).toEqual(['Bob'])
+
+      await wrapper.setProps({ modelValue: [1] })
+      expect(tags(wrapper)).toEqual(['Alice'])
+    })
+
+    describe('when selecting resets a custom search', () => {
+      // Like a remote search: the picked item is not in the `items` of an empty search term.
+      function mountSearch(props: Record<string, any>, onUpdateModelValue?: (value: any) => void) {
+        const modelValue = ref<any>(props.modelValue)
+        // The search term is reset on mount, so it is typed afterwards.
+        const searchTerm = ref('')
+        const Parent = defineComponent(() => {
+          return () => h(InputMenu as Component, {
+            ...baseProps,
+            ...props,
+            ...(onUpdateModelValue ? { 'modelValue': modelValue.value, 'onUpdate:modelValue': onUpdateModelValue } : {}),
+            'items': searchTerm.value ? users.filter(user => user.name.includes(searchTerm.value)) : [users[0]],
+            'searchTerm': searchTerm.value,
+            'onUpdate:searchTerm': (value: string) => { searchTerm.value = value },
+            'defaultOpen': true,
+            'portal': false
+          })
+        })
+
+        return { wrapper: mount(Parent, { attachTo: document.body }), modelValue, searchTerm }
+      }
+
+      const label = (wrapper: any, multiple: boolean) => multiple ? tags(wrapper).join() : wrapper.find('input').element.value
+
+      test.each([
+        ['with a v-model starting as undefined', true, false],
+        ['with a v-model starting as undefined and multiple', true, true],
+        ['without v-model', false, false],
+        ['without v-model and multiple', false, true]
+      ])('keeps the label of the picked item %s', async (_, controlled, multiple) => {
+        const { wrapper, modelValue, searchTerm } = mountSearch({ multiple }, controlled ? value => modelValue.value = value : undefined)
+        await flushPromises()
+        searchTerm.value = 'Bo'
+        await flushPromises()
+        await wrapper.find('[role="option"]').trigger('click')
+        await flushPromises()
+
+        expect(label(wrapper, multiple)).toBe('Bob')
+
+        wrapper.unmount()
+      })
+
+      test('keeps the label when the model value is updated later', async () => {
+        const { wrapper, modelValue, searchTerm } = mountSearch({ multiple: true, modelValue: [1] }, () => {})
+        await flushPromises()
+        searchTerm.value = 'Bo'
+        await flushPromises()
+        await wrapper.find('[role="option"]').trigger('click')
+        await flushPromises()
+        expect(tags(wrapper)).toEqual(['Alice'])
+
+        modelValue.value = [1, 2]
+        await flushPromises()
+        expect(tags(wrapper)).toEqual(['Alice', 'Bob'])
+
+        wrapper.unmount()
+      })
     })
 
     test('keeps the item slot prop', async () => {

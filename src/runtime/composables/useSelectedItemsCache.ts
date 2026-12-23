@@ -12,42 +12,89 @@ interface SelectionProps {
 }
 
 /**
- * Remembers the selected items, so their label can still be displayed when a custom search removes them from `items`.
+ * Remembers the items that were selected, so their label can still be displayed when a custom search removes them from `items`.
  *
  * Use `lookupItems` to find a label or the `item` slot prop, never to render the list.
  */
 export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps) {
-  // Without `v-model`, `modelValue` stays `undefined`, so we remember the last selected value ourselves.
+  // Without `v-model`, `modelValue` stays `undefined`, so we keep our own copy of the selected value.
+  // It starts with `defaultValue`, then `trackValue` keeps it up to date. Changing it doesn't change the selection.
   const lastValue = shallowRef(props.defaultValue)
 
   // Without `valueKey`, the model value can be the item itself. Its own label is then more up to date than the cached one.
   const hasLabel = (value: unknown) => !props.valueKey && get(value as Record<string, any>, props.labelKey as string) !== undefined
 
-  // The selected values that need `items` to find their label.
   const selectedValues = computed<unknown[]>(() => {
     const value = props.modelValue !== undefined ? props.modelValue : lastValue.value
 
-    return (props.multiple && Array.isArray(value) ? value : [value]).filter(value => !hasLabel(value))
+    return props.multiple && Array.isArray(value) ? [...value] : [value]
   })
 
-  // Selected items that are not in the current `items`.
+  const find = (list: T[], value: unknown): T | undefined => findItem<any[], unknown>(list, value, { valueKey: props.valueKey as string | undefined, by: props.by })
+  const findAll = (list: T[], values: unknown[]) => values.map(value => find(list, value)).filter(item => item !== undefined) as T[]
+  const without = (list: T[], values: unknown[]) => list.filter(item => !values.some(value => find([item], value) !== undefined))
+
+  // Every item that was selected at least once, so its label survives being deselected and selected again.
   const cachedItems = shallowRef<T[]>([])
-  const lookupItems = computed(() => cachedItems.value.length ? [...items.value, ...cachedItems.value] : items.value)
+  // `items` come first, so their label wins over the cached one. So does the label of the value itself.
+  const lookupItems = computed(() => {
+    const cached = without(cachedItems.value, selectedValues.value.filter(hasLabel))
+
+    return cached.length ? [...items.value, ...cached] : items.value
+  })
+
+  const valueOf = (item: T) => props.valueKey && typeof item === 'object' && item !== null ? get(item, props.valueKey as string) : item
+
+  /** Adds the items to the cache, replacing the ones with the same value. */
+  function addToCache(selectedItems: T[]) {
+    const alreadyCached = new Set(cachedItems.value)
+    const newItems = selectedItems.filter(item => !alreadyCached.has(item))
+
+    if (newItems.length) {
+      cachedItems.value = [...without(cachedItems.value, newItems.map(valueOf)), ...newItems]
+    }
+  }
 
   watch([items, selectedValues], ([newItems, values], [oldItems]) => {
-    const find = (list: T[], value: unknown): T | undefined => findItem<any[], unknown>(list, value, { valueKey: props.valueKey as string | undefined, by: props.by })
-    const previousItems = [...oldItems, ...cachedItems.value]
+    // Only the selection changed.
+    if (newItems === oldItems) {
+      addToCache(findAll(newItems, values))
+      return
+    }
 
-    cachedItems.value = values
-      .filter(value => find(newItems, value) === undefined)
-      .map(value => find(previousItems, value))
-      .filter(item => item !== undefined) as T[]
+    // Keep the cached items up to date, selected or not.
+    if (cachedItems.value.length) {
+      cachedItems.value = cachedItems.value.map(item => find(newItems, valueOf(item)) ?? item)
+    }
+
+    // The value and `items` can change together, so the selected item may only be in the old ones.
+    addToCache(findAll([...newItems, ...(oldItems ?? [])], values))
+  }, { immediate: true })
+
+  // Other keys mean another kind of items, so the cached ones no longer apply.
+  // A `by` function is left out, since it is often a new function on every render.
+  watch(() => [props.valueKey, typeof props.by === 'string' ? props.by : undefined], () => {
+    cachedItems.value = []
+    addToCache(findAll(items.value, selectedValues.value))
   })
 
-  /** Call it every time the user selects something. */
-  function onUpdate(value: unknown) {
+  // The items stay the same when only the label changes (like another language), so keep the ones that have the new label.
+  watch(() => props.labelKey, (labelKey) => {
+    cachedItems.value = cachedItems.value.filter(item => get(item as Record<string, any>, labelKey as string) !== undefined)
+  })
+
+  /**
+   * Call it when the user picks an item, before anything can change `items` (like resetting the search term).
+   * The model value can be updated later, or never when the parent saves first.
+   */
+  function cacheItem(item: T) {
+    addToCache([item])
+  }
+
+  /** Call it every time the model value is updated. */
+  function trackValue(value: unknown) {
     lastValue.value = value
   }
 
-  return { lookupItems, onUpdate }
+  return { lookupItems, cacheItem, trackValue }
 }

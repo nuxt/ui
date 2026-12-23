@@ -393,7 +393,7 @@ const groups = computed<SelectMenuItem[][]>(() =>
 // eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => groups.value.flatMap(group => group) as T[])
 
-const { lookupItems, onUpdate: cacheSelection } = useSelectedItemsCache(items, props)
+const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {
@@ -446,7 +446,7 @@ onMounted(() => {
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 function onUpdate(value: any) {
-  cacheSelection(value)
+  trackValue(value)
 
   if (toRaw(props.modelValue) === value) {
     return
@@ -567,8 +567,15 @@ function onSelect(e: Event, item: SelectMenuItem) {
     item.onSelect?.(e)
   }
 
+  if (e.defaultPrevented) {
+    return
+  }
+
+  // Remember the item before the reset, which can remove it from `items`.
+  cacheItem(item as T)
+
   // Reset on select rather than on update, since selecting the current item updates nothing.
-  if (!e.defaultPrevented && props.resetSearchTermOnSelect) {
+  if (props.resetSearchTermOnSelect) {
     searchTerm.value = ''
   }
 }
