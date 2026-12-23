@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Იტვირთება',
       results: '{count} შედეგი'
     },
-    contentSearch: {
-      links: 'ბმულები',
-      search: 'შედეგები',
-      theme: 'თემა'
-    },
-    contentSearchButton: {
-      label: 'ძიება…'
-    },
     pageCard: {
       link: 'ბარათის ბმული'
     },

@@ -92,7 +92,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>
-  chatPalette?: Partial<ComponentTypes.ChatPaletteProps>
   chatPrompt?: Partial<ComponentTypes.ChatPromptProps>
   chatPromptSubmit?: Partial<ComponentTypes.ChatPromptSubmitProps>
   chatReasoning?: Partial<ComponentTypes.ChatReasoningProps>
@@ -105,8 +104,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   command?: Partial<ComponentTypes.CommandProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  contentSearch?: Partial<ComponentTypes.ContentSearchProps>
-  contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   pageSurround?: Partial<ComponentTypes.PageSurroundProps>
   pageToc?: Partial<ComponentTypes.PageTocProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
@@ -150,13 +147,10 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
-  pageColumns?: Partial<ComponentTypes.PageColumnsProps>
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
-  pageGrid?: Partial<ComponentTypes.PageGridProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
   pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
-  pageList?: Partial<ComponentTypes.PageListProps>
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>

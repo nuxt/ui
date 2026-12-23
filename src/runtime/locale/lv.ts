@@ -113,14 +113,6 @@ export default defineLocale<Messages>({
       pending: 'Ielādē',
       results: 'Rezultāti: {count}'
     },
-    contentSearch: {
-      links: 'Saites',
-      search: 'Rezultāti',
-      theme: 'Tēma'
-    },
-    contentSearchButton: {
-      label: 'Meklēt…'
-    },
     pageCard: {
       link: 'Kartītes saite'
     },

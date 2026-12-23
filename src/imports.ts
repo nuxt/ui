@@ -53,7 +53,6 @@ export const publicComposables: Record<string, string[]> = {
   defineShortcuts: ['defineShortcuts', 'useShortcutHint'],
   useAsyncOptions: ['useAsyncOptions', 'createAsyncOptions'],
   useComponentTheme: ['useComponentTheme'],
-  useContentSearch: ['useContentSearch'],
   useFileUpload: ['useFileUpload'],
   useFormField: ['useFormField'],
   useKbd: ['useKbd'],

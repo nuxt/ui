@@ -20,8 +20,7 @@ const LISTS: Record<string, { prop: string, kind: Kind }> = {
   EditorMentionMenu: { prop: 'items', kind: 'list' },
   DropdownMenu: { prop: 'items', kind: 'menu' },
   ContextMenu: { prop: 'items', kind: 'menu' },
-  CommandPalette: { prop: 'groups', kind: 'command' },
-  ContentSearch: { prop: 'groups', kind: 'command' }
+  CommandPalette: { prop: 'groups', kind: 'command' }
 }
 
 /** The v4 item types, by the shape their arrays take. */

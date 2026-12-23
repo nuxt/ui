@@ -53,6 +53,12 @@ export function namespaceKeys(node: Node, namespaces: Set<string>): [string, Nod
     .map((property: Node) => [property.key.name ?? property.key.value, property])
 }
 
+/** The exports `node` reads from a namespace, as a member or destructured, each with the node to report. */
+export function namespaceNames(node: Node, namespaces: Set<string>): [string, Node][] {
+  const name = namespaceMember(node, namespaces)
+  return name ? [[name, node]] : namespaceKeys(node, namespaces)
+}
+
 function specifierText(specifier: Node, rename: Record<string, string>, type = specifier.importKind === 'type'): string {
   const imported = importedName(specifier)!
   const name = rename[imported] ?? imported

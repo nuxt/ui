@@ -41,6 +41,11 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
    */
   toggleSide?: 'start' | 'end'
   /**
+   * The breakpoint below which the header renders the toggle and the menu.
+   * @defaultValue 'lg'
+   */
+  breakpoint?: Header['variants']['breakpoint']
+  /**
    * Automatically close when route changes.
    * @defaultValue true
    */
@@ -86,6 +91,7 @@ const _props = withDefaults(defineProps<HeaderProps<T>>(), {
   autoClose: true,
   toggle: true,
   toggleSide: 'end',
+  breakpoint: 'lg',
   to: '/'
 })
 const slots = defineSlots<HeaderSlots>()
@@ -115,7 +121,9 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const ui = computed(() => tv(theme, overrides.value)())
+const ui = computed(() => tv(theme, overrides.value)({
+  breakpoint: props.breakpoint
+}))
 
 const { dialog: UDialog, drawer: UDrawer } = lazyOverlays
 

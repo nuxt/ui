@@ -126,15 +126,12 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageCTA` | Call to action block |
 | `UPageHeader` | Page title and description |
 | `UPageBody` | Main content area |
-| `UPageGrid` | Card grid layout |
-| `UPageColumns` | Multi-column layout |
 | `UPageCard` | Content card for grids |
 | `UPageFeature` | Feature item |
 | `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
 | `UPageAnchors` | Simple anchor links |
 | `UPageLinks` | Related resource links |
-| `UPageList` | List layout for page items |
 
 ## Blog & Changelog
 
@@ -155,7 +152,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 
 ## Prose — Base Typography
 
-Standard Markdown elements auto-resolved by Comark/Content/MDC. No `::` prefix needed — they map directly from markdown syntax (`# Heading` → `ProseH1`, `**bold**` → `ProseStrong`, etc.). Themed via `appConfig.ui.prose.<name>`.
+Standard Markdown elements, rendered by the prose components you pass to your renderer (`import * as proseComponents from '@nuxt/ui/components/prose'`). No `::` prefix needed — they map directly from markdown syntax (`# Heading` → `ProseH1`, `**bold**` → `ProseStrong`, etc.). Themed via `appConfig.ui.prose.<name>`.
 
 | Component | Renders | Notable |
 |---|---|---|
@@ -174,7 +171,7 @@ Standard Markdown elements auto-resolved by Comark/Content/MDC. No `::` prefix n
 
 ## Prose — Feature Components
 
-Nuxt UI-specific Prose components. In markdown files they are used **without the `Prose` prefix** (e.g. `::callout`, `::steps`). In Vue they are referenced as `ProseCallout`, `ProseSteps`, etc. Comark resolves them automatically when `@nuxt/ui` is installed.
+Nuxt UI-specific Prose components. In markdown files they are used **without the `Prose` prefix** (e.g. `::callout`, `::steps`). In Vue they are referenced as `ProseCallout`, `ProseSteps`, etc. Comark resolves them from the `components` you pass it, `@nuxt/ui/components/prose`.
 
 Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::warning`, `::caution` (preset `color` + `icon`).
 
@@ -204,8 +201,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 |---|---|
 | `UPageToc` | Table of contents |
 | `UPageSurround` | Prev/next navigation |
-| `UContentSearch` | Search command palette |
-| `UContentSearchButton` | Trigger for content search |
 
 ## Chat (AI)
 
@@ -219,7 +214,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `UChatPrompt` | Enhanced textarea for prompts |
 | `UChatAttachment` | File attached to a prompt or a message |
 | `UChatPromptSubmit` | Submit button with status |
-| `UChatPalette` | Chat layout for overlays |
 
 ## Editor
 

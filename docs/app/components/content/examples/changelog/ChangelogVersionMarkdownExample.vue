@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const content = `
 ![Nuxt UI v3](https://nuxt.com/assets/blog/nuxt-ui-v3.png)
@@ -73,7 +74,7 @@ const version = {
 <template>
   <UChangelogVersion v-bind="version" :ui="{ container: 'max-w-lg' }" class="w-full">
     <template #body>
-      <Markdown :value="version.content" />
+      <Markdown :value="version.content" :components="proseComponents" />
     </template>
   </UChangelogVersion>
 </template>

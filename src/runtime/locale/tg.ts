@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Боргирӣ',
       results: '{count} натиҷа'
     },
-    contentSearch: {
-      links: 'Пайвандҳо',
-      search: 'Натиҷаҳо',
-      theme: 'Мавзӯъ'
-    },
-    contentSearchButton: {
-      label: 'Ҷустуҷӯ…'
-    },
     pageCard: {
       link: 'Пайванди корт'
     },

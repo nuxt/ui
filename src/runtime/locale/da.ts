@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Indlæser',
       results: '{count} resultater'
     },
-    contentSearch: {
-      links: 'Links',
-      search: 'Resultater',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Søg…'
-    },
     pageCard: {
       link: 'Link til kort'
     },

@@ -7,10 +7,10 @@ import { migrateComponents } from '../components'
 const SECTION = 'root-slot'
 
 /** The layout containers whose outermost element was `base`. */
-export const ROOT_COMPONENTS = ['BlogPosts', 'Container', 'FieldGroup', 'Form', 'Main', 'PageBody', 'PageColumns', 'PageGrid', 'PageList', 'PricingPlans']
+export const ROOT_COMPONENTS = ['BlogPosts', 'Container', 'FieldGroup', 'Form', 'Main', 'PageBody', 'PricingPlans']
 
 /** Buttons and single-element components whose `base` is now `root`. */
-const BUTTONS = ['Button', 'Toggle', 'ChatPromptSubmit', 'ContentSearchButton', 'Badge', 'Kbd', 'Link', 'Skeleton', 'ChatShimmer']
+const BUTTONS = ['Button', 'Toggle', 'ChatPromptSubmit', 'Badge', 'Kbd', 'Link', 'Skeleton', 'ChatShimmer']
 
 /**
  * The slot the v4 `base` of a component is now, where a plain class in its theme lands.

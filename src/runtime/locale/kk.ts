@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Жүктелуде',
       results: '{count} нәтиже'
     },
-    contentSearch: {
-      links: 'Сілтемелер',
-      search: 'Нәтижелер',
-      theme: 'Тақырып'
-    },
-    contentSearchButton: {
-      label: 'Іздеу…'
-    },
     pageCard: {
       link: 'Карта сілтемесі'
     },

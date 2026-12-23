@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Загрузка',
       results: 'Результатов: {count}'
     },
-    contentSearch: {
-      links: 'Ссылки',
-      search: 'Результаты',
-      theme: 'Тема'
-    },
-    contentSearchButton: {
-      label: 'Поиск…'
-    },
     pageCard: {
       link: 'Ссылка на карточку'
     },

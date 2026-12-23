@@ -113,14 +113,6 @@ export default defineLocale<Messages>({
       pending: 'Učitavanje',
       results: 'Rezultati: {count}'
     },
-    contentSearch: {
-      links: 'Linkovi',
-      search: 'Rezultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Pretraži…'
-    },
     pageCard: {
       link: 'Veza ka kartici'
     },

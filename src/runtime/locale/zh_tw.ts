@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: '載入中',
       results: '{count} 個結果'
     },
-    contentSearch: {
-      links: '連結',
-      search: '搜尋結果',
-      theme: '主題'
-    },
-    contentSearchButton: {
-      label: '搜尋…'
-    },
     pageCard: {
       link: '卡片連結'
     },

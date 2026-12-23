@@ -176,19 +176,19 @@ const ui = computed(() => tv(theme, overrides.value)({
       <span v-else data-slot="chat-attachment-name" :class="ui.name({ class: props.ui?.name })">{{ fileName }}</span>
 
       <span v-if="fileDescription" data-slot="chat-attachment-description" :class="ui.description({ class: props.ui?.description })">{{ fileDescription }}</span>
-
-      <UButton
-        v-if="props.removable"
-        :icon="props.removeIcon || appConfig.ui.icons.close"
-        color="neutral"
-        :variant="props.variant === 'thumbnail' ? 'solid' : 'ghost'"
-        size="xs"
-        :aria-label="t('fileInput.removeFile', { filename: fileName ?? '' })"
-        data-slot="chat-attachment-remove"
-        :class="ui.remove({ class: props.ui?.remove })"
-        @click="emits('remove', $event)"
-      />
     </div>
+
+    <UButton
+      v-if="props.removable"
+      :icon="props.removeIcon || appConfig.ui.icons.close"
+      color="neutral"
+      :variant="props.variant === 'thumbnail' ? 'solid' : 'ghost'"
+      size="xs"
+      :aria-label="t('fileInput.removeFile', { filename: fileName ?? '' })"
+      data-slot="chat-attachment-remove"
+      :class="ui.remove({ class: props.ui?.remove })"
+      @click="emits('remove', $event)"
+    />
 
     <span aria-live="polite" class="sr-only">
       {{ props.status === 'idle' ? '' : t(`chatAttachment.${props.status}`) }}

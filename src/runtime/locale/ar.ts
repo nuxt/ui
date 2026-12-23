@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'جارٍ التحميل',
       results: '{count} نتيجة'
     },
-    contentSearch: {
-      links: 'الروابط',
-      search: 'النتائج',
-      theme: 'السمة'
-    },
-    contentSearchButton: {
-      label: 'بحث…'
-    },
     pageCard: {
       link: 'رابط البطاقة'
     },

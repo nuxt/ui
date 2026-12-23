@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Memuat',
       results: '{count} hasil'
     },
-    contentSearch: {
-      links: 'Tautan',
-      search: 'Hasil',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cari…'
-    },
     pageCard: {
       link: 'Tautan kartu'
     },

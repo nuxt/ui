@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: '로딩 중',
       results: '결과 {count}개'
     },
-    contentSearch: {
-      links: '링크',
-      search: '결과',
-      theme: '테마'
-    },
-    contentSearchButton: {
-      label: '검색…'
-    },
     pageCard: {
       link: '카드 링크'
     },

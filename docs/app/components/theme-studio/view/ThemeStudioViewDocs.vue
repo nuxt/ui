@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/vue/plugins/shiki'
 import type { NavigationAccordionItem, PageSurroundLink, PageLink } from '@nuxt/ui'
 
@@ -195,7 +196,7 @@ export default defineAppConfig({
         </div>
       </template>
 
-      <!-- UContentSearchButton opens the content search modal: fake the expanded look. -->
+      <!-- Static: a search button that doesn't open the docs search. -->
       <UButton
         :icon="appConfig.ui.icons.search"
         label="Search documentation..."
@@ -240,7 +241,7 @@ export default defineAppConfig({
           />
 
           <UPageBody>
-            <Markdown :value="content" :plugins="plugins" />
+            <Markdown :value="content" :components="proseComponents" :plugins="plugins" />
 
             <USeparator />
 

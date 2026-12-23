@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'ກຳລັງໂຫຼດ',
       results: 'ຜົນໄດ້ຮັບ {count}'
     },
-    contentSearch: {
-      links: 'ລິ້ງ',
-      search: 'ຜົນໄດ້ຮັບ',
-      theme: 'ທີມ'
-    },
-    contentSearchButton: {
-      label: 'ຄົ້ນຫາ…'
-    },
     pageCard: {
       link: 'ລິ້ງບັດ'
     },

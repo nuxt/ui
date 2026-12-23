@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Բեռնում',
       results: '{count} արդյունք'
     },
-    contentSearch: {
-      links: 'Հղումներ',
-      search: 'Արդյունքներ',
-      theme: 'Թեմա'
-    },
-    contentSearchButton: {
-      label: 'Որոնել…'
-    },
     pageCard: {
       link: 'Քարտի հղում'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Įkeliama',
       results: 'Rezultatai: {count}'
     },
-    contentSearch: {
-      links: 'Nuorodos',
-      search: 'Rezultatai',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ieškoti…'
-    },
     pageCard: {
       link: 'Kortelės nuoroda'
     },

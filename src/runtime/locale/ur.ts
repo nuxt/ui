@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'لوڈ ہو رہا ہے',
       results: '{count} نتائج'
     },
-    contentSearch: {
-      links: 'لنکس',
-      search: 'نتائج',
-      theme: 'تھیم'
-    },
-    contentSearchButton: {
-      label: 'تلاش کریں…'
-    },
     pageCard: {
       link: 'کارڈ کا لنک'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Ачаалж байна',
       results: '{count} үр дүн'
     },
-    contentSearch: {
-      links: 'Холбоосууд',
-      search: 'Үр дүн',
-      theme: 'Загвар'
-    },
-    contentSearchButton: {
-      label: 'Хайх…'
-    },
     pageCard: {
       link: 'Картын холбоос'
     },

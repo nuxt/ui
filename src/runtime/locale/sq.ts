@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Po ngarkohet',
       results: '{count} rezultate'
     },
-    contentSearch: {
-      links: 'Lidhje',
-      search: 'Rezultatet',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Kërko…'
-    },
     pageCard: {
       link: 'Lidhja e kartës'
     },

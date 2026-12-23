@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Laadimine',
       results: '{count} tulemust'
     },
-    contentSearch: {
-      links: 'Lingid',
-      search: 'Tulemused',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Otsi…'
-    },
     pageCard: {
       link: 'Kaardi link'
     },

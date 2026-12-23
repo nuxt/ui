@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'يۈكلىنىۋاتىدۇ',
       results: '{count} نەتىجە'
     },
-    contentSearch: {
-      links: 'ئۇلانمىلار',
-      search: 'نەتىجىلەر',
-      theme: 'تېما'
-    },
-    contentSearchButton: {
-      label: 'ئىزدەش…'
-    },
     pageCard: {
       link: 'كارتا ئۇلانمىسى'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Laster inn',
       results: '{count} resultater'
     },
-    contentSearch: {
-      links: 'Lenker',
-      search: 'Resultater',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Søk…'
-    },
     pageCard: {
       link: 'Lenke til kort'
     },

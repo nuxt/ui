@@ -2442,8 +2442,8 @@ export default defineNuxtConfig({
 Style the cursors of the other collaborators:
 
 ::code-tree-intersection
-```css [app/assets/css/main.css] {4-13,15-27}
-@import "tailwindcss";
+```css [app/assets/css/main.css] {1,4-13,15-27}
+@import "tailwindcss" theme(static);
 @import "@nuxt/ui";
 
 /* The carets and names of the other collaborators */
@@ -2518,14 +2518,13 @@ Connect the page to the room from the `?room=` query parameter:
 ::code-tree-intersection
 :::code-collapse
 
-```vue [app/pages/index.vue] {6-8,12-13,15-19,21-23,38,50-51,53-58,60-65,70,73,75-76,82,85}
+```vue [app/pages/index.vue] {6-7,11-12,14-18,20-29,44,56-57,59-64,66-71,76,79,81-82,88,91}
 <script setup lang="ts">
 import type { EditorCustomHandlers } from '@nuxt/ui'
 import type { Editor } from '@tiptap/vue-3'
 import { ImageUpload } from '~/components/editor/ImageUploadExtension'
 
 const route = useRoute()
-const appConfig = useAppConfig()
 const runtimeConfig = useRuntimeConfig()
 
 const editorRef = useTemplateRef('editorRef')
@@ -2540,7 +2539,14 @@ const { enabled: collaborationEnabled, ready, extensions: collaborationExtension
 })
 
 if (collaborationEnabled) {
-  appConfig.ui.colors.primary = user.value.color
+  const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+
+  useHead({
+    style: [{
+      innerHTML: `:root { ${shades.map(shade => `--ui-color-primary-${shade}: var(--color-${user.value.color}-${shade});`).join(' ')} }`,
+      tagPriority: 'low'
+    }]
+  })
 }
 
 const { extension: Completion, handlers: aiHandlers, isLoading: aiLoading } = useEditorCompletion(editorRef)
@@ -2675,7 +2681,7 @@ The StarterKit's history would undo the other collaborators' changes too, so it'
 
 **The colors**
 
-Each collaborator gets a random name and color. The color draws their cursor and avatar for the others, and becomes the primary color of their own page.
+Each collaborator gets a random name and color. The color draws their cursor and avatar for the others, and becomes the primary color of their own page: the `--ui-color-primary-*` shades point at its palette. Importing Tailwind CSS with `theme(static)` keeps every palette in the stylesheet, see [Change colors at runtime](/docs/getting-started/theme/design-system#change-colors-at-runtime).
 
 Open [`localhost:3000/?room=my-room`](http://localhost:3000/?room=my-room) in two windows and start typing in one of them.
 

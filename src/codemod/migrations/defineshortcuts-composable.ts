@@ -1,7 +1,6 @@
 import type { Context, Node } from '../ast'
-import { isString, keyName, record, report, setString, walk } from '../ast'
+import { keyName, record, report, walk } from '../ast'
 import type { Migration } from '..'
-import { attributesOf, walkComponents } from '../components'
 import { propertyNode } from '../config'
 
 const SECTION = 'defineshortcuts-composable'
@@ -35,7 +34,7 @@ function migrateConfig(ctx: Context, config: Node) {
   }
 }
 
-/** `defineShortcuts` keys join with `+` and `meta` is `mod`. The `shortcut` of ContentSearch follows. */
+/** `defineShortcuts` keys join with `+` and `meta` is `mod`. */
 function run(ctx: Context) {
   for (const script of ctx.scripts) {
     walk(script, (node) => {
@@ -46,23 +45,6 @@ function run(ctx: Context) {
       if (options) report(ctx, SECTION, options.start, 'The second argument of `defineShortcuts` is removed, with `chainDelay` and `layoutIndependent`')
     })
   }
-  walkComponents(ctx, (element, component) => {
-    if (component !== 'ContentSearch') return
-    const attribute = attributesOf(element).find(attribute => attribute.name === 'shortcut' && attribute.kind !== 'on')
-    const node = attribute?.kind === 'bind' && isString(attribute.expression) ? attribute.expression : undefined
-    const value = attribute?.kind === 'static' ? attribute.value?.value : node?.value
-    const to = value === undefined ? undefined : shortcutKey(value)
-    if (!attribute || value === undefined || to === value) return
-    if (to === undefined) {
-      report(ctx, SECTION, attribute.prop.loc.start.offset, `\`shortcut\` on ${ctx.prefix}${component}: key sequences are not supported yet`)
-    } else if (node) {
-      setString(ctx, node, to)
-      record(ctx, SECTION)
-    } else {
-      ctx.s.overwrite(attribute.value!.start, attribute.value!.end, to)
-      record(ctx, SECTION)
-    }
-  })
 }
 
 export default {

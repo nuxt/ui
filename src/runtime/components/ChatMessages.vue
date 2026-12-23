@@ -64,7 +64,6 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
   assistant?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
   /**
    * Render the messages in a compact style.
-   * This is done automatically when used inside a `UChatPalette`{lang="ts-type"}.
    * @defaultValue false
    */
   compact?: boolean

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Kargatzen',
       results: '{count} emaitza'
     },
-    contentSearch: {
-      links: 'Estekak',
-      search: 'Emaitzak',
-      theme: 'Gaia'
-    },
-    contentSearchButton: {
-      label: 'Bilatu…'
-    },
     pageCard: {
       link: 'Txartelaren esteka'
     },

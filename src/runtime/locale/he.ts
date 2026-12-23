@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'טוען',
       results: '{count} תוצאות'
     },
-    contentSearch: {
-      links: 'קישורים',
-      search: 'תוצאות',
-      theme: 'ערכת נושא'
-    },
-    contentSearchButton: {
-      label: 'חיפוש…'
-    },
     pageCard: {
       link: 'קישור לכרטיס'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Betöltés',
       results: '{count} találat'
     },
-    contentSearch: {
-      links: 'Linkek',
-      search: 'Eredmények',
-      theme: 'Téma'
-    },
-    contentSearchButton: {
-      label: 'Keresés…'
-    },
     pageCard: {
       link: 'Kártya hivatkozása'
     },

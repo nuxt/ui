@@ -3,12 +3,12 @@
 exports[`Header > renders with as correctly 1`] = `
 "<section data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -20,12 +20,12 @@ exports[`Header > renders with as correctly 1`] = `
 exports[`Header > renders with body slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -37,12 +37,12 @@ exports[`Header > renders with body slot correctly 1`] = `
 exports[`Header > renders with bottom slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -51,15 +51,32 @@ exports[`Header > renders with bottom slot correctly 1`] = `
 <!--v-if-->"
 `;
 
+exports[`Header > renders with breakpoint correctly 1`] = `
+"<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
+  <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
+    <div data-slot="header-start" class="flex items-center gap-1.5 md:flex-1">
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <div data-slot="header-center" class="hidden md:flex"></div>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 md:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) md:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
+  </div>
+</header>
+<!--v-if-->"
+`;
+
 exports[`Header > renders with class correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-default h-(--ui-header-height) sticky top-0 z-50 border-b-0">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -71,12 +88,12 @@ exports[`Header > renders with class correctly 1`] = `
 exports[`Header > renders with content slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -88,12 +105,12 @@ exports[`Header > renders with content slot correctly 1`] = `
 exports[`Header > renders with default slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex">Default slot</div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -105,12 +122,12 @@ exports[`Header > renders with default slot correctly 1`] = `
 exports[`Header > renders with end slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5">End slot<button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1">End slot<button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -122,12 +139,12 @@ exports[`Header > renders with end slot correctly 1`] = `
 exports[`Header > renders with mode dialog correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -139,11 +156,11 @@ exports[`Header > renders with mode dialog correctly 1`] = `
   <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="dialog-title" id="ui-sdk-v-0-0-1-0-title">Open menu</h2>
   <!--v-if-->
   <div data-slot="header-header" class="px-(--ui-gutter) h-(--ui-header-height) shrink-0 flex items-center justify-between gap-3">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -155,12 +172,12 @@ exports[`Header > renders with mode dialog correctly 1`] = `
 exports[`Header > renders with mode drawer correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -174,11 +191,11 @@ exports[`Header > renders with mode drawer correctly 1`] = `
     <h2 class="text-strong font-heading font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) sr-only" data-slot="drawer-title" id="ui-sdk-v-0-0-1-0-title">Open menu</h2>
     <!--v-if-->
     <div data-slot="header-header" class="px-(--ui-gutter) h-(--ui-header-height) shrink-0 flex items-center justify-between gap-3">
-      <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+      <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+      <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
           <!--v-if-->
           <!--v-if-->
         </button></div>
@@ -191,12 +208,12 @@ exports[`Header > renders with mode drawer correctly 1`] = `
 exports[`Header > renders with mode drawer from the bottom correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Close menu" aria-expanded="true" type="button"><span class="iconify i-lucide:x shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -218,11 +235,11 @@ exports[`Header > renders with mode drawer from the bottom correctly 1`] = `
 exports[`Header > renders with start slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->Start slot
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -234,11 +251,11 @@ exports[`Header > renders with start slot correctly 1`] = `
 exports[`Header > renders with title correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if--><a href="/" data-slot="header-title" aria-label="Documentation" class="outline-focus focus-visible:outline-(length:--ui-focus-width) rounded-md hover:text-default transition-colors shrink-0 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-xl text-strong flex items-end gap-1.5">Documentation</a>
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -250,11 +267,11 @@ exports[`Header > renders with title correctly 1`] = `
 exports[`Header > renders with title slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if--><a href="/" data-slot="header-title" aria-label="Title slot" class="outline-focus focus-visible:outline-(length:--ui-focus-width) rounded-md hover:text-default transition-colors shrink-0 font-heading font-(--ui-font-weight-heading,--theme(--font-weight-bold)) text-xl text-strong flex items-end gap-1.5">Title slot</a>
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -266,12 +283,12 @@ exports[`Header > renders with title slot correctly 1`] = `
 exports[`Header > renders with to correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -283,12 +300,12 @@ exports[`Header > renders with to correctly 1`] = `
 exports[`Header > renders with toggle correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-primary)] text-accent-contrast bg-accent hover:bg-accent-hover active:bg-accent-hover data-disabled:bg-accent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -300,12 +317,12 @@ exports[`Header > renders with toggle correctly 1`] = `
 exports[`Header > renders with toggle slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5">Toggle slot</div>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1">Toggle slot</div>
   </div>
 </header>
 <!--v-if-->"
@@ -314,14 +331,14 @@ exports[`Header > renders with toggle slot correctly 1`] = `
 exports[`Header > renders with toggleSide correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -ms-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -ms-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button>
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5">
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1">
       <!--v-if-->
     </div>
   </div>
@@ -331,12 +348,12 @@ exports[`Header > renders with toggleSide correctly 1`] = `
 
 exports[`Header > renders with top slot correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">Top slot<div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -348,12 +365,12 @@ exports[`Header > renders with top slot correctly 1`] = `
 exports[`Header > renders with ui correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between h-full gap-1.5">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) lg:hidden -me-(--ui-control-py)" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1"><button data-slot="header-toggle" class="rounded-md font-medium inline-flex items-center data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity) data-pending:cursor-progress transition-colors outline-accent-focus focus-visible:outline-(length:--ui-focus-width) [--ui-accent:var(--ui-neutral)] text-accent-default hover:bg-accent-soft active:bg-accent-soft data-disabled:bg-transparent [--ui-control-px:var(--ui-control-px-md)] [--ui-control-py:var(--ui-control-py-md)] [--ui-control-gap:var(--ui-control-gap-md)] [--ui-control-icon-size:var(--ui-control-icon-size-md)] py-(--ui-control-py) gap-(--ui-control-gap) text-(length:--ui-control-text-md)/(--ui-control-text-md--line-height) px-(--ui-control-py) -me-(--ui-control-py) lg:hidden" aria-label="Open menu" aria-expanded="false" type="button"><span class="iconify i-lucide:menu shrink-0 size-(--ui-control-icon-size)" aria-hidden="true" data-slot="button-leading-icon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -365,12 +382,12 @@ exports[`Header > renders with ui correctly 1`] = `
 exports[`Header > renders without toggle correctly 1`] = `
 "<header data-slot="header" class="bg-default/75 backdrop-blur-sm border-b border-default h-(--ui-header-height) sticky top-0 z-50">
   <div data-slot="header-container" class="w-full max-w-(--ui-container-width) mx-auto px-(--ui-gutter) flex items-center justify-between gap-3 h-full">
-    <div data-slot="header-start" class="lg:flex-1 flex items-center gap-1.5">
+    <div data-slot="header-start" class="flex items-center gap-1.5 lg:flex-1">
       <!--v-if-->
       <!--v-if-->
     </div>
     <div data-slot="header-center" class="hidden lg:flex"></div>
-    <div data-slot="header-end" class="flex items-center justify-end lg:flex-1 gap-1.5">
+    <div data-slot="header-end" class="flex items-center justify-end gap-1.5 lg:flex-1">
       <!--v-if-->
     </div>
   </div>

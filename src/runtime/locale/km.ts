@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'កំពុងផ្ទុក',
       results: 'លទ្ធផល {count}'
     },
-    contentSearch: {
-      links: 'តំណភ្ជាប់',
-      search: 'លទ្ធផល',
-      theme: 'រូបរាង'
-    },
-    contentSearchButton: {
-      label: 'ស្វែងរក…'
-    },
     pageCard: {
       link: 'តំណកាត'
     },

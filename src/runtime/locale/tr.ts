@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Yükleniyor',
       results: '{count} sonuç'
     },
-    contentSearch: {
-      links: 'Bağlantılar',
-      search: 'Sonuçlar',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Ara…'
-    },
     pageCard: {
       link: 'Kart bağlantısı'
     },

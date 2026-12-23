@@ -52,6 +52,19 @@ function createMdcPattern(prefix: string): RegExp {
  */
 const IMPORT_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/(prose\/)?(?:[a-z-]+\/)*([A-Z]\w+)\.vue/g
 
+/** Pattern to match the prose barrel passed to a Markdown renderer: `@nuxt/ui/components/prose`. */
+const PROSE_PATTERN = /(?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/prose['"`/]/
+
+/**
+ * Pattern to match a prose component by name: a `Prose*` tag or identifier, lazy or not,
+ * so an aliased `#components` import counts, or a kebab-case name in a tag, a string
+ * (`resolveComponent('prose-callout')`) or a Pug line. Names that aren't prose components,
+ * like `ProseMirror` or a `prose-sm` class, are dropped against the component files.
+ */
+// Kebab names start where a tag or a string does, Pug positions included in Vue files. A `class` value and a `prose-code:` variant are not names.
+const PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:<|(?<!class\s*=\s*)['"`])(?:lazy-)?prose-([a-z][a-z0-9-]*)(?=[\s/>'"`]|:(?!\S))/g
+const VUE_PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:<|(?<!class\s*=\s*)['"`]|#\[|^[ \t]*|:[ \t]+)(?:lazy-)?prose-([a-z][a-z0-9-]*)(?=[\s/>'"`(.#\]]|:(?!\S)|$)/gm
+
 /**
  * Pattern to match a theme imported to style a component of the app's own:
  * `import theme from '#build/ui/button'`, `#ui/theme/button` or
@@ -240,7 +253,7 @@ export async function detectUsedComponents(
   componentDir: string,
   includeComponents?: string[],
   { prose = false, files = [], packages = [], components = [], warn = true }: {
-    /** Prose components render from Markdown, which can't be traced, so what they render is always included. */
+    /** Markdown renders prose components without a trace in the code, like with `@nuxt/content`, so they are always included. */
     prose?: boolean
     /** Files to scan besides the dirs, like components registered from elsewhere. */
     files?: string[]
@@ -271,6 +284,7 @@ export async function detectUsedComponents(
   const componentPattern = createComponentPattern(prefix)
   const vuePattern = createComponentPattern(prefix, true)
   const mdcPattern = createMdcPattern(prefix)
+  let usesProse = prose
 
   const scan = (file: string, content: string) => {
     for (const match of content.matchAll(file.endsWith('.vue') ? vuePattern : componentPattern)) {
@@ -281,6 +295,12 @@ export async function detectUsedComponents(
     }
     for (const match of content.matchAll(IMPORT_PATTERN)) {
       detectedComponents.add(match[1] ? `Prose${match[2]}` : match[2]!)
+    }
+    if (!usesProse && PROSE_PATTERN.test(content)) {
+      usesProse = true
+    }
+    for (const match of content.matchAll(file.endsWith('.vue') ? VUE_PROSE_NAME_PATTERN : PROSE_NAME_PATTERN)) {
+      detectedComponents.add(`Prose${match[1] ?? pascalCase(match[2]!)}`)
     }
     for (const match of content.matchAll(THEME_IMPORT_PATTERN)) {
       themeImports.add(`${match[1] ?? ''}${match[2]}`)
@@ -333,7 +353,7 @@ export async function detectUsedComponents(
   }
 
   // Nothing found in the app keeps every theme, prose or not
-  if (detectedComponents.size === 0 && themeImports.size === 0) {
+  if (detectedComponents.size === 0 && themeImports.size === 0 && !usesProse) {
     return undefined
   }
 
@@ -348,7 +368,8 @@ export async function detectUsedComponents(
     }
   }
 
-  if (prose) {
+  // Markdown can render any prose component, so using one brings them all
+  if (usesProse || [...detectedComponents].some(component => component.startsWith('Prose') && dependencyGraph.has(component))) {
     for (const component of dependencyGraph.keys()) {
       if (component.startsWith('Prose')) {
         detectedComponents.add(component)
@@ -376,13 +397,6 @@ export async function detectUsedComponents(
   const allComponents = new Set<string>()
   for (const component of validComponents) {
     resolveComponentDependencies(component, dependencyGraph, allComponents)
-  }
-
-  // The prose nodes only exist to reach what they render, their themes come as a whole
-  for (const component of allComponents) {
-    if (component.startsWith('Prose')) {
-      allComponents.delete(component)
-    }
   }
 
   return allComponents

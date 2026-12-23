@@ -29,12 +29,11 @@ describe('config', () => {
   css: ['~/assets/css/main.css'],
   ui: {
     tailwindPrefix: 'tw',
-    componentDetection: true,
-    prose: true
+    componentDetection: true
   }
 })
 `)
-    expect(reports.map(report => report.section)).toEqual(['mdc-option'])
+    expect(reports.map(report => report.section)).toEqual(['mdc-and-prose-options'])
   })
 
   it('removes `theme` once empty, and reports what it can\'t move', () => {
@@ -43,7 +42,7 @@ describe('config', () => {
 })
 `, 'nuxt.config.ts')
     expect(code).toBe(`export default defineNuxtConfig({
-  ui: { theme: { colors }, prose: false, eslint: false, componentDetection: ['Modal'], experimental: { other: true } }
+  ui: { theme: { colors }, eslint: false, componentDetection: ['Modal'], experimental: { other: true } }
 })
 `)
     expect(reports.map(report => report.section)).toEqual(['themeprefix-option', 'themetransitions-option', 'themecolors-option', 'experimentalcomponentdetection-option'])

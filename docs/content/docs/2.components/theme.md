@@ -119,7 +119,7 @@ A value you add this way works at runtime, but it isn't part of the component's 
 
 ### Icons
 
-Use the `icons` prop to change the icons descendant components use, merged over `app.config.ui.icons`. ContentSearch results always use `app.config.ui.icons`, so set your app's icon set there.
+Use the `icons` prop to change the icons descendant components use, merged over `app.config.ui.icons`.
 
 ::component-example
 ---

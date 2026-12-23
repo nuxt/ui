@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Φόρτωση',
       results: '{count} αποτελέσματα'
     },
-    contentSearch: {
-      links: 'Σύνδεσμοι',
-      search: 'Αποτελέσματα',
-      theme: 'Θέμα'
-    },
-    contentSearchButton: {
-      label: 'Αναζήτηση…'
-    },
     pageCard: {
       link: 'Σύνδεσμος κάρτας'
     },

@@ -56,7 +56,7 @@ export interface DrawerProps<P = unknown> extends Omit<DrawerOptions, 'controlle
   /**
    * Display a close button to dismiss the drawer.
    * Its `onClick` runs before the drawer closes, and a Promise it returns keeps the drawer open and the button loading until it settles.
-   * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
+   * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    * @defaultValue false
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -238,7 +238,6 @@ defineExpose({
                           :icon="props.closeIcon || appConfig.ui.icons.close"
                           color="neutral"
                           variant="ghost"
-                          size="xs"
                           :loading="closeState.pending"
                           :aria-label="t('drawer.close')"
                           data-slot="drawer-close"

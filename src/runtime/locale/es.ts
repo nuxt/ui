@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Cargando',
       results: '{count} resultados'
     },
-    contentSearch: {
-      links: 'Enlaces',
-      search: 'Resultados',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Buscar…'
-    },
     pageCard: {
       link: 'Enlace a la tarjeta'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Se încarcă',
       results: 'Rezultate: {count}'
     },
-    contentSearch: {
-      links: 'Linkuri',
-      search: 'Rezultate',
-      theme: 'Temă'
-    },
-    contentSearchButton: {
-      label: 'Caută…'
-    },
     pageCard: {
       link: 'Link către card'
     },

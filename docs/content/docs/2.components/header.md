@@ -179,6 +179,16 @@ props:
 ---
 ::
 
+### Breakpoint
+
+Use the `breakpoint` prop to change the breakpoint below which the header renders the toggle button and the menu. Defaults to `lg`.
+
+```vue
+<template>
+  <UHeader breakpoint="md" />
+</template>
+```
+
 ## Examples
 
 ### With animated toggle

@@ -669,7 +669,7 @@ const pageTitles: Record<Page, string> = {
               :icon="appConfig.ui.icons.close"
               color="neutral"
               variant="ghost"
-              class="-ms-1.5"
+              class="-ms-(--ui-control-py)"
               aria-label="Close mail"
               @click="selectedMail = null"
             />
@@ -857,7 +857,7 @@ const pageTitles: Record<Page, string> = {
         <!-- shrink-0 everywhere: the panel body is a scrollable flex column,
              and a shrinking child gets crushed into its own overflow-hidden -->
         <template v-if="page === 'home'">
-          <UPageGrid class="shrink-0 grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-px">
+          <div class="grid shrink-0 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-px">
             <UPageCard
               v-for="stat in stats"
               :key="stat.title"
@@ -882,7 +882,7 @@ const pageTitles: Record<Page, string> = {
                 </UBadge>
               </div>
             </UPageCard>
-          </UPageGrid>
+          </div>
 
           <UCard class="shrink-0" :ui="{ body: 'px-0! pt-0! pb-3!' }">
             <template #header>

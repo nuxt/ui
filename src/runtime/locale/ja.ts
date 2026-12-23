@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: '読み込み中',
       results: '{count} 件の結果'
     },
-    contentSearch: {
-      links: 'リンク',
-      search: '検索結果',
-      theme: 'テーマ'
-    },
-    contentSearchButton: {
-      label: '検索…'
-    },
     pageCard: {
       link: 'カードへのリンク'
     },

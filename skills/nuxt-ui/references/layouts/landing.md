@@ -120,7 +120,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 - `UPageHero` — hero with title, description, links, and optional media. Use `orientation="horizontal"` for side-by-side layout.
 - `UPageSection` — content section with headline, title, description, and `features` grid. Use `id` for anchor links.
 - `UPageCTA` — call to action block.
-- `UPageGrid` / `UPageCard` — card grid for features, testimonials, etc.
+- `UPageCard` — cards for features, testimonials, etc., in a `grid` element
 - `UPageFeature` — individual feature item.
 - `UPageLogos` — logo wall for social proof.
 - `UPricingPlans` / `UPricingTable` — pricing cards and comparison tables.

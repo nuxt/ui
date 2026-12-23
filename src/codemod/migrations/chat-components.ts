@@ -22,8 +22,7 @@ const RULES: Record<string, ComponentRule> = {
     slotReports: { queueTriggerIcon: 'the icon no longer has `data-state`, use `group-data-open/queue-trigger:` for the open queue' }
   },
   ChatMessages: { props: { spacingOffset: { remove: true, report: 'removed, render the prompt in the `#footer` slot' } } },
-  ChatMessage: { props: { content: { report: 'removed, pass the AI SDK `parts`: `[{ type: \'text\', text }]`' } } },
-  ChatPalette: { slotReports: { close: 'the unused `close` slot is removed' } }
+  ChatMessage: { props: { content: { report: 'removed, pass the AI SDK `parts`: `[{ type: \'text\', text }]`' } } }
 }
 
 /** ChatTool and ChatReasoning are Collapsibles, ChatPrompt props are renamed, the deprecated props go. */

@@ -368,6 +368,6 @@ Configure icons in your Vite config.
 | `page` | PageHero, PageSection, PageCard, etc. |
 | `chat` | ChatMessages, ChatPrompt, ChatPalette, etc. |
 | `editor` | Editor, EditorToolbar, EditorSuggestionMenu, etc. |
-| `content` | ContentSearch, ContentToc, etc. |
+| `content` | PageToc, PageSurround, etc. |
 | `color-mode` | ColorModeButton, ColorModeSelect, etc. |
 | `i18n` | LocaleSelect |

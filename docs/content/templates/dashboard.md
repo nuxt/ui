@@ -1023,7 +1023,7 @@ watch(periods, () => {
 
 ### Displaying the stats
 
-The stats are four [`UPageCard`](/docs/components/page-card) components in a [`UPageGrid`](/docs/components/page-grid):
+The stats are four [`UPageCard`](/docs/components/page-card) components in a grid:
 
 ::code-tree-intersection
 :::code-collapse
@@ -1095,7 +1095,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
 </script>
 
 <template>
-  <UPageGrid class="lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-px">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-px">
     <UPageCard
       v-for="(stat, index) in stats"
       :key="index"
@@ -1125,7 +1125,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
         </UBadge>
       </div>
     </UPageCard>
-  </UPageGrid>
+  </div>
 </template>
 ```
 

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'लोड हो रहा है',
       results: '{count} परिणाम'
     },
-    contentSearch: {
-      links: 'लिंक्स',
-      search: 'परिणाम',
-      theme: 'थीम'
-    },
-    contentSearchButton: {
-      label: 'खोजें…'
-    },
     pageCard: {
       link: 'कार्ड लिंक'
     },

@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Načítava sa',
       results: 'Výsledky: {count}'
     },
-    contentSearch: {
-      links: 'Odkazy',
-      search: 'Výsledky',
-      theme: 'Farebný režim'
-    },
-    contentSearchButton: {
-      label: 'Hľadať…'
-    },
     pageCard: {
       link: 'Odkaz na kartu'
     },

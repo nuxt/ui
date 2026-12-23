@@ -16,7 +16,7 @@ import themeUnstyledOption from './migrations/themeunstyled-option'
 import themePrefixOption from './migrations/themeprefix-option'
 import inertiaOption from './migrations/inertia-option'
 import experimentalComponentDetectionOption from './migrations/experimentalcomponentdetection-option'
-import mdcOption from './migrations/mdc-option'
+import mdcAndProseOptions from './migrations/mdc-and-prose-options'
 import eslintOption from './migrations/eslint-option'
 import appComponent from './migrations/app-component'
 import renamedComponents from './migrations/renamed-components'
@@ -93,8 +93,12 @@ import usePortalComposable from './migrations/useportal-composable'
 import useFilterComposable from './migrations/usefilter-composable'
 import itemUtilities from './migrations/item-utilities'
 import dashboardComponents from './migrations/dashboard-components'
+import contentSearch from './migrations/content-search'
+import chatPalette from './migrations/chat-palette'
+import pageGridsAndLists from './migrations/page-grids-and-lists'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
+import proseRegistration from './migrations/prose-registration'
 
 export type { Carry, Report }
 
@@ -129,7 +133,7 @@ export const migrations: Migration[] = [
   themePrefixOption,
   inertiaOption,
   experimentalComponentDetectionOption,
-  mdcOption,
+  mdcAndProseOptions,
   eslintOption,
   appComponent,
   renamedComponents,
@@ -205,8 +209,12 @@ export const migrations: Migration[] = [
   useFilterComposable,
   itemUtilities,
   dashboardComponents,
+  contentSearch,
+  chatPalette,
+  pageGridsAndLists,
   proseAttributes,
-  proseCalloutsAndCodeBlocks
+  proseCalloutsAndCodeBlocks,
+  proseRegistration
 ]
 
 export const GUIDE_URL = 'https://ui.nuxt.com/docs/getting-started/migration'

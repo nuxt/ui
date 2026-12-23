@@ -113,14 +113,6 @@ export default defineLocale<Messages>({
       pending: 'กำลังโหลด',
       results: '{count} ผลลัพธ์'
     },
-    contentSearch: {
-      links: 'ลิงก์',
-      search: 'ผลลัพธ์',
-      theme: 'ธีม'
-    },
-    contentSearchButton: {
-      label: 'ค้นหา…'
-    },
     pageCard: {
       link: 'ลิงก์การ์ด'
     },

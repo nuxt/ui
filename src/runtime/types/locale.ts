@@ -107,16 +107,6 @@ export type Messages = {
     pending: string
     results: string
   }
-  contentSearch: {
-    description?: string
-    links: string
-    search: string
-    theme: string
-    title?: string
-  }
-  contentSearchButton: {
-    label: string
-  }
   pageCard: {
     link: string
   }

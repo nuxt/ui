@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Laddar',
       results: '{count} resultat'
     },
-    contentSearch: {
-      links: 'Länkar',
-      search: 'Resultat',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Sök…'
-    },
     pageCard: {
       link: 'Länk till kort'
     },

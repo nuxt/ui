@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Nalaganje',
       results: 'Rezultati: {count}'
     },
-    contentSearch: {
-      links: 'Povezave',
-      search: 'Rezultati',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Išči…'
-    },
     pageCard: {
       link: 'Povezava do kartice'
     },

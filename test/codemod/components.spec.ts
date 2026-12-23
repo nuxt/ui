@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { migrate, migrateFiles } from '../../src/codemod'
 
-const run = (code: string, filename = 'app.vue') => migrate(code, filename)
+const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
 describe('components', () => {
@@ -181,7 +181,7 @@ describe('theme', () => {
     container: {
       base: 'max-w-5xl'
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         base: 'gap-4'
       }
@@ -215,7 +215,7 @@ describe('theme', () => {
     container: {
       slots: { root: 'max-w-5xl' }
     },
-    pageGrid: {
+    pageBody: {
       slots: {
         root: 'gap-4'
       }
@@ -655,6 +655,25 @@ variants.tv({ extend: base })
     expect(markdown.reports.map(report => [report.line, report.section])).toEqual([[1, 'prose-callouts-and-code-blocks'], [9, 'prose-callouts-and-code-blocks']])
   })
 
+  it('reports renderers that relied on global prose', () => {
+    const { reports } = run(`<template>
+  <Markdown :value="value" />
+  <Markdown :value="value" :components="proseComponents" />
+  <MarkdownDocument :value="doc" />
+  <MDC :value="value" />
+  <ContentRenderer :value="page" />
+</template>
+`)
+    expect(reports.map(report => [report.line, report.section])).toEqual([[2, 'prose-registration'], [4, 'prose-registration'], [5, 'prose-registration']])
+    const defined = run(`export const A = defineMarkdownComponent({ name: 'ChatMarkdown', plugins: [] })
+export const B = defineMarkdownComponent({ components: proseComponents })
+export const C = defineMarkdownDocumentComponent()
+export const D = defineMarkdownComponent(options)
+export const E = defineMarkdownComponent({ ...options, name: 'E' })
+`, 'Markdown.ts').reports
+    expect(defined.map(report => [report.line, report.section])).toEqual([[1, 'prose-registration'], [3, 'prose-registration']])
+  })
+
   it('migrates prose attributes in templates and Markdown', () => {
     expect(run(`<template>
   <ProseField name="id" as="li" />
@@ -1017,5 +1036,228 @@ const Own = resolveComponent('DashboardPanel')
 </script>
 `)
     expect(kebab.reports.filter(report => report.section === 'dashboard-components').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports the removed ChatPalette, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { ChatPaletteProps, ChatMessagesProps } from '@nuxt/ui'
+const Palette = resolveComponent('u-chat-palette')
+</script>
+
+<template>
+  <UChatPalette>
+    <UChatMessages />
+  </UChatPalette>
+  <UTheme :ui="{ chatPalette: { content: 'py-2' } }" />
+  <div class="[&_[data-slot=chat-palette-prompt]]:border-0 [&_[data-slot=chat-palettes]]:border-0" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'chat-palette').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`ChatPaletteProps`'],
+      [3, '`u-chat-palette`'],
+      [7, 'UChatPalette'],
+      [10, '`chatPalette`'],
+      [11, '`data-slot="chat-palette-prompt"`']
+    ])
+  })
+
+  it('gives the PageList advice in every report', () => {
+    const { reports } = run(`<script setup lang="ts">
+import * as Components from '#components'
+import { UPageList } from '#components'
+const { LazyUPageList } = Components
+const List = resolveComponent('u-page-list')
+const Grid = resolveComponent('UPageGrid')
+</script>
+`)
+    const messages = reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.includes('role="list"')])
+    expect(messages).toEqual([[3, true], [4, true], [5, true], [6, false]])
+  })
+
+  it('reports removed components read from a namespace, destructured or not', () => {
+    const { reports } = run(`<script setup lang="ts">
+import * as Components from '#components'
+const { UChatPalette: Palette, UContentSearch, UDashboardPanel, UButton } = Components
+const Search = Components.UContentSearchButton
+</script>
+`)
+    expect(reports.map(report => [report.line, report.section, report.message.split(' ')[0]])).toEqual(expect.arrayContaining([
+      [3, 'chat-palette', '`UChatPalette`'],
+      [3, 'content-search', '`UContentSearch`'],
+      [3, 'dashboard-components', '`UDashboardPanel`'],
+      [4, 'content-search', '`UContentSearchButton`']
+    ]))
+    expect(reports.some(report => report.message.includes('UButton'))).toBe(false)
+  })
+
+  it('reports kebab-case content-search names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-content-search')
+const A1 = resolveComponent('u-content-search-button')
+const Own = resolveComponent('ContentSearch')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports kebab-case page-grids-and-lists names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-page-grid')
+const A1 = resolveComponent('u-page-columns')
+const A2 = resolveComponent('u-page-list')
+const Own = resolveComponent('PageGrid')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => report.line)).toEqual([2, 3, 4])
+  })
+
+  it('reports the removed page grids and lists', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { PageGridProps } from '@nuxt/ui'
+import { XPageList as List } from '#components'
+const Grid = resolveComponent('XPageGrid')
+</script>
+
+<template>
+  <XPageGrid class="gap-4" />
+  <XPageColumns />
+  <XPageCard />
+  <XTheme :ui="{ pageList: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-grid]]:gap-2 data-[slot=page-columns]:gap-2 [&_[data-slot=page-grids]]:gap-2" />
+  <div class="data-[slot='page-list']:gap-2" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(code).toContain('<XPageGrid class="gap-4" />')
+    expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageGridProps`'],
+      [3, '`XPageList`'],
+      [4, '`XPageGrid`'],
+      [8, 'XPageGrid'],
+      [9, 'XPageColumns'],
+      [11, '`pageList`'],
+      [12, '`data-slot="page-grid"`'],
+      [12, '`data-slot="page-columns"`'],
+      [13, '`data-slot="page-list"`']
+    ])
+
+    const list = run(`<template>
+  <UPageList divide />
+</template>
+`)
+    expect(list.reports.find(report => report.section === 'page-grids-and-lists')?.message).toContain('each child in an `li`')
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Grid = UI.PageGridProps
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UPageColumns" />
+</template>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-grids-and-lists').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`PageGridProps`'],
+      [9, '`UPageColumns`']
+    ])
+  })
+
+  it('reports the removed ContentSearch components, their composable and theme keys', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+const { open } = useContentSearch()
+const Search = resolveComponent('UContentSearch')
+import type { ContentSearchLink as Link, ButtonProps } from '@nuxt/ui'
+</script>
+
+<template>
+  <UContentSearchButton />
+  <LazyUContentSearch :navigation="navigation" />
+  <UContentNavigation />
+  <UTheme :ui="{ contentSearch: { modal: 'h-96' } }" />
+  <div class="[&_[data-slot=content-search-modal]]:p-0 [&_[data-slot=modal]]:p-0" />
+</template>
+`)
+    expect(code).toContain('<LazyUContentSearch')
+    expect(reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`UContentSearch`'],
+      [4, '`ContentSearchLink`'],
+      [8, 'UContentSearchButton'],
+      [9, 'UContentSearch'],
+      [11, '`contentSearch`'],
+      [12, '`data-slot="content-search-modal"`'],
+      [12, '`data-slot="modal"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentSearchButton: { label: 'Find' },
+    contentToc: { title: 'On this page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'content-search']])
+
+    const edge = run(`<script setup lang="ts">
+import { useContentSearch as useSearch } from '@nuxt/ui/composables'
+import { XContentSearch as Search } from '#components'
+useSearch()
+</script>
+
+<template>
+  <div class="data-[slot=content-search-modal]:p-0 [&_[data-slot=modal-content]]:p-0 data-[slot=modal-overlay]:bg-default" />
+  <div class="data-[slot^=content-search-]:p-0" />
+  <div class="data-[slot^='content-search-']:p-0 data-[slot='content-search-input']:p-0" />
+  <div class="data-[slot='content-searching']:p-0" data-slot="content-searchable" />
+</template>
+`, 'app.vue', { prefix: 'X' })
+    expect(edge.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`useContentSearch`'],
+      [3, '`XContentSearch`'],
+      [8, '`data-slot="content-search-modal"`'],
+      [9, '`data-slot="content-search-"`'],
+      [10, '`data-slot="content-search-"`'],
+      [10, '`data-slot="content-search-input"`']
+    ])
+
+    const own = run(`<script setup lang="ts">
+function useContentSearch() {}
+useContentSearch()
+const { t } = useLocale()
+const label = t('contentSearchButton.label')
+const placeholder = t(\`contentSearch.placeholder\`)
+const other = t(\`contentSearch.\${key}\`)
+const cacheKey = \`contentSearch.\${userId}\`
+const member = locale.t(\`contentSearchButton.\${key}\`)
+</script>
+`)
+    expect(own.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([5, 6, 7, 9])
+    expect(run(`export function useContentSearch() {}
+export const search = () => useContentSearch()
+`, 'a.ts').reports.filter(report => report.section === 'content-search')).toEqual([])
+
+    const exact = run(`<script setup lang="ts">
+import { ContentSearchExample, UContentSearchPanel } from '#components'
+import type * as UI from '@nuxt/ui'
+export type { ContentSearchLink as SearchLink } from '@nuxt/ui'
+type Link = UI.ContentSearchLink
+type Button = UI.ButtonProps
+// useContentSearch()
+function useContentSearch() {}
+</script>
+`)
+    expect(exact.reports.filter(report => report.section === 'content-search').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [4, '`ContentSearchLink`'],
+      [5, '`ContentSearchLink`']
+    ])
+
+    const alias = run(`<script setup lang="ts">
+import SearchButton from '#ui/components/content/ContentSearchButton.vue'
+import { useContentSearch } from '#ui/composables/useContentSearch'
+</script>
+`)
+    expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
   })
 })

@@ -24,7 +24,7 @@ app.vue
 │               ├── UPageBody → ContentRenderer + UPageSurround
 │               └── #end → UPageToc
 ├── UFooter
-└── UContentSearch
+└── AppSearch → UDialog + UCommand
 ```
 
 ## App shell
@@ -34,6 +34,7 @@ app.vue
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
+const searchOpen = useState('search', () => false)
 
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
 
@@ -55,7 +56,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
     <UNavigationMenu :items="items" />
 
     <template #end>
-      <UContentSearchButton />
+      <UButton icon="i-lucide-search" color="neutral" variant="ghost" aria-label="Search" @click="searchOpen = true" />
       <UColorModeButton />
     </template>
   </UHeader>
@@ -68,7 +69,64 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
   <UFooter />
 
-  <UContentSearch :navigation="navigation" />
+  <ClientOnly>
+    <LazyAppSearch />
+  </ClientOnly>
+</template>
+```
+
+## Search
+
+A Command in a Dialog, fed by the full-text search of `@nuxt/content`:
+
+```vue [components/AppSearch.vue]
+<script setup lang="ts">
+import { computedAsync, refDebounced } from '@vueuse/core'
+
+const open = useState('search', () => false)
+const query = ref('')
+const term = refDebounced(query, 100)
+
+const { search, status, init } = useSearchCollection('docs', { immediate: false })
+
+watch(open, value => value && status.value === 'idle' && init(), { immediate: true })
+
+// Reads `status`, so a query typed while the index loads runs again once it's ready
+const results = computedAsync(async () => {
+  if (!term.value || status.value !== 'ready') return []
+  return search(term.value, { limit: 12, snippet: { columns: ['content'], around: 20 } })
+}, [])
+
+const items = computed(() => results.value.map(result => ({
+  value: result.id,
+  label: [...result.titles, result.title].join(' > '),
+  description: result.snippets?.content || result.content,
+  icon: result.level > 1 ? 'i-lucide-hash' : 'i-lucide-file-text',
+  slot: 'result' as const,
+  to: result.id
+})))
+
+// A page shortcut pauses while the dialog is open: Escape closes it
+defineShortcuts({
+  'mod+k': () => open.value = true
+})
+</script>
+
+<template>
+  <UDialog v-model:open="open" title="Search" class="sm:max-w-3xl h-full sm:h-112">
+    <template #content>
+      <!-- The index already matched the results: `:filter="false"` keeps them all -->
+      <UCommand v-model:query="query" :items="items" :filter="false" :loading="status === 'loading'" close @action="open = false" @update:open="open = $event">
+        <!-- Snippets wrap matches in `<mark>` around unescaped text: render them as text, never with `v-html` -->
+        <template #result-description="{ item }">
+          <template v-for="(part, index) in item.description?.split(/<\/?mark>/)" :key="index">
+            <mark v-if="index % 2">{{ part }}</mark>
+            <template v-else>{{ part }}</template>
+          </template>
+        </template>
+      </UCommand>
+    </template>
+  </UDialog>
 </template>
 ```
 
@@ -138,8 +196,7 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 ### Common mistakes
 
 - Not providing navigation via `provide`/`inject` — the layout needs it from the app shell.
-- Forgetting `UContentSearch` in app.vue — search won't work without it.
-- Using `UContentSearchButton` without `UContentSearch` — the button opens search, but the search component must exist.
+- Rendering search snippets with `v-html`: the indexed text isn't escaped, only the `<mark>` tags are trusted.
 
 ## Key components
 
@@ -148,5 +205,5 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 - `UNavigationAccordion` — sidebar navigation tree, fed by `mapContentNavigation(navigation)` from Nuxt Content
 - `UPageToc` — table of contents from page headings
 - `UPageSurround` — prev/next links
-- `UContentSearch` / `UContentSearchButton` — search command palette
+- `UDialog` + `UCommand` — search
 - `UPageAnchors` — simpler alternative to full TOC

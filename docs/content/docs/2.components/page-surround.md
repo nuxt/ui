@@ -43,10 +43,10 @@ props:
   prevIcon: 'i-lucide-chevron-left'
   nextIcon: 'i-lucide-chevron-right'
   surround:
-  - title: ContentSearchButton
-    path: /docs/components/content-search-button
-    stem: docs/2.components/content-search-button
-    description: A pre-styled Button to open the ContentSearch modal.
+  - title: NavigationAccordion
+    path: /docs/components/navigation-accordion
+    stem: docs/2.components/navigation-accordion
+    description: A tree of links whose sections open below them, like a docs sidebar.
   - title: PageToc
     path: /docs/components/page-toc
     stem: docs/2.components/page-toc

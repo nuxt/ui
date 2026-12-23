@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'در حال بارگذاری',
       results: '{count} نتیجه'
     },
-    contentSearch: {
-      links: 'پیوندها',
-      search: 'نتایج',
-      theme: 'تم'
-    },
-    contentSearchButton: {
-      label: 'جستجو…'
-    },
     pageCard: {
       link: 'پیوند کارت'
     },

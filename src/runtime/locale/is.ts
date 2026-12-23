@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Hleður',
       results: 'Niðurstöður: {count}'
     },
-    contentSearch: {
-      links: 'Tenglar',
-      search: 'Niðurstöður',
-      theme: 'Þema'
-    },
-    contentSearchButton: {
-      label: 'Leita…'
-    },
     pageCard: {
       link: 'Tengill á spjald'
     },

@@ -10,7 +10,7 @@ export interface ProseH2Props {
   id?: string
   /**
    * Wrap the heading in an anchor link when an `id` is present.
-   * `@nuxt/content` and `@nuxtjs/mdc` enable this for H2–H4 by default.
+   * `@nuxt/content` enables this for H2–H4 by default.
    * @defaultValue false
    */
   anchor?: boolean

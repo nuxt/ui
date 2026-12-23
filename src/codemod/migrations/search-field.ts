@@ -6,7 +6,7 @@ import { attributesOf, localeMessages, migrateComponents, moveIntoObject, valueS
 
 const SECTION = 'search-field'
 
-const SEARCHES = ['CommandPalette', 'ContentSearch']
+const SEARCHES = ['CommandPalette']
 const INPUT_GROUP = 'the search field is a box now: `inputGroup` styles it, `input` the native input'
 
 const RULES: Record<string, ComponentRule> = {

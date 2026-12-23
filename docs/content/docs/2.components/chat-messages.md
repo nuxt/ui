@@ -435,6 +435,21 @@ collapse: true
 ---
 ::
 
+### Within a search
+
+Put ChatMessages in a scrolling container and a [ChatPrompt](/docs/components/chat-prompt) below it, and swap them for a [Command](/docs/components/command) inside the same [Dialog](/docs/components/dialog) to answer a question when a user selects an item. Use the `compact` prop to fit the messages in the smaller space.
+
+::component-example
+---
+collapse: true
+iframe:
+  height: 500px;
+iframeMobile: true
+overflowHidden: true
+name: 'chat-messages-search-example'
+---
+::
+
 ## API
 
 ### Props

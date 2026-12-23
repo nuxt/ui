@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Memuatkan',
       results: '{count} keputusan'
     },
-    contentSearch: {
-      links: 'Pautan',
-      search: 'Keputusan',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cari…'
-    },
     pageCard: {
       link: 'Pautan kad'
     },

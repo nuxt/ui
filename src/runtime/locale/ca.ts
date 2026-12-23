@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Carregant',
       results: '{count} resultats'
     },
-    contentSearch: {
-      links: 'Enllaços',
-      search: 'Resultats',
-      theme: 'Tema'
-    },
-    contentSearchButton: {
-      label: 'Cercar…'
-    },
     pageCard: {
       link: 'Enllaç de la targeta'
     },

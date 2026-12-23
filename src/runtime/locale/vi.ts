@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Đang tải',
       results: '{count} kết quả'
     },
-    contentSearch: {
-      links: 'Liên kết',
-      search: 'Kết quả',
-      theme: 'Chủ đề'
-    },
-    contentSearchButton: {
-      label: 'Tìm kiếm…'
-    },
     pageCard: {
       link: 'Liên kết thẻ'
     },

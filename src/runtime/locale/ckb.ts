@@ -119,14 +119,6 @@ export default defineLocale<Messages>({
       pending: 'بارکردن',
       results: '{count} ئەنجام'
     },
-    contentSearch: {
-      links: 'بەستەرەکان',
-      search: 'ئەنجامەکان',
-      theme: 'ڕووکار'
-    },
-    contentSearchButton: {
-      label: 'گەڕان…'
-    },
     pageCard: {
       link: 'بەستەری کارت'
     },

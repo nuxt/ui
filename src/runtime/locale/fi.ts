@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Ladataan',
       results: '{count} tulosta'
     },
-    contentSearch: {
-      links: 'Linkit',
-      search: 'Tulokset',
-      theme: 'Teema'
-    },
-    contentSearchButton: {
-      label: 'Hae…'
-    },
     pageCard: {
       link: 'Kortin linkki'
     },

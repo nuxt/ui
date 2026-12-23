@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const items = [
   {
@@ -47,7 +48,7 @@ const items = [
     }"
   >
     <template #body="{ item }">
-      <Markdown :value="item.content" unwrap="p" />
+      <Markdown :value="item.content" :components="proseComponents" unwrap="p" />
     </template>
   </UAccordion>
 </template>

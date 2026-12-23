@@ -41,7 +41,6 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
   actions?: (Omit<ButtonProps, 'onClick'> & { onClick?: (e: MouseEvent, message: UIMessage<TMetadata, TDataParts, TTools>) => void })[]
   /**
    * Render the message in a compact style.
-   * This is done automatically when used inside a `UChatPalette`{lang="ts-type"}.
    * @defaultValue false
    */
   compact?: boolean

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
 const { desktopLinks } = useHeader()
+const appConfig = useAppConfig()
+const { open: searchOpen } = useSearch()
 const { open } = useChat()
 const { track } = useAnalytics()
 
@@ -41,7 +43,7 @@ function toggleChat() {
     <template #end>
       <!-- below `lg` the GitHub button is gone and Ask moves up beside search -->
       <UTooltip text="Search" :kbds="['mod', 'K']" class="max-lg:order-first">
-        <UContentSearchButton />
+        <UButton :icon="appConfig.ui.icons.search" color="neutral" variant="ghost" aria-label="Search" @click="searchOpen = true" />
       </UTooltip>
 
       <!-- lazy for the theme engine it pulls: Vue keeps the server's button

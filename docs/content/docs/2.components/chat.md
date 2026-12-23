@@ -31,7 +31,6 @@ Follow the **How to Build an AI Chatbot** guide to build a full app with chat hi
 | [ChatReasoning](/docs/components/chat-reasoning) | Collapsible block for AI reasoning / thinking process. |
 | [ChatTool](/docs/components/chat-tool) | Collapsible block for AI tool invocation status. |
 | [ChatShimmer](/docs/components/chat-shimmer) | Text shimmer animation for streaming states. |
-| [ChatPalette](/docs/components/chat-palette) | Layout wrapper for embedding chat in modals or drawers. |
 
 ## Installation
 
@@ -75,7 +74,7 @@ export default defineNuxtConfig({
 ```
 
 ::::note
-[`@comark/nuxt`](https://comark.dev/rendering/nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause. It also automatically enables Nuxt UI's [prose components](/docs/typography) so your content is styled to match your theme.
+[`@comark/nuxt`](https://comark.dev/rendering/nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause.<br><br>Pass Nuxt UI's [prose components](/docs/typography) to its `components` prop to style the Markdown.
 ::::
 
 :::
@@ -105,22 +104,7 @@ bun add ai @ai-sdk/vue @comark/vue
 
 ::::note
 [`@comark/vue`](https://comark.dev/rendering/vue) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause.
-<br><br>To use Nuxt UI's [prose components](/docs/typography) with Comark, enable the `prose` option in your `vite.config.ts`:
-
-```ts [vite.config.ts] {9}
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import ui from '@nuxt/ui/vite'
-
-export default defineConfig({
-  plugins: [
-    vue(),
-    ui({
-      prose: true
-    })
-  ]
-})
-```
+<br><br>Pass Nuxt UI's [prose components](/docs/typography) to its `components` prop to style the Markdown.
 ::::
 
 :::
@@ -164,6 +148,7 @@ import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
 import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import shiki from '@comark/nuxt/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const plugins = [shiki()]
 
@@ -195,6 +180,7 @@ function onSubmit() {
       >
         <Markdown
           :value="part.text"
+          :components="proseComponents"
           :streaming="isPartStreaming(part, streaming)"
           :plugins="plugins"
           class="*:first:mt-0 *:last:mb-0"
@@ -211,6 +197,7 @@ function onSubmit() {
       <Markdown
         v-else-if="isTextUIPart(part) && message.role === 'assistant'"
         :value="part.text"
+        :components="proseComponents"
         :streaming="isPartStreaming(part, streaming)"
         :plugins="plugins"
         class="*:first:mt-0 *:last:mb-0"
@@ -241,6 +228,7 @@ import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 const plugins = [shiki()]
 
@@ -272,6 +260,7 @@ function onSubmit() {
       >
         <Markdown
           :value="part.text"
+          :components="proseComponents"
           :streaming="isPartStreaming(part, streaming)"
           :plugins="plugins"
           class="*:first:mt-0 *:last:mb-0"
@@ -288,6 +277,7 @@ function onSubmit() {
       <Markdown
         v-else-if="isTextUIPart(part) && message.role === 'assistant'"
         :value="part.text"
+        :components="proseComponents"
         :streaming="isPartStreaming(part, streaming)"
         :plugins="plugins"
         class="*:first:mt-0 *:last:mb-0"
@@ -323,9 +313,11 @@ For reusable Comark configuration (plugins, class, etc.), use [`defineMarkdownCo
 :::div{class="*:my-0"}
 ```ts [components/chat/Markdown.ts]
 import shiki from '@comark/nuxt/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',
+  components: proseComponents,
   plugins: [shiki()],
   class: '*:first:mt-0 *:last:mb-0'
 })
@@ -337,9 +329,11 @@ export default defineMarkdownComponent({
 ```ts [components/chat/Markdown.ts]
 import { defineMarkdownComponent } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
+import * as proseComponents from '@nuxt/ui/components/prose'
 
 export default defineMarkdownComponent({
   name: 'ChatMarkdown',
+  components: proseComponents,
   plugins: [shiki()],
   class: '*:first:mt-0 *:last:mb-0'
 })

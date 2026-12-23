@@ -118,14 +118,6 @@ export default defineLocale<Messages>({
       pending: 'Yuklanmoqda',
       results: '{count} ta natija'
     },
-    contentSearch: {
-      links: 'Havolalar',
-      search: 'Natijalar',
-      theme: 'Mavzu'
-    },
-    contentSearchButton: {
-      label: 'Qidirish…'
-    },
     pageCard: {
       link: 'Karta havolasi'
     },

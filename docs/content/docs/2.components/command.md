@@ -666,6 +666,35 @@ name: 'dialog-command-example'
 This example uses `useAsyncOptions` and calls `reload()` when the Dialog opens, so it only loads the users once it is used.
 ::
 
+### With full-text search
+
+You can build a documentation search on top of [`@nuxt/content`](https://content.nuxt.com) with a Command inside a [Dialog](/docs/components/dialog). Its full-text search returns sections with highlighted snippets: set the `filter` prop to `false` to keep them all, and render each snippet through a slot rather than `v-html`, so the page content stays text.
+
+::component-example
+---
+collapse: true
+name: 'command-full-text-search-example'
+---
+::
+
+::note
+This example uses [`useSearchCollection`](https://content.nuxt.com/docs/utils/use-search-collection) with `immediate: false` to only load the search index when the Dialog opens. Any async function that returns the same results works, such as the `search` of `useNuxtContentWorker` on `@nuxt/content` v4.
+::
+
+::tip
+Open it from anywhere with a [`defineShortcuts`](/docs/composables/define-shortcuts) on `mod+k`, and keep `open` in a [`useState`](https://nuxt.com/docs/api/composables/use-state) when the button lives in another component:
+
+```ts
+const open = useState('search', () => false)
+
+defineShortcuts({
+  'mod+k': () => {
+    open.value = true
+  }
+})
+```
+::
+
 ### Within a Drawer
 
 You can use the Command inside the content of a [Drawer](/docs/components/drawer).
