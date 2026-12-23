@@ -1,6 +1,6 @@
 # Chat Layout
 
-Build AI chat interfaces with message streams, reasoning and tool calling. The examples use the Vercel AI SDK, but the components take any message with an `id`, a `role` and `parts`: TanStack AI messages work as they are (`part.type === 'thinking'`, `part.type === 'tool-call'`, and `isPartStreaming(part, streaming, message)` since its text and thinking parts have no `state`).
+Build AI chat interfaces with message streams, reasoning and tool calling. The examples use the Vercel AI SDK, but the components take any message with an `id`, a `role` and `parts`. Each part needs a `type`, and the text of a `text` part is read from `text` or `content`. TanStack AI messages work as they are (`part.type === 'thinking'`, `part.type === 'tool-call'`, and `isPartStreaming(part, streaming, message)` since its text and thinking parts have no `state`).
 
 ## When to use
 
