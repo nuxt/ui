@@ -23,7 +23,7 @@ const Empty = defineLazyHydrationComponent('visible', () => import('./Playground
 const Announcement = defineLazyHydrationComponent('visible', () => import('./PlaygroundAnnouncement.vue'))
 const Tabs = defineLazyHydrationComponent('visible', () => import('./PlaygroundTabs.vue'))
 const Contributors = defineLazyHydrationComponent('visible', () => import('./PlaygroundContributors.vue'))
-const AuthForm = defineLazyHydrationComponent('visible', () => import('./PlaygroundAuthForm.vue'))
+const LoginForm = defineLazyHydrationComponent('visible', () => import('./PlaygroundLoginForm.vue'))
 const Prompt = defineLazyHydrationComponent('visible', () => import('./PlaygroundPrompt.vue'))
 
 const tiles = [
@@ -46,7 +46,7 @@ const tiles = [
   { name: 'announcement', component: Announcement },
   { name: 'tabs', component: Tabs },
   { name: 'contributors', component: Contributors },
-  { name: 'auth-form', component: AuthForm },
+  { name: 'login-form', component: LoginForm },
   { name: 'prompt', component: Prompt }
 ]
 </script>

@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Luk'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Skjul adgangskode',
       showPassword: 'Vis adgangskode',
       submit: 'Fortsæt'

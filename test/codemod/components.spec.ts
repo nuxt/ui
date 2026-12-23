@@ -361,9 +361,9 @@ describe('scripts', () => {
   it('knows which one-word components no theme has as a slot', async () => {
     const { readdirSync } = await import('node:fs')
     const { kebabCase } = await import('scule')
-    const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
+    const { COMPONENT_ONLY, REMOVED_SLOTS } = await import('../../src/codemod/migrations/data-slot-attributes')
     const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose')]
-    const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
+    const slots = new Set([...themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))), ...REMOVED_SLOTS])
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
   })
@@ -1255,6 +1255,60 @@ const Own = resolveComponent('PageLinks')
 </script>
 `)
     expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports kebab-case auth-form names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-auth-form')
+const Own = resolveComponent('AuthForm')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'auth-form').map(report => report.line)).toEqual([2])
+  })
+
+  it('reports the removed AuthForm, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
+const Auth = resolveComponent('UAuthForm')
+</script>
+
+<template>
+  <UAuthForm :fields="fields" />
+  <UForm :state="state" />
+  <UTheme :ui="{ authForm: { root: 'gap-2' } }" />
+  <div class="[&_[data-slot=auth-form-providers]]:gap-2 [&_[data-slot=auth-formula]]:gap-2" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`AuthFormField`'],
+      [3, '`UAuthForm`'],
+      [7, 'UAuthForm'],
+      [9, '`authForm`'],
+      [10, '`data-slot="auth-form-providers"`']
+    ])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    authForm: { submit: 'Go' },
+    alert: { close: 'Close' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.reports.map(report => [report.line, report.section])).toEqual([[4, 'auth-form']])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Field = UI.AuthFormField
+type Other = UI.FormFieldProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'auth-form').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`AuthFormField`']])
+
+    const selectors = run(`.login [data-slot="input"] { width: 100%; }
+.login [data-slot="card"] { width: 100%; }
+`, 'main.css')
+    expect(selectors.reports.filter(report => report.section === 'data-slot-attributes').map(report => report.line)).toEqual([1])
   })
 
   it('reports the removed PageLogos, its types and keys', () => {

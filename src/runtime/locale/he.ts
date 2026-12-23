@@ -9,7 +9,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'סגור'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'הסתר סיסמה',
       showPassword: 'הצג סיסמה',
       submit: 'המשך'

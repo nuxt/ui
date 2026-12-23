@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bağla'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Şifrəni gizlət',
       showPassword: 'Şifrəni göstər',
       submit: 'Davam et'

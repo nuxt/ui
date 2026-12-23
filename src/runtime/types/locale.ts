@@ -2,7 +2,7 @@ export type Messages = {
   alert: {
     close: string
   }
-  authForm: {
+  autoForm: {
     hidePassword: string
     showPassword: string
     submit: string

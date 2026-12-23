@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Бастан'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Пинҳон кардани парол',
       showPassword: 'Намоиши парол',
       submit: 'Идома додан'

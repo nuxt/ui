@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sluiten'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Wachtwoord verbergen',
       showPassword: 'Wachtwoord tonen',
       submit: 'Doorgaan'

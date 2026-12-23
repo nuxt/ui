@@ -9,7 +9,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'بند کریں'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'پاس ورڈ چھپائیں',
       showPassword: 'پاس ورڈ دکھائیں',
       submit: 'جاری رکھیں'

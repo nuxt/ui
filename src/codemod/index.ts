@@ -29,6 +29,7 @@ import chatPalette from './migrations/chat-palette'
 import renamedComponents from './migrations/renamed-components'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
 import pageLinksAndAnchors from './migrations/page-links-and-anchors'
+import authForm from './migrations/auth-form'
 import pageLogos from './migrations/page-logos'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
@@ -117,6 +118,7 @@ export const migrations: Migration[] = [
   chatPalette,
   pageGridsAndLists,
   pageLinksAndAnchors,
+  authForm,
   pageLogos,
   proseAttributes,
   proseCalloutsAndCodeBlocks,

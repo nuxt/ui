@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Bezárás'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Jelszó elrejtése',
       showPassword: 'Jelszó megjelenítése',
       submit: 'Folytatás'

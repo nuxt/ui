@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Chiudi'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Nascondi password',
       showPassword: 'Mostra password',
       submit: 'Continua'
