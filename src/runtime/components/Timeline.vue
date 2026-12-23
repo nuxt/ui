@@ -84,6 +84,7 @@ import { timeline } from '@ui-sdk/core/timeline'
 import { createTimelineController, Timeline as Root, TimelineItem as Item, TimelineMarker, TimelineConnector, TimelineTime, TimelineTitle as Title, TimelineDescription } from '@ui-sdk/vue/timeline'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { usePrefix } from '../composables/usePrefix'
 import { getItemAttrs } from '../utils/attributes'
 import { usePartsAs } from '../utils/parts'
 import { tv } from '../utils/tv'
@@ -98,6 +99,7 @@ const slots = defineSlots<TimelineSlots<T>>()
 const props = useComponentProps<TimelineProps<T>>('timeline', _props, theme)
 
 const overrides = useComponentOverrides((ui: Timeline['AppConfig']['ui']) => ui.timeline)
+const prefix = usePrefix()
 
 const rootProps = useForwardProps(props, ['orientation', 'loop', 'feed', 'busy', 'debug'])
 
@@ -122,7 +124,7 @@ useTimelineParts(ui, () => props.ui)
 function avatarProps(item: T, part: Record<string, any>) {
   const avatar: Record<string, any> = item.avatar ?? {}
   return mergeProps({ size: props.size, icon: item.icon }, avatar, part, {
-    ui: { ...avatar.ui, icon: ['text-inherit', avatar.ui?.icon], fallback: ['text-inherit', avatar.ui?.fallback] }
+    ui: { ...avatar.ui, icon: [prefix('text-inherit'), avatar.ui?.icon], fallback: [prefix('text-inherit'), avatar.ui?.fallback] }
   })
 }
 

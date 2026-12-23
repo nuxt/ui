@@ -95,6 +95,7 @@ import { Primitive } from '../utils/primitive'
 import { formatFileSize } from '@ui-sdk/vue/file-input'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 import UIcon from './Icon.vue'
 import UButton from './Button.vue'
@@ -111,6 +112,7 @@ const emits = defineEmits<ChatAttachmentEmits>()
 const props = useComponentProps('chatAttachment', _props, theme)
 
 const { t, code } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as ChatAttachment['AppConfig']
 const overrides = useComponentOverrides((ui: ChatAttachment['AppConfig']['ui']) => ui.chatAttachment)
 
@@ -190,7 +192,7 @@ const ui = computed(() => tv(theme, overrides.value)({
       @click="emits('remove', $event)"
     />
 
-    <span aria-live="polite" class="sr-only">
+    <span aria-live="polite" :class="prefix('sr-only')">
       {{ props.status === 'idle' ? '' : t(`chatAttachment.${props.status}`) }}
     </span>
   </Primitive>

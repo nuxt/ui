@@ -147,6 +147,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
 import { omit } from '../utils'
 import { useModelValue } from '../utils/field'
 import { tv } from '../utils/tv'
@@ -172,6 +173,7 @@ const slots = defineSlots<FileInputSlots>()
 const props = useComponentProps<FileInputProps>('fileInput', _props, theme)
 
 const { t, code } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as FileInput['AppConfig']
 const overrides = useComponentOverrides((ui: FileInput['AppConfig']['ui']) => ui.fileInput)
 
@@ -405,7 +407,7 @@ defineExpose({
     <slot :open="open" :remove-file="removeFile" :state="state" :ui="ui">
       <component :is="props.dropzone ? FileInputDropzone : 'div'" v-bind="typeof props.dropzone === 'object' ? props.dropzone : {}" data-slot="file-input-dropzone" :class="ui.dropzone({ class: props.ui?.dropzone })">
         <FileInputTrigger v-if="props.interactive" :id="props.id" :aria-labelledby="labelledBy" v-bind="$attrs" :class="ui.trigger({ class: props.ui?.trigger })">
-          <span v-if="!labelledBy && (props.label || !!slots.label)" class="sr-only">
+          <span v-if="!labelledBy && (props.label || !!slots.label)" :class="prefix('sr-only')">
             <slot name="label">{{ props.label }}</slot>
           </span>
         </FileInputTrigger>

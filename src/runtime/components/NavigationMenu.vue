@@ -193,6 +193,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
 import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
 import { getActionAttrs } from '../utils/attributes'
@@ -219,6 +220,7 @@ const slots = defineSlots<NavigationMenuSlots<T>>()
 const props = useComponentProps<NavigationMenuProps<T>>('navigationMenu', _props, theme)
 
 const { t } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as NavigationMenu['AppConfig']
 const overrides = useComponentOverrides((ui: NavigationMenu['AppConfig']['ui']) => ui.navigationMenu)
 
@@ -383,7 +385,7 @@ defineExpose({
       <component
         :is="item.children?.some(child => child.children?.length) ? Root : 'div'"
         :orientation="item.children?.some(child => child.children?.length) ? 'vertical' : undefined"
-        class="contents"
+        :class="prefix('contents')"
       >
         <component
           :is="item.children?.some(child => child.children?.length) ? List : 'ul'"

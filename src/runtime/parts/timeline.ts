@@ -2,14 +2,18 @@ import { timeline } from '@ui-sdk/core/timeline'
 import { Timeline as Root, TimelineItem as Item, TimelineMarker as Marker, TimelineConnector as Connector, TimelineTime as Time, TimelineTitle as Title, TimelineDescription as Description } from '@ui-sdk/vue/timeline'
 import theme from '../theme/timeline'
 import UAvatar from '../components/Avatar.vue'
+import { usePrefix } from '../composables/usePrefix'
 import { styledParts } from '../utils/parts'
 import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // A marker: an avatar at the size of the timeline, its icon and initials in the color of the status
-const markerDefaults: ButtonDefaults = (_slots, _attrs, variants) => () => ({
-  size: variants().size,
-  ui: { icon: 'text-inherit', fallback: 'text-inherit' }
-})
+const markerDefaults: ButtonDefaults = (_slots, _attrs, variants) => {
+  const prefix = usePrefix()
+  return () => ({
+    size: variants().size,
+    ui: { icon: prefix('text-inherit'), fallback: prefix('text-inherit') }
+  })
+}
 
 type Parts = StyledParts<typeof theme, 'timeline', {
   root: typeof Root

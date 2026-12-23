@@ -159,6 +159,7 @@ import { createCalendarController, Calendar as CalendarRoot, CalendarPrevious, C
 import { useForwardProps } from '../composables/useForwardProps'
 import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { datePicker } from '@ui-sdk/core/date-picker'
@@ -177,6 +178,7 @@ const slots = defineSlots<CalendarSlots>()
 const props = useComponentProps<CalendarProps<M>>('calendar', _props, theme)
 
 const { t, code } = useLocale()
+const prefix = usePrefix()
 const appConfig = useThemeConfig() as Calendar['AppConfig']
 const overrides = useComponentOverrides((ui: Calendar['AppConfig']['ui']) => ui.calendar)
 
@@ -285,7 +287,7 @@ defineExpose({
         </template>
       </CalendarPrevious>
 
-      <CalendarHeading v-slot="{ state: heading }" :class="selects && 'sr-only'">
+      <CalendarHeading v-slot="{ state: heading }" :class="selects && prefix('sr-only')">
         <slot name="heading" :month="heading.month" :label="heading.label">
           {{ heading.label }}
         </slot>
