@@ -2,7 +2,7 @@
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
 import shiki from '@comark/vue/plugins/shiki'
-import type { NavigationAccordionLink, PageSurroundLink, PageLink } from '@nuxt/ui'
+import type { NavigationAccordionLink, PageSurroundLink, NavigationMenuItem } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -66,7 +66,8 @@ const tocLinks = [
   }
 ]
 
-const communityLinks = computed<PageLink[]>(() => [
+const communityLinks = computed<NavigationMenuItem[]>(() => [
+  { label: 'Community', type: 'label' },
   { label: 'Edit this page', icon: appConfig.ui.icons.external },
   { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
   { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
@@ -283,7 +284,7 @@ export default defineAppConfig({
 
               <USeparator type="dashed" />
 
-              <UPageLinks title="Community" :links="communityLinks" />
+              <UNavigationMenu orientation="vertical" variant="link" :items="communityLinks" :ui="{ label: 'px-0 text-sm', link: 'px-0' }" />
             </div>
           </template>
         </UPage>
