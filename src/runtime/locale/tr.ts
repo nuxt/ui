@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Kapat'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Şifreyi gizle',
       showPassword: 'Şifreyi göster',
       submit: 'Devam et'

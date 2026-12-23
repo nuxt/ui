@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Sulje'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Piilota salasana',
       showPassword: 'Näytä salasana',
       submit: 'Jatka'

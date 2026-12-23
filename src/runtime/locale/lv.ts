@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Aizvērt'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Paslēpt paroli',
       showPassword: 'Rādīt paroli',
       submit: 'Turpināt'

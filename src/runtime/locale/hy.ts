@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Փակել'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Թաքցնել գաղտնաբառը',
       showPassword: 'Ցույց տալ գաղտնաբառը',
       submit: 'Շարունակել'
