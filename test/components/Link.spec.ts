@@ -51,7 +51,9 @@ describe('Link', () => {
     expect(onError).toHaveBeenCalledOnce()
   })
 
-  it('forwards only the NuxtLink props that are passed', async () => {
+  // the vue override has no inner NuxtLink/RouterLink
+  it('forwards only the NuxtLink props that are passed', async ({ task, skip }) => {
+    if (task.file.projectName === 'vue') skip()
     const wrapper = await mountSuspended(Link, {
       props: { to: '/about', replace: true }
     })
@@ -64,13 +66,34 @@ describe('Link', () => {
     expect(forwarded).not.toHaveProperty('external')
   })
 
-  it('forwards hyphenated and explicitly false NuxtLink props', async () => {
+  it('forwards hyphenated and explicitly false NuxtLink props', async ({ task, skip }) => {
+    if (task.file.projectName === 'vue') skip()
     const wrapper = await mountSuspended(Link, {
       props: { 'to': '/about', 'exact-active-class': 'font-bold', 'replace': false }
     })
     const forwarded = wrapper.vm.$.subTree.props!
 
     expect(forwarded).toMatchObject({ exactActiveClass: 'font-bold', replace: false })
+  })
+
+  it.for([
+    [false, 1],
+    [true, 0]
+  ] as const)('navigates with replace %s', async ([replace, addedEntries], { task, skip }) => {
+    // the nuxt test app has no routes to navigate to
+    if (task.file.projectName === 'nuxt') skip()
+    const wrapper = await mountSuspended(Link, {
+      props: { to: `/?replace=${replace}`, replace },
+      slots: { default: () => 'Go' }
+    })
+    const router = wrapper.vm.$router
+    const length = window.history.length
+
+    await wrapper.find('a').trigger('click')
+    await flushPromises()
+
+    expect(router.currentRoute.value.query).toEqual({ replace: String(replace) })
+    expect(window.history.length - length).toBe(addedEntries)
   })
 
   it('passes accessibility tests', async () => {
