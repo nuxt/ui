@@ -1,13 +1,22 @@
 <script lang="ts">
 import type { CollapsibleRootProps, CollapsibleRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
-import type { TocLink } from '../types/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/page-toc'
 import type { IconProps } from './Icon.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type PageToc = ComponentConfig<typeof theme, AppConfig, 'pageToc'>
+
+/**
+ * A heading in a table of contents, such as the `toc.links` that `@nuxt/content` and Comark generate.
+ */
+export interface TocLink {
+  id: string
+  text: string
+  depth: number
+  children?: TocLink[]
+}
 
 export type PageTocLink = TocLink & {
   class?: any

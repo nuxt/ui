@@ -2,7 +2,6 @@
 import type { AccordionRootProps, AccordionRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { ContentNavigationItem } from '../types/content'
 import theme from '../theme/navigation-accordion'
 import type { BadgeProps } from './Badge.vue'
 import type { IconProps } from './Icon.vue'
@@ -10,6 +9,21 @@ import type { LinkProps } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type NavigationAccordion = ComponentConfig<typeof theme, AppConfig, 'navigationAccordion'>
+
+/**
+ * A page in a navigation tree, such as the one `queryCollectionNavigation` returns in `@nuxt/content`.
+ */
+export interface ContentNavigationItem {
+  title: string
+  path: string
+  stem?: string
+  children?: ContentNavigationItem[]
+  /**
+   * `false` on a directory without a page of its own.
+   */
+  page?: false
+  [key: string]: unknown
+}
 
 export interface NavigationAccordionLink extends ContentNavigationItem {
   /**
