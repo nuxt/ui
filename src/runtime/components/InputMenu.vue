@@ -264,6 +264,7 @@ import { useFormField } from '../composables/useFormField'
 import { useFilter } from '../composables/useFilter'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
+import { useSelectedItemsCache } from '../composables/useSelectedItemsCache'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
@@ -400,7 +401,7 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
     return (props.multiple ? [] : undefined) as GetSelectedItem<T, M, ExcludeItem>
   }
 
-  return getSelectedItem(items.value, value, {
+  return getSelectedItem(lookupItems.value, value, {
     valueKey: props.valueKey,
     by: props.by,
     multiple: isMultiple.value
@@ -408,7 +409,7 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
 }
 
 function displayValue(value: GetItemValue<T, VK, ExcludeItem>): string {
-  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(items.value, value, {
+  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(lookupItems.value, value, {
     labelKey: props.labelKey,
     valueKey: props.valueKey,
     by: props.by
@@ -422,6 +423,9 @@ const groups = computed<InputMenuItem[][]>(() =>
       : [props.items]
     : []
 )
+
+// In autocomplete mode `modelValue` is the typed text, so there is no selected item to remember.
+const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props, () => !isAutocomplete.value)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {
@@ -486,6 +490,8 @@ watch(() => props.modelValue, (newValue) => {
 })
 
 function onUpdate(value: any) {
+  trackValue(value)
+
   if (toRaw(props.modelValue) === value) {
     return
   }
@@ -590,16 +596,19 @@ function onCreate(e: Event) {
 }
 
 function onSelect(e: Event, item: InputMenuItem) {
-  if (!isInputItem(item)) {
-    return
+  if (isInputItem(item)) {
+    if (item.disabled) {
+      e.preventDefault()
+      return
+    }
+
+    item.onSelect?.(e)
   }
 
-  if (item.disabled) {
-    e.preventDefault()
-    return
+  // Remember the item before the search term is reset, which can remove it from `items`.
+  if (!e.defaultPrevented) {
+    cacheItem(item as T)
   }
-
-  item.onSelect?.(e)
 }
 
 function isInputItem(item: InputMenuItem): item is Exclude<InputMenuItem, InputMenuValue> {

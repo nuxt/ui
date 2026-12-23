@@ -247,6 +247,7 @@ import { useFormField } from '../composables/useFormField'
 import { useFilter } from '../composables/useFilter'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
+import { useSelectedItemsCache } from '../composables/useSelectedItemsCache'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
@@ -353,7 +354,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.selectMenu || {}
 function displayValue(value: GetItemValue<T, VK, ExcludeItem> | GetItemValue<T, VK, ExcludeItem>[]): string | undefined {
   if (props.multiple && Array.isArray(value)) {
     const displayedValues = value
-      .map(item => getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(items.value, item, {
+      .map(item => getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(lookupItems.value, item, {
         labelKey: props.labelKey,
         valueKey: props.valueKey,
         by: props.by
@@ -363,7 +364,7 @@ function displayValue(value: GetItemValue<T, VK, ExcludeItem> | GetItemValue<T, 
     return displayedValues.length > 0 ? displayedValues.join(', ') : undefined
   }
 
-  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(items.value, value as GetItemValue<T, VK, ExcludeItem>, {
+  return getDisplayValue<T[], GetItemValue<T, VK, ExcludeItem>>(lookupItems.value, value as GetItemValue<T, VK, ExcludeItem>, {
     labelKey: props.labelKey,
     valueKey: props.valueKey,
     by: props.by
@@ -375,7 +376,7 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
     return undefined as GetSelectedItem<T, M, ExcludeItem>
   }
 
-  return getSelectedItem(items.value, value, {
+  return getSelectedItem(lookupItems.value, value, {
     valueKey: props.valueKey,
     by: props.by,
     multiple: props.multiple
@@ -391,6 +392,8 @@ const groups = computed<SelectMenuItem[][]>(() =>
 )
 // eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => groups.value.flatMap(group => group) as T[])
+
+const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {
@@ -443,6 +446,8 @@ onMounted(() => {
 onScopeDispose(() => clearTimeout(autofocusTimeoutId))
 
 function onUpdate(value: any) {
+  trackValue(value)
+
   if (toRaw(props.modelValue) === value) {
     return
   }
@@ -562,8 +567,15 @@ function onSelect(e: Event, item: SelectMenuItem) {
     item.onSelect?.(e)
   }
 
+  if (e.defaultPrevented) {
+    return
+  }
+
+  // Remember the item before the reset, which can remove it from `items`.
+  cacheItem(item as T)
+
   // Reset on select rather than on update, since selecting the current item updates nothing.
-  if (!e.defaultPrevented && props.resetSearchTermOnSelect) {
+  if (props.resetSearchTermOnSelect) {
     searchTerm.value = ''
   }
 }
