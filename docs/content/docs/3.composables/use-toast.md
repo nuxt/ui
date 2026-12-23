@@ -149,7 +149,7 @@ Shortcuts that add a toast with its `type` set, like `toast.success('Saved')`.
 
 ### update()
 
-`update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): boolean`{lang="ts-type"}
+`update(id: string | number, toast: Omit<Partial<Toast>, 'id' | 'position'>): boolean`{lang="ts-type"}
 
 Updates an existing toast notification.
 
@@ -160,8 +160,8 @@ Updates an existing toast notification.
   The unique identifier of the toast to update.
   ::
 
-  ::field{name="toast" type="Omit<Partial<Toast>, 'id'>" required}
-  A partial `Toast` object with the properties to update. The `id` cannot be changed. The fields you leave out, `type` and `duration` included, keep their value.
+  ::field{name="toast" type="Omit<Partial<Toast>, 'id' | 'position'>" required}
+  A partial `Toast` object with the properties to update. The `id` and the `position` cannot be changed. The fields you leave out, `type` and `duration` included, keep their value.
   ::
 ::
 

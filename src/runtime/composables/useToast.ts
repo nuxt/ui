@@ -27,7 +27,10 @@ export interface Toast extends ToastProps {
   'onUpdate:open'?: (open: boolean) => void
 }
 
-export type ToastPromiseState = string | Omit<Partial<Toast>, 'id'>
+/** What `update()` changes on a toast. It stays where it shows: another `position` is another toaster's queue. */
+export type ToastUpdate = Omit<Partial<Toast>, 'id' | 'position'>
+
+export type ToastPromiseState = string | ToastUpdate
 
 export interface ToastPromiseOptions<T> {
   /**
@@ -181,7 +184,7 @@ export function useToast(options: UseToastOptions = {}) {
   }
 
   /** Returns whether the toast was still showing. */
-  function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>): boolean {
+  function update(id: string | number, toast: ToastUpdate): boolean {
     const toaster = ownerOf(id)
     const current = toaster?.toasts().find(item => item.id === String(id))
     const options = toOptions(toast, defaults, current)
