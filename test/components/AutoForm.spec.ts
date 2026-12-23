@@ -134,6 +134,27 @@ describe('AutoForm', () => {
     ])
   })
 
+  it('follows ids with a slash and ids set on top of another', () => {
+    const base = z.email().meta({ id: 'auto-form/base', title: 'Base' })
+    const fields = fieldsFromSchema(z.object({ base, alias: base.meta({ id: 'auto-form~alias', title: 'Alias' }) }))
+
+    expect(fields?.map(field => [field.name, field.type, field.label])).toEqual([['base', 'email', 'Base'], ['alias', 'email', 'Alias']])
+  })
+
+  it('submits a cleared optional number', async () => {
+    const onSubmit = vi.fn()
+    const state = { age: 12 }
+    const wrapper = await mountSuspended(AutoForm, { props: { state, schema: z.object({ age: z.number().optional() }), onSubmit } })
+
+    await wrapper.find('input').setValue('')
+    await wrapper.find('input').trigger('blur')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(state.age).toBeUndefined()
+    expect(onSubmit).toHaveBeenCalledOnce()
+  })
+
   it('returns no fields for a schema without JSON Schema support', () => {
     expect(fieldsFromSchema({ '~standard': { version: 1, vendor: 'custom', validate: () => ({ value: {} }) } })).toBeUndefined()
     expect(fieldsFromSchema(undefined)).toBeUndefined()

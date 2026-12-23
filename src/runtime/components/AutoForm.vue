@@ -128,9 +128,11 @@ function safeBound(value?: number) {
 
 // A Zod schema with a `.meta({ id })` moves to `$defs`, and what's set on top of it, like a default, sits next to the `$ref`
 function resolveRef(schema: JsonSchema, defs?: Record<string, JsonSchema>): JsonSchema {
-  const target = schema.$ref && defs?.[schema.$ref.replace('#/$defs/', '')]
+  // A `/` in the id is written `~1`, a `~` is written `~0`
+  const target = schema.$ref && defs?.[schema.$ref.replace('#/$defs/', '').replace(/~1/g, '/').replace(/~0/g, '~')]
 
-  return target ? { ...target, ...schema } : schema
+  // An id set on top of another gives a definition that is a `$ref` itself
+  return target ? { ...resolveRef(target, defs), ...schema } : schema
 }
 
 function fieldFromJsonSchema(name: string, schema: JsonSchema, required: boolean, defs?: Record<string, JsonSchema>): AutoFormField | undefined {
