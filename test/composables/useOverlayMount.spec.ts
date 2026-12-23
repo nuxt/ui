@@ -33,6 +33,63 @@ describe('useOverlay mount', () => {
     wrapper.unmount()
   })
 
+  it('runs the listeners in the props next to its own', async () => {
+    let overlay!: ReturnType<typeof useOverlay>
+    const wrapper = await mountSuspended(defineComponent({
+      setup() {
+        overlay = useOverlay()
+        return () => h('div')
+      }
+    }))
+
+    const onClose = vi.fn()
+    const modal = overlay.create(MockModal, { props: { onClose } })
+    const result = modal.open()
+    await nextTick()
+    document.body.querySelector<HTMLButtonElement>('.mock-modal button')!.click()
+
+    expect(await result).toBe('test-result')
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onClose).toHaveBeenCalledWith('test-result')
+    overlay.unmount(modal.id)
+    wrapper.unmount()
+  })
+
+  it('leaves once when a component reports its end twice', async () => {
+    let overlay!: ReturnType<typeof useOverlay>
+    const errorHandler = vi.fn()
+    const wrapper = await mountSuspended(defineComponent({
+      setup() {
+        overlay = useOverlay()
+        return () => h('div')
+      }
+    }))
+    const Twice = defineComponent({
+      emits: ['after:leave', 'openChangeComplete'],
+      setup: (_, { emit }) => () => h('button', {
+        class: 'twice',
+        onClick: () => {
+          try {
+            emit('after:leave')
+            emit('openChangeComplete', false)
+          } catch (error) {
+            errorHandler(error)
+          }
+        }
+      })
+    })
+
+    const twice = overlay.create(Twice, { destroyOnClose: true })
+    twice.open()
+    await nextTick()
+    document.body.querySelector<HTMLButtonElement>('.twice')!.click()
+    await nextTick()
+
+    expect(errorHandler).not.toHaveBeenCalled()
+    expect(overlay.overlays.some(({ id }) => id === twice.id)).toBe(false)
+    wrapper.unmount()
+  })
+
   // A fresh module: no app remembered and no state yet
   async function freshUseOverlay() {
     vi.resetModules()

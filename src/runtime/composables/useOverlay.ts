@@ -1,5 +1,5 @@
 import type { App, AppContext, Component } from 'vue'
-import { reactive, markRaw, shallowReactive, computed, createVNode, defineComponent, getCurrentInstance, h, render } from 'vue'
+import { reactive, markRaw, shallowReactive, computed, createVNode, defineComponent, getCurrentInstance, h, mergeProps, render } from 'vue'
 import type { ComponentProps, ComponentEmit } from 'vue-component-type-helpers'
 
 type CloseEventArgTypeSimple<T> = T extends (event: 'close', arg_0: infer Arg, ...args: any[]) => void ? Arg : never
@@ -71,25 +71,30 @@ function mountRoot(overlays: Overlay[], appContext: AppContext, onClose: (id: sy
     setup() {
       const mounted = computed(() => overlays.filter(overlay => overlay.isMounted))
 
-      return () => mounted.value.map(overlay => h(overlay.component as Component, {
+      function onLeave(overlay: Overlay) {
+        // A component can report its end twice, with `after:leave` and `openChangeComplete`
+        if (!overlays.includes(overlay)) {
+          return
+        }
+        onClose(overlay.id)
+        onUnmount(overlay.id)
+      }
+
+      // Merged, so the listeners in the `props` of the overlay run too
+      return () => mounted.value.map(overlay => h(overlay.component as Component, mergeProps(overlay.props as Record<string, any>, {
         'key': overlay.id,
-        ...overlay.props,
         'open': overlay.isOpen,
         'onUpdate:open': (open: boolean) => {
           overlay.isOpen = open
         },
         'onClose': (value: any) => onClose(overlay.id, value),
-        'onAfter:leave': () => {
-          onClose(overlay.id)
-          onUnmount(overlay.id)
-        },
+        'onAfter:leave': () => onLeave(overlay),
         'onOpenChangeComplete': (open: boolean) => {
           if (!open) {
-            onClose(overlay.id)
-            onUnmount(overlay.id)
+            onLeave(overlay)
           }
         }
-      }))
+      })))
     }
   })
 
