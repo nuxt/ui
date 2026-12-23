@@ -40,10 +40,12 @@ describe('isPartStreaming', () => {
   it('only streams the last part of the message when parts have no state', () => {
     const parts = [{ type: 'thinking', content: 'Hm' }, { type: 'text', content: 'Hi' }]
 
-    expect(isPartStreaming(parts[0]!, true, { parts })).toBe(false)
-    expect(isPartStreaming(parts[1]!, true, { parts })).toBe(true)
-    expect(isPartStreaming(parts[1]!, false, { parts })).toBe(false)
+    expect(isPartStreaming(parts[0]!, true, { role: 'assistant', parts })).toBe(false)
+    expect(isPartStreaming(parts[1]!, true, { role: 'assistant', parts })).toBe(true)
+    expect(isPartStreaming(parts[1]!, false, { role: 'assistant', parts })).toBe(false)
     expect(isPartStreaming(parts[1]!, true)).toBe(false)
+    // The last message is the one of the user until the response starts
+    expect(isPartStreaming(parts[1]!, true, { role: 'user', parts })).toBe(false)
   })
 })
 

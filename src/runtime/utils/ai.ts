@@ -30,9 +30,9 @@ export function getTextFromMessage(message: ChatMessage) {
  *
  * Pass the `message` too when its parts have no `state`, like the ones of TanStack AI: only its last part streams.
  */
-export function isPartStreaming(part: { type?: string, state?: string }, streaming?: boolean, message?: Pick<ChatMessage, 'parts'>): boolean {
+export function isPartStreaming(part: { type?: string, state?: string }, streaming?: boolean, message?: Pick<ChatMessage, 'role' | 'parts'>): boolean {
   if (streaming === false) return false
-  if (part.state === undefined) return !!streaming && !!message && message.parts.at(-1) === part
+  if (part.state === undefined) return !!streaming && !!message && message.role !== 'user' && message.parts.at(-1) === part
 
   return part.state === 'streaming'
 }
