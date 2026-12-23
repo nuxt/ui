@@ -19,7 +19,7 @@ import {
   PlaygroundAnnouncement,
   PlaygroundTabs,
   PlaygroundContributors,
-  PlaygroundAuthForm,
+  PlaygroundLoginForm,
   PlaygroundPrompt
 } from '#components'
 
@@ -49,7 +49,7 @@ const tiles = [
   { name: 'announcement', component: PlaygroundAnnouncement },
   { name: 'tabs', component: PlaygroundTabs },
   { name: 'contributors', component: PlaygroundContributors },
-  { name: 'auth-form', component: PlaygroundAuthForm },
+  { name: 'login-form', component: PlaygroundLoginForm },
   { name: 'prompt', component: PlaygroundPrompt }
 ]
 

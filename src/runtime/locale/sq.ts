@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Mbyll'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'Fshih fjalëkalimin',
       showPassword: 'Shfaq fjalëkalimin',
       submit: 'Vazhdo'

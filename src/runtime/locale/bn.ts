@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'বন্ধ করুন'
     },
-    authForm: {
+    autoForm: {
       hidePassword: 'পাসওয়ার্ড লুকান',
       showPassword: 'পাসওয়ার্ড দেখান',
       submit: 'চালিয়ে যান'
