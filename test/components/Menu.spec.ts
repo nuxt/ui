@@ -392,6 +392,18 @@ describe('Menu', () => {
       expect(onSelect).not.toHaveBeenCalled()
     })
 
+    it('runs the onClick of an item without `to`, unless it is disabled', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(Menu, { props: { defaultOpen: true, items: [{ label: 'Log out', onClick }, { label: 'API', disabled: true, onClick }] } })
+
+      await wrapper.findAll('[role="menuitem"]')[1]!.trigger('click')
+      expect(onClick).not.toHaveBeenCalled()
+
+      await wrapper.findAll('[role="menuitem"]')[0]!.trigger('click')
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(onClick.mock.calls[0]![0]).toBeInstanceOf(MouseEvent)
+    })
+
     it('keeps an item pending while the Promise of its onSelect runs', async () => {
       let done!: () => void
       const wrapper = await mountSuspended(Menu, {

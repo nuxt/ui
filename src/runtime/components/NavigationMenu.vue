@@ -62,6 +62,7 @@ export type NavigationMenuLinkItem<TMeta extends object = {}> = Omit<LinkProps, 
   slot?: string
   children?: LooseItem<NavigationMenuLinkItem<TMeta>>[]
   onSelect?: (event: Event) => void
+  onClick?: (event: MouseEvent) => void
   class?: any
   ui?: Partial<Pick<NavigationMenu['slots'], 'item' | 'link' | 'trigger' | 'linkIcon' | 'linkLeadingAvatar' | 'linkLeadingChip' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkTrailing' | 'linkTrailingBadge' | 'linkTrailingIcon' | 'content' | 'childList' | 'childLabel' | 'childItem' | 'childLink' | 'childLinkIcon' | 'childLinkWrapper' | 'childLinkLabel' | 'childLinkLabelExternalIcon' | 'childLinkDescription' | 'childContent' | 'childTrailingIcon'>>
 } & TMeta
@@ -194,7 +195,7 @@ import { useComponentProps, useComponentOverrides, useThemeConfig } from '../com
 import { useLocale } from '../composables/useLocale'
 import { useSidebar } from '../composables/useSidebar'
 import { pickLinkProps } from '../utils/link'
-import { getItemAttrs } from '../utils/attributes'
+import { getActionAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
 import ULinkBase from './LinkBase.vue'
 import ULink from './Link.vue'
@@ -402,7 +403,7 @@ defineExpose({
             :class="ui.childItem({ class: [props.ui?.childItem, item.ui?.childItem, child.ui?.childItem] })"
           >
             <template v-if="child.children?.length">
-              <Trigger v-bind="getItemAttrs(child)" :disabled="child.disabled" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: false })">
+              <Trigger v-bind="getActionAttrs(child)" :disabled="child.disabled" :class="ui.childLink({ class: [props.ui?.childLink, item.ui?.childLink, child.ui?.childLink, child.class], active: false })">
                 <UIcon v-if="child.icon" :name="child.icon" data-slot="navigation-menu-child-link-icon" :class="ui.childLinkIcon({ class: [props.ui?.childLinkIcon, item.ui?.childLinkIcon], active: false })" />
                 <span data-slot="navigation-menu-child-link-label" :class="ui.childLinkLabel({ class: [props.ui?.childLinkLabel, item.ui?.childLinkLabel], active: false })">{{ child.label }}</span>
                 <UIcon :name="appConfig.ui.icons.chevronRight" data-slot="navigation-menu-child-trailing-icon" :class="ui.childTrailingIcon({ class: [props.ui?.childTrailingIcon, item.ui?.childTrailingIcon] })" />
@@ -469,7 +470,7 @@ defineExpose({
           </Trigger>
 
           <MaybeTooltip v-else :tooltip="tooltipOf(item)">
-            <Trigger v-bind="getItemAttrs(item)" :disabled="item.disabled" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], ...itemClass(item, linkActive || !!item.active) })">
+            <Trigger v-bind="getActionAttrs(item)" :disabled="item.disabled" :class="ui.trigger({ class: [props.ui?.trigger, item.ui?.trigger, item.class], ...itemClass(item, linkActive || !!item.active) })">
               <ReuseLabelTemplate :item="item" :index="index" :active="linkActive || !!item.active" :chevron="true" />
             </Trigger>
           </MaybeTooltip>
@@ -482,7 +483,7 @@ defineExpose({
         <MaybeTooltip v-else-if="!isLink(item)" :tooltip="tooltipOf(item)">
           <Link :current="!!item.active" :close-on-select="item.closeOnSelect">
             <template #render="{ props: partProps }">
-              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(getItemAttrs(item), partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
+              <ULinkBase data-slot="navigation-menu-link" v-bind="mergeProps(getActionAttrs(item), partProps, { as: item.as, disabled: item.disabled, onClick: (event: Event) => onLinkClick(item, event) })" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], ...itemClass(item, !!item.active) })">
                 <ReuseLabelTemplate :item="item" :index="index" :active="!!item.active" :in-link="true" />
               </ULinkBase>
             </template>

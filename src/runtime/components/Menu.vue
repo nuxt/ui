@@ -63,6 +63,8 @@ export type MenuActionItem<TMeta extends object = {}> = MenuRow & Omit<LinkProps
    * `details.source` says how it was chosen, like `'mouse'`, `'keyboard'` or `'agent'`.
    */
   onSelect?: (event: Event, details: ActionDetails) => unknown
+  /** Runs on a click of the row. A keyboard shortcut and an agent run an item without one, so prefer `onSelect`. */
+  onClick?: (event: MouseEvent) => void
 } & TMeta
 
 export type MenuCheckboxItem<TMeta extends object = {}> = MenuRow & {
@@ -265,7 +267,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { ButtonGroupReset } from '../composables/useButtonGroup'
 import { useLocale } from '../composables/useLocale'
 import { pick } from '../utils'
-import { getItemAttrs } from '../utils/attributes'
+import { getActionAttrs, getItemAttrs } from '../utils/attributes'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { pickLinkProps } from '../utils/link'
 import { Slot, hasElement } from '../utils/primitive'
@@ -593,7 +595,7 @@ const [DefineEntriesTemplate, ReuseEntriesTemplate] = createReusableTemplate<{ i
       <MenuItemPart
         v-else
         v-slot="{ state }"
-        v-bind="getItemAttrs(entry)"
+        v-bind="getActionAttrs(entry)"
         :value="entry.value"
         :label="entry.label"
         :disabled="entry.disabled"

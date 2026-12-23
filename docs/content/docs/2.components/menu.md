@@ -141,6 +141,7 @@ An item takes the following properties:
 - [`closeOnSelect?: boolean`{lang="ts-type"}](#keep-the-menu-open)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - [`onSelect?: (event: Event, details: ActionDetails) => unknown`{lang="ts-type"}](#run-an-action)
+- `onClick?: (event: MouseEvent) => void`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, itemIcon?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemWrapper?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelExternalIcon?: ClassNameValue, itemDescription?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, shortcut?: ClassNameValue, itemIndicator?: ClassNameValue }`{lang="ts-type"}
 
@@ -221,7 +222,7 @@ function onAction(value: string) {
 The `onSelect` of an item runs first, with the event that selected it and its `details`. `details.source` says how the item was chosen, like `'mouse'`, `'keyboard'` or `'agent'`. Call `event.preventDefault()` there to [keep the menu open](#keep-the-menu-open) and skip `@action`. Return a Promise from either to [keep the item pending](#with-pending-items) until it settles.
 
 ::note
-Side effects belong in `onSelect` and `@action`, not in a `click` listener: a keyboard shortcut and an agent run an item without a click.
+Side effects belong in `onSelect` and `@action`, not in the `onClick` of an item or a `click` listener: a keyboard shortcut and an agent run an item without a click.
 ::
 
 ### Groups and separators

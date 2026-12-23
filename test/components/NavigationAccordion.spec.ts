@@ -1,4 +1,4 @@
-import { describe, it, expect, expectTypeOf, test } from 'vitest'
+import { describe, it, expect, expectTypeOf, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
@@ -102,6 +102,29 @@ describe('NavigationAccordion', () => {
       expect(nav.attributes('data-slot')).toBe('navigation-accordion')
       expect(nav.attributes('aria-label')).toBe('Docs')
       expect(wrapper.find('nav > ul[data-slot="accordion"] > li[data-slot="accordion-item"]').exists()).toBe(true)
+    })
+
+    it('runs the onClick of an item without `to`, unless it is disabled', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(NavigationAccordion, { props: { items: [{ label: 'Log out', onClick }, { label: 'API', disabled: true, onClick }] } })
+
+      await wrapper.findAll('[data-slot="navigation-accordion-link"]')[1]!.trigger('click')
+      expect(onClick).not.toHaveBeenCalled()
+
+      await wrapper.findAll('[data-slot="navigation-accordion-link"]')[0]!.trigger('click')
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(onClick.mock.calls[0]![0]).toBeInstanceOf(MouseEvent)
+    })
+
+    it('runs the onClick of an item that opens a section, and of a link once', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(NavigationAccordion, { props: { items: [{ label: 'Docs', onClick, children: [{ label: 'Button' }] }, { label: 'Home', to: '/', onClick }] } })
+
+      await wrapper.find('button[aria-expanded]').trigger('click')
+      expect(onClick).toHaveBeenCalledTimes(1)
+
+      await wrapper.find('a').trigger('click')
+      expect(onClick).toHaveBeenCalledTimes(2)
     })
 
     it('renders a section without a link as a trigger with its label', async () => {

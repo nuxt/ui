@@ -57,6 +57,8 @@ export type CommandActionItem<TMeta extends object = {}> = Omit<LinkProps, 'type
    * `details.source` says how it was run, like `'mouse'`, `'keyboard'` or `'agent'`.
    */
   'onSelect'?: (event: Event, details: ActionDetails) => unknown
+  /** Runs on a click of the row. A keyboard shortcut and an agent run a command without one, so prefer `onSelect`. */
+  'onClick'?: (event: MouseEvent) => void
   'class'?: any
   'ui'?: Partial<Pick<Command['slots'], 'item' | 'itemIcon' | 'itemLeadingAvatar' | 'itemLeadingChip' | 'itemWrapper' | 'itemText' | 'itemDescription' | 'itemTrailing' | 'itemTrailingIcon' | 'shortcut'>>
 } & TMeta
@@ -236,7 +238,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { getAvatarSize, getItemSize } from '../utils/size'
 import { omit } from '../utils'
-import { getItemAttrs } from '../utils/attributes'
+import { getActionAttrs } from '../utils/attributes'
 import { getEstimateSize } from '../utils/virtualizer'
 import { useVirtualizer } from '../composables/useVirtualizer'
 import { pickLinkProps } from '../utils/link'
@@ -551,7 +553,7 @@ defineExpose({
     <CommandItemPart
       v-else
       v-slot="{ state }"
-      v-bind="getItemAttrs(item)"
+      v-bind="getActionAttrs(item)"
       :value="item.value"
       :label="item.label"
       :keywords="item.keywords"

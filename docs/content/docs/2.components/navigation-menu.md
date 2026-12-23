@@ -121,6 +121,7 @@ Use the `items` prop as an array of objects with the following properties:
 - [`closeOnSelect?: boolean`{lang="ts-type"}](#close-on-select)
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `onSelect?: (e: Event) => void`{lang="ts-type"}
+- `onClick?: (event: MouseEvent) => void`{lang="ts-type"}
 - `children?: NavigationMenuLinkItem[]`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, link?: ClassNameValue, trigger?: ClassNameValue, linkIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLeadingChip?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkTrailing?: ClassNameValue, linkTrailingBadge?: ClassNameValue, linkTrailingIcon?: ClassNameValue, content?: ClassNameValue, childList?: ClassNameValue, childLabel?: ClassNameValue, childItem?: ClassNameValue, childLink?: ClassNameValue, childLinkIcon?: ClassNameValue, childLinkWrapper?: ClassNameValue, childLinkLabel?: ClassNameValue, childLinkLabelExternalIcon?: ClassNameValue, childLinkDescription?: ClassNameValue, childContent?: ClassNameValue, childTrailingIcon?: ClassNameValue }`{lang="ts-type"}

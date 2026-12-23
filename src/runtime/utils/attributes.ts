@@ -1,5 +1,7 @@
 import { pick, omit } from './index'
 
+type MaybeArray<T> = T | T[]
+
 const hoverTriggerAttrs = ['onPointermove', 'onPointerenter', 'onPointerleave', 'data-grace-area-trigger']
 
 /** Keep hover boundaries around the label, and focus, activation and ARIA on the control. */
@@ -17,4 +19,25 @@ export function getItemAttrs(item: unknown, only?: 'aria' | 'data'): Record<stri
   }
   const prefixes = only ? [`${only}-`] : ['aria-', 'data-']
   return Object.fromEntries(Object.entries(item).filter(([key]) => prefixes.some(prefix => key.startsWith(prefix))))
+}
+
+/**
+ * The `aria-*` and `data-*` attributes of an item and its `onClick`, for a row that isn't a link: a link gets its `onClick` from `pickLinkProps`.
+ * A row that can't run stays pressable for the browser, so its `onClick` checks `aria-disabled`.
+ */
+export function getActionAttrs(item: unknown): Record<string, unknown> {
+  const onClick = (item as { onClick?: MaybeArray<(event: MouseEvent) => unknown> } | undefined)?.onClick
+  if (!onClick) {
+    return getItemAttrs(item)
+  }
+  return {
+    ...getItemAttrs(item),
+    onClick: (event: MouseEvent) => {
+      if ((event.currentTarget as HTMLElement | null)?.getAttribute('aria-disabled') === 'true') {
+        return
+      }
+      // Returned so Vue routes async handler errors to `onErrorCaptured`
+      return Promise.all([onClick].flat().map(handler => handler(event)))
+    }
+  }
 }

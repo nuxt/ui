@@ -276,6 +276,18 @@ describe('Command', () => {
       expect(onSelect).toHaveBeenCalledTimes(1)
     })
 
+    it('runs the onClick of an item without `to`, unless it is disabled', async () => {
+      const onClick = vi.fn()
+      const wrapper = await mountSuspended(Command, { props: { items: [{ label: 'Log out', onClick }, { label: 'API', disabled: true, onClick }] } })
+
+      await wrapper.findAll('[role="option"]')[1]!.trigger('click')
+      expect(onClick).not.toHaveBeenCalled()
+
+      await wrapper.findAll('[role="option"]')[0]!.trigger('click')
+      expect(onClick).toHaveBeenCalledTimes(1)
+      expect(onClick.mock.calls[0]![0]).toBeInstanceOf(MouseEvent)
+    })
+
     it('hands the details of UI SDK to the onSelect of a command', async () => {
       const onSelect = vi.fn()
       const wrapper = await mountSuspended(Command, { props: { items: [{ label: 'Rename', onSelect }] } })

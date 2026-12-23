@@ -90,6 +90,7 @@ Use the `items` prop as an array of objects with the following properties:
 - `active?: boolean`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `onSelect?: (e: Event) => void`{lang="ts-type"}
+- `onClick?: (event: MouseEvent) => void`{lang="ts-type"}
 - `children?: NavigationAccordionLinkItem[]`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, header?: ClassNameValue, link?: ClassNameValue, trigger?: ClassNameValue, linkIcon?: ClassNameValue, linkLeadingAvatar?: ClassNameValue, linkLeadingChip?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkTrailing?: ClassNameValue, linkTrailingBadge?: ClassNameValue, linkTrailingIcon?: ClassNameValue, panel?: ClassNameValue, childItem?: ClassNameValue }`{lang="ts-type"}
