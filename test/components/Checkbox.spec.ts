@@ -88,6 +88,37 @@ describe('Checkbox', () => {
     })
   })
 
+  describe('description', () => {
+    test('links the description to the control with aria-describedby', async () => {
+      const wrapper = await mountSuspended(Checkbox, { props: { label: 'Label', description: 'Description' } })
+      const describedby = wrapper.find('[role="checkbox"]').attributes('aria-describedby')
+
+      expect(describedby).toBeDefined()
+      expect(wrapper.get(`[id="${describedby}"]`).text()).toBe('Description')
+    })
+
+    test('does not set aria-describedby without a description', async () => {
+      const wrapper = await mountSuspended(Checkbox, { props: { label: 'Label' } })
+
+      expect(wrapper.find('[role="checkbox"]').attributes('aria-describedby')).toBeUndefined()
+    })
+
+    test('keeps the FormField ids in aria-describedby', async () => {
+      const wrapper = await renderForm({
+        slotTemplate: `
+        <UFormField name="value" help="Help text">
+          <UCheckbox label="Label" description="Description" />
+        </UFormField>
+        `
+      })
+      const ids = wrapper.find('[role="checkbox"]').attributes('aria-describedby')!.split(' ')
+
+      expect(ids).toHaveLength(2)
+      expect(wrapper.get(`[id="${ids[0]}"]`).text()).toBe('Help text')
+      expect(wrapper.get(`[id="${ids[1]}"]`).text()).toBe('Description')
+    })
+  })
+
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({

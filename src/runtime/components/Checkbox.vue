@@ -88,6 +88,8 @@ const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', '
 
 const { id: _id, emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColor, highlight: formFieldHighlight, name, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxProps<T>>(_props)
 const id = _id.value ?? useId()
+// Not `${id}-description`, FormField already uses that id for its own description.
+const descriptionId = `${id}-checkbox-description`
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -97,6 +99,10 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const size = computed(() => formFieldSize.value ?? props.size)
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
+
+// Links the description to the control, next to the FormField ids (if any) rather than replacing them.
+const hasDescription = computed(() => !!(props.description || slots.description))
+const describedby = computed(() => [ariaAttrs.value?.['aria-describedby'], hasDescription.value ? descriptionId : undefined].filter(Boolean).join(' ') || undefined)
 
 // Once a CheckboxGroup reaches its `max`, the unchecked checkboxes stay focusable but can't be checked.
 const checkboxGroupContext = injectCheckboxGroupRootContext(null)
@@ -148,7 +154,7 @@ function onUpdate(value: any) {
     <div data-slot="container" :class="ui.container({ class: props.ui?.container })">
       <CheckboxRoot
         :id="id"
-        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs }"
+        v-bind="{ ...rootProps, ...getFormControlAttrs($attrs, 'base'), ...ariaAttrs, 'aria-describedby': describedby }"
         :name="name"
         :disabled="disabled"
         data-slot="base"
@@ -171,7 +177,7 @@ function onUpdate(value: any) {
           {{ props.label }}
         </slot>
       </component>
-      <p v-if="props.description || !!slots.description" data-slot="description" :class="ui.description({ class: props.ui?.description })">
+      <p v-if="props.description || !!slots.description" :id="descriptionId" data-slot="description" :class="ui.description({ class: props.ui?.description })">
         <slot name="description" :description="props.description">
           {{ props.description }}
         </slot>
