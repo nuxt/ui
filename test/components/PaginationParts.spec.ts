@@ -3,6 +3,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
+import UTheme from '../../src/runtime/components/Theme.vue'
 import UPagination from '../../src/runtime/components/Pagination.vue'
 import { Pagination, PaginationList, PaginationItem, PaginationLink, PaginationFirst, PaginationPrevious, PaginationNext, PaginationLast, PaginationEllipsis, unstyled } from '../../src/runtime/parts/pagination'
 
@@ -40,6 +41,14 @@ describe('Pagination parts', () => {
     }
     expect(parts.find('[aria-current="page"]').classes().sort()).toEqual(pagination.find('[aria-current="page"]').classes().sort())
     expect(parts.find('[data-slot="pagination-link"] [data-slot="button-label"]').classes().sort()).toEqual(pagination.find('[data-slot="pagination-link"] [data-slot="button-label"]').classes().sort())
+  })
+
+  it('takes the classes of the label of a page from the theme around it', async () => {
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(UTheme, { ui: { pagination: { label: 'font-mono' } } }, () => h(Composed, { root: { ui: { label: 'italic' } } }))
+    }))
+
+    expect(wrapper.find('[data-slot="pagination-link"] [data-slot="button-label"]').classes()).toEqual(expect.arrayContaining(['font-mono', 'italic', 'min-w-5']))
   })
 
   it('goes to a page and steps', async () => {

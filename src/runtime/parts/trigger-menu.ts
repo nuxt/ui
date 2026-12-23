@@ -65,7 +65,6 @@ const parts: Parts = styledParts('triggerMenu', theme, {
   itemTrailing: 'span'
 }, {
   variants: fieldVariants,
-  direct: ['content'],
   primitives: [triggerMenu]
 })
 

@@ -102,7 +102,6 @@ const parts: Parts = styledParts('select', theme, {
   itemTrailing: 'span'
 }, {
   variants: fieldVariants,
-  direct: ['content'],
   buttons: { clear: [UButton, clearDefaults] },
   primitives: [select]
 })

@@ -114,7 +114,6 @@ const parts: Parts = styledParts('combobox', theme, {
   createIcon: UIcon
 }, {
   variants: fieldVariants,
-  direct: ['content'],
   buttons: { clear: [UButton, clearDefaults] },
   primitives: [combobox]
 })

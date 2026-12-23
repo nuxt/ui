@@ -82,7 +82,6 @@ const parts: Parts = styledParts('autocomplete', theme, {
   itemTrailing: 'span'
 }, {
   variants: fieldVariants,
-  direct: ['content'],
   buttons: { clear: [UButton, clearDefaults] },
   primitives: [autocomplete]
 })

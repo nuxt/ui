@@ -1,5 +1,5 @@
 import type { Component, ComputedRef, FunctionalComponent, HTMLAttributes, InjectionKey, Slots, VNode } from 'vue'
-import { Fragment, camelize, computed, defineComponent, h, inject, isVNode, mergeProps, provide, toHandlerKey } from 'vue'
+import { camelize, computed, defineComponent, h, inject, mergeProps, provide, toHandlerKey } from 'vue'
 import { createParts, providePartAttributes } from '@ui-sdk/vue/primitive'
 import type { ComponentThemeConfig, TVTheme, TVThemeCheck } from '../types/tv'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
@@ -251,9 +251,10 @@ export function fieldVariants(props: Record<string, any>, resolved: Record<strin
 
 /**
  * The default props of a button part, resolved in its setup: they get its slots, its attributes, the variants
- * of its root, like the `size` of a select for its clear button, and on each render the state of the part.
+ * of its root, like the `size` of a select for its clear button, the slots of the theme as they resolve there,
+ * and on each render the state of the part.
  */
-export type ButtonDefaults = (slots: Slots, attrs: Record<string, unknown>, variants: () => Record<string, any>) => (state: Record<string, any>) => Record<string, unknown>
+export type ButtonDefaults = (slots: Slots, attrs: Record<string, unknown>, variants: () => Record<string, any>, ui: ComputedRef<ThemeSlots>) => (state: Record<string, any>) => Record<string, unknown>
 
 /** A button part: the component it renders, and the props it gets unless the part sets them. */
 type ButtonSpec = readonly [component: Component, defaults?: ButtonDefaults]
@@ -273,12 +274,6 @@ export interface StyledPartsOptions<A extends string = string, B extends Record<
    * `<UTheme>`, and returns them: what is around wins over a `<UTheme>`, and a prop wins over both.
    */
   variants?: (props: Record<string, any>, resolved: Record<string, any>) => () => Record<string, unknown>
-  /**
-   * The parts UI SDK's root looks for among its children, like the content of a select given `items`:
-   * it only recognizes its own part, not one wrapped in ours. The styled root renders these as
-   * UI SDK's part directly, with the classes, wherever they sit among its elements.
-   */
-  direct?: string[]
   /**
    * The primitive of the component and the parts that take `as`, to render as another element.
    * UI SDK sets a part's element when the part is created, so another element is a part built
@@ -452,36 +447,6 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
     }
   }
 
-  // The styled parts of `options.direct`, by component, to find them in the root's slot
-  const direct = new Map<unknown, string>()
-
-  // Swaps each direct part for UI SDK's own, through elements and fragments, the way UI SDK's root walks them
-  function inline(children: unknown, ui: ThemeSlots): unknown {
-    if (!Array.isArray(children)) {
-      return children
-    }
-
-    return children.map((child) => {
-      if (Array.isArray(child)) {
-        return inline(child, ui)
-      }
-      if (!isVNode(child)) {
-        return child
-      }
-
-      const part = direct.get(child.type)
-      if (part) {
-        const [component, slot] = specOf(part)
-        const { class: own, ...attrs } = child.props ?? {}
-        return h(component, { ...attrs, key: child.key ?? undefined, class: ui[slot]!({ class: own }) }, child.children as never)
-      }
-      if ((typeof child.type === 'string' || child.type === Fragment) && Array.isArray(child.children)) {
-        return h(child.type as never, { ...child.props, key: child.key ?? undefined }, inline(child.children, ui) as never)
-      }
-      return child
-    })
-  }
-
   const result: Record<string, Component> = {
     root: defineComponent({
       name: pascal(name),
@@ -523,8 +488,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
 
           // The content gets the slots of the theme as `ui`, next to what UI SDK's root gives
           const content = (state: unknown) => {
-            const given = slots.default?.({ ...(state && typeof state === 'object' ? state : {}), ui: ui.value })
-            const children = direct.size && !hooked ? inline(given, ui.value) as VNode[] : given
+            const children = slots.default?.({ ...(state && typeof state === 'object' ? state : {}), ui: ui.value })
 
             // UI SDK's root renders no element: the `root` slot is an element of ours around the content
             return rootElement ? h(rootElement as Component, { 'data-slot': kebab(name), 'class': ui.value.root!({ class: resolved.class }) }, typeof rootElement === 'string' ? children : () => children) : children
@@ -561,7 +525,7 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
         setup(_, { attrs, slots }) {
           const ui = useSlots(part, slot, attrs)
           const rootVariants = inject(variantsKey, undefined)
-          const defaults = button[1]?.(slots, attrs, () => rootVariants?.value ?? {})
+          const defaults = button[1]?.(slots, attrs, () => rootVariants?.value ?? {}, ui)
 
           return () => {
             // With `#render`, the part is UI SDK's as it is, bound to what the app renders
@@ -625,10 +589,6 @@ export function styledParts<T extends TVTheme, N extends string, const P extends
       styled.displayName = `${pascal(name)}${pascal(part)}`
       styled.inheritAttrs = false
       result[part] = styled
-    }
-
-    if (options.direct?.includes(part) && !hooked) {
-      direct.set(result[part], part)
     }
   }
 

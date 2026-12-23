@@ -70,7 +70,6 @@ const parts: Parts = styledParts('menu', theme, {
   itemTrailing: 'span',
   itemTrailingIcon: UIcon
 }, {
-  direct: ['content'],
   buttons: { trigger: [UButton] },
   primitives: [[menu, { 'checkbox-item': 'item', 'radio-item': 'item' }]],
   wrapped: ['subTrigger'],

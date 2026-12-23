@@ -65,7 +65,6 @@ const parts: Parts = styledParts('command', theme, {
   itemTrailingIcon: UIcon,
   footer: 'div'
 }, {
-  direct: ['list'],
   primitives: [command]
 })
 

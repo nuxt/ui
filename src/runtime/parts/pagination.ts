@@ -8,7 +8,7 @@ import { styledParts } from '../utils/parts'
 import type { ButtonDefaults, StyledParts } from '../utils/parts'
 
 // A page: an outline button with its number, solid on the current page
-const linkDefaults: ButtonDefaults = (slots) => {
+const linkDefaults: ButtonDefaults = (slots, _attrs, _variants, ui) => {
   const { t } = useLocale()
 
   return state => ({
@@ -18,7 +18,7 @@ const linkDefaults: ButtonDefaults = (slots) => {
     activeVariant: 'solid',
     active: state.current,
     square: true,
-    ...(slots.default ? {} : { 'label': String(state.page), 'aria-label': t('pagination.page', { page: state.page }), 'ui': { label: theme.slots.label } })
+    ...(slots.default ? {} : { 'label': String(state.page), 'aria-label': t('pagination.page', { page: state.page }), 'ui': { label: ui.value.label?.() } })
   })
 }
 
