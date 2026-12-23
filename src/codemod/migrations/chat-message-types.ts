@@ -1,6 +1,7 @@
 import type { Context, Node } from '../ast'
 import { expressions, record, report, walk } from '../ast'
 import type { Migration } from '..'
+import { walkComponents } from '../components'
 import { importsFrom, localNames } from '../imports'
 
 const SECTION = 'chat-message-types'
@@ -23,6 +24,10 @@ function takesName(ctx: Context): boolean {
 
 /** `ChatMessageProps` and `ChatMessageSlots` take the message type: `<M, D, T>` becomes `<UIMessage<M, D, T>>`. */
 function run(ctx: Context) {
+  walkComponents(ctx, (_, component) => {
+    if (component === 'ChatMessages') ctx.notes.add(SECTION)
+  })
+
   const { named, namespaces } = localNames(ctx, SOURCE, TYPES)
   if (!named.size && !namespaces.size) return
 
@@ -70,5 +75,6 @@ function run(ctx: Context) {
 
 export default {
   section: SECTION,
-  run
+  run,
+  note: 'ChatMessages no longer renders the other fields of a message, like `createdAt` or a `data-*` key, as attributes. `ai` is no longer a peer dependency: keep it in your own dependencies if you use the AI SDK.'
 } satisfies Migration

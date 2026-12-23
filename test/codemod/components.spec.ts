@@ -1217,6 +1217,10 @@ export interface Own extends ChatMessageProps<UIMessage<Meta>> {}
     expect(run(migrated, 'chat.ts').code).toBe(migrated)
   })
 
+  it('flags the chat message note where ChatMessages is used', () => {
+    expect(run(`<template>\n  <UChatMessages :messages="messages" />\n</template>\n`).notes).toEqual(['chat-message-types'])
+  })
+
   it('reuses the `UIMessage` of the AI SDK, reports one of the app', () => {
     expect(run(`import type * as UI from '@nuxt/ui'
 import type { UIMessage as Message } from 'ai'

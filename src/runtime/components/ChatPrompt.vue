@@ -117,7 +117,7 @@ import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import { omit, transformUI } from '../utils'
 import { getTextFromMessage } from '../utils/ai'
-import { chatPromptSubmitInjectionKey } from '../utils/chat'
+import { chatPromptSubmitInjectionKey, isFilePart } from '../utils/chat'
 import { tv } from '../utils/tv'
 import UTextarea from './Textarea.vue'
 import UChatAttachment from './ChatAttachment.vue'
@@ -285,7 +285,7 @@ function takeQueued(index: number) {
   return item
 }
 
-// A queued message is either one the prompt queued or a message from the AI SDK, which holds parts
+// A queued message is either one the prompt queued or a message from a chat library, which holds parts
 type QueuedMessage = Partial<ChatPromptQueueItem> & Partial<Pick<ChatMessage, 'parts'>>
 
 function getQueuedText(item: T) {
@@ -297,16 +297,16 @@ function getQueuedFiles(item: T) {
   return (item as QueuedMessage).files
 }
 
-// A message from the AI SDK holds file parts, not the `File`s the prompt can take back
+// A message from a chat library holds file parts, not the `File`s the prompt can take back
 function getQueuedFileParts(item: T) {
   const queued = item as QueuedMessage
-  return queued.files ? [] : (queued.parts ?? []).flatMap(part => part.type === 'file' ? [part] : [])
+  return queued.files ? [] : (queued.parts ?? []).flatMap(part => isFilePart(part) ? [part] : [])
 }
 
 function getQueuedLabel(item: T) {
   return getQueuedText(item).trim()
     || getQueuedFiles(item)?.map(file => file.name).join(', ')
-    || getQueuedFileParts(item).map(part => part.filename ?? part.mediaType).join(', ')
+    || getQueuedFileParts(item).map(part => part.filename ?? part.mediaType ?? part.source?.mimeType ?? part.type).join(', ')
 }
 
 // Editing waits like the textarea while the prompt is disabled or the chat errored, sending too with `v-model:queue`
