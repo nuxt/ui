@@ -5,8 +5,10 @@ import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
+import { UButtonGroup, UButton } from '#components'
 import { createSelectController } from '../../src/runtime/composables/controllers'
 import Select from '../../src/runtime/components/Select.vue'
+import { buttonGroupVariantRoot } from '../../src/runtime/theme/button-group'
 import type { SelectItem } from '../../src/runtime/components/Select.vue'
 import { renderForm } from '../utils/form'
 import type { FormInputEvents } from '../../src/module'
@@ -480,6 +482,26 @@ describe('Select', () => {
     expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['A:true:false:false', 'B:false:true:false', 'C:false:false:false'])
     expect(wrapper.find('[data-slot="select-value"]').text()).toBe('true:true:true')
     wrapper.unmount()
+  })
+
+  it('rounds its corners inside a ButtonGroup', async () => {
+    const wrapper = await mountSuspended({
+      components: { UButtonGroup, UButton, USelect: Select },
+      template: `<UButtonGroup><UButton label="Button" /><USelect multiple aria-label="Status" /></UButtonGroup>`
+    })
+
+    expect(wrapper.get('div[data-slot="select"]').classes()).toEqual(expect.arrayContaining(buttonGroupVariantRoot.buttonGroup.horizontal.root.split(' ')))
+  })
+
+  it('warns once about an item without a `value`', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const items = [{ label: 'Ada' }, { label: 'Grace' }] as any
+
+    mount(Select, { props: { items } })
+    mount(Select, { props: { items } })
+
+    expect(warn.mock.calls.filter(([message]) => String(message).includes('Select: an item has no `value`'))).toHaveLength(1)
+    warn.mockRestore()
   })
 
   it('passes accessibility tests', async () => {

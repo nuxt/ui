@@ -1,4 +1,5 @@
 import { colorVariant } from './color'
+import { buttonGroupVariantRoot } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 // The look of an option, shared by the items and the create option
@@ -9,7 +10,7 @@ const button = 'flex items-center me-[max(calc(var(--ui-control-px)-var(--ui-fie
 // `root` is ours, the box: the input or the chips, the leading, the clear button, the trigger and the content are inside it.
 // It follows the state of the input, so a button in the leading doesn't light it.
 // UI SDK renders a hidden `<textarea aria-hidden>` after the combobox, and with `multiple` an `<input type="hidden">` per
-// value, so the root is never the `:last-child` of a button group: the button group variant skips them to find the last control
+// value, which the button group variant skips to find the last control
 export default defineTheme({
   slots: {
     // Takes the look of a form error while its input has UI SDK's `data-invalid`
@@ -74,10 +75,7 @@ export default defineTheme({
     createIcon: 'shrink-0 animate-spin'
   },
   variants: {
-    buttonGroup: {
-      horizontal: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' },
-      vertical: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' }
-    },
+    ...buttonGroupVariantRoot,
     size: {
       xs: {
         root: '[--ui-control-px:var(--ui-control-px-xs)] [--ui-control-py:calc(var(--ui-control-py-xs)-var(--ui-control-text-step,0px)/2)] [--ui-field-py:var(--ui-control-py-xs)] [--ui-control-gap:var(--ui-control-gap-xs)] [--ui-control-icon-size:var(--ui-control-icon-size-xs)] text-[calc(var(--ui-control-text-xs)+var(--ui-control-text-step,0px))]/[calc(var(--ui-control-text-xs--line-height)+var(--ui-control-text-step,0px))]',

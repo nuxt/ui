@@ -1,9 +1,10 @@
 import { colorVariant } from './color'
+import { buttonGroupVariantRoot } from './button-group'
 import { defineTheme } from '../utils/theme'
 
 // `root` is ours: the trigger, the clear button beside it and the content are inside it. `trigger` is the box.
 // UI SDK renders a hidden `<textarea aria-hidden>` after the select, and with `multiple` an `<input type="hidden">` per
-// value, so the root is never the `:last-child` of a button group: the button group variant skips them to find the last control
+// value, which the button group variant skips to find the last control
 export default defineTheme({
   slots: {
     root: 'group/select-root relative inline-flex rounded-md',
@@ -56,10 +57,7 @@ export default defineTheme({
     itemIndicator: 'shrink-0 inline-flex *:size-full'
   },
   variants: {
-    buttonGroup: {
-      horizontal: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' },
-      vertical: { root: 'first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-none has-focus-visible:z-1' }
-    },
+    ...buttonGroupVariantRoot,
     variant: {
       outline: { trigger: 'bg-default hover:bg-soft disabled:bg-default ring ring-inset ring-strong outline-accent-focus focus-visible:outline-(length:--ui-focus-width) focus-visible:ring-accent' },
       soft: { trigger: 'bg-tint hover:bg-soft focus:bg-soft disabled:bg-tint outline-accent-focus focus-visible:outline-(length:--ui-focus-width)' },

@@ -7,6 +7,7 @@ import { renderToString } from 'vue/server-renderer'
 import { createComboboxController } from '@ui-sdk/vue/combobox'
 import { renderEach } from '../component-render'
 import Combobox from '../../src/runtime/components/Combobox.vue'
+import { buttonGroupVariantRoot } from '../../src/runtime/theme/button-group'
 import type { ComboboxItem } from '../../src/runtime/components/Combobox.vue'
 import { UButtonGroup, UButton } from '#components'
 import { renderForm } from '../utils/form'
@@ -266,7 +267,7 @@ describe('Combobox', () => {
       template: `<UButtonGroup><UButton label="Button" /><UCombobox multiple aria-label="Status" /></UButtonGroup>`
     })
 
-    expect(wrapper.get('div[data-slot="combobox"]').classes()).toContain('not-first:nth-last-[1_of_:not(textarea[aria-hidden],input[type=hidden])]:rounded-s-none')
+    expect(wrapper.get('div[data-slot="combobox"]').classes()).toEqual(expect.arrayContaining(buttonGroupVariantRoot.buttonGroup.horizontal.root.split(' ')))
   })
 
   describe('`item` slot prop', () => {
@@ -382,6 +383,17 @@ describe('Combobox', () => {
     })
 
     expect(wrapper.find('[data-slot="combobox-chip-text"]').text()).toBe('A:true')
+  })
+
+  it('warns once about an item without a `value`', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const items = [{ label: 'Ada' }, { label: 'Grace' }] as any
+
+    mount(Combobox, { props: { items } })
+    mount(Combobox, { props: { items } })
+
+    expect(warn.mock.calls.filter(([message]) => String(message).includes('Combobox: an item has no `value`'))).toHaveLength(1)
+    warn.mockRestore()
   })
 
   it('passes accessibility tests', async () => {
