@@ -255,7 +255,7 @@ Nuxt UI only generates the CSS of the components your app uses, detected by scan
 // nuxt.config.ts
 export default defineNuxtConfig({
   ui: {
-    componentDetection: ['Modal', 'DropdownMenu', 'Popover']
+    componentDetection: ['Dialog', 'Menu', 'Popover']
   }
 })
 ```

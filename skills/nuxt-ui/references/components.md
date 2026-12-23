@@ -186,7 +186,7 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `Tabs` `TabsItem` | Tabbed content (`sync` for localStorage, `hash` for scroll-on-change) |
 | `Accordion` `AccordionItem` | Collapsible accordion sections (`multiple`, on by default) |
 | `Collapsible` | Single collapsible section |
-| `Field` `ButtonGroup` | Form field display |
+| `Field` `FieldGroup` | Form field display |
 | `CodeGroup` | Tabbed code blocks |
 | `CodeCollapse` | Collapsible code block |
 | `CodeIcon` | File-type icon in code headers |
