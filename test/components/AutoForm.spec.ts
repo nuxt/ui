@@ -248,6 +248,19 @@ describe('AutoForm', () => {
     expect((wrapper.vm as any).state).toEqual({ city: 'London' })
   })
 
+  it('keeps a cleared field empty when the fields change', async () => {
+    const schema = z.object({ note: z.string().optional() })
+    const wrapper = await mountSuspended(AutoForm, { props: { schema, fields: [{ name: 'note', defaultValue: 'Hello' }] } })
+    const input = wrapper.find('input')
+    expect(input.element.value).toBe('Hello')
+
+    await input.setValue('')
+    // What an inline `:fields` array does each time the parent renders
+    await wrapper.setProps({ fields: [{ name: 'note', defaultValue: 'Hello' }] })
+
+    expect(input.element.value).toBe('')
+  })
+
   it('follows a replaced state', async () => {
     const wrapper = await mountSuspended(AutoForm, { props: { fields: [{ name: 'a' }], state: { a: 'one' } } })
     expect(wrapper.find('input').element.value).toBe('one')

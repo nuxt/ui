@@ -276,9 +276,19 @@ const internalState = reactive<Record<string, any>>({})
 // eslint-disable-next-line vue/no-dupe-keys
 const state = computed(() => (props.state ?? internalState) as Record<string, any>)
 
-watch([fields, state], ([fields, state]) => {
+// Each default is set once per state, so a field the user cleared stays empty when `fields` changes
+const defaultsSet = new Set<string>()
+
+watch([fields, state], ([fields, state], [, previousState]) => {
+  if (state !== previousState) {
+    defaultsSet.clear()
+  }
+
   for (const field of fields) {
-    if (state[field.name] === undefined && field.defaultValue !== undefined) {
+    if (field.defaultValue === undefined || defaultsSet.has(field.name)) continue
+
+    defaultsSet.add(field.name)
+    if (state[field.name] === undefined) {
       state[field.name] = field.defaultValue
     }
   }
