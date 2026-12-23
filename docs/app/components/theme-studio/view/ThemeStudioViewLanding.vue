@@ -216,15 +216,13 @@ const vReveal = {
       </div>
 
       <div class="landing-enter max-w-lg mx-auto w-full" style="animation-delay: 950ms">
-        <UPageLogos
-          title="Trusted by engineering teams at"
-          :items="logos"
-          :ui="{
-            title: 'font-mono uppercase text-xs tracking-[0.12em] text-faint',
-            logos: 'gap-0',
-            logo: 'text-muted size-6'
-          }"
-        />
+        <h2 class="text-center font-(--ui-font-weight-heading,--theme(--font-weight-semibold)) font-mono uppercase text-xs tracking-[0.12em] text-faint">
+          Trusted by engineering teams at
+        </h2>
+
+        <div class="mt-10 flex items-center justify-around">
+          <UIcon v-for="logo in logos" :key="logo" :name="logo" class="size-6 shrink-0 text-muted" />
+        </div>
       </div>
     </UPageHero>
 

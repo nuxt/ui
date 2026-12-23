@@ -61,7 +61,6 @@ const components = [
   'page-feature',
   'page-header',
   'page-hero',
-  'page-logos',
   'page-section',
   'page-surround',
   'page-toc',

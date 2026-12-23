@@ -121,7 +121,6 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageBody` | Main content area |
 | `UPageCard` | Content card for grids |
 | `UPageFeature` | Feature item |
-| `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
 | `UPageToc` | Table of contents |
 | `UPageSurround` | Prev/next navigation |
