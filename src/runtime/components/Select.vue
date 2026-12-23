@@ -345,14 +345,111 @@ function isSelectItem(item: SelectItem): item is Exclude<SelectItem, SelectValue
   return typeof item === 'object' && item !== null
 }
 
+// Tracks real pointer presses on the trigger by pointerId. A `<label for>` click
+// forwards only a `click`, never a `pointerdown`, and that absence tells the two apart.
+// A Map (not a single id) is required because Pointer Events allows a mouse and a pen
+// to be primary at the same time: replacing the active id would let the second press's
+// outside-release clear tracking for the first, so the first's click would synthesize
+// another pointerdown and reopen the menu.
+//
+// 'awaiting-up' — finger/pen/mouse is still down (document listener needed)
+// 'awaiting-click' — released on the trigger; keep until click so it counts as real
+const pointerPresses = new Map<number, 'awaiting-up' | 'awaiting-click'>()
+let documentPointerListenersAttached = false
+
+function attachDocumentPointerListeners() {
+  if (!documentPointerListenersAttached && typeof document !== 'undefined') {
+    document.addEventListener('pointerup', onDocumentPointerUp, { capture: true })
+    // A pen that leaves the trigger can be cancelled on the hit-tested element,
+    // not the original target — listen on the document so the press cannot stick.
+    document.addEventListener('pointercancel', onDocumentPointerCancel, { capture: true })
+    documentPointerListenersAttached = true
+  }
+}
+
+function detachDocumentPointerListeners() {
+  if (documentPointerListenersAttached && typeof document !== 'undefined') {
+    document.removeEventListener('pointerup', onDocumentPointerUp, { capture: true })
+    document.removeEventListener('pointercancel', onDocumentPointerCancel, { capture: true })
+    documentPointerListenersAttached = false
+  }
+}
+
+function detachDocumentPointerListenersIfIdle() {
+  for (const state of pointerPresses.values()) {
+    if (state === 'awaiting-up') {
+      return
+    }
+  }
+  detachDocumentPointerListeners()
+}
+
+function onTriggerPointerDown(event: PointerEvent) {
+  // Only a primary press without Ctrl ends in a `click` on the trigger. A right-click,
+  // or Ctrl+click on macOS, opens the context menu instead and fires no `click`.
+  if (event.button !== 0 || event.ctrlKey) {
+    return
+  }
+
+  pointerPresses.set(event.pointerId, 'awaiting-up')
+  attachDocumentPointerListeners()
+}
+
+// A press released outside the trigger fires no `click` on it either, so that id
+// has to be cleared here or it would make the next label click look like a real press.
+// Only the pointer that started a press can end it — ignore unrelated pointers.
+function onDocumentPointerUp(event: PointerEvent) {
+  if (pointerPresses.get(event.pointerId) !== 'awaiting-up') {
+    return
+  }
+  if (!triggerRef.value?.$el?.contains(event.target as Node | null)) {
+    pointerPresses.delete(event.pointerId)
+  } else {
+    // Released on the trigger: a `click` follows. Keep the id until then.
+    pointerPresses.set(event.pointerId, 'awaiting-click')
+  }
+  detachDocumentPointerListenersIfIdle()
+}
+
+function onDocumentPointerCancel(event: PointerEvent) {
+  if (pointerPresses.delete(event.pointerId)) {
+    detachDocumentPointerListenersIfIdle()
+  }
+}
+
+onScopeDispose(() => {
+  detachDocumentPointerListeners()
+  pointerPresses.clear()
+})
+
+// A cancelled sequence on the trigger itself (touch scrolling, the browser taking
+// over the gesture) fires no `click`, so clear that press here too.
+function onTriggerPointerCancel(event: PointerEvent) {
+  if (pointerPresses.delete(event.pointerId)) {
+    detachDocumentPointerListenersIfIdle()
+  }
+}
+
 function onTriggerClick(open: boolean) {
   // A real pointer click opens the menu via `pointerdown` (so `open` is already `true`
   // here), and keyboard activation opens via `keydown`. A `<label for>` click only
   // forwards a `click` with no `pointerdown`, so the menu is still closed. In that case
   // re-dispatch a `pointerdown` to open it, matching SelectMenu (Combobox opens on click).
-  if (!open) {
+  //
+  // `open` alone is not enough to detect that. While the menu is open, Reka's
+  // dismissable layer normally makes the trigger unclickable, but a `pointer-events`
+  // utility on the trigger or an ancestor lets the click through: the outside
+  // `pointerdown` has already closed the menu, so `open` is `false` by the time `click`
+  // fires and the menu would immediately reopen. Requiring the absence of a real
+  // `pointerdown` keeps the label case working without reopening on a genuine click.
+  const forwardedFromLabel = pointerPresses.size === 0
+  if (!open && forwardedFromLabel) {
     triggerRef.value?.$el?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
   }
+  // Drop all press tracking last. The synthetic `pointerdown` above re-enters
+  // `onTriggerPointerDown`; clearing afterward prevents an orphaned listener.
+  pointerPresses.clear()
+  detachDocumentPointerListeners()
 }
 
 const viewportRef = useTemplateRef('viewportRef')
@@ -385,6 +482,8 @@ defineExpose({
       data-slot="base"
       :class="ui.base({ class: [props.ui?.base, props.class] })"
       v-bind="{ ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
+      @pointerdown="onTriggerPointerDown"
+      @pointercancel="onTriggerPointerCancel"
       @click="onTriggerClick(open)"
     >
       <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="leading" :class="ui.leading({ class: props.ui?.leading })">
