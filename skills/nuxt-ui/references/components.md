@@ -94,6 +94,7 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 |---|---|
 | `USidebar` | Standalone sidebar with header/body/footer |
 | `UNavigationMenu` | Primary nav — horizontal or vertical |
+| `UNavigationAccordion` | Collapsible tree of links, e.g. a docs sidebar |
 | `UTabs` | Tab switcher within a page |
 | `UBreadcrumb` | Location hierarchy |
 | `UDropdownMenu` | Action menu on a trigger |
@@ -121,6 +122,8 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageCard` | Content card for grids |
 | `UPageFeature` | Feature item |
 | `UPageAside` | Sticky sidebar wrapper |
+| `UPageToc` | Table of contents |
+| `UPageSurround` | Prev/next navigation |
 
 ## Blog & Changelog
 
@@ -183,14 +186,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `CodePreview` | Code + live rendered preview side by side |
 | `CodeTree` | File tree display |
 | `Script` | Script injection |
-
-## Content
-
-| Component | Purpose |
-|---|---|
-| `UNavigationAccordion` | Sidebar navigation from content |
-| `UPageToc` | Table of contents |
-| `UPageSurround` | Prev/next navigation |
 
 ## Chat (AI)
 
