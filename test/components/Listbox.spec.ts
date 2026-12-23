@@ -323,7 +323,8 @@ describe('Listbox', () => {
     wrapper.unmount()
   })
 
-  it('warns once about an item without a `value`', async () => {
+  // `import.meta.dev` is off in the Nuxt test build
+  it.skipIf(import.meta.dev === false)('warns once about an item without a `value`', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const items = [{ label: 'Ada' }, { label: 'Grace' }] as any
 
