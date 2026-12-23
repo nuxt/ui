@@ -1,8 +1,9 @@
-import type { Context, Node } from '../ast'
+import type { Context, ElementNode, Node } from '../ast'
 import { isObject, isString, keyName, record, report, setString, walk } from '../ast'
 import type { Migration } from '..'
 import { attributesOf, dedented, walkComponents } from '../components'
 import { propertyNode, removeProperty } from '../config'
+import { isAutocomplete } from './renamed-components'
 
 const SECTION = 'items'
 
@@ -257,6 +258,29 @@ function flattenType(ctx: Context, type: Node | undefined) {
   if (type && ctx.code.slice(type.end - 2, type.end) === '[]') ctx.s.remove(type.end - 2, type.end)
 }
 
+/** The v4 components whose value was the whole item without `value-key`. */
+const OBJECTS = ['SelectMenu', 'InputMenu', 'Listbox']
+
+/** Whether every item is written as a string, a number or a boolean, which is its own value. */
+function isPlain(node: Node): boolean {
+  if (node?.type === 'ArrayExpression') return node.elements.length > 0 && node.elements.every(isPlain)
+  return ['StringLiteral', 'NumericLiteral', 'BooleanLiteral'].includes(node?.type)
+}
+
+/** The value of a list bound without `value-key` was the whole item: it's the item's `value` now, `null` without one. */
+function reportObjects(ctx: Context, element: ElementNode, component: string, declared: Map<string, Node>) {
+  if (component === 'InputMenu' && isAutocomplete(element)) return
+  const attributes = attributesOf(element)
+  // `by` is reported with the same advice
+  if (attributes.some(attribute => attribute.kind !== 'on' && ['valueKey', 'by'].includes(attribute.name))) return
+  const model = attributes.find(attribute => attribute.kind === 'on' ? attribute.name === 'update:modelValue' : ['modelValue', 'defaultValue'].includes(attribute.name))
+  if (!model) return
+  const items = attributes.find(attribute => attribute.name === 'items' && attribute.kind === 'bind')?.expression
+  const array = items?.type === 'Identifier' ? declared.get(items.name) : initialArray(items)
+  if (array && isPlain(array)) return
+  report(ctx, SECTION, model.prop.loc.start.offset, `the value of ${ctx.prefix}${component} was the whole item without \`value-key\`. With items that are objects, it is the item's \`value\` now, and \`null\` without one: to keep the object, pass it as the \`value\`, \`{ label: user.name, value: user }\``)
+}
+
 /**
  * Lists take one flat array: nested arrays and `type: 'label'` are rewritten in the `items` written in a template
  * or declared in the script, typed with a v4 item type or bound to a component. `value-key` and `label-key` are reported.
@@ -350,6 +374,7 @@ function run(ctx: Context) {
         report(ctx, SECTION, attribute.prop.loc.start.offset, `\`${attribute.name}\` on ${ctx.prefix}${component} is removed: items use \`value\`, \`label\` and \`description\`, map your data to them`)
       }
     }
+    if (OBJECTS.includes(component)) reportObjects(ctx, element, component, declared)
     const list = LISTS[component]
     if (!list) return
     const bound = attributes.find(attribute => attribute.name === list.prop && attribute.kind === 'bind')

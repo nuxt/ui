@@ -42,7 +42,7 @@ import type { ModalProps } from '@nuxt/ui'
 import type { DialogProps } from '@nuxt/ui'
 </script>
 `)
-    expect(reports.map(report => report.section)).toEqual(['app-component'])
+    expect(reports.map(report => report.section)).toEqual(['app-component', 'items'])
   })
 
   it('reports that a nested UApp locale needs a dir of its own', () => {
@@ -517,7 +517,7 @@ import button from '#build/ui/button'
   <UField label="F"><UInput v-model="x" read-only required /></UField>
 </template>
 `)
-    expect(reports).toEqual([])
+    expect(reports.map(report => report.section)).toEqual(['items', 'items', 'select'])
     expect(run(code).code).toBe(code)
   })
 
@@ -579,6 +579,7 @@ import NavigationMenu from '@nuxt/ui/components/NavigationMenu.vue'
 </script>
 `)
     expect(reports.map(report => [report.line, report.message.split(':')[0]])).toEqual([
+      [3, 'the value of USelectMenu was the whole item without `value-key`. With items that are objects, it is the item\'s `value` now, and `null` without one'],
       [4, 'UInputMenu with `mode="autocomplete"` is now UAutocomplete'],
       [5, 'UNavigationMenu with `orientation="vertical"` is now UNavigationAccordion']
     ])
@@ -640,5 +641,63 @@ const e = h(UDrawer, { title: 'E' })
 </template>
 `)
     expect(reports.map(report => report.line)).toEqual([5])
+  })
+
+  it('reports the lists that held the whole item', () => {
+    const { reports } = run(`<template>
+  <USelectMenu v-model="user" :items="users" />
+  <UInputMenu :model-value="user" :items="users" />
+  <UListbox v-model="user" :items="users" />
+  <USelectMenu v-model="id" :items="users" value-key="id" />
+  <USelectMenu v-model="fruit" :items="fruits" />
+  <USelectMenu v-model="fruit" :items="['Apple', 'Pear']" />
+  <UInputMenu v-model="text" mode="autocomplete" :items="users" />
+  <USelect v-model="id" :items="users" />
+  <USelectMenu :items="users" />
+</template>
+<script setup lang="ts">
+const fruits = ref(['Apple', 'Pear'])
+const users = ref([{ id: 1, label: 'Ada' }])
+</script>
+`)
+    expect(reports.filter(report => report.message.includes('was the whole item')).map(report => report.line)).toEqual([2, 3, 4])
+  })
+
+  it('reads `disabled` from the state in the default slot of a Field', () => {
+    const { code, reports } = run(`<template>
+  <UFormField v-slot="{ disabled }" label="A"><MyInput :disabled="disabled" /></UFormField>
+  <UFormField label="B"><template #default="{ error, disabled: off }"><MyInput :disabled="off" :error="error" /></template></UFormField>
+  <UFormField v-slot="field" label="C"><MyInput :disabled="field.disabled" /></UFormField>
+  <UFormField v-slot="{ error }" label="D"><MyInput :error="error" /></UFormField>
+</template>
+`)
+    expect(code).toBe(`<template>
+  <UField v-slot="{ state: { disabled } }" label="A"><MyInput :disabled="disabled" /></UField>
+  <UField label="B"><template #default="{ error, state: { disabled: off } }"><MyInput :disabled="off" :error="error" /></template></UField>
+  <UField v-slot="field" label="C"><MyInput :disabled="field.disabled" /></UField>
+  <UField v-slot="{ error }" label="D"><MyInput :error="error" /></UField>
+</template>
+`)
+    expect(reports.map(report => report.message)).toEqual([expect.stringContaining('read `field.state.disabled`')])
+  })
+
+  it('reports the removed props that did something', () => {
+    const { code, reports } = run(`<template>
+  <USwitch v-model="on" :loading="saving" loading-icon="i-lucide-loader" />
+  <UCheckboxGroup v-model="picked" :items="items" :max="2" />
+  <UInputTags v-model="tags" delimiter="," add-on-paste :max-length="10" duplicate />
+  <UInputMenu v-model:open="open" :items="items" :reset-search-term-on-blur="false" :reset-search-term-on-select="false" />
+  <UEditorSuggestionMenu :editor="editor" :items="items" :limit="5" />
+</template>
+`)
+    expect(code).toBe(`<template>
+  <USwitch v-model="on" />
+  <UCheckboxGroup v-model="picked" :items="items" />
+  <UCombobox v-model="tags" multiple allow-custom-value />
+  <UCombobox v-model:open="open" :items="items" />
+  <UEditorSuggestionMenu :editor="editor" :items="items" />
+</template>
+`)
+    expect(reports.map(report => /`([^`]+)`/.exec(report.message)?.[1])).toEqual(expect.arrayContaining(['loading', 'max', 'delimiter', 'addOnPaste', 'maxLength', 'duplicate', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'limit']))
   })
 })

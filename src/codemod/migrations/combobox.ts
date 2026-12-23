@@ -7,6 +7,8 @@ import { VIRTUALIZE } from '../virtualize'
 
 const SECTION = 'combobox'
 
+const RESET = 'removed, bind `query` to keep or clear the text yourself'
+
 const remove = (names: string[]) => Object.fromEntries(names.map(name => [name, { remove: true } satisfies PropRule]))
 
 /** InputMenu is a Combobox, and InputTags a `multiple` one: props, slots and theme slots. */
@@ -14,12 +16,14 @@ function run(ctx: Context) {
   migrateComponents(ctx, SECTION, {
     InputMenu: {
       props: {
-        by: { report: 'the value is the item\'s `value` now: keep objects with `:item-to-value="item => item"` and compare them with `is-item-equal-to-value`' },
+        by: { report: 'the value is the item\'s `value` now: keep objects as the `value` of the items, `{ label: user.name, value: user }`, and compare them with `item-to-value`, which returns their id as a string' },
         searchTerm: { to: 'query' },
         createItem: { to: 'create' },
         deleteIcon: { to: 'removeIcon' },
         virtualize: VIRTUALIZE,
-        ...remove(['openOnClick', 'openOnFocus', 'type', 'as', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'highlightOnHover'])
+        resetSearchTermOnBlur: { remove: true, report: RESET },
+        resetSearchTermOnSelect: { remove: true, report: RESET },
+        ...remove(['openOnClick', 'openOnFocus', 'type', 'as', 'highlightOnHover'])
       },
       events: { clear: { report: 'removed, `@value-change` gives the reason of a clear' }, removeTag: { report: 'removed, `@value-change` gives the reason of a removal' } },
       templateSlots: { 'tags-item-text': 'chip-text', 'tags-item-delete': 'chip-remove', 'create-item-label': 'create' },

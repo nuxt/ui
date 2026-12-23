@@ -13,7 +13,7 @@ const MENU: ComponentRule = {
     options: { report: 'it is `content` now, with `side`, `align` and `sideOffset`: `{ placement: \'top-start\', offset: 4 }` gives `{ side: \'top\', align: \'start\', sideOffset: 4 }`' },
     suggestion: { report: 'it is `boundary` now, `allowSpaces` is `spaces` on EditorMentionMenu' },
     filterFields: { remove: true, report: 'removed, match more words with `keywords` on an item' },
-    limit: { remove: true }
+    limit: { remove: true, report: 'removed, pass fewer `items`' }
   },
   slots: { viewport: 'list', label: 'groupLabel', itemLeadingIcon: 'itemIcon' }
 }

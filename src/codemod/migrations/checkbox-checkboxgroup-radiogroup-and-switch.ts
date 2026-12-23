@@ -21,12 +21,12 @@ const RULES: Record<string, ComponentRule> = {
       defaultValue: { replace: { ':true': 'default-checked', ':false': '' }, otherwise: 'it is `default-checked` now, a boolean' },
       trueValue: { report: VALUES },
       falseValue: { report: VALUES },
-      loading: { remove: true },
+      loading: { remove: true, report: 'removed, use `disabled` while a change saves' },
       loadingIcon: { remove: true }
     },
     slots: { root: 'field', base: 'root' }
   },
-  CheckboxGroup: { props: { max: { remove: true }, loop: { remove: true } }, slots: { base: 'checkbox' } },
+  CheckboxGroup: { props: { max: { remove: true, report: 'removed, set `disabled` on the items left once the limit is reached' }, loop: { remove: true } }, slots: { base: 'checkbox' } },
   RadioGroup: { slots: { base: 'radio' } }
 }
 

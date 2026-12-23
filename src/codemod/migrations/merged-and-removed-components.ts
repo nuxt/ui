@@ -160,6 +160,7 @@ function run(ctx: Context) {
         if (attribute.kind === 'on' && attribute.name === 'addTag') {
           report(ctx, SECTION, attribute.prop.loc.start.offset, `\`@add-tag\` on ${label}: use \`@update:model-value\` on the Combobox`)
         } else if (attribute.kind !== 'on' && TAGS_REMOVED.includes(attribute.name)) {
+          report(ctx, SECTION, attribute.prop.loc.start.offset, `\`${attribute.name}\` on ${label}: removed, the Combobox has no replacement for it`)
           removeAttribute(ctx, attribute)
           record(ctx, SECTION)
         } else if (attribute.kind !== 'on' && attribute.name === 'max') {
