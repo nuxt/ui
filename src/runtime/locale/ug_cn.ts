@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق',
       results: 'نەتىجىلەر'
     },
-    contentToc: {
-      title: 'مەزمۇن'
-    },
     dropdownMenu: {
       filterPlaceholder: 'ئىزدەش…',
       noMatch: 'ماس كېلىدىغان سانلىق مەلۇمات يوق'
@@ -149,6 +146,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'تاقاش',
       open: 'ئېچىش'
+    },
+    pageToc: {
+      title: 'مەزمۇن'
     },
     pagination: {
       first: 'بىرىنچى بەت',

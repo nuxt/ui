@@ -420,9 +420,6 @@ catalogs:
     happy-dom:
       specifier: ^20.14.6
       version: 20.14.6
-    hookable:
-      specifier: ^6.1.2
-      version: 6.1.2
     jiti:
       specifier: ^2.7.0
       version: 2.7.0
@@ -635,9 +632,6 @@ importers:
       fuse.js:
         specifier: 'catalog:'
         version: 7.5.0
-      hookable:
-        specifier: 'catalog:'
-        version: 6.1.2
       joi:
         specifier: ^18
         version: 18.3.2

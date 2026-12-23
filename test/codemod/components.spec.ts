@@ -324,7 +324,7 @@ describe('scripts', () => {
     const { readdirSync } = await import('node:fs')
     const { kebabCase } = await import('scule')
     const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
-    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
+    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose')]
     const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
@@ -1264,5 +1264,213 @@ import { useContentSearch } from '#ui/composables/useContentSearch'
 </script>
 `)
     expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('renames the Content components', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { ContentTocLink, ContentNavigationItem, ContentNavigationProps as Props } from '@nuxt/ui'
+import { LazyUContentSurround } from '#components'
+import theme from '#build/ui/content/content-toc'
+import ContentNavigation from '@nuxt/ui/components/content/ContentNavigation.vue'
+const Toc = resolveComponent('UContentToc')
+const Kebab = resolveComponent('u-content-toc')
+const links: ContentTocLink[] = []
+</script>
+
+<template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUContentSurround" />
+  <UContentToc :links="links" :ui="{ link: 'text-sm' }">
+    <template #top />
+  </UContentToc>
+  <u-content-navigation :navigation="navigation" />
+  <LazyUContentSurround :surround="surround" />
+  <UTheme :ui="{ contentToc: { root: 'top-16' } }" :props="{ contentSurround: { prevIcon: 'i-lucide-arrow-left' } }" />
+  <div class="[&_[data-slot=content-toc-link]]:p-0 [&_[data-slot=content-search-modal]]:p-0" />
+</template>
+
+<style>
+[data-slot="content-navigation-link"] { color: red; }
+</style>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import type { PageTocLink, ContentNavigationItem, NavigationAccordionProps as Props } from '@nuxt/ui'
+import { LazyUPageSurround } from '#components'
+import theme from '#build/ui/page-toc'
+import ContentNavigation from '@nuxt/ui/components/NavigationAccordion.vue'
+const Toc = resolveComponent('UPageToc')
+const Kebab = resolveComponent('u-page-toc')
+const links: PageTocLink[] = []
+</script>
+
+<template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUPageSurround" />
+  <UPageToc :links="links" :ui="{ link: 'text-sm' }">
+    <template #top />
+  </UPageToc>
+  <u-navigation-accordion :navigation="navigation" />
+  <LazyUPageSurround :surround="surround" />
+  <UTheme :ui="{ pageToc: { root: 'top-16' } }" :props="{ pageSurround: { prevIcon: 'i-lucide-arrow-left' } }" />
+  <div class="[&_[data-slot=page-toc-link]]:p-0 [&_[data-slot=content-search-modal]]:p-0" />
+</template>
+
+<style>
+[data-slot="navigation-accordion-link"] { color: red; }
+</style>
+`)
+    expect(sections(reports)).not.toContain('renamed-components')
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    contentNavigation: { slots: { link: 'text-sm' } },
+    navigationAccordion: { slots: { link: 'px-2' } }
+  }
+})
+`, 'app.config.ts')
+    expect(config.code).toContain(`contentNavigation: { slots: { link: 'text-sm' } }`)
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'renamed-components']])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentToc: { title: 'Sur cette page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.code).toContain(`pageToc: { title: 'Sur cette page' }`)
+
+    const file = run(`<script setup lang="ts">
+import UContentToc from '@nuxt/ui/components/content/ContentToc.vue'
+import type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+</script>
+
+<template>
+  <UContentToc />
+</template>
+`)
+    expect(file.code).toContain(`import UPageToc from '@nuxt/ui/components/PageToc.vue'`)
+    expect(file.code).toContain(`import type { PageTocProps } from '#ui/components/PageToc.vue'`)
+    expect(file.code).toContain('<UPageToc />')
+
+    const barrel = run(`export type { ContentTocLink, ContentSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { ContentTocProps } from '@nuxt/ui'
+export type { ContentTocProps }
+`, 'types.ts')
+    expect(barrel.code).toBe(`export type { PageTocLink as ContentTocLink, PageSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { PageTocProps } from '@nuxt/ui'
+export type { PageTocProps as ContentTocProps }
+`)
+    expect(run(barrel.code, 'types.ts').code).toBe(barrel.code)
+
+    const paths = run(`export { default as Toc } from '@nuxt/ui/components/content/ContentToc.vue'
+export * from '#build/ui/content/content-surround'
+const Navigation = () => import('@nuxt/ui/components/content/ContentNavigation.vue')
+`, 'components.ts')
+    expect(paths.code).toBe(`export { default as Toc } from '@nuxt/ui/components/PageToc.vue'
+export * from '#build/ui/page-surround'
+const Navigation = () => import('@nuxt/ui/components/NavigationAccordion.vue')
+`)
+
+    const shorthand = run(`<script setup lang="ts">
+import { UContentToc } from '#components'
+const registry = { UContentToc }
+</script>
+`)
+    expect(shorthand.code).toContain('const registry = { UContentToc: UPageToc }')
+
+    const edge = run(`<script setup lang="ts">
+export type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+import { UContentToc } from '#components'
+class Registry { UContentToc() { return UContentToc } }
+new Registry().UContentToc()
+</script>
+
+<template>
+  <component :is="load(() => import('@nuxt/ui/components/content/ContentToc.vue'))" />
+</template>
+`)
+    expect(edge.code).toContain(`export type { PageTocProps as ContentTocProps } from '#ui/components/PageToc.vue'`)
+    expect(edge.code).toContain('class Registry { UContentToc() { return UPageToc } }')
+    expect(edge.code).toContain('new Registry().UContentToc()')
+    expect(edge.code).toContain(`import('@nuxt/ui/components/PageToc.vue')`)
+
+    const generic = run(`<script setup lang="ts" generic="T extends ContentNavigationLink">
+import type { ContentNavigationLink } from '@nuxt/ui'
+</script>
+`)
+    expect(generic.code).toContain('generic="T extends NavigationAccordionLink"')
+
+    const quoted = run(`<script setup lang="ts" generic="T extends ContentNavigationLink & { kind: 'page' }">
+import type { ContentNavigationLink } from '@nuxt/ui'
+</script>
+`)
+    expect(quoted.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'page' }"`)
+
+    const literal = run(`<script setup lang="ts" generic="T extends ContentNavigationLink & { kind: 'ContentNavigationLink' }">
+import type { ContentNavigationLink } from '@nuxt/ui'
+const { t } = useLocale()
+const title = t('contentToc.title')
+const other = locale.t('contentToc')
+</script>
+`)
+    expect(literal.code).toContain(`generic="T extends NavigationAccordionLink & { kind: 'ContentNavigationLink' }"`)
+    expect(literal.code).toContain(`t('contentToc.title')`)
+    expect(literal.reports.map(report => report.message)).toContain('If `contentToc.title` reads the Nuxt UI locale, it is now `pageToc.title`')
+    expect(literal.code).toContain(`locale.t('contentToc')`)
+
+    const resolved = run(`<template>
+  <component :is="resolveComponent('UContentToc')" />
+</template>
+`)
+    expect(resolved.code).toContain(`resolveComponent('UPageToc')`)
+
+    const jsxNamespace = run(`import * as C from '#components'
+export default () => <C.UContentToc />
+`, 'components/Toc.tsx')
+    expect(jsxNamespace.reports.map(report => report.message)).toContain('`UContentToc` is now `UPageToc`')
+
+    const jsx = run(`import { UContentToc } from '#components'
+export default () => <UContentToc links={[]}></UContentToc>
+`, 'components/Toc.tsx')
+    expect(jsx.code).toContain('<UPageToc links={[]}></UPageToc>')
+
+    const reexport = run(`export { UContentToc as Toc, UContentSurround } from '#components'
+`, 'components/index.ts')
+    expect(reexport.code).toContain(`export { UPageToc as Toc, UPageSurround as UContentSurround } from '#components'`)
+
+    const variants = run(`<template>
+  <UTheme :variants="{ contentToc: { color: 'neutral' } }" />
+</template>
+`)
+    expect(variants.code).toContain(`:variants="{ pageToc: { color: 'neutral' } }"`)
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Link = UI.ContentTocLink
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UContentToc" />
+</template>
+`)
+    expect(namespace.reports.map(report => [report.line, report.message])).toEqual([
+      [4, '`ContentTocLink` is now `PageTocLink`'],
+      [9, '`UContentToc` is now `UPageToc`']
+    ])
+
+    const bound = run(`export default defineAppConfig({
+  ui: { contentToc: tocTheme }
+})
+`, 'app.config.ts')
+    expect(bound.code).toContain('ui: { pageToc: tocTheme }')
+
+    const extended = run(`export default extendLocale(en, {
+  messages: { contentToc: { title: 'Contents' } }
+})
+`, 'locale.ts')
+    expect(extended.code).toContain(`messages: { pageToc: { title: 'Contents' } }`)
   })
 })

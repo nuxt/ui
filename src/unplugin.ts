@@ -35,7 +35,7 @@ type AppConfigUI = {
   unstyled?: boolean
 } & TVConfig<typeof ui & CustomThemes>
 
-export interface NuxtUIOptions extends Omit<ModuleOptions, 'fonts' | 'colorMode' | 'content' | 'eslint'> {
+export interface NuxtUIOptions extends Omit<ModuleOptions, 'fonts' | 'colorMode' | 'eslint'> {
   /** Whether to generate declaration files for auto-imported components and composables, and `ui.d.ts` for the colors you add. */
   dts?: boolean
   /**

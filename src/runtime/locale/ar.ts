@@ -76,9 +76,6 @@ export default defineLocale<Messages>({
       noMatch: 'لا توجد نتائج مطابقة',
       results: 'النتائج'
     },
-    contentToc: {
-      title: 'في هذه الصفحة'
-    },
     dropdownMenu: {
       filterPlaceholder: 'بحث…',
       noMatch: 'لا توجد نتائج مطابقة'
@@ -149,6 +146,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'إغلاق الشريط الجانبي',
       open: 'فتح الشريط الجانبي'
+    },
+    pageToc: {
+      title: 'في هذه الصفحة'
     },
     pagination: {
       first: 'الصفحة الأولى',

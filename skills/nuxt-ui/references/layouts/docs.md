@@ -18,11 +18,11 @@ UApp
 ├── UMain
 │   └── NuxtLayout (docs)
 │       └── UPage
-│           ├── #start → UPageAside → UContentNavigation
+│           ├── #start → UPageAside → UNavigationAccordion
 │           └── NuxtPage
 │               ├── UPageHeader
-│               ├── UPageBody → ContentRenderer + UContentSurround
-│               └── #end → UContentToc
+│               ├── UPageBody → ContentRenderer + UPageSurround
+│               └── #end → UPageToc
 ├── UFooter
 └── AppSearch → UModal + UCommandPalette
 ```
@@ -151,7 +151,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :navigation="navigation" />
       </UPageAside>
     </template>
 
@@ -186,11 +186,11 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
       <USeparator />
 
-      <UContentSurround :surround="surround" />
+      <UPageSurround :surround="surround" />
     </UPageBody>
 
     <template #end>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
@@ -209,8 +209,8 @@ The outer `UPage` in the layout handles the **left sidebar**. The inner `UPage` 
 
 - `UPage` — multi-column grid with `#start`, `#default`, `#end` slots
 - `UPageAside` — sticky sidebar wrapper (visible from `lg` breakpoint)
-- `UContentNavigation` — sidebar navigation tree from Nuxt Content
-- `UContentToc` — table of contents from page headings
-- `UContentSurround` — prev/next links
+- `UNavigationAccordion` — sidebar navigation tree from Nuxt Content
+- `UPageToc` — table of contents from page headings
+- `UPageSurround` — prev/next links
 - `UModal` + `UCommandPalette` — search
 - `UPageAnchors` — simpler alternative to full TOC

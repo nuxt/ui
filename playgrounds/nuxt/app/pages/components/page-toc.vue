@@ -2,7 +2,7 @@
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
 
-import theme from '#build/ui/content/content-toc'
+import theme from '#build/ui/page-toc'
 
 const highlight = ref(true)
 const color = ref(theme.defaultVariants.color)
@@ -127,7 +127,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   <div class="w-full flex flex-col lg:grid lg:grid-cols-10 lg:gap-10">
     <Markdown :value="value" :components="proseComponents" class="lg:col-span-8 max-w-xl mx-auto text-muted" />
 
-    <UContentToc
+    <UPageToc
       :links="links"
       :highlight="highlight"
       :color="color"
@@ -140,6 +140,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
         <Placeholder class="h-32" />
       </template>
-    </UContentToc>
+    </UPageToc>
   </div>
 </template>

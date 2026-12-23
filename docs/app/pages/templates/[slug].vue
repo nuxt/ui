@@ -81,7 +81,7 @@ provide('scrolled', scrolled)
 
       <template #end>
         <div>
-          <UContentToc
+          <UPageToc
             :links="page.body.toc?.links"
             class="z-2 lg:hidden mx-0!"
           />
