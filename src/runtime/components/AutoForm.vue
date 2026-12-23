@@ -140,7 +140,7 @@ function fieldFromJsonSchema(name: string, property: JsonSchema, required: boole
     label: property.title ?? node.title ?? humanize(name),
     description: property.description ?? node.description,
     required: required || undefined,
-    defaultValue: property.default ?? node.default
+    defaultValue: property.default !== undefined ? property.default : node.default
   }
 
   if (Array.isArray(values)) {
