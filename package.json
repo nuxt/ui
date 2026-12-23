@@ -254,7 +254,6 @@
     "@tiptap/starter-kit": "^3",
     "@tiptap/suggestion": "^3",
     "@tiptap/vue-3": "^3",
-    "ai": "^6 || ^7",
     "eslint-plugin-better-tailwindcss": "^4.10",
     "joi": "^18",
     "superstruct": "^2",
@@ -328,9 +327,6 @@
       "optional": true
     },
     "@tiptap/vue-3": {
-      "optional": true
-    },
-    "ai": {
       "optional": true
     },
     "eslint-plugin-better-tailwindcss": {

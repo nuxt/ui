@@ -2,32 +2,17 @@
 <script lang="ts">
 import type { ComponentPublicInstance, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { UIDataTypes, UIMessage, UITools, ChatStatus } from 'ai'
 import theme from '../theme/chat-messages'
 import type { ButtonProps } from './Button.vue'
 import type { ChatMessageProps, ChatMessageSlots } from './ChatMessage.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
+import type { ChatMessage, ChatStatus } from '../types/chat'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatMessages = ComponentConfig<typeof theme, AppConfig, 'chatMessages'>
 
-type MessageBase<T extends UIMessage[]>
-  = T[number] extends UIMessage<infer M, infer D, infer U>
-    ? UIMessage<M, D, U>
-    : UIMessage<unknown, UIDataTypes, UITools>
-
-type PropsBase<T extends UIMessage[]>
-  = MessageBase<T> extends UIMessage<infer M, infer D, infer U>
-    ? ChatMessageProps<M, D, U>
-    : never
-
-type SlotsBase<T extends UIMessage[]>
-  = MessageBase<T> extends UIMessage<infer M, infer D, infer U>
-    ? ChatMessageSlots<M, D, U>
-    : never
-
-export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
+export interface ChatMessagesProps<T extends readonly ChatMessage[] = ChatMessage[]> {
   messages?: T
   status?: ChatStatus
   /**
@@ -56,12 +41,12 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
    * The `user` messages props.
    * `{ side: 'end', variant: 'soft' }`{lang="ts-type"}
    */
-  user?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
+  user?: Pick<ChatMessageProps<T[number]>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
   /**
    * The `assistant` messages props.
    * `{ side: 'start', variant: 'naked' }`{lang="ts-type"}
    */
-  assistant?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
+  assistant?: Pick<ChatMessageProps<T[number]>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'ui' | 'color'>
   /**
    * Render the messages in a compact style.
    * @defaultValue false
@@ -77,7 +62,7 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
   ui?: ChatMessages['slots']
 }
 
-export type ChatMessagesSlots<T extends UIMessage[] = UIMessage[]> = {
+export type ChatMessagesSlots<T extends readonly ChatMessage[] = ChatMessage[]> = {
   default?(props: { registerMessageRef: (id: string, element: ComponentPublicInstance | null) => void }): VNode[]
   indicator?(props: { ui: ChatMessages['ui'] }): VNode[]
   viewport?(props: { ui: ChatMessages['ui'], onClick: () => void }): VNode[]
@@ -86,14 +71,14 @@ export type ChatMessagesSlots<T extends UIMessage[] = UIMessage[]> = {
    */
   footer?(props?: {}): VNode[]
 } & {
-  [K in keyof ChatMessageSlots]?: NonNullable<SlotsBase<T>[K]> extends (props: infer P) => VNode[]
-    ? (props: P & { message: MessageBase<T>, streaming: boolean }) => VNode[]
+  [K in keyof ChatMessageSlots]?: NonNullable<ChatMessageSlots<T[number]>[K]> extends (props: infer P) => VNode[]
+    ? (props: P & { message: T[number], streaming: boolean }) => VNode[]
     : never
 }
 
 </script>
 
-<script setup lang="ts" generic="T extends UIMessage[] = UIMessage[]">
+<script setup lang="ts" generic="T extends readonly ChatMessage[] = ChatMessage[]">
 import { ref, computed, watch, nextTick, toRef, readonly, onMounted, onBeforeUnmount } from 'vue'
 import { Presence } from 'reka-ui'
 import { defu } from 'defu'
@@ -133,10 +118,20 @@ function showIndicator() {
 }
 
 // Only the last message streams, and nothing does once the chat is stopped
-function isMessageStreaming(message: UIMessage) {
+function isMessageStreaming(message: ChatMessage) {
   if (props.status !== 'submitted' && props.status !== 'streaming') return false
 
   return message.id === props.messages?.[props.messages.length - 1]?.id
+}
+
+// A message can hold its own `avatar` or `side`, the rest of what a library puts on it (like a `createdAt`) isn't an attribute of the element
+const messageKeys = ['id', 'role', 'parts', 'metadata', 'content', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'class', 'ui']
+
+function getMessageProps(message: ChatMessage) {
+  return {
+    ...(message.role === 'user' ? userProps.value : assistantProps.value),
+    ...Object.fromEntries(Object.entries(message).filter(([key]) => messageKeys.includes(key)))
+  } as ChatMessageProps
 }
 
 const { t } = useLocale()
@@ -439,7 +434,7 @@ defineExpose({
       <template v-for="message in props.messages" :key="message.id">
         <UChatMessage
           v-if="message.parts?.length"
-          v-bind="{ ...(message.role === 'user' ? userProps : assistantProps), ...message }"
+          v-bind="getMessageProps(message)"
           :ref="el => registerMessageRef(message.id, el as ComponentPublicInstance)"
           :compact="props.compact"
         >

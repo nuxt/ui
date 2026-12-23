@@ -25,6 +25,7 @@ import useScrollShadowComposable from './migrations/usescrollshadow-composable'
 import useResizableComposable from './migrations/useresizable-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
+import chatMessageTypes from './migrations/chat-message-types'
 import chatPalette from './migrations/chat-palette'
 import renamedComponents from './migrations/renamed-components'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
@@ -115,6 +116,7 @@ export const migrations: Migration[] = [
   dashboardComponents,
   contentSearch,
   chatPalette,
+  chatMessageTypes,
   pageGridsAndLists,
   pageLinksAndAnchors,
   pageLogos,

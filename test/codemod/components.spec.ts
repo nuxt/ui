@@ -1197,6 +1197,41 @@ const Palette = resolveComponent('u-chat-palette')
     ])
   })
 
+  it('wraps the arguments of the chat message types in `UIMessage`', () => {
+    const code = `import type { ChatMessageProps, ChatMessageSlots as Slots } from '@nuxt/ui'
+
+type Props = ChatMessageProps<Meta, Parts, Tools>
+type Message = Slots<Meta>
+type Plain = ChatMessageProps
+export interface Own extends ChatMessageProps<Meta> {}
+`
+    const migrated = `import type { UIMessage } from 'ai'
+import type { ChatMessageProps, ChatMessageSlots as Slots } from '@nuxt/ui'
+
+type Props = ChatMessageProps<UIMessage<Meta, Parts, Tools>>
+type Message = Slots<UIMessage<Meta>>
+type Plain = ChatMessageProps
+export interface Own extends ChatMessageProps<UIMessage<Meta>> {}
+`
+    expect(run(code, 'chat.ts').code).toBe(migrated)
+    expect(run(migrated, 'chat.ts').code).toBe(migrated)
+  })
+
+  it('reuses the `UIMessage` of the AI SDK, reports one of the app', () => {
+    expect(run(`import type * as UI from '@nuxt/ui'
+import type { UIMessage as Message } from 'ai'
+type Props = UI.ChatMessageProps<Meta>
+`, 'chat.ts').code).toContain('type Props = UI.ChatMessageProps<Message<Meta>>')
+
+    const own = `import type { ChatMessageProps } from '@nuxt/ui'
+import type { UIMessage } from './types'
+type Props = ChatMessageProps<Meta>
+`
+    const { code, reports } = run(own, 'chat.ts')
+    expect(code).toBe(own)
+    expect(reports.map(report => [report.section, report.line])).toEqual([['chat-message-types', 3]])
+  })
+
   it('gives the PageList advice in every report', () => {
     const { reports } = run(`<script setup lang="ts">
 import * as Components from '#components'

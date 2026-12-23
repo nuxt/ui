@@ -1,0 +1,74 @@
+import type { Context, Node } from '../ast'
+import { expressions, record, report, walk } from '../ast'
+import type { Migration } from '..'
+import { importsFrom, localNames } from '../imports'
+
+const SECTION = 'chat-message-types'
+
+const TYPES = ['ChatMessageProps', 'ChatMessageSlots']
+const SOURCE = /^(?:@nuxt\/ui|#ui)(?:\/|$)/
+
+/** The local name of the AI SDK `UIMessage`, if the file imports it. */
+function uiMessageName(ctx: Context): string | undefined {
+  return [...localNames(ctx, /^ai$/, ['UIMessage']).named.keys()][0]
+}
+
+/** Whether the file declares or imports a `UIMessage` of its own. */
+function takesName(ctx: Context): boolean {
+  return ctx.scripts.some(script => script.body.some((statement: Node) => {
+    const declaration = statement.type.startsWith('Export') ? statement.declaration ?? statement : statement
+    return declaration.id?.name === 'UIMessage' || (statement.type === 'ImportDeclaration' && statement.specifiers.some((specifier: Node) => specifier.local.name === 'UIMessage'))
+  }))
+}
+
+/** `ChatMessageProps` and `ChatMessageSlots` take the message type: `<M, D, T>` becomes `<UIMessage<M, D, T>>`. */
+function run(ctx: Context) {
+  const { named, namespaces } = localNames(ctx, SOURCE, TYPES)
+  if (!named.size && !namespaces.size) return
+
+  const nodes: Node[] = []
+  for (const expression of expressions(ctx)) {
+    walk(expression, (node: Node) => {
+      // `expression` in `interface Props extends ChatMessageProps<M> {}`
+      const name = node.type === 'TSTypeReference' ? node.typeName : ['TSExpressionWithTypeArguments', 'TSInterfaceHeritage'].includes(node.type) ? node.expression : undefined
+      if (!name || !(node.typeParameters ?? node.typeArguments)?.params.length) return
+      const isType = name.type === 'Identifier'
+        ? named.has(name.name)
+        : name.type === 'TSQualifiedName'
+          ? namespaces.has(name.left.name) && TYPES.includes(name.right.name)
+          : name.type === 'MemberExpression' && namespaces.has(name.object.name) && TYPES.includes(name.property.name)
+      if (isType) nodes.push(node)
+    })
+  }
+
+  const local = uiMessageName(ctx)
+  // Migrated already
+  const pending = nodes.filter((node) => {
+    const [first] = (node.typeParameters ?? node.typeArguments).params
+    return !(local && first.type === 'TSTypeReference' && first.typeName.name === local)
+  })
+  if (!pending.length) return
+
+  if (!local && takesName(ctx)) {
+    for (const node of pending) report(ctx, SECTION, node.start, 'This type takes the message type now, wrap its arguments in the `UIMessage` of the AI SDK')
+    return
+  }
+
+  for (const node of pending) {
+    const { params } = node.typeParameters ?? node.typeArguments
+    ctx.s.appendRight(params[0].start, `${local ?? 'UIMessage'}<`)
+    ctx.s.appendLeft(params.at(-1).end, '>')
+  }
+  if (!local) {
+    const statement = importsFrom(ctx, SOURCE)[0]
+    const source = ctx.code.slice(statement.start, statement.end)
+    const quote = source.includes('"') ? '"' : '\''
+    ctx.s.appendLeft(statement.start, `import type { UIMessage } from ${quote}ai${quote}${source.endsWith(';') ? ';' : ''}\n`)
+  }
+  record(ctx, SECTION, pending.length)
+}
+
+export default {
+  section: SECTION,
+  run
+} satisfies Migration

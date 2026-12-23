@@ -1,16 +1,24 @@
-import type { FileUIPart, UIMessage } from 'ai'
+import type { ChatMessage } from '../types/chat'
+import { getPartText } from './chat'
+
+export interface FileUIPart {
+  type: 'file'
+  mediaType: string
+  filename?: string
+  url: string
+}
 
 /**
- * Extracts and concatenates all text parts from a UIMessage.
+ * Extracts and concatenates all text parts from a message.
  *
  * @warning Do not use the output directly with MDC or v-html for user messages,
  * as this can lead to XSS vulnerabilities. For rendering, iterate over message.parts
  * and only render assistant messages with MDC.
  */
-export function getTextFromMessage(message: UIMessage) {
+export function getTextFromMessage(message: ChatMessage) {
   return message.parts
     .filter(part => part.type === 'text')
-    .map(part => part.text)
+    .map(getPartText)
     .join('')
 }
 
@@ -19,9 +27,12 @@ export function getTextFromMessage(message: UIMessage) {
  *
  * Pass the `streaming` slot prop of `UChatMessages` so parts stop streaming when the chat is stopped,
  * the AI SDK leaves their state untouched on abort.
+ *
+ * Pass the `message` too when its parts have no `state`, like the ones of TanStack AI: only its last part streams.
  */
-export function isPartStreaming(part: { state?: string }, streaming?: boolean): boolean {
+export function isPartStreaming(part: { type?: string, state?: string }, streaming?: boolean, message?: Pick<ChatMessage, 'parts'>): boolean {
   if (streaming === false) return false
+  if (part.state === undefined) return !!streaming && !!message && message.parts.at(-1) === part
 
   return part.state === 'streaming'
 }
@@ -30,7 +41,7 @@ export function isPartStreaming(part: { state?: string }, streaming?: boolean): 
  * Checks if a tool part is still streaming (hasn't reached a terminal state
  * and isn't paused waiting for a user approval).
  *
- * Terminal states are `output-available`, `output-error`, and `output-denied`,
+ * Terminal states are `output-available`, `output-error`, and `output-denied` for the AI SDK, `complete` and `error` for TanStack AI,
  * `approval-requested` is a paused state, and a denied `approval-responded` won't run.
  *
  * Pass the `streaming` slot prop of `UChatMessages` so tools stop streaming when the chat is stopped.
@@ -42,7 +53,7 @@ export function isToolStreaming(part: { state: string, approval?: { approved?: b
     return part.approval?.approved !== false
   }
 
-  return !['approval-requested', 'output-available', 'output-error', 'output-denied'].includes(part.state)
+  return !['approval-requested', 'output-available', 'output-error', 'output-denied', 'complete', 'error'].includes(part.state)
 }
 
 /**
@@ -73,9 +84,9 @@ export function toFileUIParts(files: File[]): Promise<FileUIPart[]> {
  * @deprecated Use `isPartStreaming` instead.
  */
 export function isReasoningStreaming(
-  message: UIMessage,
+  message: ChatMessage,
   partIndex: number,
-  chat: { status: string, messages: UIMessage[] }
+  chat: { status: string, messages: ChatMessage[] }
 ): boolean {
   if (chat.status !== 'streaming') return false
   if (message.id !== chat.messages.at(-1)?.id) return false

@@ -1,16 +1,24 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { UIDataTypes, UIMessage, UITools, FileUIPart, TextUIPart } from 'ai'
 import theme from '../theme/chat-message'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { IconProps } from './Icon.vue'
+import type { ChatMessage as Message, ChatMessagePart } from '../types/chat'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatMessage = ComponentConfig<typeof theme, AppConfig, 'chatMessage'>
 
-export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIDataTypes = UIDataTypes, TTools extends UITools = UITools> extends UIMessage<TMetadata, TDataParts, TTools> {
+type MessageData<T extends Message> = Pick<T, 'id' | 'role' | 'parts' | 'metadata'>
+
+type FilePart<T extends ChatMessagePart> = string extends T['type'] ? T : Extract<T, { type: 'file' | 'image' | 'audio' | 'video' | 'document' }>
+
+export interface ChatMessageProps<T extends Message = Message> {
+  id: T['id']
+  role: T['role']
+  parts: T['parts']
+  metadata?: T['metadata']
   /**
    * The element or component this component should render as.
    * @defaultValue 'article'
@@ -38,7 +46,7 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
    * The `label` will be used in a tooltip and as the button's `aria-label`.
    * `{ size: 'xs', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
    */
-  actions?: (Omit<ButtonProps, 'onClick'> & { onClick?: (e: MouseEvent, message: UIMessage<TMetadata, TDataParts, TTools>) => void })[]
+  actions?: (Omit<ButtonProps, 'onClick'> & { onClick?: (e: MouseEvent, message: MessageData<T>) => void })[]
   /**
    * Render the message in a compact style.
    * @defaultValue false
@@ -53,47 +61,44 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
   ui?: ChatMessage['slots']
 }
 
-export interface ChatMessageSlots<TMetadata = unknown, TDataParts extends UIDataTypes = UIDataTypes, TTools extends UITools = UITools> {
-  header?(props: UIMessage<TMetadata, TDataParts, TTools>): VNode[]
-  leading?(props: UIMessage<TMetadata, TDataParts, TTools> & { avatar: ChatMessageProps<TMetadata, TDataParts, TTools>['avatar'], ui: ChatMessage['ui'] }): VNode[]
-  files?(props: Omit<UIMessage<TMetadata, TDataParts, TTools>, 'parts'> & { parts: FileUIPart[] }): VNode[]
-  body?(props: UIMessage<TMetadata, TDataParts, TTools>): VNode[]
-  content?(props: UIMessage<TMetadata, TDataParts, TTools> & { content?: string }): VNode[]
+export interface ChatMessageSlots<T extends Message = Message> {
+  header?(props: MessageData<T>): VNode[]
+  leading?(props: MessageData<T> & { avatar: ChatMessageProps<T>['avatar'], ui: ChatMessage['ui'] }): VNode[]
+  files?(props: Omit<MessageData<T>, 'parts'> & { parts: FilePart<T['parts'][number]>[] }): VNode[]
+  body?(props: MessageData<T>): VNode[]
+  content?(props: MessageData<T> & { content?: string }): VNode[]
   /**
    * Render each part of the message, parts the slot doesn't render fall back to the default output.
    * Ignored when the `content` slot is used.
    */
-  part?(props: { part: UIMessage<TMetadata, TDataParts, TTools>['parts'][number], index: number, message: UIMessage<TMetadata, TDataParts, TTools> }): VNode[]
-  actions?(props: UIMessage<TMetadata, TDataParts, TTools> & { actions: ChatMessageProps<TMetadata, TDataParts, TTools>['actions'] }): VNode[]
+  part?(props: { part: T['parts'][number], index: number, message: MessageData<T> }): VNode[]
+  actions?(props: MessageData<T> & { actions: ChatMessageProps<T>['actions'] }): VNode[]
 }
 </script>
 
-<script setup lang="ts" generic="TMetadata, TDataParts extends UIDataTypes, TTools extends UITools">
+<script setup lang="ts" generic="TPart extends ChatMessagePart, TMetadata">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { omit } from '../utils'
+import { getPartText, isFilePart } from '../utils/chat'
 import { tv } from '../utils/tv'
 import UButton from './Button.vue'
 import UTooltip from './Tooltip.vue'
 import UAvatar from './Avatar.vue'
 import UIcon from './Icon.vue'
 
-const _props = withDefaults(defineProps<ChatMessageProps<TMetadata, TDataParts, TTools>>(), {
+const _props = withDefaults(defineProps<ChatMessageProps<Message<TPart, TMetadata>>>(), {
   as: 'article'
 })
-const slots = defineSlots<ChatMessageSlots<TMetadata, TDataParts, TTools>>()
+const slots = defineSlots<ChatMessageSlots<Message<TPart, TMetadata>>>()
 
-const props = useComponentProps<ChatMessageProps<TMetadata, TDataParts, TTools>>('chatMessage', _props, theme)
+const props = useComponentProps<ChatMessageProps<Message<TPart, TMetadata>>>('chatMessage', _props, theme)
 
 const overrides = useComponentOverrides((ui: ChatMessage['AppConfig']['ui']) => ui.chatMessage)
 
-function isTextPart(part: { type: string }): part is TextUIPart {
-  return part.type === 'text'
-}
-
-const fileParts = computed(() => props.parts?.filter((part): part is FileUIPart => part.type === 'file') ?? [])
-const textParts = computed(() => props.parts?.filter(isTextPart) ?? [])
+const fileParts = computed(() => (props.parts?.filter(isFilePart) ?? []) as FilePart<TPart>[])
+const textParts = computed(() => props.parts?.filter(part => part.type === 'text') ?? [])
 
 const hasContent = computed(() => !!props.content || !!textParts.value.length || !!slots.content || (!!slots.part && !!props.parts?.length))
 
@@ -135,7 +140,7 @@ const ui = computed(() => tv(theme, overrides.value)({
               <template v-if="!!slots.part && props.parts?.length">
                 <template v-for="(part, index) in props.parts" :key="`${props.id}-${part.type}-${index}`">
                   <slot name="part" :part="part" :index="index" :message="messageProps">
-                    <span v-if="isTextPart(part)" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ part.text }}</span>
+                    <span v-if="part.type === 'text'" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ getPartText(part) }}</span>
                   </slot>
                 </template>
               </template>
@@ -143,7 +148,7 @@ const ui = computed(() => tv(theme, overrides.value)({
                 {{ props.content }}
               </template>
               <template v-else>
-                <span v-for="(part, index) in textParts" :key="`${props.id}-${part.type}-${index}`" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ part.text }}</span>
+                <span v-for="(part, index) in textParts" :key="`${props.id}-${part.type}-${index}`" data-slot="chat-message-text" :class="ui.text({ class: props.ui?.text })">{{ getPartText(part) }}</span>
               </template>
             </slot>
           </div>

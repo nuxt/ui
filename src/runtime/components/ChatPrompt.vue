@@ -1,11 +1,11 @@
 <script lang="ts">
 import type { ComponentPublicInstance, VNode } from 'vue'
-import type { ChatStatus, UIMessage } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/chat-prompt'
 import type { IconProps } from './Icon.vue'
 import type { TextareaProps, TextareaSlots } from './Textarea.vue'
 import type { ChatAttachmentProps } from './ChatAttachment.vue'
+import type { ChatMessage, ChatStatus } from '../types/chat'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatPrompt = ComponentConfig<typeof theme, AppConfig, 'chatPrompt'>
@@ -75,7 +75,7 @@ export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus
   ui?: ChatPrompt['slots'] & TextareaProps['ui']
 }
 
-export interface ChatPromptEmits<T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem> {
+export interface ChatPromptEmits<T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem> {
   submit: [event: Event]
   close: [event: Event]
   /**
@@ -88,7 +88,7 @@ export interface ChatPromptEmits<T extends ChatPromptQueueItem | UIMessage = Cha
   remove: [item: T]
 }
 
-export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem> extends TextareaSlots {
+export interface ChatPromptSlots<T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem> extends TextareaSlots {
   header?(props?: {}): VNode[]
   /**
    * Replace the queued messages rendered above the textarea when using `queue`.
@@ -106,7 +106,7 @@ export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = Cha
 }
 </script>
 
-<script setup lang="ts" generic="T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem">
+<script setup lang="ts" generic="T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem">
 import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useElementSize } from '@vueuse/core'
@@ -286,11 +286,11 @@ function takeQueued(index: number) {
 }
 
 // A queued message is either one the prompt queued or a message from the AI SDK, which holds parts
-type QueuedMessage = Partial<ChatPromptQueueItem> & Partial<Pick<UIMessage, 'parts'>>
+type QueuedMessage = Partial<ChatPromptQueueItem> & Partial<Pick<ChatMessage, 'parts'>>
 
 function getQueuedText(item: T) {
   const queued = item as QueuedMessage
-  return queued.text ?? (queued.parts ? getTextFromMessage(item as UIMessage) : '')
+  return queued.text ?? (queued.parts ? getTextFromMessage(item as ChatMessage) : '')
 }
 
 function getQueuedFiles(item: T) {

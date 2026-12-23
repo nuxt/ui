@@ -9,7 +9,7 @@ links:
     target: _blank
 ---
 
-Nuxt UI provides a set of components designed to build AI-powered chat interfaces. They work with the [Vercel AI SDK](https://ai-sdk.dev/) for streaming responses, reasoning, tool calling, and more.
+Nuxt UI provides a set of components designed to build AI-powered chat interfaces. They work with the [Vercel AI SDK](https://ai-sdk.dev/), [TanStack AI](#with-tanstack-ai) or your own messages, for streaming responses, reasoning, tool calling, and more.
 
 ::callout{icon="i-simple-icons-github"}
 Check out the [`Nuxt`](https://github.com/nuxt-ui-templates/chat) and [`Vue`](https://github.com/nuxt-ui-templates/chat-vue) AI Chat templates on GitHub for production-ready implementations.
@@ -34,7 +34,7 @@ Follow the **How to Build an AI Chatbot** guide to build a full app with chat hi
 
 ## Installation
 
-The Chat components are designed to be used with the [Vercel AI SDK](https://ai-sdk.dev/), specifically the [`Chat`](https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-chat) class for managing chat state and streaming responses. The examples on this page target AI SDK v7.
+The Chat components don't depend on a library. Most examples use the [Vercel AI SDK](https://ai-sdk.dev/), specifically the [`Chat`](https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-chat) class for managing chat state and streaming responses, and target its v7.
 
 Install the required dependencies:
 
@@ -358,3 +358,111 @@ html.dark .shiki span {
 ::
 
 To let users send messages while a response streams, see the [ChatPrompt](/docs/components/chat-prompt#with-queued-messages) queue example.
+
+## With TanStack AI
+
+The messages and the status of [TanStack AI](https://tanstack.com/ai) also work as they are. Install it with the adapter of your provider:
+
+::code-group{sync="pm"}
+
+```bash [pnpm]
+pnpm add @tanstack/ai @tanstack/ai-vue @tanstack/ai-anthropic
+```
+
+```bash [yarn]
+yarn add @tanstack/ai @tanstack/ai-vue @tanstack/ai-anthropic
+```
+
+```bash [npm]
+npm install @tanstack/ai @tanstack/ai-vue @tanstack/ai-anthropic
+```
+
+```bash [bun]
+bun add @tanstack/ai @tanstack/ai-vue @tanstack/ai-anthropic
+```
+
+::
+
+Stream the response from your server endpoint:
+
+```ts [server/api/chat.post.ts]
+import { defineEventHandler, readBody } from 'nuxt/server'
+import { chat, chatParamsFromRequestBody, toServerSentEventsResponse } from '@tanstack/ai'
+import { anthropicText } from '@tanstack/ai-anthropic'
+
+export default defineEventHandler(async (event) => {
+  const { messages, threadId, runId } = await chatParamsFromRequestBody(await readBody(event))
+
+  const stream = chat({
+    adapter: anthropicText('claude-sonnet-5-5'),
+    messages,
+    threadId,
+    runId
+  })
+
+  return toServerSentEventsResponse(stream)
+})
+```
+
+Then render its parts in the `#part` slot, where they keep their own types:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useChat, fetchServerSentEvents } from '@tanstack/ai-vue'
+import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
+
+const input = ref('')
+
+const { messages, status, sendMessage, reload, stop } = useChat({
+  threadId: 'support',
+  connection: fetchServerSentEvents('/api/chat')
+})
+
+function onSubmit() {
+  sendMessage(input.value)
+
+  input.value = ''
+}
+</script>
+
+<template>
+  <UChatMessages
+    :messages="messages"
+    :status="status"
+  >
+    <template #part="{ part, message, streaming }">
+      <UChatReasoning
+        v-if="part.type === 'thinking'"
+        :text="part.content"
+        :streaming="isPartStreaming(part, streaming, message)"
+      >
+        {{ part.content }}
+      </UChatReasoning>
+
+      <UChatTool
+        v-else-if="part.type === 'tool-call'"
+        :text="part.name"
+        :streaming="isToolStreaming(part, streaming)"
+        :error="part.state === 'error'"
+      />
+    </template>
+  </UChatMessages>
+
+  <UChatPrompt
+    v-model="input"
+    :status="status"
+    @submit="onSubmit"
+  >
+    <UChatPromptSubmit
+      :status="status"
+      @stop="stop()"
+      @reload="reload()"
+    />
+  </UChatPrompt>
+</template>
+```
+
+::note
+TanStack AI doesn't set a `state` on text and thinking parts. Pass the `message` to `isPartStreaming` so only its last part streams.
+::
