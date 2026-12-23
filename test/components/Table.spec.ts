@@ -803,6 +803,29 @@ describe('Table', () => {
     offsetHeight.mockRestore()
   })
 
+  it('keeps the space of skipped rows when `rangeExtractor` returns non-contiguous indexes', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data,
+        virtualize: {
+          observeElementRect: (_, cb) => cb({ width: 1000, height: 500 }),
+          estimateSize: 40,
+          measureElement: () => 40,
+          // e.g. a row kept rendered while dragged far from the visible window
+          rangeExtractor: () => [0, 3]
+        }
+      },
+      attachTo: document.body
+    })
+    await flushPromises()
+
+    const rows = wrapper.findAll('tbody tr')
+
+    expect(rows.map(row => row.attributes('data-index') ?? row.attributes('style'))).toEqual(['0', 'height: 80px;', '3', 'height: 40px;'])
+
+    wrapper.unmount()
+  })
+
   it('does not re-render virtualized rows when the visible range is unchanged', async () => {
     const renderCell = vi.fn(() => 'cell')
     let onScroll: ((offset: number, isScrolling: boolean) => void) | undefined

@@ -501,6 +501,12 @@ const virtualItems = computed(() => virtualizer ? virtualizer.value.getVirtualIt
 // `start`/`end` include `scrollMargin`; exclude it from the spacers so the rows sit inline below preceding content.
 const virtualPaddingTop = computed(() => (virtualItems.value[0]?.start ?? 0) - scrollMargin.value)
 
+// A custom `rangeExtractor` may return non-contiguous indexes (e.g. to keep a focused or dragged row rendered): fill the space of skipped rows.
+const virtualGaps = computed(() => virtualItems.value.map((item, position) => {
+  const previous = virtualItems.value[position - 1]
+  return previous && item.index > previous.index + 1 ? item.start - previous.end : 0
+}))
+
 const virtualPaddingBottom = computed(() => {
   if (!virtualizer || !virtualItems.value.length) return 0
   return virtualizer.value.getTotalSize() - (virtualItems.value[virtualItems.value.length - 1]?.end ?? 0) + scrollMargin.value
@@ -778,7 +784,10 @@ defineExpose({
             <tr v-if="virtualPaddingTop > 0" :style="{ height: `${virtualPaddingTop}px` }" aria-hidden="true">
               <td :colspan="tableApi.getVisibleLeafColumns().length" />
             </tr>
-            <template v-for="virtualRow in virtualItems" :key="centerRows[virtualRow.index]?.id ?? `virtual-${virtualRow.index}`">
+            <template v-for="(virtualRow, position) in virtualItems" :key="centerRows[virtualRow.index]?.id ?? `virtual-${virtualRow.index}`">
+              <tr v-if="virtualGaps[position]! > 0" :style="{ height: `${virtualGaps[position]}px` }" aria-hidden="true">
+                <td :colspan="tableApi.getVisibleLeafColumns().length" />
+              </tr>
               <ReuseRowTemplate
                 v-if="centerRows[virtualRow.index]"
                 :row="centerRows[virtualRow.index]!"
