@@ -628,6 +628,19 @@ describe('InputMenu', () => {
       expect(by).not.toHaveBeenCalled()
     })
 
+    test('does not compare the autocomplete items when switching to combobox mode', async () => {
+      const errorHandler = vi.fn()
+      const by = (a: any, b: any) => a.code.toLowerCase() === b.code.toLowerCase()
+      const wrapper = mount(InputMenu, {
+        props: { items: [{ label: 'Apple' }], by, mode: 'autocomplete', modelValue: 'Ap' } as any,
+        global: { config: { errorHandler } }
+      })
+
+      await wrapper.setProps({ mode: 'combobox', items: [], modelValue: { code: 'c', label: 'Cherry' } })
+      expect(errorHandler).not.toHaveBeenCalled()
+      expect(wrapper.find('input').element.value).toBe('Cherry')
+    })
+
     test('forgets the items when switching to autocomplete mode', async () => {
       const wrapper = mount(InputMenu, {
         props: { ...baseProps, modelValue: 1 },

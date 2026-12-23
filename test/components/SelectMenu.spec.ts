@@ -836,6 +836,31 @@ describe('SelectMenu', () => {
       expect(wrapper.text()).toBe('Berlin')
     })
 
+    describe('with a by function that throws on other items', () => {
+      const byCode = (a: any, b: any) => a.code.toLowerCase() === b.code.toLowerCase()
+      const bySku = (a: any, b: any) => a.sku.toLowerCase() === b.sku.toLowerCase()
+      const props = { items: [{ code: 'a', label: 'Apple' }], by: byCode, modelValue: { code: 'a' } } as any
+
+      test('ignores the remembered items when items change', async () => {
+        const errorHandler = vi.fn()
+        const wrapper = mount(SelectMenu, { props, global: { config: { errorHandler } } })
+        expect(wrapper.text()).toBe('Apple')
+
+        await wrapper.setProps({ modelValue: undefined })
+        await wrapper.setProps({ items: [{ sku: 'x', label: 'Xylo' }], by: bySku })
+        expect(errorHandler).not.toHaveBeenCalled()
+      })
+
+      test('ignores the remembered items when displaying the label', async () => {
+        const errorHandler = vi.fn()
+        const wrapper = mount(SelectMenu, { props, global: { config: { errorHandler } } })
+
+        await wrapper.setProps({ items: [{ sku: 'x', label: 'Xylo' }], by: bySku, modelValue: { sku: 'y', label: 'Yuzu' } })
+        expect(errorHandler).not.toHaveBeenCalled()
+        expect(wrapper.text()).toBe('Yuzu')
+      })
+    })
+
     describe('when selecting resets a custom search', () => {
       // Like a remote search: the picked item is not in the `items` of an empty search term.
       function mountSearch(props: Record<string, any>, onUpdateModelValue?: (value: any) => void) {

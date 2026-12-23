@@ -1,6 +1,6 @@
 import { computed, shallowRef, watch } from 'vue'
 import type { Ref } from 'vue'
-import { findItem, get } from '../utils'
+import { compare, get } from '../utils'
 
 interface SelectionProps {
   modelValue?: unknown
@@ -36,20 +36,45 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps,
     return props.multiple && Array.isArray(value) ? [...value] : [value]
   })
 
-  const find = (list: T[], value: unknown): T | undefined => findItem<any[], unknown>(list, value, { valueKey: props.valueKey as string | undefined, by: props.by })
+  const valueOf = (item: T) => props.valueKey && typeof item === 'object' && item !== null ? get(item, props.valueKey as string) : item
+
+  // The cache compares items and values the menu never showed together (like an old item with a new value).
+  // A `by` function can throw on those, which then means they are not the same.
+  function matches(item: T, value: unknown) {
+    try {
+      return compare(valueOf(item), value, props.by)
+    } catch {
+      return false
+    }
+  }
+
+  function isComparable(item: T, value: unknown) {
+    if (typeof props.by !== 'function') {
+      return true
+    }
+
+    try {
+      compare(valueOf(item), value, props.by)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const find = (list: T[], value: unknown) => list.find(item => matches(item, value))
   const findAll = (list: T[], values: unknown[]) => values.map(value => find(list, value)).filter(item => item !== undefined) as T[]
-  const without = (list: T[], values: unknown[]) => list.filter(item => !values.some(value => find([item], value) !== undefined))
+  const without = (list: T[], values: unknown[]) => list.filter(item => !values.some(value => matches(item, value)))
 
   // Every item that was selected at least once, so its label survives being deselected and selected again.
   const cachedItems = shallowRef<T[]>([])
   // `items` come first, so their label wins over the cached one. So does the label of the value itself.
+  // The menus compare these with the selected values, so the cached items that `by` throws on are left out.
   const lookupItems = computed(() => {
-    const cached = without(cachedItems.value, selectedValues.value.filter(hasLabel))
+    const values = selectedValues.value
+    const cached = without(cachedItems.value, values.filter(hasLabel)).filter(item => values.every(value => isComparable(item, value)))
 
     return cached.length ? [...items.value, ...cached] : items.value
   })
-
-  const valueOf = (item: T) => props.valueKey && typeof item === 'object' && item !== null ? get(item, props.valueKey as string) : item
 
   /** Adds the items to the cache, replacing the ones with the same value. */
   function addToCache(selectedItems: T[]) {
@@ -61,11 +86,22 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps,
     }
   }
 
-  watch([items, selectedValues], ([newItems, values], [oldItems]) => {
-    // Nothing is selected once it is turned off, so nothing is compared either.
+  let wasEnabled = false
+
+  // A `by` function is not watched, since it is often a new function on every render.
+  watch([items, selectedValues, () => props.valueKey, () => typeof props.by === 'string' ? props.by : undefined], ([newItems, values, valueKey, by], [oldItems, , oldValueKey, oldBy]) => {
     // Turning it off or on changes `selectedValues`, so this runs again.
-    if (!enabled()) {
+    const isEnabled = enabled()
+    // While it was off or with other keys, the items were of another kind: the old and cached ones no longer apply.
+    const sameKind = isEnabled && wasEnabled && valueKey === oldValueKey && by === oldBy
+    wasEnabled = isEnabled
+
+    if (!sameKind) {
       cachedItems.value = []
+
+      if (isEnabled) {
+        addToCache(findAll(newItems, values))
+      }
       return
     }
 
@@ -81,15 +117,8 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps,
     }
 
     // The value and `items` can change together, so the selected item may only be in the old ones.
-    addToCache(findAll([...newItems, ...(oldItems ?? [])], values))
+    addToCache(findAll([...newItems, ...oldItems!], values))
   }, { immediate: true })
-
-  // Other keys mean another kind of items, so the cached ones no longer apply.
-  // A `by` function is left out, since it is often a new function on every render.
-  watch([() => props.valueKey, () => typeof props.by === 'string' ? props.by : undefined], () => {
-    cachedItems.value = []
-    addToCache(findAll(items.value, selectedValues.value))
-  })
 
   // The items stay the same when only the label changes (like another language), so keep the ones that have the new label.
   watch(() => props.labelKey, (labelKey) => {
