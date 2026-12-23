@@ -2,7 +2,7 @@
 
 ## File Location
 
-Components live in `src/runtime/components/` with PascalCase naming (e.g., `Button.vue`, `InputMenu.vue`).
+Components live in `src/runtime/components/` with PascalCase naming (e.g., `Button.vue`, `ButtonGroup.vue`).
 
 ## Standard Component Template
 
@@ -48,7 +48,7 @@ export interface ComponentNameSlots {
 <script setup lang="ts">
 // 6. Regular imports (separate from type imports)
 import { computed } from 'vue'
-import { Primitive } from 'reka-ui'
+import { Primitive } from '../utils/primitive'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
@@ -76,50 +76,58 @@ const ui = computed(() => tv(theme, overrides.value)({
 
 <template>
   <!-- 11. data-slot on every element, always read props as `props.x` -->
-  <Primitive :as="props.as" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="component-name" :class="ui.root({ class: [props.ui?.root, props.class] })">
     <slot :ui="ui" />
   </Primitive>
 </template>
 ```
 
-## Reka UI Components
+## UI SDK Components
 
-For components wrapping Reka UI primitives (example: `Collapsible.vue`):
+For components built on [UI SDK](https://ui-sdk.dev) parts (example: `Collapsible.vue`, shortened):
 
 ```vue
 <script lang="ts">
-import type { CollapsibleRootProps, CollapsibleRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
+import type { ChangeDetails } from '@ui-sdk/core'
+import type { CollapsibleOptions, CollapsiblePanelProps, CollapsibleOpenChangeReason, CollapsibleState } from '@ui-sdk/vue/collapsible'
 import theme from '../theme/collapsible'
 import type { ComponentConfig } from '../types/tv'
 
 type Collapsible = ComponentConfig<typeof theme, AppConfig, 'collapsible'>
 
-export interface CollapsibleProps extends Pick<CollapsibleRootProps, 'defaultOpen' | 'open' | 'disabled' | 'unmountOnHide'> {
-  as?: any
+// Apps never import `@ui-sdk/vue`, so re-export the types they need
+export type { CollapsibleOpenChangeReason, CollapsibleState } from '@ui-sdk/vue/collapsible'
+
+export interface CollapsibleProps extends Omit<CollapsibleOptions, 'onOpenChange' | 'onOpenChangeComplete'>, CollapsiblePanelProps {
   class?: any
   ui?: Collapsible['slots']
 }
 
-export interface CollapsibleEmits extends CollapsibleRootEmits {}
+// The callbacks of UI SDK are emits, next to the `update:` one of the model
+export interface CollapsibleEmits {
+  'update:open': [open: boolean]
+  'openChange': [open: boolean, details: ChangeDetails<CollapsibleOpenChangeReason>]
+  'openChangeComplete': [open: boolean]
+}
 
 export interface CollapsibleSlots {
-  default?(props: { open: boolean }): VNode[]
-  content?(props?: {}): VNode[]
+  default?(props: CollapsibleState): VNode[]
+  panel?(props: CollapsibleState): VNode[]
 }
 </script>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
+import { Collapsible as CollapsibleRoot, CollapsibleTrigger, CollapsiblePanel, createCollapsibleController } from '@ui-sdk/vue/collapsible'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { useCollapsibleParts } from '../parts/collapsible'
+import { Slot } from '../utils/primitive'
 import { tv } from '../utils/tv'
 
-const _props = withDefaults(defineProps<CollapsibleProps>(), {
-  unmountOnHide: true
-})
+const _props = defineProps<CollapsibleProps>()
 const emits = defineEmits<CollapsibleEmits>()
 const slots = defineSlots<CollapsibleSlots>()
 
@@ -128,27 +136,46 @@ const props = useComponentProps('collapsible', _props, theme)
 
 const overrides = useComponentOverrides((ui: Collapsible['AppConfig']['ui']) => ui.collapsible)
 
-// Pick from `props` (the proxy) so theme-supplied values flow through.
-// Use the local `useForwardProps` — reka-ui's `useForwardProps` /
-// `useForwardPropsEmits` filter root props by `vm.vnode.props ∪ withDefaults`
-// and would strip <UTheme :props> values.
-const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'disabled', 'unmountOnHide'], emits)
+// Pick from `props` (the proxy) so theme-supplied values flow through
+const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'disabled', 'debug'], emits)
+const panelProps = useForwardProps(props, ['keepMounted', 'hiddenUntilFound'])
+
+// Read through a computed, so a controller passed later or swapped takes over
+const ownController = createCollapsibleController()
+const controller = computed(() => props.controller ?? ownController)
 
 const ui = computed(() => tv(theme, overrides.value)())
+
+// Gives UI SDK's parts the classes of their theme slot and `props.ui`. The parts
+// listed last keep their own look: here the trigger is what the slot renders
+useCollapsibleParts(ui, () => props.ui, ['trigger'])
+
+defineExpose({
+  controller
+})
 </script>
 
 <template>
-  <CollapsibleRoot v-slot="{ open }" v-bind="rootProps" data-slot="root" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <CollapsibleTrigger v-if="!!slots.default" as-child>
-      <slot :open="open" />
+  <CollapsibleRoot v-bind="rootProps" :controller="controller" :class="props.class">
+    <!-- `#render` binds a part to an element of ours -->
+    <CollapsibleTrigger v-if="!!slots.default">
+      <template #render="{ props: triggerProps, state }">
+        <Slot v-bind="triggerProps">
+          <slot v-bind="state" />
+        </Slot>
+      </template>
     </CollapsibleTrigger>
 
-    <CollapsibleContent data-slot="content" :class="ui.content({ class: props.ui?.content })">
-      <slot name="content" />
-    </CollapsibleContent>
+    <CollapsiblePanel v-slot="{ state }" v-bind="panelProps">
+      <slot name="panel" v-bind="state" />
+    </CollapsiblePanel>
   </CollapsibleRoot>
 </template>
 ```
+
+- UI SDK's parts write their own `data-slot` and take their class from `use<Name>Parts`, so the template sets neither. An element of ours between them gets both, like anywhere else.
+- `src/runtime/parts/<name>.ts` declares the parts with `styledParts` and exports them for apps that arrange the DOM themselves (`@nuxt/ui/collapsible`). Export a new module in `package.json` too.
+- Popups render in place, in the browser's top layer: no portal, no provider and no `z-index`.
 
 ## Generic Components
 
@@ -192,7 +219,7 @@ import { useButtonGroup } from '../composables/useButtonGroup'
 
 defineOptions({ inheritAttrs: false })
 
-// Pass raw `_props` (not the proxy) so the wrapping `<UFormField>` /
+// Pass raw `_props` (not the proxy) so the wrapping `<UField>` /
 // `<UButtonGroup>` keep precedence over `<UTheme :props>` / `withDefaults` /
 // `app.config` defaults. Their internal fallback is `props?.x ?? injected.x`,
 // so handing them the proxy would leak theme defaults into "explicit prop"
@@ -207,7 +234,7 @@ const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps>(_props
 const inputSize = computed(() => buttonGroupSize.value || formFieldSize.value)
 
 // In `tv()` calls, fall back to `props.X` (the proxy) so `<UTheme :props>`
-// applies when there is no wrapping FormField/ButtonGroup. Without `?? props.X`,
+// applies when there is no wrapping Field/ButtonGroup. Without `?? props.X`,
 // theme size/color/highlight is silently dropped on bare inputs.
 //
 // Final precedence: explicit > closer-context (form/group) > <UTheme :props>
@@ -241,7 +268,7 @@ Every element styled by a slot carries `data-slot="<component>-<slot>"`, except 
 
 - `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `page-toc` for `../theme/page-toc`.
 - `<slot>` is the theme slot key in kebab case: `leadingIcon` is `leading-icon`. The `ui` keys stay camelCase.
-- The outermost element is the `root` slot, or the `base` that `class` lands on when there is no `root` (Button, Select). Overlays have neither, their teleported content is `modal-content` like any other part.
+- The outermost element is the `root` slot, or the `group` around the native element of an Input or a Textarea, which carries `input-group`. Overlays have neither, their content is `dialog-content` like any other part.
 - Prose components emit no marker: one on every `<p>` and `<li>` of a rendered document is weight nobody selects on.
 
 Don't write the values by hand. The `nuxt-ui/data-slot-namespace` lint rule derives each one from the `ui.<slot>()` call on its tag, so `pnpm run lint:fix` writes a wrong value, adds the marker where a styled tag has none, and leaves the rest alone. A tag whose `:class` picks between two slots, and a `:data-slot` expression, are reported rather than guessed: those are written by hand, and the rule still checks every value they can take.
@@ -263,15 +290,17 @@ How you achieve it depends on how the root receives attributes:
 
   Keep `:id`, `ref` and `v-slot` **before** `data-slot`: `vue/attributes-order` ranks them first, and its autofix moves `data-slot` past the `v-bind` (reverting the override) instead of moving them up. `test/components/DataSlot.spec.ts` catches this, but better not to trip it.
 
-- **`inheritAttrs: false`, `$attrs` forwarded to an inner element** (Avatar, Input, Checkbox, Switch, …): the root never receives `$attrs`, so read the caller's value on the root explicitly, and keep each inner element's own `data-slot` *after* its `$attrs` spread so the caller's value does not leak onto it:
+- **`inheritAttrs: false`, `$attrs` forwarded to an inner element** (Chip, AuthForm, Editor, …): the root never receives `$attrs`, so read the caller's value on the root explicitly, and keep each inner element's own `data-slot` *after* its `$attrs` spread so the caller's value does not leak onto it:
 
   ```vue
-  <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'input'" :class="ui.root({ class: [props.ui?.root, props.class] })">
-    <input v-bind="{ ...$attrs, ...ariaAttrs }" data-slot="input-base" :class="ui.base({ class: props.ui?.base })">
+  <Primitive :as="props.as" :data-slot="($attrs['data-slot'] as string | undefined) ?? 'auth-form'" :class="ui.root({ class: [props.ui?.root, props.class] })">
+    <UForm v-bind="$attrs" data-slot="auth-form-form" :class="ui.form({ class: props.ui?.form })" />
   </Primitive>
   ```
 
   For `<Slot>` forwards and inner elements that have no `data-slot` of their own, strip it from what you forward so it cannot leak: `v-bind="{ ...$attrs, 'data-slot': undefined }"`. The same applies when attributes are forwarded from the script, like `Editor` spreading `useAttrs()` into tiptap's `editorProps.attributes`: use `omit(attrs, ['data-slot'])`.
+
+- **The root is a UI SDK part** (Collapsible, Progress, Input, Checkbox, …): UI SDK writes the part's own `data-slot`, and the caller's attributes go to the part they belong to, like the native input of an Input. Nothing to do, but list the component with its reason in `partOwned` in `test/components/DataSlot.spec.ts`.
 
 Both rules are enforced. `test/components/DataSlot.spec.ts` mounts every component with a caller `data-slot` and asserts it lands exactly once on the outermost rendered element, then mounts it bare and asserts the root is named after the component. The lint rule covers what a mount can't reach: closed overlays and the values a dynamic `:data-slot` can take.
 
@@ -317,19 +346,19 @@ Notes:
 - The proxy passes through to `_props` for explicitly set props, so `withDefaults` fallbacks stay lower priority than `<UTheme>` overrides.
 - The `ui` prop holds the component's own `ui` only: a `<UTheme :ui>` reaches the engine as a level of overrides, not through the prop. `class` merges a `<UTheme :props>` class under the component's own. All other props are explicit-wins.
 - **Always read props as `props.x` in templates and `<script setup>`.** Bare prop names (`{{ label }}`, `v-if="arrow"`) resolve to `_props` and bypass the proxy, so `<UTheme :props>` defaults won't apply. The `nuxt-ui/no-bare-prop-refs` ESLint rule autofixes this.
-- Pass the **raw** `_props` (not the proxy) to context composables — `useFormField`, `useButtonGroup`, `useAvatarGroup`. Their internal fallback is `props?.x ?? injected.x`, so the wrapping `<UFormField>` / `<UButtonGroup>` / `<UAvatarGroup>` should beat `<UTheme :props>` / `withDefaults` / `app.config` defaults (closer context wins). **Then always fall back to the proxy in `tv()` calls** — `size: formSize.value ?? props.size`, `color: color.value ?? props.color`, `highlight: highlight.value ?? props.highlight`. Without `?? props.X`, `<UTheme :props>` is silently dropped when no closer context wraps the component. Final chain: `explicit > closer-context > <UTheme :props> > its '*' > app.config.ui.<name>.defaultVariants > app.config.ui.defaultVariants > withDefaults`. `useComponentIcons` has no injection chain, so pass the proxy `props` directly.
-- Reka primitives' `useForwardProps` / `useForwardPropsEmits` filter root props by `vm.vnode.props ∪ withDefaults` and would strip theme-supplied values. Import `useForwardProps` from `composables/useForwardProps.ts` instead — same `(source, emits?)` signature, proxy-aware.
+- Pass the **raw** `_props` (not the proxy) to context composables — `useFormField`, `useButtonGroup`, `useAvatarGroup`. Their internal fallback is `props?.x ?? injected.x`, so the wrapping `<UField>` / `<UButtonGroup>` / `<UAvatarGroup>` should beat `<UTheme :props>` / `withDefaults` / `app.config` defaults (closer context wins). **Then always fall back to the proxy in `tv()` calls** — `size: formSize.value ?? props.size`, `color: color.value ?? props.color`, `highlight: highlight.value ?? props.highlight`. Without `?? props.X`, `<UTheme :props>` is silently dropped when no closer context wraps the component. Final chain: `explicit > closer-context > <UTheme :props> > its '*' > app.config.ui.<name>.defaultVariants > app.config.ui.defaultVariants > withDefaults`. `useComponentIcons` has no injection chain, so pass the proxy `props` directly.
+- Forward props to a UI SDK part with `useForwardProps` from `composables/useForwardProps.ts`: it reads the proxy, so theme-supplied values reach the part.
 
 ## Key Patterns
 
 | Pattern | Usage |
 |---------|-------|
 | `useComponentProps(name, _props, theme)` | Theme-aware proxy — default for new components |
-| `useForwardProps(props, keys?, emits?)` (local) | Forward the listed Reka UI props/emits without filtering theme defaults |
+| `useForwardProps(props, keys?, emits?)` (local) | Forward the listed props and emits to a UI SDK part, theme defaults included |
 | `withDefaults` | Runtime default values |
 | `defineOptions({ inheritAttrs: false })` | When spreading `$attrs` to inner element |
 | Caller `data-slot` wins on root | Place the default `data-slot` before the root `v-bind`, or read `$attrs['data-slot']` on the root — see [`data-slot` on the root](#data-slot-on-the-root) |
-| `createReusableTemplate` | Complex template reuse (Table, Modal) |
+| `createReusableTemplate` | Complex template reuse (Table, prose Img) |
 | `useTemplateRef` | Template refs (Vue 3.5+) |
 | `toRef(() => props.x)` | Reactive prop access |
 

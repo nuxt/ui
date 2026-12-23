@@ -135,16 +135,16 @@ keywords:
   - button group
 ```
 
-For Reka UI based components, add the Reka UI link:
+For components built on UI SDK, add the UI SDK link:
 
 ```yaml
 links:
   - label: Dialog
-    icon: i-custom-reka-ui
-    to: https://reka-ui.com/docs/components/dialog
+    icon: i-custom-ui-sdk
+    to: https://ui-sdk.dev/docs/vue/components/dialog
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Modal.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/Dialog.vue
 ```
 
 ## Component Code Blocks
@@ -361,12 +361,12 @@ Configure icons in your Vite config.
 |----------|------------|
 | `element` | Button, Badge, Icon, Avatar, Card, Separator, Calendar, etc. |
 | `form` | Input, Select, Checkbox, Form, etc. |
-| `overlay` | Modal, Slideover, Popover, Toast, etc. |
+| `overlay` | Dialog, Drawer, Popover, Toast, etc. |
 | `navigation` | NavigationMenu, Breadcrumb, Tabs, etc. |
 | `layout` | Container, etc. |
 | `data` | Table, Tree, etc. |
 | `page` | PageHero, PageSection, PageCard, etc. |
-| `chat` | ChatMessages, ChatPrompt, ChatPalette, etc. |
+| `chat` | ChatMessages, ChatPrompt, ChatTool, etc. |
 | `editor` | Editor, EditorToolbar, EditorSuggestionMenu, etc. |
 | `color-mode` | ColorModeButton, ColorModeSelect, etc. |
 | `i18n` | LocaleSelect |

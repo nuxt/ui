@@ -4,7 +4,7 @@ This file provides guidance for AI coding agents working on the Nuxt UI reposito
 
 ## Project Overview
 
-Nuxt UI is a component library built on [Reka UI](https://reka-ui.com/) and [Tailwind CSS](https://tailwindcss.com/), with its own variants engine in `src/runtime/utils/tv.ts`. It provides accessible, themeable components for both Nuxt and Vue applications.
+Nuxt UI is a component library built on [UI SDK](https://ui-sdk.dev) and [Tailwind CSS](https://tailwindcss.com/), with its own variants engine in `src/runtime/utils/tv.ts`. It provides accessible, themeable components for both Nuxt and Vue applications.
 
 ## v5 Branch
 
@@ -26,6 +26,7 @@ src/
 ├── runtime/
 │   ├── components/     # Vue components (PascalCase.vue)
 │   ├── composables/    # Composables (use*.ts)
+│   ├── parts/          # Styled UI SDK parts (kebab-case.ts)
 │   ├── theme/          # Variants themes (kebab-case.ts)
 │   ├── types/          # TypeScript types
 │   └── utils/          # Utility functions
@@ -60,7 +61,7 @@ pnpm run size         # Build test/bundle apps and print their JS/CSS sizes
 
 ## Key Conventions
 
-- **Conventional commits**: All commit messages must follow [conventional commits](https://conventionalcommits.org) (e.g. `fix(Button): resolve hover state`, `feat(Modal): add fullscreen prop`).
+- **Conventional commits**: All commit messages must follow [conventional commits](https://conventionalcommits.org) (e.g. `fix(Button): resolve hover state`, `feat(Dialog): add fullscreen prop`).
 - **Semantic colors**: Use `text-default`, `bg-soft`, etc. — never raw Tailwind palette colors like `text-gray-500`.
 - **`Soon` badge on docs headings**: PRs that introduce a new feature or fix often add `:badge{label="Soon" class="align-text-top"}` to the relevant docs heading. This is intentional: the docs site redeploys on merge, but the feature only ships on the next npm release — the badge bridges that gap. Do NOT flag this as inconsistent in reviews. See [documentation.md](.github/contributing/documentation.md) for details.
 - **Two build adapters**: Build-side changes (templates, auto-imports, icons, component detection, build plugins) must be checked against both adapters: `src/module.ts` for Nuxt, `src/unplugin.ts` and `src/plugins/*` for Vue. Shared logic belongs in `src/utils/`. In code that runs from the published build, only the two entry files may resolve paths from `import.meta.url`, since bundled files can land in any output chunk. Everything else anchors on `runtimeDir`.
@@ -90,10 +91,12 @@ Load these based on your task. **Do not load all files at once** — only load w
 | `data-slot` on root | A caller-supplied `data-slot` must win on the component's **root** (component's own value as fallback); inner elements keep theirs. Single-root components with default `inheritAttrs` get this free via Vue fallthrough. For `inheritAttrs: false`, place the default before the root's `v-bind` (`data-slot="card" v-bind="$attrs"`), or read `($attrs['data-slot'] as string \| undefined) ?? 'card'` on the root when `$attrs` is forwarded to an inner element. See [component-structure.md](.github/contributing/component-structure.md#data-slot-on-the-root). |
 | Computed ui | Always use `computed(() => tv(theme, overrides.value)(...))` for reactive theming, with `const overrides = useComponentOverrides((ui: X['AppConfig']['ui']) => ui.<name>)`: it reads the entry from `app.config.ui` and from each `<UTheme>` around the component, which the engine stacks nearest last, and carries `<UTheme unstyled>`, the app's merge config and prefix to the engine and types the variant values the app adds. Read the rest of the `ui` config (icons) through `const appConfig = useThemeConfig() as X['AppConfig']`, never `useAppConfig()` |
 | Theme defaults | Wrap raw props with `useComponentProps(name, _props, theme)` to resolve the priority chain (explicit prop > `<UTheme :props>` > `<UTheme :props>` `'*'` > `app.config.ui.<name>.defaultVariants` > `app.config.ui.defaultVariants` > `withDefaults`). `props.ui` holds the component's own `ui` only, a `<UTheme :ui>` reaches the engine as a level of overrides — read `props.ui?.<slot>` in templates. The theme's `defaultVariants` still only feed `tv()` class resolution; the proxy reads them to apply `'*'` only where the default is `primary` / `md`. Pass the **raw** `_props` (not the proxy) to `useFormField` / `useButtonGroup` / `useAvatarGroup` so their injection precedence (closer context wins) stays correct. |
-| Form/group fallback | When consuming `size` / `color` / `highlight` from `useFormField`, `useButtonGroup`, or `useAvatarGroup`, always fall back to the proxy in `tv()` calls: `size: size.value ?? props.size`, `color: color.value ?? props.color`, `highlight: highlight.value ?? props.highlight`. This gives the full precedence `explicit > group/formField > <UTheme :props> > <UTheme :props> '*' > app.config.ui.<name>.defaultVariants > app.config.ui.defaultVariants > withDefaults`. Without the `?? props.X` fallback, `<UTheme :props>` is silently dropped when the closer context (FormField/ButtonGroup/AvatarGroup) is absent. The group itself provides what was set for it, read from `useComponentProps(name, _props)` without `theme`, so the `'*'` defaults aren't passed down as its own value and a child's own `<UTheme :props>` key still wins. |
+| Form/group fallback | When consuming `size` / `color` / `highlight` from `useFormField`, `useButtonGroup`, or `useAvatarGroup`, always fall back to the proxy in `tv()` calls: `size: size.value ?? props.size`, `color: color.value ?? props.color`, `highlight: highlight.value ?? props.highlight`. This gives the full precedence `explicit > group/formField > <UTheme :props> > <UTheme :props> '*' > app.config.ui.<name>.defaultVariants > app.config.ui.defaultVariants > withDefaults`. Without the `?? props.X` fallback, `<UTheme :props>` is silently dropped when the closer context (Field/ButtonGroup/AvatarGroup) is absent. The group itself provides what was set for it, read from `useComponentProps(name, _props)` without `theme`, so the `'*'` defaults aren't passed down as its own value and a child's own `<UTheme :props>` key still wins. |
 | Semantic colors | Use `text-default`, `bg-soft`, etc. - never Tailwind palette |
 | Logical properties (RTL) | Use logical utilities (`ms/me`, `ps/pe`, `start/end`, `text-start/end`, `border-s/e`, `rounded-s/e`) not physical (`ml/mr`, `left/right`, `text-left/right`) so components work in RTL by default. `transform`/`cursor`/gradients/transitions need explicit `rtl:` counterparts. See [theme-structure.md](.github/contributing/theme-structure.md#logical-properties-rtl). |
-| Reka UI props | Use `useForwardProps(props, keys, emits?)` from `composables/useForwardProps` to forward props (proxy-aware; reka-ui's `useForwardProps` / `useForwardPropsEmits` filter out `<UTheme :props>` defaults) |
+| UI SDK props | Use `useForwardProps(props, keys, emits?)` from `composables/useForwardProps` to forward props to a UI SDK part, so `<UTheme :props>` defaults reach it. Apps never import `@ui-sdk/vue`: re-export the types and controllers they need. |
+| UI SDK parts | A component with parts has a module in `src/runtime/parts/` that styles them with `styledParts`, exported as `@nuxt/ui/<name>`. The component calls its `use<Name>Parts(ui, () => props.ui)`, and UI SDK's parts take the classes and the `data-slot` from there. |
+| `controller` | Read it through a computed, `computed(() => props.controller ?? ownController)`, so one passed later or swapped takes over, and expose it. |
 | Form components | Use `useFormField` and `useButtonGroup` composables |
 
 ## Component Creation Workflow
