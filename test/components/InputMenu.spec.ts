@@ -1,4 +1,4 @@
-import { describe, it, expect, test } from 'vitest'
+import { describe, it, expect, test, vi } from 'vitest'
 import type { Component } from 'vue'
 import { defineComponent, h, ref } from 'vue'
 import { axe } from 'vitest-axe'
@@ -608,6 +608,26 @@ describe('InputMenu', () => {
       })
 
       await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('none')
+    })
+
+    test('does not compare the typed text with by in autocomplete mode', async () => {
+      const by = vi.fn((a: any, b: any) => a.label.toLowerCase() === b.label.toLowerCase())
+      const wrapper = mount(InputMenu, { props: { items: [{ label: 'Apple' }], by, mode: 'autocomplete', modelValue: 'Ap' } as any })
+
+      await wrapper.setProps({ items: [{ label: 'Apricot' }] })
+      expect(by).not.toHaveBeenCalled()
+    })
+
+    test('forgets the items when switching to autocomplete mode', async () => {
+      const wrapper = mount(InputMenu, {
+        props: { ...baseProps, modelValue: 1 },
+        slots: { leading: ({ item }: any) => item?.name ?? 'none' }
+      })
+
+      await wrapper.setProps({ mode: 'autocomplete', modelValue: 'Al' })
+      await wrapper.setProps({ items: [] })
+      await wrapper.setProps({ mode: 'combobox', modelValue: 1 })
       expect(wrapper.text()).toBe('none')
     })
 

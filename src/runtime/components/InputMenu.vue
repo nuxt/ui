@@ -424,7 +424,8 @@ const groups = computed<InputMenuItem[][]>(() =>
     : []
 )
 
-const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props)
+// In autocomplete mode `modelValue` is the typed text, so there is no selected item to remember.
+const { lookupItems, cacheItem, trackValue } = useSelectedItemsCache(items, props, () => !isAutocomplete.value)
 
 const filteredGroups = computed(() => {
   if (props.ignoreFilter || !searchTerm.value) {

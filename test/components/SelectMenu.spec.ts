@@ -729,6 +729,14 @@ describe('SelectMenu', () => {
       expect(wrapper.text()).toBe('Alice')
     })
 
+    test('keeps the label when by is replaced by an equivalent function', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: (a: any, b: any) => a.id === b.id, modelValue: { id: 1 } } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      await wrapper.setProps({ by: (a: any, b: any) => a.id === b.id })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
     test('keeps the label with valueKey and by', async () => {
       const items = [{ name: 'Alice', ref: { id: 1, rev: 1 } }, { name: 'Bob', ref: { id: 2, rev: 1 } }]
       const wrapper = mount(SelectMenu, { props: { ...baseProps, items, valueKey: 'ref', by: 'id', modelValue: { id: 1, rev: 2 } } })

@@ -15,8 +15,10 @@ interface SelectionProps {
  * Remembers the items that were selected, so their label can still be displayed when a custom search removes them from `items`.
  *
  * Use `lookupItems` to find a label or the `item` slot prop, never to render the list.
+ *
+ * Pass `enabled` to turn it off when the model value is not a selected item (like the typed text in autocomplete mode).
  */
-export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps) {
+export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps, enabled: () => boolean = () => true) {
   // Without `v-model`, `modelValue` stays `undefined`, so we keep our own copy of the selected value.
   // It starts with `defaultValue`, then `trackValue` keeps it up to date. Changing it doesn't change the selection.
   const lastValue = shallowRef(props.defaultValue)
@@ -25,6 +27,10 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps)
   const hasLabel = (value: unknown) => !props.valueKey && get(value as Record<string, any>, props.labelKey as string) !== undefined
 
   const selectedValues = computed<unknown[]>(() => {
+    if (!enabled()) {
+      return []
+    }
+
     const value = props.modelValue !== undefined ? props.modelValue : lastValue.value
 
     return props.multiple && Array.isArray(value) ? [...value] : [value]
@@ -73,9 +79,16 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps)
 
   // Other keys mean another kind of items, so the cached ones no longer apply.
   // A `by` function is left out, since it is often a new function on every render.
-  watch(() => [props.valueKey, typeof props.by === 'string' ? props.by : undefined], () => {
+  watch([() => props.valueKey, () => typeof props.by === 'string' ? props.by : undefined], () => {
     cachedItems.value = []
     addToCache(findAll(items.value, selectedValues.value))
+  })
+
+  // Nothing is selected once it is turned off. Turning it on changes `selectedValues`, which fills the cache again.
+  watch(enabled, (value) => {
+    if (!value) {
+      cachedItems.value = []
+    }
   })
 
   // The items stay the same when only the label changes (like another language), so keep the ones that have the new label.
@@ -88,7 +101,9 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps)
    * The model value can be updated later, or never when the parent saves first.
    */
   function cacheItem(item: T) {
-    addToCache([item])
+    if (enabled()) {
+      addToCache([item])
+    }
   }
 
   /** Call it every time the model value is updated. */
