@@ -40,12 +40,12 @@ const controlSelectors: Record<string, string> = {
   Textarea: 'textarea',
   Checkbox: '[role="checkbox"]',
   Select: '[role="combobox"]',
-  SelectMenu: 'button[data-slot="base"]',
+  SelectMenu: 'button[data-slot="select-menu"]',
   InputMenu: 'input[role="combobox"]',
   InputNumber: 'input[role="spinbutton"], button',
   Switch: '[role="switch"]',
   Slider: '[role="slider"]',
-  PinInput: 'input[data-slot="base"]',
+  PinInput: 'input[data-slot="pin-input-base"]',
   FileUpload: 'input[type="file"], [role="button"]'
 }
 

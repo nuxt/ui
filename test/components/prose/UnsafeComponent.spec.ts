@@ -25,7 +25,7 @@ import Field from '../../../src/runtime/components/prose/Field.vue'
 import Icon from '../../../src/runtime/components/prose/Icon.vue'
 import Pre from '../../../src/runtime/components/prose/Pre.vue'
 import ProseCard from '../../../src/runtime/components/prose/Card.vue'
-import { isAppComponent, isUnsafeComponent, isUnsafeLink } from '../../../src/runtime/utils'
+import { isUnsafeComponent, isUnsafeLink } from '../../../src/runtime/utils'
 
 // What a bound prop like `:as='{"template":"..."}'` in markdown is parsed into
 const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
@@ -142,15 +142,6 @@ describe('unsafe components from markdown', () => {
     const wrapper = await mountSuspended(Icon, { props: { name: name as any } })
     expect(wrapper.html()).toBe('<!--v-if-->')
   })
-
-  it('does not overflow on an endless VNode `type` chain', () => {
-    let component: Record<string, unknown> = {}
-    for (let i = 0; i < 100000; i++) component = { __v_isVNode: true, type: component }
-
-    expect(isAppComponent(component)).toBe(false)
-    expect(isAppComponent(h(Button))).toBe(true)
-    expect(isAppComponent(h('div'))).toBe(false)
-  })
 })
 
 // MDC only checks `href` and `src`, and `ULink` renders a `to` as is
@@ -196,7 +187,7 @@ describe('Pre `copy` from markdown', () => {
     const wrapper = await mountSuspended(Pre, { props: { copy: { 'color': 'primary', 'variant': 'solid', 'label': 'Copy', 'disabled': true, 'innerHTML': '<b>1337</b>', 'onclick': 'alert(1)', '^onclick': ['alert(1)'], 'avatar': { src: 'a.png', onerror: 'alert(1)' } } as any }, slots: { default: () => 'b' } })
     const button = wrapper.find('button[aria-label]')
 
-    expect(button.classes()).toContain('bg-primary')
+    expect(button.classes()).toEqual(expect.arrayContaining(['bg-accent', '[--ui-accent:var(--ui-primary)]']))
     expect(button.text()).toBe('Copy')
     expect(button.attributes('disabled')).toBeDefined()
     expect(button.attributes('onclick')).toBeUndefined()
@@ -209,19 +200,9 @@ describe('Pre `copy` from markdown', () => {
   })
 })
 
-// `avatar` is spread on the avatar, and the keys it doesn't know end up as attributes on the image
+// An object bound from markdown never reaches the avatar
 describe('Badge `avatar` from markdown', () => {
-  it('only passes the props of the avatar', async () => {
-    const wrapper = await mountSuspended(Badge, { attrs: { color: 'neutral', avatar: { 'src': 'a.png', 'alt': 'A', 'onerror': 'alert(1)', '^onerror': ['alert(1)'], 'innerHTML': '<b>1337</b>', 'chip': { onclick: 'alert(1)' } } }, slots: { default: () => 'b' } })
-    const img = wrapper.find('img[src="a.png"]')
-
-    expect(img.attributes('alt')).toBe('A')
-    expect(wrapper.classes()).toContain('ring-accented')
-    expect(wrapper.text()).toBe('b')
-    expect(wrapper.html()).not.toMatch(/1337|\son\w+=/i)
-  })
-
-  it.each([['an array', [{ onerror: 'alert(1)' }]], ['a string', 'a.png']])('ignores %s', async (_, avatar) => {
+  it.each([['an object', { src: 'a.png', onerror: 'alert(1)' }], ['an array', [{ onerror: 'alert(1)' }]], ['a string', 'a.png']])('ignores %s', async (_, avatar) => {
     const wrapper = await mountSuspended(Badge, { attrs: { avatar }, slots: { default: () => 'b' } })
     expect(wrapper.html()).not.toMatch(/<img|\son\w+=/i)
     expect(wrapper.text()).toBe('b')

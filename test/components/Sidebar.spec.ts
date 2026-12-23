@@ -95,7 +95,7 @@ describe('Sidebar', () => {
         'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
       }
     })
-    const rail = wrapper.find('[data-slot="rail"]')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     async function drag(to: number) {
@@ -110,7 +110,7 @@ describe('Sidebar', () => {
     await drag(320)
     expect(wrapper.props('width')).toBe(20)
     expect(wrapper.props('open')).toBe(true)
-    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 20rem')
+    expect(wrapper.find('[data-slot="sidebar"]').attributes('style')).toContain('--sidebar-width: 20rem')
 
     await drag(1000)
     expect(wrapper.props('width')).toBe(24)
@@ -126,15 +126,15 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(true)
   })
 
-  it('grows towards the page on the right side', async () => {
+  it('grows towards the page on the end side', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
-        'side': 'right' as const,
+        'side': 'end' as const,
         'resizable': true,
         'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
       }
     })
-    const rail = wrapper.find('[data-slot="rail"]')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
@@ -155,7 +155,7 @@ describe('Sidebar', () => {
         'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
       }
     })
-    const rail = wrapper.find('[data-slot="rail"]')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     // Below half the minimum
@@ -175,8 +175,8 @@ describe('Sidebar', () => {
 
   it('brings the transition back after a drag that ends without a click', async () => {
     const wrapper = await mountSuspended(Sidebar, { props: { breakpoint: 'sm' as const, resizable: true } })
-    const rail = wrapper.find('[data-slot="rail"]')
-    const classes = () => wrapper.find('[data-slot="container"]').classes().join(' ')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
+    const classes = () => wrapper.find('[data-slot="sidebar-container"]').classes().join(' ')
     const before = classes()
 
     await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
@@ -196,7 +196,7 @@ describe('Sidebar', () => {
       }
     })
     const drag = async (to: number) => {
-      const rail = wrapper.find('[data-slot="rail"]')
+      const rail = wrapper.find('[data-slot="sidebar-rail"]')
       vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
       await rail.trigger('pointerdown', { isPrimary: true, clientX: 256, button: 0, pointerId: 1 })
       rail.element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: to, pointerId: 1 }))
@@ -214,7 +214,7 @@ describe('Sidebar', () => {
     await wrapper.setProps({ rail: true })
     await drag(300)
     await wrapper.setProps({ resizable: false, width: 16 })
-    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 400, pointerId: 1 }))
+    wrapper.find('[data-slot="sidebar-rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: true, buttons: 1, clientX: 400, pointerId: 1 }))
     await flushPromises()
     expect(wrapper.props('width')).toBe(16)
     await wrapper.setProps({ resizable: true, rail: undefined })
@@ -222,8 +222,8 @@ describe('Sidebar', () => {
     // Neither does a second finger
     await drag(300)
     const width = wrapper.props('width')
-    await wrapper.find('[data-slot="rail"]').trigger('pointerdown', { isPrimary: false, clientX: 0, button: 0, pointerId: 2 })
-    wrapper.find('[data-slot="rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: false, buttons: 1, clientX: 400, pointerId: 2 }))
+    await wrapper.find('[data-slot="sidebar-rail"]').trigger('pointerdown', { isPrimary: false, clientX: 0, button: 0, pointerId: 2 })
+    wrapper.find('[data-slot="sidebar-rail"]').element.dispatchEvent(new PointerEvent('pointermove', { isPrimary: false, buttons: 1, clientX: 400, pointerId: 2 }))
     await flushPromises()
     expect(wrapper.props('width')).toBe(width)
 
@@ -236,7 +236,7 @@ describe('Sidebar', () => {
 
     // A plain press after a drag without a click toggles again
     await wrapper.setProps({ resizable: false, rail: true })
-    const rail = wrapper.find('[data-slot="rail"]')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
     await rail.trigger('pointerdown', { isPrimary: true, button: 0, pointerId: 1 })
     await rail.trigger('click')
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
@@ -250,7 +250,7 @@ describe('Sidebar', () => {
         'onUpdate:width': (width: number | undefined) => wrapper.setProps({ width })
       }
     })
-    const rail = wrapper.find('[data-slot="rail"]')
+    const rail = wrapper.find('[data-slot="sidebar-rail"]')
     vi.spyOn(rail.element.parentElement!, 'getBoundingClientRect').mockReturnValue({ width: 256 } as DOMRect)
 
     for (const to of [1000, 0]) {
@@ -260,7 +260,7 @@ describe('Sidebar', () => {
       await flushPromises()
       expect(wrapper.props('width')).toBe(to > 0 ? 24 : 0)
     }
-    expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--sidebar-width: 0rem')
+    expect(wrapper.find('[data-slot="sidebar"]').attributes('style')).toContain('--sidebar-width: 0rem')
 
     // A `min` above the default maximum
     await wrapper.setProps({ resizable: { min: 26 } })
@@ -271,7 +271,7 @@ describe('Sidebar', () => {
 
     // An unreadable saved width keeps the one of the theme
     await wrapper.setProps({ width: Number.NaN })
-    expect(wrapper.find('[data-slot="root"]').attributes('style') ?? '').not.toContain('--sidebar-width')
+    expect(wrapper.find('[data-slot="sidebar"]').attributes('style') ?? '').not.toContain('--sidebar-width')
   })
 
   it.each(['icon', 'offcanvas'] as const)('peeks over the page with collapsible %s', async (collapsible) => {
@@ -288,14 +288,14 @@ describe('Sidebar', () => {
     }, {
       default: ({ state }: { state: string }) => [state, h('button', { 'id': 'menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false' })]
     })), { attachTo: document.body })
-    const container = wrapper.find('[data-slot="container"]')
+    const container = wrapper.find('[data-slot="sidebar-container"]')
     const wait = () => new Promise(resolve => setTimeout(resolve, 150))
     const expectPeek = async (value: boolean) => {
       await wait()
       expect(container.attributes('data-state')).toBe(value ? 'expanded' : 'collapsed')
-      expect(wrapper.find('[data-slot="body"]').text()).toBe(value ? 'expanded' : 'collapsed')
+      expect(wrapper.find('[data-slot="sidebar-body"]').text()).toBe(value ? 'expanded' : 'collapsed')
       // The page doesn't move
-      expect(wrapper.find('[data-slot="gap"]').attributes('data-state')).toBe('collapsed')
+      expect(wrapper.find('[data-slot="sidebar-gap"]').attributes('data-state')).toBe('collapsed')
     }
 
     // The collapsed sidebar doesn't start a peek itself
@@ -305,7 +305,7 @@ describe('Sidebar', () => {
     // From the button to the sidebar, then out
     peek.value = true
     await expectPeek(true)
-    expect(wrapper.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+    expect(wrapper.find('[data-slot="sidebar-inner"]').attributes('inert')).toBeUndefined()
     peek.value = false
     await nextTick()
     await container.trigger('pointerenter')
@@ -345,7 +345,7 @@ describe('Sidebar', () => {
     await expectPeek(false)
     peek.value = true
     await expectPeek(true)
-    await wrapper.find('[data-slot="close"]').trigger('click')
+    await wrapper.find('[data-slot="sidebar-close"]').trigger('click')
     await expectPeek(false)
     expect(open.value).toBe(false)
 
@@ -362,7 +362,7 @@ describe('Sidebar', () => {
 
   it('leaves the peek unset when the app doesn\'t bind it', async () => {
     const wrapper = await mountSuspended(Sidebar, { props: { open: false, breakpoint: 'sm' as const } })
-    const container = wrapper.find('[data-slot="container"]')
+    const container = wrapper.find('[data-slot="sidebar-container"]')
     await container.trigger('pointerenter')
     await container.trigger('pointerleave')
     await wrapper.setProps({ open: true })
@@ -409,16 +409,16 @@ describe('Sidebar', () => {
 
   it('keeps a collapsed offcanvas sidebar out of the tab order', async () => {
     const offcanvas = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'offcanvas', rail: true } })
-    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeDefined()
+    expect(offcanvas.find('[data-slot="sidebar-inner"]').attributes('inert')).toBeDefined()
     // The rail reopens it
-    expect(offcanvas.find('[data-slot="rail"]').element.closest('[inert]')).toBeNull()
+    expect(offcanvas.find('[data-slot="sidebar-rail"]').element.closest('[inert]')).toBeNull()
 
     await offcanvas.setProps({ open: true })
-    expect(offcanvas.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+    expect(offcanvas.find('[data-slot="sidebar-inner"]').attributes('inert')).toBeUndefined()
 
     // The icons of a collapsed icon sidebar stay reachable
     const icon = await mountSuspended(Sidebar, { props: { open: false, collapsible: 'icon' } })
-    expect(icon.find('[data-slot="inner"]').attributes('inert')).toBeUndefined()
+    expect(icon.find('[data-slot="sidebar-inner"]').attributes('inert')).toBeUndefined()
   })
 
   it('passes accessibility tests', async () => {

@@ -141,9 +141,9 @@ describe('ChatPrompt', () => {
 
     it('renders the queue before the header to match the visual order', async () => {
       const wrapper = await mountSuspended(ChatPrompt, { props: { queue }, slots: { header: () => 'Header' } })
-      const slots = wrapper.findAll('[data-slot="queue"], [data-slot="header"]').map(el => el.attributes('data-slot'))
+      const slots = wrapper.findAll('[data-slot="chat-prompt-queue"], [data-slot="chat-prompt-header"]').map(el => el.attributes('data-slot'))
 
-      expect(slots).toEqual(['queue', 'header'])
+      expect(slots).toEqual(['chat-prompt-queue', 'chat-prompt-header'])
     })
 
     it('moves the message to the front and emits send', async () => {
