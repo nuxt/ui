@@ -661,6 +661,28 @@ The slots also receive the rest of the content `state`: `open`, `modal`, `nested
 You can also pass your own controller, made with `createDialogController()`, to the `controller` prop, to share it or to type its `payload`.
 ::
 
+### With popups of other libraries
+
+The popups of Nuxt UI open above the Dialog, in the browser's top layer. A popup of another library that renders at the end of `<body>`, like a date picker or an address autocomplete, opens under it, and a press on it counts as a press outside. Give it an element inside the Dialog to render into, with the option it has for that, often called `to`, `container` or `appendTo`.
+
+```vue
+<script setup lang="ts">
+const container = useTemplateRef('container')
+</script>
+
+<template>
+  <UDialog title="Book a room">
+    <UButton label="Open" />
+
+    <template #body>
+      <ThirdPartyDatePicker :append-to="container" />
+
+      <div ref="container" />
+    </template>
+  </UDialog>
+</template>
+```
+
 ### Inside a frame
 
 Set `content.inline` to keep the Dialog and its backdrop where they are in the page, like inside an app preview. They are placed in their nearest positioned parent. Pair it with `modal="trap-focus"` so the page around the frame stays usable.

@@ -587,6 +587,10 @@ name: 'drawer-action-sheet-example'
 The slots also receive the rest of the content `state`: `open`, `modal`, `nested`, `nestedOpen`, `stack`, `pending`, `side`, `snapPoint`, `expanded`, `dragging` and `interactive`.
 ::
 
+### With popups of other libraries
+
+A popup of another library that renders at the end of `<body>` opens under the Drawer. Give it an element inside the Drawer to render into, like [in a Dialog](/docs/components/dialog#with-popups-of-other-libraries).
+
 ### With an outlet
 
 The `DrawerOutlet` part of `@nuxt/ui/drawer` makes an element follow the Drawer as it moves. Its `keyframes` run from closed to fully open, like the page behind a sheet that scales down. Outside the Drawer, pass it the same `controller`.
