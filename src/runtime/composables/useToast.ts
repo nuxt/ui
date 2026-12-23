@@ -1,5 +1,5 @@
 import type { Ref, InjectionKey } from 'vue'
-import { ref, nextTick, inject } from 'vue'
+import { ref, nextTick, inject, toRaw } from 'vue'
 import { useState, useAppConfig } from '#imports'
 import type { ToastProps, ToastEmits } from '../components/Toast.vue'
 import type { EmitsToProps } from '../types/utils'
@@ -34,8 +34,11 @@ export interface ToastPromiseOptions<T> {
   error?: ToastPromiseState | ((error: unknown) => ToastPromiseState)
 }
 
-// Matches the slide-in and pulse animation durations in the `toaster` theme.
+// Matches the slide-in, pulse and exit animation durations in the `toaster` theme.
 const ANIMATION_DURATION = 200
+
+// Each exit timer gets a unique token shared across useToast() instances.
+const pendingRemovals = new WeakMap<Toast, symbol>()
 
 export function useToast() {
   const toasts = useState<Toast[]>('toasts', () => [])
@@ -49,16 +52,25 @@ export function useToast() {
 
   function mergeDuplicate(index: number, toast: Toast) {
     const existing = toasts.value[index] as Toast
+    const existingRaw = toRaw(existing)
+    const removalToken = pendingRemovals.get(existingRaw)
     const now = Date.now()
     // The pulse replaces the slide-in, and two pulses in the same tick cancel each other out, so skip it while the toast is still animating.
     const animating = now - (existing._animatedAt || 0) < ANIMATION_DURATION
 
-    toasts.value[index] = {
+    const merged = {
       ...existing,
       ...toast,
       _duplicate: animating ? existing._duplicate : (existing._duplicate || 0) + 1,
       _animatedAt: animating ? existing._animatedAt : now
     }
+
+    // Keep the original exit timer only if the duplicate stays closed.
+    if (removalToken && !merged.open) {
+      pendingRemovals.set(merged, removalToken)
+    }
+
+    toasts.value[index] = merged
   }
 
   async function processQueue() {
@@ -71,7 +83,7 @@ export function useToast() {
     while (queue.length > 0) {
       await nextTick()
 
-      // `promise()` can drop a queued toast while this waits for the next tick.
+      // The queue may have been emptied while waiting for the next tick.
       const toast = queue.shift()
       if (!toast) {
         break
@@ -121,12 +133,11 @@ export function useToast() {
 
   function update(id: string | number, toast: Omit<Partial<Toast>, 'id'>) {
     const index = toasts.value.findIndex((t: Toast) => t.id === id)
+    const changes = { ...toast, duration: toast.duration, open: true }
     if (index !== -1) {
       toasts.value[index] = {
         ...toasts.value[index] as Toast,
-        ...toast,
-        duration: toast.duration,
-        open: true,
+        ...changes,
         _updated: true
       }
 
@@ -140,27 +151,46 @@ export function useToast() {
         }
       })
     }
+
+    // A queued duplicate would otherwise overwrite the update on the next tick.
+    const queuedIndex = queue.findLastIndex(t => t.id === id)
+    if (queuedIndex !== -1) {
+      queue[queuedIndex] = { ...queue[queuedIndex]!, ...changes }
+    }
   }
 
   function remove(id: string | number) {
     const index = toasts.value.findIndex((t: Toast) => t.id === id)
-    if (index !== -1 && toasts.value[index]!._updated) {
+    const existing = toasts.value[index]
+    if (existing?._updated) {
       return
     }
 
-    if (index !== -1) {
-      toasts.value[index] = {
-        ...toasts.value[index] as Toast,
-        open: false
+    for (let i = queue.length - 1; i >= 0; i--) {
+      if (queue[i]!.id === id) {
+        queue.splice(i, 1)
       }
     }
 
+    if (!existing || pendingRemovals.has(toRaw(existing))) {
+      return
+    }
+
+    const token = Symbol('toast-removal')
+    const removed = { ...existing, open: false }
+    pendingRemovals.set(removed, token)
+    toasts.value[index] = removed
+
     setTimeout(() => {
-      toasts.value = toasts.value.filter((t: Toast) => t.id !== id)
-    }, 200)
+      const i = toasts.value.findIndex(t => pendingRemovals.get(toRaw(t)) === token)
+      if (i !== -1) {
+        toasts.value = [...toasts.value.slice(0, i), ...toasts.value.slice(i + 1)]
+      }
+    }, ANIMATION_DURATION)
   }
 
   function clear() {
+    queue.length = 0
     toasts.value = []
   }
 
