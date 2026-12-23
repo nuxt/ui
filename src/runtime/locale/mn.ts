@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Хаах'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Нууц үгийг нуух',
       showPassword: 'Нууц үгийг харуулах',
       submit: 'Үргэлжлүүлэх'

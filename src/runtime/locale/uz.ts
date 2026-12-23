@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Yopish'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Parolni yashirish',
       showPassword: 'Parolni koʻrsatish',
       submit: 'Davom etish'

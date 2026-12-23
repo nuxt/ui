@@ -8,7 +8,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'Loka'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'Fela lykilorð',
       showPassword: 'Sýna lykilorð',
       submit: 'Áfram'

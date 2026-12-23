@@ -9,7 +9,7 @@ export default defineLocale<Messages>({
     alert: {
       close: 'تاقاش'
     },
-    autoForm: {
+    authForm: {
       hidePassword: 'پارولنى يوشۇرۇش',
       showPassword: 'پارولنى كۆرسىتىش',
       submit: 'دەۋام قىلىش'
