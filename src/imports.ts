@@ -8,7 +8,6 @@ export const publicComposables: Record<string, string[]> = {
   useFormField: ['useFormField'],
   useKbd: ['useKbd'],
   useOverlay: ['useOverlay'],
-  useResizable: ['useResizable'],
   useScrollspy: ['useScrollspy'],
   useToast: ['useToast'],
   useTour: ['useTour']

@@ -364,6 +364,100 @@ document.querySelector('[data-slot="card"]')
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
   })
 
+  it('reports Nuxt UI\'s `useResizable` and leaves a project\'s own alone', () => {
+    const report = (code: string) => run(code, 'a.ts').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)
+
+    expect(report(`const panel = useResizable('panel', { side: 'left' })\n`)).toEqual([1])
+    expect(report(`import { useResizable as useResize } from '@nuxt/ui/composables'
+const panel = useResize('panel')
+`)).toEqual([2])
+    expect(report(`import { useResizable } from '~/composables/resizable'
+const panel = useResizable(el)
+`)).toEqual([])
+    expect(report(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable('panel')
+function local() {
+  const useResizable = localResize
+  return useResizable(el)
+}
+function helper(useResizable) {
+  return useResizable(el)
+}
+`)).toEqual([2])
+    expect(report(`import * as resize from '~/composables/resizable'
+import * as ui from '@nuxt/ui/composables'
+const a = resize.useResizable('panel')
+const b = ui.useResizable('panel')
+`)).toEqual([4])
+    expect(report(`import { useResizable as resize } from '@nuxt/ui/composables'
+import * as ui from '@nuxt/ui/composables'
+function helper(resize, ui) {
+  return [resize(el), ui.useResizable(el)]
+}
+function destructured({ useResizable }) {
+  const { useResizable: other } = custom
+  return useResizable(el)
+}
+for (const useResizable of callbacks) {
+  useResizable(el)
+}
+const panel = useResizable('panel')
+`)).toEqual([13])
+
+    expect(report(`function helper(el) {
+  for (var useResizable of [localResize]) {}
+  return useResizable(el)
+}
+switch (mode) {
+  case 'custom':
+    const useResizable = localResize
+    useResizable(el)
+}
+const resize = function useResizable(el) {
+  return useResizable(null)
+}
+import { useToast as useResizable } from '@nuxt/ui/composables'
+useResizable()
+`)).toEqual([])
+    expect(run(`<script>
+import { useResizable as resize } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const panel = resize('panel')
+</script>
+
+<template>
+  <div :style="resize('a').style" />
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)).toEqual([6, 10])
+
+    expect(report(`import { useResizable } from '#ui/composables/useResizable'
+const panel = useResizable('panel')
+`)).toEqual([2])
+    expect(run(`<script setup lang="ts">
+const useResizable = () => 'local'
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
+    expect(run(`<script>
+import { useResizable } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const useResizable = () => 'local'
+useResizable()
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
+  })
+
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {
     const { reports } = run(`document.querySelector('[data-slot="leadingIcon"]')\n`, 'a.ts')
     expect(reports.map(report => report.message)).toEqual(['`data-slot="leadingIcon"` is now `<component>-leading-icon`, or the component name on its outermost element'])
@@ -872,7 +966,6 @@ export const E = defineMarkdownComponent({ ...options, name: 'E' })
 `)
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [2, '`open` is'],
-      [2, '`resizable` is'],
       [2, '`minSize` is'],
       [3, 'With your'],
       [3, 'The slots'],

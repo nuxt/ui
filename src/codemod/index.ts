@@ -22,6 +22,7 @@ import tanstackTableV9 from './migrations/tanstack-table-v9'
 import drawerBuiltOnRekaUi from './migrations/drawer-built-on-reka-ui'
 import carouselBuiltOnRekaUi from './migrations/carousel-built-on-reka-ui'
 import useScrollShadowComposable from './migrations/usescrollshadow-composable'
+import useResizableComposable from './migrations/useresizable-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
 import chatPalette from './migrations/chat-palette'
@@ -110,6 +111,7 @@ export const migrations: Migration[] = [
   drawerBuiltOnRekaUi,
   carouselBuiltOnRekaUi,
   useScrollShadowComposable,
+  useResizableComposable,
   dashboardComponents,
   contentSearch,
   chatPalette,

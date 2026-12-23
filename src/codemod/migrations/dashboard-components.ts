@@ -9,13 +9,12 @@ const SECTION = 'dashboard-components'
 /** `UDashboardNavbar`, `DashboardNavbarProps` and their kebab-case forms. */
 const NAVBAR = /DashboardNavbar|dashboard-navbar/
 
-/** What replaces a DashboardSidebar prop that Sidebar doesn't have. `side`, `mode` and `menu` are the same. */
+/** What replaces a DashboardSidebar prop that Sidebar doesn't have. `side`, `mode`, `menu` and `resizable` are the same. */
 const SIDEBAR_PROPS: Record<string, string> = {
-  resizable: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
-  minSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
-  maxSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
-  defaultSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
-  collapsedSize: 'Sidebar has no drag to resize, set the width with `--sidebar-width`',
+  minSize: 'pass `min` to `:resizable`, in rem where it was a percentage',
+  maxSize: 'pass `max` to `:resizable`, in rem where it was a percentage',
+  defaultSize: 'bind `v-model:width`, in rem, or set `--sidebar-width`',
+  collapsedSize: 'a Sidebar collapses to its `icon` or `offcanvas` state',
   id: 'Sidebar keeps no state, write `open` to a cookie on desktop only to restore it',
   toggle: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
   toggleSide: 'the toggle is the one of Navbar, bound to the same `v-model:open`',
@@ -111,7 +110,7 @@ function migrateSidebar(ctx: Context, element: ElementNode) {
       report(ctx, SECTION, slot.loc.start.offset, 'With your own `#header`, add a close button for the mobile menu: the slot gives `close`')
     }
     if (['toggle', 'resize-handle', 'resizeHandle'].includes(name)) {
-      report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'Sidebar has no drag to resize'}`)
+      report(ctx, SECTION, slot.loc.start.offset, `The \`#${name}\` slot is removed, ${name === 'toggle' ? 'the toggle is the one of Navbar' : 'use the `#rail` slot'}`)
     } else if (slot.exp?.type === 4 && ['header', 'default', 'footer'].includes(name) && (/\bcollapsed?\b/.test(slot.exp.content) || /^\s*[\w$]+\s*$/.test(slot.exp.content))) {
       report(ctx, SECTION, slot.loc.start.offset, 'The slots pass `state` instead of `collapsed`: `collapsed` is `state === \'collapsed\'`, and `collapse(value)` sets `open`')
     }
@@ -126,7 +125,7 @@ function run(ctx: Context) {
   const removed = (name: string) => NAVBAR.test(name)
     ? `\`${name}\` is now \`${name.replace('DashboardNavbar', 'Navbar').replace('dashboard-navbar', 'navbar')}\``
     : /(?:DashboardSidebar|dashboard-sidebar)(?:Props|Slots)?$/.test(name)
-      ? `\`${name}\` is now \`${name.replace('DashboardSidebar', 'Sidebar').replace('dashboard-sidebar', 'sidebar')}\`, which keeps \`side\`, \`mode\` and \`menu\` only`
+      ? `\`${name}\` is now \`${name.replace('DashboardSidebar', 'Sidebar').replace('dashboard-sidebar', 'sidebar')}\`, which keeps \`side\`, \`mode\`, \`menu\` and \`resizable\` only`
       : `\`${name}\` is removed with its component, rebuild it on ${ctx.prefix}Sidebar and plain markup`
 
   // A `navbar` key already set: the old one stays where it is

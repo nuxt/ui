@@ -373,60 +373,6 @@ function migrateJSX(ctx: Context, element: Node) {
   }
 }
 
-type ResizableSource = 'nuxt-ui' | 'own' | undefined
-
-/**
- * Where each `useResizable` binding comes from, with the range it's visible in:
- * imported from Nuxt UI, the project's own (imported from elsewhere, declared
- * or a parameter), or none for an auto-import.
- */
-function resizableBindings(ctx: Context): { start: number, end: number, source: ResizableSource }[] {
-  const bindings: { start: number, end: number, source: ResizableSource }[] = []
-  const visit = (node: Node, scope: Node) => {
-    if (!node || typeof node !== 'object') return
-    if (Array.isArray(node)) return node.forEach(child => visit(child, scope))
-    if (typeof node.type !== 'string') return
-    const named = (id: Node) => id?.type === 'Identifier' && id.name === 'useResizable'
-    if (node.type === 'ImportDeclaration' && node.specifiers.some((specifier: Node) => specifier.local.name === 'useResizable')) {
-      bindings.push({ start: scope.start, end: scope.end, source: /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(node.source.value) ? 'nuxt-ui' : 'own' })
-    } else if ((node.type === 'FunctionDeclaration' && named(node.id)) || (node.type === 'VariableDeclarator' && named(node.id))) {
-      bindings.push({ start: scope.start, end: scope.end, source: 'own' })
-    }
-    const isFunction = /Function|ArrowFunction|ObjectMethod|ClassMethod/.test(node.type)
-    if (isFunction && node.params?.some((param: Node) => named(param) || named(param.left))) {
-      bindings.push({ start: node.start, end: node.end, source: 'own' })
-    }
-    const inner = node.type === 'BlockStatement' || node.type === 'Program' || isFunction ? node : scope
-    for (const key of Object.keys(node)) {
-      if (!['loc', 'start', 'end', 'extra', 'leadingComments', 'trailingComments', 'innerComments'].includes(key)) visit(node[key], inner)
-    }
-  }
-  for (const script of ctx.scripts) visit(script, script)
-  return bindings
-}
-
-/** Where a namespace import comes from: `ui` in `ui.useResizable()` after `import * as ui from '...'`. Undefined for any other object. */
-function namespaceSource(ctx: Context, object: Node): ResizableSource {
-  if (object?.type !== 'Identifier') return
-  for (const script of ctx.scripts) {
-    for (const statement of script.body) {
-      if (statement.type !== 'ImportDeclaration') continue
-      if (statement.specifiers.some((specifier: Node) => specifier.type === 'ImportNamespaceSpecifier' && specifier.local.name === object.name)) {
-        return /^(?:@nuxt\/ui(?:\/|$)|#imports$)/.test(statement.source.value) ? 'nuxt-ui' : 'own'
-      }
-    }
-  }
-}
-
-/** The binding a call at `offset` reads: the innermost one around it. */
-function resizableSource(bindings: { start: number, end: number, source: ResizableSource }[], offset: number): ResizableSource {
-  let best: { start: number, end: number, source: ResizableSource } | undefined
-  for (const binding of bindings) {
-    if (binding.start <= offset && offset < binding.end && (!best || binding.end - binding.start < best.end - best.start)) best = binding
-  }
-  return best?.source
-}
-
 /** Side props on `<component :is>`, which may render a Nuxt UI component the codemod can't name: `<component :is="drawer" direction="right">`. */
 function reportDynamic(ctx: Context, element: ElementNode) {
   if (element.tag !== 'component') return
@@ -512,37 +458,14 @@ function migrateSlotCalls(ctx: Context, element: ElementNode) {
   }
 }
 
-/** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })`, `useResizable(id, { side })` and JSX. */
+/** `h(USlideover, { side })`, `overlay.create(USlideover, { props: { side } })` and JSX. */
 function migrateScript(ctx: Context, script: Node) {
-  let bindings: ReturnType<typeof resizableBindings> | undefined
   walk(script, (node) => {
     if (node.type === 'JSXOpeningElement') return migrateJSX(ctx, node)
     if (node.type !== 'CallExpression') return
     const [first, second] = node.arguments
     const callee = node.callee
     const name = callee.type === 'Identifier' ? callee.name : callee.property?.name
-
-    if (name === 'useResizable') {
-      // One imported from elsewhere or declared here is the project's own: leave it
-      const own = callee.type === 'Identifier' ? resizableSource(bindings ??= resizableBindings(ctx), node.start) : namespaceSource(ctx, callee.object)
-      if (!second || own === 'own') return
-      // Nuxt UI's takes a string key first. Auto-imported with another key, or called on an object, it may be the project's own
-      if (own !== 'nuxt-ui' && (callee.type !== 'Identifier' || (first?.type !== 'StringLiteral' && first?.type !== 'TemplateLiteral'))) {
-        const side = isObject(second) ? property(second, 'side') : undefined
-        if (!side || stringsIn(side).some(value => value in SIDE)) {
-          report(ctx, SECTION, node.start, 'If this is Nuxt UI\'s `useResizable`, a `side` of `left` or `right` is now `start` or `end`.')
-        }
-        return
-      }
-      if (!isObject(second)) {
-        report(ctx, SECTION, second.start, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this expression holds.')
-        return
-      }
-      reportOpaque(ctx, second, '`useResizable` options: a `side` of `left` or `right` is now `start` or `end`. Check what this member holds.')
-      const side = property(second, 'side')
-      if (side) mapLiteral(ctx, side, SIDE, '`side` on `useResizable`')
-      return
-    }
 
     if (first?.type !== 'Identifier' || !isObject(second)) return
     const component = componentName(first.name, ctx.prefix)
