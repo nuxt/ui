@@ -118,6 +118,22 @@ describe('AutoForm', () => {
     ])
   })
 
+  it('derives fields from schemas with an id, which JSON Schema references', () => {
+    const email = z.email().meta({ id: 'AutoFormEmail', title: 'Your email' })
+    const size = z.enum(['sm', 'lg']).meta({ id: 'AutoFormSize' })
+    const fields = fieldsFromSchema(z.object({
+      email,
+      backup: email.nullable(),
+      size: size.default('sm')
+    }).meta({ id: 'AutoFormUser' }))
+
+    expect(fields?.map(field => [field.name, field.type, field.label, field.defaultValue])).toEqual([
+      ['email', 'email', 'Your email', undefined],
+      ['backup', 'email', 'Your email', undefined],
+      ['size', 'select', 'Size', 'sm']
+    ])
+  })
+
   it('returns no fields for a schema without JSON Schema support', () => {
     expect(fieldsFromSchema({ '~standard': { version: 1, vendor: 'custom', validate: () => ({ value: {} }) } })).toBeUndefined()
     expect(fieldsFromSchema(undefined)).toBeUndefined()

@@ -105,6 +105,8 @@ type JsonSchema = {
   required?: string[]
   anyOf?: JsonSchema[]
   const?: unknown
+  $ref?: string
+  $defs?: Record<string, JsonSchema>
 }
 
 const inputTypes: Record<string, string> = {
@@ -124,10 +126,18 @@ function safeBound(value?: number) {
   return value !== undefined && Math.abs(value) < Number.MAX_SAFE_INTEGER ? value : undefined
 }
 
-function fieldFromJsonSchema(name: string, property: JsonSchema, required: boolean): AutoFormField | undefined {
+// A Zod schema with a `.meta({ id })` moves to `$defs`, and what's set on top of it, like a default, sits next to the `$ref`
+function resolveRef(schema: JsonSchema, defs?: Record<string, JsonSchema>): JsonSchema {
+  const target = schema.$ref && defs?.[schema.$ref.replace('#/$defs/', '')]
+
+  return target ? { ...target, ...schema } : schema
+}
+
+function fieldFromJsonSchema(name: string, schema: JsonSchema, required: boolean, defs?: Record<string, JsonSchema>): AutoFormField | undefined {
+  const property = resolveRef(schema, defs)
   // `.nullable()` gives `anyOf: [{ type: 'string' }, { type: 'null' }]`, a union of literals `anyOf: [{ const: 'a' }, { const: 'b' }]`
   // and a nullable union of literals nests it: `anyOf: [{ anyOf: [...] }, { type: 'null' }]`
-  const anyOf = property.anyOf?.flatMap(item => item.anyOf ?? [item])
+  const anyOf = property.anyOf?.map(item => resolveRef(item, defs)).flatMap(item => item.anyOf?.map(item => resolveRef(item, defs)) ?? [item])
   const options = anyOf?.filter(item => item.type !== 'null')
   const node = options?.length === 1 ? options[0]! : property
   // `.nullable()` on a primitive gives `type: ['number', 'null']`
@@ -196,14 +206,13 @@ export function fieldsFromSchema(schema: unknown): AutoFormField[] | undefined {
     return
   }
 
-  if (!json.properties) {
+  const { properties, required = [] } = resolveRef(json, json.$defs)
+  if (!properties) {
     return
   }
 
-  const required = new Set(json.required)
-
-  return Object.entries(json.properties)
-    .map(([name, property]) => fieldFromJsonSchema(name, property, required.has(name)))
+  return Object.entries(properties)
+    .map(([name, property]) => fieldFromJsonSchema(name, property, required.includes(name), json.$defs))
     .filter((field): field is AutoFormField => !!field)
 }
 
