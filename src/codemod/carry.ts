@@ -1,5 +1,5 @@
 import type { Context, Node, Report } from './ast'
-import { createContext, isObject, opaqueMembers, record, STYLE, walk } from './ast'
+import { createContext, followEdits, isObject, opaqueMembers, record, STYLE, walk } from './ast'
 import type { Carry } from './config'
 import { addColor, APP_CONFIG, appendProperties, exportedConfig, finishObjects, importedNames, indentAt, objectOption, propertyNode } from './config'
 
@@ -51,10 +51,11 @@ function reportAt(files: Placed[], carry: Carry, message: string) {
 }
 
 /** Edits a placed file in place, through a fresh context on its migrated code. */
-function edit(file: Placed, change: (ctx: Context) => boolean) {
+function edit(file: Placed, change: (ctx: Context) => boolean, dry?: boolean) {
   const ctx = createContext(file.code, file.filename, 'U')
   if (!change(ctx)) return false
   finishObjects(ctx)
+  if (!dry) followEdits([...file.reports, ...file.carry.flatMap(entry => entry.at ?? [])], ctx.s)
   file.code = ctx.s.toString()
   for (const [section, count] of ctx.changes) {
     const entry = file.changes.find(([name]) => name === section)
@@ -73,7 +74,7 @@ const depth = (filename: string) => filename.split(/[/\\]/).length
  * `app.config.ts` or `app.use(ui, { ui })`. Returns what finds no single file,
  * which `migrateFiles` leaves where it was.
  */
-export function place(files: Placed[]): Unplaced[] {
+export function place(files: Placed[], dry?: boolean): Unplaced[] {
   const unplaced: Unplaced[] = []
   const carried = files.flatMap(file => file.carry)
   const parsed = files.filter(file => !file.error)
@@ -113,7 +114,7 @@ export function place(files: Placed[]): Unplaced[] {
       ctx.s.appendLeft(last.index + last[0].length, `\n\n@plugin "@nuxt/ui/colors" {\n${lines.join('\n')}\n}`)
       record(ctx, entries[0]!.section, lines.length)
       return true
-    })
+    }, dry)
   }
 
   // `ui` keys, by `app.config.ts` or by the file calling `app.use(ui)`
@@ -137,7 +138,7 @@ export function place(files: Placed[]): Unplaced[] {
       if (first) unplaced.push({ carry, message: `\`ui.${carry.key}\` in ${name} is set from ${first.filename}, merge this into it` })
       else entries.push(carry)
     }
-    const placed = edit(target, ctx => entries[0]!.to === 'app-config' ? intoAppConfig(ctx, entries) : intoVuePlugin(ctx, entries))
+    const placed = edit(target, ctx => entries[0]!.to === 'app-config' ? intoAppConfig(ctx, entries) : intoVuePlugin(ctx, entries), dry)
     if (!placed) {
       for (const carry of entries) unplaced.push({ carry, message: `Move this to \`ui.${carry.key}\` in ${name}` })
     }

@@ -1,6 +1,6 @@
 import { dirname, join, normalize, relative } from 'pathe'
 import type { Context, Node, Report } from './ast'
-import { createContext, declares, isObject, opaqueMembers, reportIn } from './ast'
+import { createContext, declares, followEdits, isObject, opaqueMembers, reportIn } from './ast'
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
@@ -130,6 +130,8 @@ export interface MigrateOptions {
   prefix?: string
   /** Only run these sections of the guide, by heading anchor. */
   sections?: string[]
+  /** Nothing gets written: the reports keep the lines of the files as they are. */
+  dry?: boolean
   /** Carried settings to leave in place, set by `migrateFiles`. */
   stay?: Map<string, string>
   /** A file of the app declares `--font-display`, set by `migrateFiles`. */
@@ -174,6 +176,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
     for (const section of ctx.notes) notes.add(section)
     reports.push(...ctx.reports)
     for (const entry of ctx.carry) carry.push({ ...entry, at: reportIn(ctx.code, entry.section, entry.offset, '') })
+    if (!options.dry) followEdits([...reports, ...carry.flatMap(entry => entry.at ?? [])], ctx.s)
     if (ctx.s.hasChanged()) output = ctx.s.toString()
   }
 
@@ -219,7 +222,7 @@ export function migrateFiles(files: { filename: string, code: string }[], option
         return { filename, original: code, code, changes: [], notes: [], reports: [], carry: [], error: error as Error }
       }
     })
-    const unplaced = place(placed)
+    const unplaced = place(placed, options.dry)
     if (!unplaced.length) break
     for (const { carry, message } of unplaced) {
       if (!stay.has(carry.filename)) stay.set(carry.filename, new Map())

@@ -4,6 +4,44 @@ import { migrate, migrateFiles } from '../../src/codemod'
 const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
+describe('reports', () => {
+  const app = `<script setup lang="ts">
+import { mergeClasses } from '@nuxt/ui/utils'
+
+const { el } = useResizable('panel')
+const classes = mergeClasses('a', 'b')
+</script>
+
+<template>
+  <div ref="el" :class="classes" />
+</template>
+`
+
+  it('point at the line in the migrated file', () => {
+    const { code, reports } = run(app)
+    expect(code).not.toContain('mergeClasses')
+    const line = code.split('\n').findIndex(text => text.includes('useResizable')) + 1
+    expect(line).toBeLessThan(4)
+    expect(reports.map(report => [report.section, report.line, report.column, report.snippet])).toEqual([['useresizable-composable', line, 16, 'const { el } = useResizable(\'panel\')']])
+  })
+
+  it('point at the line below a setting moved in from another file', () => {
+    const files = [
+      { filename: 'app.config.ts', code: `export default defineAppConfig({\n  ui: { colors: { primary: 'indigo' } }\n})\n` },
+      { filename: 'main.css', code: `@import "tailwindcss";\n@import "@nuxt/ui";\n\n[data-slot="page-logos"] { gap: 1rem; }\n` }
+    ]
+    const { code, reports } = migrateFiles(files)[1]!
+    const line = code.split('\n').findIndex(text => text.includes('page-logos')) + 1
+    expect(line).toBeGreaterThan(4)
+    expect(reports.map(report => report.line)).toEqual([line])
+    expect(migrateFiles(files, { dry: true })[1]!.reports.map(report => report.line)).toEqual([4])
+  })
+
+  it('point at the line in the original file when nothing is written', () => {
+    expect(run(app, 'app.vue', { dry: true }).reports.map(report => report.line)).toEqual([4])
+  })
+})
+
 describe('components', () => {
   it('moves the filter props into `filter`', () => {
     const { code, reports } = run(`<template>
@@ -604,7 +642,7 @@ import type { Row } from '@tanstack/table-core'
   <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
 </template>
 `)
-    expect(reports.map(report => report.line)).toEqual([15, 15])
+    expect(reports.map(report => report.line)).toEqual([12, 12])
     expect(run(`<template>
   <UTable :sorting-options='{ sortingFns: { "mySort": fn } }' />
 </template>
