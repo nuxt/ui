@@ -38,7 +38,7 @@ Use the `ChatMessages` component to display a list of chat messages.
 
 ### Parts
 
-Use the `parts` prop to display the message content using the AI SDK format.
+Use the `parts` prop to display the message content.
 
 ::component-code
 ---
@@ -58,7 +58,7 @@ props:
 ::
 
 ::note
-The `parts` prop is the recommended format for the AI SDK. Each part has a `type` (like 'text') and corresponding content. The ChatMessage component also supports the deprecated `content` prop for backward compatibility.
+Each part has a `type` (like 'text') and corresponding content, the format of the AI SDK and TanStack AI messages. The ChatMessage component also supports the deprecated `content` prop for backward compatibility.
 ::
 
 ### Side

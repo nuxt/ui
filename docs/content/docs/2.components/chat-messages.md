@@ -1,6 +1,6 @@
 ---
 title: ChatMessages
-description: 'Display a list of chat messages, designed to work with the Vercel AI SDK.'
+description: 'Display a list of chat messages, from an AI chatbot or between people.'
 category: chat
 links:
   - label: GitHub
@@ -103,7 +103,7 @@ props:
 ::
 
 ::note
-Here's the detail of the different statuses from the AI SDK `useChat` composable:
+Here's the detail of the different statuses, the same as the `useChat` composable of the AI SDK and TanStack AI:
 
 - `submitted`: The message has been sent to the API and we're awaiting the start of the response stream.
 - `streaming`: The response is actively streaming in from the API, receiving chunks of data.
@@ -431,6 +431,17 @@ Use the `#part` slot to render each step of an agent: [ChatReasoning](/docs/comp
 ::component-example
 ---
 name: 'chat-messages-agent-steps-example'
+collapse: true
+---
+::
+
+### Between people
+
+A message only needs an `id`, a `role` and its `parts`, so it doesn't have to come from an AI. Give the current user the `user` role and any other role to the rest. A message can also hold its own `avatar`, `side`, `variant` or `color`, extend the `ChatMessage` type with the ones you use. Any other field is available through the `message` of each slot.
+
+::component-example
+---
+name: 'chat-messages-people-example'
 collapse: true
 ---
 ::

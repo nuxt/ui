@@ -1,10 +1,10 @@
 <script lang="ts">
-import type { ChatStatus } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/chat-prompt-submit'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { IconProps } from './Icon.vue'
 import type { LinkPropsKeys } from './Link.vue'
+import type { ChatStatus } from '../types/chat'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatPromptSubmit = ComponentConfig<typeof theme, AppConfig, 'chatPromptSubmit'>

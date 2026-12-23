@@ -277,12 +277,17 @@ describe('ChatPrompt', () => {
       expect(wrapper.emitted('send')?.[0]).toEqual([queue[1]])
     })
 
-    it('does not edit a message with file parts', async () => {
+    it.each([
+      ['the AI SDK', { type: 'file', mediaType: 'image/png', filename: 'a.png', url: 'data:image/png;base64,' }, 'a.png', {}],
+      ['TanStack AI', { type: 'image', source: { type: 'data', value: '', mimeType: 'image/png' } }, 'image/png', {}],
+      ['a message with an empty `files`', { type: 'image', source: { type: 'data', value: '', mimeType: 'image/png' } }, 'image/png', { files: [] }],
+      ['a custom type', { type: 'location', city: 'Paris' }, '', {}]
+    ])('does not edit a message with parts of %s', async (_, part, label, item) => {
       const wrapper = await mountSuspended(ChatPrompt, {
-        props: { files: [], queue: [{ id: '1', role: 'user', parts: [{ type: 'file', mediaType: 'image/png', filename: 'a.png', url: 'data:image/png;base64,' }] }] }
+        props: { files: [], queue: [{ id: '1', role: 'user', parts: [part], ...item }] }
       })
 
-      expect(wrapper.find('[data-slot="chat-prompt-queue-item-label"]').text()).toBe('a.png')
+      expect(wrapper.find('[data-slot="chat-prompt-queue-item-label"]').text()).toBe(label)
 
       await wrapper.findAll('[data-slot="chat-prompt-queue-item"] button').at(-2)!.trigger('click')
       expect(wrapper.emitted('remove')).toBeUndefined()

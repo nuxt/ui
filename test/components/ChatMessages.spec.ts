@@ -46,6 +46,56 @@ describe('ChatMessages', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  describe('with TanStack AI messages', () => {
+    // The shape its `StreamProcessor` produces
+    const messages = [{
+      id: '1',
+      role: 'user' as const,
+      createdAt: new Date('2026-12-23'),
+      parts: [
+        { type: 'text' as const, content: 'Weather in Paris?' },
+        { type: 'image' as const, source: { type: 'url' as const, value: 'https://example.com/paris.png' } }
+      ]
+    }, {
+      id: '2',
+      role: 'assistant' as const,
+      createdAt: new Date('2026-12-23'),
+      parts: [
+        { type: 'thinking' as const, content: 'Let me check.' },
+        { type: 'tool-call' as const, id: 'call-1', name: 'getWeather', arguments: '{}', state: 'complete' as const },
+        { type: 'tool-result' as const, toolCallId: 'call-1', content: '{"temp":12}', state: 'complete' as const },
+        { type: 'text' as const, content: 'It is 12°C.' }
+      ]
+    }]
+
+    it('renders the text parts', async () => {
+      const wrapper = await mountSuspended(ChatMessages, { props: { messages } })
+
+      expect(wrapper.findAll('[data-slot="chat-message-text"]').map(text => text.text())).toEqual(['Weather in Paris?', 'It is 12°C.'])
+    })
+
+    it('passes the media parts to the files slot', async () => {
+      const files = vi.fn(() => 'Files')
+      await mountSuspended(ChatMessages, { props: { messages }, slots: { files } })
+
+      expect(files).toHaveBeenCalledWith(expect.objectContaining({ parts: [messages[0]!.parts[1]], message: messages[0] }))
+    })
+
+    it('does not render the other fields of a message as attributes', async () => {
+      const wrapper = await mountSuspended(ChatMessages, { props: { messages } })
+
+      expect(wrapper.find('[data-slot="chat-message"]').attributes()).not.toHaveProperty('createdat')
+    })
+  })
+
+  it('lets a message override the props of its role', async () => {
+    const messages = [{ id: '1', role: 'user', as: 'section', avatar: { alt: 'Ada Lovelace' }, parts: [{ type: 'text', text: 'Hi' }] }]
+    const wrapper = await mountSuspended(ChatMessages, { props: { messages, user: { avatar: { alt: 'Grace Hopper' } } } })
+
+    expect(wrapper.find('[data-slot="chat-message-leading-avatar"]').text()).toBe('AL')
+    expect(wrapper.find('[data-slot="chat-message"]').element.tagName).toBe('SECTION')
+  })
+
   it('sets aria-label on the auto scroll button', async () => {
     const Parent = defineComponent({
       setup() {

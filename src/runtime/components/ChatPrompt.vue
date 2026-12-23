@@ -1,11 +1,11 @@
 <script lang="ts">
 import type { ComponentPublicInstance, VNode } from 'vue'
-import type { ChatStatus, UIMessage } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '../theme/chat-prompt'
 import type { IconProps } from './Icon.vue'
 import type { TextareaProps, TextareaSlots } from './Textarea.vue'
 import type { ChatAttachmentProps } from './ChatAttachment.vue'
+import type { ChatMessage, ChatStatus } from '../types/chat'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatPrompt = ComponentConfig<typeof theme, AppConfig, 'chatPrompt'>
@@ -75,7 +75,7 @@ export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus
   ui?: ChatPrompt['slots'] & TextareaProps['ui']
 }
 
-export interface ChatPromptEmits<T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem> {
+export interface ChatPromptEmits<T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem> {
   submit: [event: Event]
   close: [event: Event]
   /**
@@ -88,7 +88,7 @@ export interface ChatPromptEmits<T extends ChatPromptQueueItem | UIMessage = Cha
   remove: [item: T]
 }
 
-export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem> extends TextareaSlots {
+export interface ChatPromptSlots<T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem> extends TextareaSlots {
   header?(props?: {}): VNode[]
   /**
    * Replace the queued messages rendered above the textarea when using `queue`.
@@ -106,7 +106,7 @@ export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = Cha
 }
 </script>
 
-<script setup lang="ts" generic="T extends ChatPromptQueueItem | UIMessage = ChatPromptQueueItem">
+<script setup lang="ts" generic="T extends ChatPromptQueueItem | ChatMessage = ChatPromptQueueItem">
 import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useElementSize } from '@vueuse/core'
@@ -117,7 +117,7 @@ import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import { omit, transformUI } from '../utils'
 import { getTextFromMessage } from '../utils/ai'
-import { chatPromptSubmitInjectionKey } from '../utils/chat'
+import { chatPromptSubmitInjectionKey, isFilePart } from '../utils/chat'
 import { tv } from '../utils/tv'
 import UTextarea from './Textarea.vue'
 import UChatAttachment from './ChatAttachment.vue'
@@ -285,28 +285,34 @@ function takeQueued(index: number) {
   return item
 }
 
-// A queued message is either one the prompt queued or a message from the AI SDK, which holds parts
-type QueuedMessage = Partial<ChatPromptQueueItem> & Partial<Pick<UIMessage, 'parts'>>
+// A queued message is either one the prompt queued or a message from a chat library, which holds parts
+type QueuedMessage = Partial<ChatPromptQueueItem> & Partial<Pick<ChatMessage, 'parts'>>
 
 function getQueuedText(item: T) {
   const queued = item as QueuedMessage
-  return queued.text ?? (queued.parts ? getTextFromMessage(item as UIMessage) : '')
+  return queued.text ?? (queued.parts ? getTextFromMessage(item as ChatMessage) : '')
 }
 
 function getQueuedFiles(item: T) {
   return (item as QueuedMessage).files
 }
 
-// A message from the AI SDK holds file parts, not the `File`s the prompt can take back
+// A message from a chat library holds file parts, not the `File`s the prompt can take back
 function getQueuedFileParts(item: T) {
   const queued = item as QueuedMessage
-  return queued.files ? [] : (queued.parts ?? []).flatMap(part => part.type === 'file' ? [part] : [])
+  return queued.files?.length ? [] : (queued.parts ?? []).flatMap(part => isFilePart(part) ? [part] : [])
+}
+
+// Editing only takes back the text and the `File`s, any other part would be lost
+function hasOnlyText(item: T) {
+  const queued = item as QueuedMessage
+  return !queued.parts?.some(part => part.type !== 'text' && !(queued.files?.length && isFilePart(part)))
 }
 
 function getQueuedLabel(item: T) {
   return getQueuedText(item).trim()
     || getQueuedFiles(item)?.map(file => file.name).join(', ')
-    || getQueuedFileParts(item).map(part => part.filename ?? part.mediaType).join(', ')
+    || getQueuedFileParts(item).map(part => part.filename ?? part.mediaType ?? part.source?.mimeType ?? part.type).join(', ')
 }
 
 // Editing waits like the textarea while the prompt is disabled or the chat errored, sending too with `v-model:queue`
@@ -317,7 +323,7 @@ const sendQueuedDisabled = computed(() => props.disabled || (Boolean(props.error
 // Without `v-model:files`, or past the `multiple` limit, a queued message with files can't go back to the prompt as a whole
 function canEditQueued(item: T) {
   const queuedFiles = getQueuedFiles(item)
-  return !queueDisabled.value && !getQueuedFileParts(item).length && (!queuedFiles?.length || (files.value !== undefined && (props.multiple || queuedFiles.length + files.value.length <= 1)))
+  return !queueDisabled.value && hasOnlyText(item) && (!queuedFiles?.length || (files.value !== undefined && (props.multiple || queuedFiles.length + files.value.length <= 1)))
 }
 
 // Moves a queued message to the front, the app stops the current response and sends it

@@ -11,6 +11,13 @@ describe('isToolStreaming', () => {
     expect(isToolStreaming({ state: 'output-denied' })).toBe(false)
   })
 
+  it('reads the states of TanStack AI', () => {
+    expect(isToolStreaming({ state: 'awaiting-input' })).toBe(true)
+    expect(isToolStreaming({ state: 'input-complete' })).toBe(true)
+    expect(isToolStreaming({ state: 'complete' })).toBe(false)
+    expect(isToolStreaming({ state: 'error' })).toBe(false)
+  })
+
   it('stops streaming once the approval is denied', () => {
     expect(isToolStreaming({ state: 'approval-responded', approval: { approved: true } })).toBe(true)
     expect(isToolStreaming({ state: 'approval-responded', approval: { approved: false } })).toBe(false)
@@ -28,6 +35,17 @@ describe('isPartStreaming', () => {
     expect(isPartStreaming({ state: 'streaming' }, true)).toBe(true)
     expect(isPartStreaming({ state: 'streaming' }, false)).toBe(false)
     expect(isPartStreaming({ state: 'done' }, true)).toBe(false)
+  })
+
+  it('only streams the last part of the message when parts have no state', () => {
+    const parts = [{ type: 'thinking', content: 'Hm' }, { type: 'text', content: 'Hi' }]
+
+    expect(isPartStreaming(parts[0]!, true, { role: 'assistant', parts })).toBe(false)
+    expect(isPartStreaming(parts[1]!, true, { role: 'assistant', parts })).toBe(true)
+    expect(isPartStreaming(parts[1]!, false, { role: 'assistant', parts })).toBe(false)
+    expect(isPartStreaming(parts[1]!, true)).toBe(false)
+    // The last message is the one of the user until the response starts
+    expect(isPartStreaming(parts[1]!, true, { role: 'user', parts })).toBe(false)
   })
 })
 
