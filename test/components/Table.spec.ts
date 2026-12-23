@@ -225,6 +225,46 @@ describe('Table', () => {
     ['with body-bottom slot', { props, slots: { 'body-bottom': () => 'Body bottom slot' } }]
   ])
 
+  it('renders the colgroup slot between the caption and grouped headers', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: { data, columns: groupedHeaderColumns, caption: 'Payments' },
+      slots: {
+        colgroup: () => h('colgroup', [h('col', { class: 'w-24' }), h('col', { span: 3 })])
+      }
+    })
+
+    const table = wrapper.get('table').element
+    expect(Array.from(table.children, child => child.localName).slice(0, 3)).toEqual(['caption', 'colgroup', 'thead'])
+    expect(wrapper.get('colgroup > col').classes()).toContain('w-24')
+  })
+
+  it('exposes visible leaf columns in render order through the colgroup slot', async () => {
+    const wrapper = await mountSuspended(Table<typeof data[number]>, {
+      props: { data, columns: groupedHeaderColumns },
+      slots: {
+        colgroup: `
+          <template #colgroup="{ columns }">
+            <colgroup>
+              <col v-for="column in columns" :key="column.id" :data-column-id="column.id">
+            </colgroup>
+          </template>
+        `
+      }
+    })
+
+    const columnIds = () => wrapper.findAll('col').map(col => col.attributes('data-column-id'))
+    expect(columnIds()).toEqual(['id', 'email', 'status', 'amount'])
+
+    await wrapper.setProps({
+      columnPinning: { left: ['amount', 'email'], right: ['id'] },
+      columnVisibility: { email: false }
+    })
+    expect(columnIds()).toEqual(['amount', 'status', 'id'])
+
+    await wrapper.setProps({ columnVisibility: {} })
+    expect(columnIds()).toEqual(['amount', 'email', 'status', 'id'])
+  })
+
   it('merges grouped headers with different depths', async () => {
     const wrapper = await mountSuspended(Table<typeof data[number]>, {
       props: { data, columns: groupedHeaderColumns },
