@@ -801,14 +801,14 @@ const pageTitles: Record<Page, string> = {
               color="neutral"
               variant="ghost"
               :icon="studioIcons.calendar"
-              class="-ms-1 group data-[state=open]:bg-soft"
+              class="-ms-1 group data-open:bg-soft"
             >
               <span class="truncate">{{ dateRangeLabel }}</span>
 
               <template #trailing>
                 <UIcon
                   :name="appConfig.ui.icons.chevronDown"
-                  class="shrink-0 text-faint size-(--ui-control-icon-size) group-data-[state=open]:rotate-180 transition-transform duration-200"
+                  class="shrink-0 text-faint size-(--ui-control-icon-size) group-data-open:rotate-180 transition-transform duration-200"
                 />
               </template>
             </UButton>

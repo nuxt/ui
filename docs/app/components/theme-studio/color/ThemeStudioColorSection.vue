@@ -30,7 +30,7 @@ const studioIcons = useStudioIcons()
 
 // Both editors open beside the list rather than inside it: the curve editor
 // alone is taller than the panel, and expanding in place pushed every other
-// alias out of view. Reka stacks dismissable layers, so a nested popover
+// alias out of view. Popovers nest, so a nested one
 // leaves the panel behind it open (same as the palette menu one row down).
 const editorPanel = 'w-72 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto p-3'
 const editorContent = { side: 'right' as const, align: 'start' as const, alignOffset: -8, collisionPadding: 8 }

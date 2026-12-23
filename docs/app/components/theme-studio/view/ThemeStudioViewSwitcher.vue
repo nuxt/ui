@@ -61,8 +61,8 @@ const tab = computed({
 })
 
 /**
- * The panel follows the clicks, not the model: Reka emits a tab's value on
- * mousedown and again on focus, so a toggle off the model cancels itself.
+ * The panel follows the clicks, not the model: a press on the current tab
+ * emits no value.
  * The templates tab toggles the panel, the other closes it.
  */
 function onTabsClick(event: MouseEvent) {

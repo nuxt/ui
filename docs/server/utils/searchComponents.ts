@@ -21,7 +21,7 @@ function matchesWord(text: string, token: string): boolean {
 /**
  * Scores a component against a search query, matching name, title, keywords
  * and description at both phrase and token level. Keywords hold alternate
- * names from other ecosystems (e.g. "segmented control" for FieldGroup) and
+ * names from other ecosystems (e.g. "button group" for ToggleGroup) and
  * only match on word boundaries to keep short keywords from firing inside
  * unrelated words.
  */

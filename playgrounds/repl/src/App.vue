@@ -110,11 +110,11 @@ const state = reactive<Partial<Schema>>({
 
         <div class="grid grid-cols-2 gap-4">
           <UField name="month" label="Month">
-            <USelect v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" required />
+            <USelect v-model="state.month" :items="months" placeholder="MM" class="w-full" required />
           </UField>
 
           <UField name="year" label="Year">
-            <USelect v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" required />
+            <USelect v-model="state.year" :items="years" placeholder="YYYY" class="w-full" required />
           </UField>
         </div>
 

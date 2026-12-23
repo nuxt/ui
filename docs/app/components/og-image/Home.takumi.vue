@@ -90,7 +90,7 @@ const active = computed(() => ({ backgroundColor: `${c.value.primary}1a` }))
         <span>{{ lead }}</span>
         <span class="font-semibold" :style="{ color: c.primary }">{{ accent }}</span>
       </h1>
-      <!-- narrower than the column: the first line ends on "on", so "Reka UI"
+      <!-- narrower than the column: the first line ends on "on", so "UI SDK"
            stays whole on the second -->
       <p v-if="description" class="w-[430px] text-[23px] leading-[34px] mt-7 mb-0" :style="{ color: c.muted, lineClamp: 3, textOverflow: 'ellipsis' }">
         {{ description }}

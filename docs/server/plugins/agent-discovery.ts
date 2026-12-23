@@ -32,11 +32,11 @@ export default defineNitroPlugin((nitroApp) => {
       renderLlmsSection(WHEN_TO_USE_SECTION, href => rawUrl(event, href)),
       `## About
 
-Nuxt UI is a free and open source Vue UI library powered by [Reka UI](https://reka-ui.com/) and [Tailwind CSS](https://tailwindcss.com/). It works with both Nuxt and plain Vue applications.
+Nuxt UI is a free and open source Vue UI library powered by [UI SDK](https://ui-sdk.dev) and [Tailwind CSS](https://tailwindcss.com/). It works with both Nuxt and plain Vue applications.
 
 - 125+ accessible, production-ready components
-- Built on Reka UI (WAI-ARIA compliant primitives)
-- Tailwind CSS theming with CSS variables and Tailwind Variants
+- Built on UI SDK (WAI-ARIA compliant primitives)
+- Tailwind CSS theming with CSS variables and typed variants
 - TypeScript support with full auto-completion
 - Server-side rendering (SSR) compatible
 - Dark mode support and 50+ languages via i18n

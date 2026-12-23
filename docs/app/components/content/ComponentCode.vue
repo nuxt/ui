@@ -415,7 +415,6 @@ const { data: markdown } = useAsyncData(codeKey, async () => {
               v-if="option.items?.length"
               :model-value="getComponentProp(option.name)"
               :items="option.items"
-              value-key="value"
               color="neutral"
               variant="soft"
               class="rounded-sm rounded-l-none min-w-12"

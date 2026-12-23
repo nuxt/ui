@@ -12,7 +12,7 @@ import { SITE_URL } from './site.ts'
 export const WHEN_TO_USE_SECTION = {
   title: 'When to use Nuxt UI',
   description: [
-    'Nuxt UI is a Vue component library built on Reka UI, Tailwind CSS and Tailwind Variants. It works in Nuxt apps and in plain Vue apps (Vite, Inertia with Laravel or AdonisJS) through a Vite plugin. Free and open source, MIT licensed.',
+    'Nuxt UI is a Vue component library built on UI SDK and Tailwind CSS. It works in Nuxt apps and in plain Vue apps (Vite, Inertia with Laravel or AdonisJS) through a Vite plugin. Free and open source, MIT licensed.',
     '',
     'Reach for Nuxt UI when the task is:',
     '',
@@ -20,7 +20,7 @@ export const WHEN_TO_USE_SECTION = {
     '- Forms with validation, wired to Zod, Valibot, Yup, Joi, Superstruct or Standard Schema through `UForm` and `UField`.',
     '- Data tables with sorting, filtering, pagination, row selection and expansion (`UTable`, built on TanStack Table).',
     '- Assembling a dashboard, documentation site, landing page, chat interface or rich text editor from prebuilt layout components.',
-    '- Theming an existing app to a brand, through CSS variables, `app.config.ts` and Tailwind Variants slots, without forking component code.',
+    '- Theming an existing app to a brand, through CSS variables, `app.config.ts` and theme slots, without forking component code.',
     '- Overlays driven from code (`useOverlay`, `useToast`), keyboard shortcuts (`defineShortcuts`), color mode, or i18n across 50+ locales.',
     '- Adding a component to an app that already depends on `@nuxt/ui`, where matching the existing design system matters more than picking a library.',
     '',

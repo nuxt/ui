@@ -195,7 +195,7 @@ const content = computed(() => [...toolbarPanelClass(props.vertical), 'divide-y 
                 :ui="{
                   label: 'flex-1 text-left',
                   leadingIcon: 'text-faint',
-                  trailingIcon: 'text-faint transition-transform duration-200 group-data-[state=open]:rotate-180'
+                  trailingIcon: 'text-faint transition-transform duration-200 group-data-open:rotate-180'
                 }"
               >
                 <!-- the tag belongs in the grid, where it names the stock option -->

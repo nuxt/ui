@@ -133,7 +133,7 @@ const stuckShade = ref<number>()
 const hoveredShade = ref<number>()
 let hoverLeaveTimeout: ReturnType<typeof setTimeout> | undefined
 
-// One popover serves the whole strip (stuck wins over hover), a single Reka
+// One popover serves the whole strip (stuck wins over hover), a single
 // instance instead of one per stop is the bulk of the 19-stop speedup.
 const activeShade = computed(() => stuckShade.value ?? hoveredShade.value)
 
@@ -197,7 +197,7 @@ function onColorCommit(shade: number, field: 'oklch' | 'hex' | 'rgb', event: Eve
   }
 }
 
-// Reka emits update:open(false) for trigger clicks too, clearing the stick
+// A click on the trigger emits update:open(false) too, clearing the stick
 // here would race toggleStuck. Only hover clears; toggleStuck/Esc release.
 function onSwatchOpenUpdate(shade: number, open: boolean) {
   if (open) return
