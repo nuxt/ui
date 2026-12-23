@@ -78,7 +78,8 @@ const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColo
 const inField = !!useFieldControl()
 
 // The caller's controller or our own, exposed to move the slider from a template ref
-const controller = props.controller ?? createSliderController()
+const ownController = createSliderController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)

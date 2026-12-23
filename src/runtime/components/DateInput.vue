@@ -91,7 +91,8 @@ const { orientation, size: buttonGroupSize } = useButtonGroup<DateInputProps>(_p
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
 // The caller's controller or our own, exposed to set or focus the input from a template ref
-const controller = props.controller ?? createDateInputController()
+const ownController = createDateInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -160,7 +161,7 @@ let autofocusTimeoutId: ReturnType<typeof setTimeout> | undefined
 onMounted(() => {
   autofocusTimeoutId = setTimeout(() => {
     if (props.autofocus) {
-      controller.focus()
+      controller.value.focus()
     }
   }, props.autofocusDelay)
 })

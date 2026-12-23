@@ -55,7 +55,8 @@ const rootProps = useForwardProps(props, ['defaultValue', 'space', 'format', 'ga
 const { emitFormChange, emitFormInput, size: formFieldSize, name, disabled: formFieldDisabled } = useFormField<ColorPickerProps>(_props)
 
 // The caller's controller or our own, exposed to set the color from a template ref
-const controller = props.controller ?? createColorPickerController()
+const ownController = createColorPickerController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const size = computed(() => formFieldSize.value ?? props.size)

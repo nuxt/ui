@@ -130,12 +130,13 @@ const AlertDialogContentOf = AlertDialogContent<P>
 const { title: AlertDialogTitle, description: AlertDialogDescription } = usePartsAs(alertDialog, () => props.as, { title: ['h2', Title], description: ['p', Description] })
 
 // The slots close the alert dialog through its controller, the caller's or our own
+const ownController = createAlertDialogController()
 // eslint-disable-next-line vue/no-dupe-keys
-const controller = (props.controller ?? createAlertDialogController()) as AlertDialogController<P, any>
+const controller = computed(() => (props.controller ?? ownController) as AlertDialogController<P, any>)
 
 // A button's `@click` hands its event over, only a string is a return value
 function close(returnValue?: unknown) {
-  controller.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
+  controller.value.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
 }
 
 // Cancel renders first: the alert dialog opens on its first Close part, the least destructive answer.

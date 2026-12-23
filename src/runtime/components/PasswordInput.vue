@@ -127,7 +127,8 @@ const model = useModelValue(() => props.modelValue, () => '')
 const { orientation, size: buttonGroupSize } = useButtonGroup<PasswordInputProps>(_props)
 
 // The caller's controller or our own, exposed to set, show and focus the password from a template ref
-const controller = props.controller ?? createPasswordInputController()
+const ownController = createPasswordInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -199,7 +200,7 @@ const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
 
 function autoFocus() {
   if (props.autofocus) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 

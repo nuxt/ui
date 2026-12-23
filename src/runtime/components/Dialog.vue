@@ -140,13 +140,14 @@ const Passthrough: FunctionalComponent = (_, { slots }) => slots.default?.()
 const { title: DialogTitle, description: DialogDescription } = usePartsAs(dialog, () => props.as, { title: ['h2', Title], description: ['p', Description] })
 
 // The slots close the dialog through its controller, the caller's or our own
+const ownController = createDialogController()
 // eslint-disable-next-line vue/no-dupe-keys
-const controller = (props.controller ?? createDialogController()) as DialogController<P, any>
+const controller = computed(() => (props.controller ?? ownController) as DialogController<P, any>)
 
 // A button's `@click` hands its event over, only a string is a return value
 // eslint-disable-next-line vue/no-dupe-keys
 function close(returnValue?: unknown) {
-  controller.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
+  controller.value.close({ reason: 'close-press', returnValue: typeof returnValue === 'string' ? returnValue : undefined })
 }
 
 // A part binds to the element its slot renders, a bare text gets the part's own button

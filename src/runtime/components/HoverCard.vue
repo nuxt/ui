@@ -76,8 +76,9 @@ const contentProps = toRef(() => {
 const HoverCardContentOf = HoverCardContent<P>
 
 // The exposed controller, the caller's or our own
+const ownController = createHoverCardController()
 // eslint-disable-next-line vue/no-dupe-keys
-const controller = (props.controller ?? createHoverCardController()) as HoverCardController<P>
+const controller = computed(() => (props.controller ?? ownController) as HoverCardController<P>)
 
 // The trigger binds to the element the slot renders, a bare text gets a `ULink`, which takes `to` from the attributes
 // eslint-disable-next-line vue/no-dupe-keys

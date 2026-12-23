@@ -105,7 +105,8 @@ const overrides = useComponentOverrides((ui: Textarea['AppConfig']['ui']) => ui.
 const { emitFormFocus, emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, name, highlight: formFieldHighlight, disabled: formFieldDisabled } = useFormField<TextareaProps<T>>(_props, { deferInputValidation: true })
 
 // The caller's controller or our own, exposed to set, clear and focus the textarea from a template ref
-const controller = props.controller ?? createInputController()
+const ownController = createInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -221,7 +222,7 @@ const textareaRef = useTemplateRef<{ $el: HTMLTextAreaElement }>('textareaRef')
 
 function autoFocus() {
   if (props.autofocus) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 

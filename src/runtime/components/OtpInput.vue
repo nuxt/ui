@@ -92,7 +92,8 @@ const { emitFormInput, emitFormFocus, emitFormChange, emitFormBlur, size: formFi
 const model = useModelValue(() => props.modelValue, () => '')
 
 // The caller's controller or our own, exposed to fill, clear and focus the code from a template ref
-const controller = props.controller ?? createOTPInputController()
+const ownController = createOTPInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -177,7 +178,7 @@ const rootRef = useTemplateRef<{ $el: HTMLElement }>('rootRef')
 
 function autoFocus() {
   if (props.autofocus) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 

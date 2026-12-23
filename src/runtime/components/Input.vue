@@ -128,7 +128,8 @@ const { orientation, size: buttonGroupSize } = useButtonGroup<InputProps<T>>(_pr
 const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(props)
 
 // The caller's controller or our own, exposed to set, clear and focus the input from a template ref
-const controller = props.controller ?? createInputController()
+const ownController = createInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -245,7 +246,7 @@ const inputRef = useTemplateRef<{ $el: HTMLInputElement }>('inputRef')
 
 function autoFocus() {
   if (props.autofocus) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 

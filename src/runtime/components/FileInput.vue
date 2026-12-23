@@ -187,7 +187,8 @@ const { emitFormInput, emitFormChange, name, size: formFieldSize, color: formFie
 const model = useModelValue(() => props.modelValue, () => [])
 
 // The caller's controller or our own, exposed to open the picker and add or remove files from a template ref
-const controller = props.controller ?? createFileInputController()
+const ownController = createFileInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The files UI SDK holds, for the slots and the previews: `modelValue` when controlled, the last change otherwise
 const files = ref<File[]>(model.value ?? props.defaultValue ?? [])
@@ -278,17 +279,17 @@ onScopeDispose(() => {
 })
 
 function open() {
-  return controller.open()
+  return controller.value.open()
 }
 
 function removeFile(file?: File) {
   if (file) {
-    controller.removeFile(file)
+    controller.value.removeFile(file)
   } else {
-    controller.clear()
+    controller.value.clear()
   }
 
-  controller.focus()
+  controller.value.focus()
 }
 
 function onValueChange(value: File[], details: FileInputValueChangeDetails) {

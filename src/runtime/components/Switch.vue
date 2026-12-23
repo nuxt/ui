@@ -111,7 +111,8 @@ const { emitFormChange, emitFormInput, size: formFieldSize, color: formFieldColo
 const model = useModelValue(() => props.modelValue, () => false)
 
 // The caller's controller or our own, exposed to change the switch from a template ref
-const controller = props.controller ?? createSwitchController()
+const ownController = createSwitchController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)

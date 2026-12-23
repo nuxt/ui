@@ -141,7 +141,8 @@ const model = useModelValue(() => props.modelValue, () => [])
 const legendId = useId()
 
 // The caller's controller or our own, exposed to check items from a template ref
-const controller = props.controller ?? createCheckboxGroupController()
+const ownController = createCheckboxGroupController()
+const controller = computed(() => props.controller ?? ownController)
 
 // `color`, `size` and `highlight` are group-level only, they are not part of the item API, so
 // every item gets the group's resolved value.

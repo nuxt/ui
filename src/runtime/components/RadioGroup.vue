@@ -125,7 +125,8 @@ const model = useModelValue(() => props.modelValue, () => null)
 const legendId = useId()
 
 // The caller's controller or our own, exposed to check a radio from a template ref
-const controller = props.controller ?? createRadioGroupController()
+const ownController = createRadioGroupController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)

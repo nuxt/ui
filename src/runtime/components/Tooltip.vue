@@ -104,8 +104,9 @@ function triggerAttrs(triggerProps: Record<string, any>) {
 const TooltipContentOf = TooltipContent<P>
 
 // The exposed controller, the caller's or our own
+const ownController = createTooltipController()
 // eslint-disable-next-line vue/no-dupe-keys
-const controller = (props.controller ?? createTooltipController()) as TooltipController<P>
+const controller = computed(() => (props.controller ?? ownController) as TooltipController<P>)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv(theme, overrides.value)())

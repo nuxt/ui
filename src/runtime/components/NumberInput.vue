@@ -132,7 +132,8 @@ const model = useModelValue(() => props.modelValue, () => null)
 const { orientation, size: buttonGroupSize } = useButtonGroup<NumberInputProps<T, Mod>>(_props)
 
 // The caller's controller or our own, exposed to step the value from a template ref
-const controller = props.controller ?? createNumberInputController()
+const ownController = createNumberInputController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -208,13 +209,13 @@ function onBlur(event: FocusEvent) {
 // goes to the input. A control in there keeps its own click.
 function onGroupClick(event: MouseEvent) {
   if (isFieldClick(event)) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 
 function autoFocus() {
   if (props.autofocus) {
-    controller.focus()
+    controller.value.focus()
   }
 }
 

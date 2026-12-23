@@ -118,7 +118,8 @@ const groupId = _props.id ?? useId()
 const { size: buttonGroupSize } = useButtonGroup<ToggleGroupProps<T>>(_props)
 
 // The caller's controller or our own, exposed to press toggles from a template ref
-const controller = props.controller ?? createToggleGroupController()
+const ownController = createToggleGroupController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The `neutral` default lives here rather than in `withDefaults`, so `useFormField` doesn't return it over `<UTheme :props>`
 // eslint-disable-next-line vue/no-dupe-keys

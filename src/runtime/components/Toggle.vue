@@ -89,7 +89,8 @@ const { size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled,
 const model = useModelValue(() => props.modelValue, () => false)
 
 // The caller's controller or our own, exposed to press the toggle from a template ref
-const controller = props.controller ?? createToggleController()
+const ownController = createToggleController()
+const controller = computed(() => props.controller ?? ownController)
 
 // The `neutral` default lives here rather than in `withDefaults`, so `useFormField` doesn't return it over `<UTheme :props>`
 // eslint-disable-next-line vue/no-dupe-keys

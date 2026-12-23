@@ -182,8 +182,9 @@ const { orientation, size: buttonGroupSize } = useButtonGroup<DatePickerProps<M>
 const { isLeading, leadingIconName } = useComponentIcons(toRef(() => ({ icon: props.icon, avatar: props.avatar, loading: props.loading, loadingIcon: props.loadingIcon })))
 
 // The caller's controller or our own, exposed to drive the picker from a template ref
+const ownController = createDatePickerController()
 // eslint-disable-next-line vue/no-dupe-keys
-const controller = props.controller ?? createDatePickerController()
+const controller = computed(() => props.controller ?? ownController)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -252,12 +253,12 @@ watch(() => props.month, (value) => {
 
 provide(calendarPickerKey, {
   // The content can render with the picker, before it is mounted: the controller knows the month by then
-  month: () => month.value || controller.getMonth() || firstMonth(),
+  month: () => month.value || controller.value.getMonth() || firstMonth(),
   disabled: () => !!disabled.value,
   months: () => props.months ?? 1,
   min: () => props.min,
   max: () => props.max,
-  setMonth: (value, options) => controller.setMonth(value, options)
+  setMonth: (value, options) => controller.value.setMonth(value, options)
 })
 
 // UI SDK's value is the one of the mode the picker was given

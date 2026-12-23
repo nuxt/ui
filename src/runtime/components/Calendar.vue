@@ -185,7 +185,8 @@ const overrides = useComponentOverrides((ui: Calendar['AppConfig']['ui']) => ui.
 const rootProps = useForwardProps(props, ['mode', 'modelValue', 'defaultValue', 'month', 'defaultMonth', 'min', 'max', 'unavailable', 'disabled', 'readOnly', 'deselectable', 'months', 'pageBy', 'weekStartsOn', 'weekdayFormat', 'monthFormat', 'fixedWeeks', 'showOutsideDays', 'today', 'timeZone', 'minDays', 'maxDays', 'allowUnavailable', 'debug'], emits)
 
 // The caller's controller or our own, exposed to drive the calendar from a template ref
-const controller = props.controller ?? createCalendarController()
+const ownController = createCalendarController()
+const controller = computed(() => props.controller ?? ownController)
 
 // In the content of a DatePicker, the parts read the picker's calendar and this one has no root of its own
 const picker = inject(calendarPickerKey, null)
@@ -220,7 +221,7 @@ function stepYear(month: string, sign: -1 | 1, event: MouseEvent) {
   if (picker) {
     picker.setMonth(yearFrom(month, sign), options)
   } else {
-    controller.setMonth(yearFrom(month, sign), options)
+    controller.value.setMonth(yearFrom(month, sign), options)
   }
 }
 
