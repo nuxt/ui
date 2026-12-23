@@ -544,7 +544,7 @@
     "vue-plugin.d.ts"
   ],
   "scripts": {
-    "build": "NODE_OPTIONS=--max-old-space-size=8192 nuxt-module-build build",
+    "build": "node --max-old-space-size=8192 node_modules/@nuxt/module-builder/dist/cli.mjs build",
     "prepack": "nuxt-module-build prepare && pnpm build",
     "dev": "nuxt dev playgrounds/nuxt",
     "dev:build": "nuxt build playgrounds/nuxt",
@@ -635,7 +635,6 @@
     "happy-dom": "catalog:",
     "jiti": "catalog:",
     "nuxt": "catalog:",
-    "reka-ui": "catalog:",
     "unbuild": "catalog:",
     "vitest": "catalog:",
     "vitest-axe": "catalog:",

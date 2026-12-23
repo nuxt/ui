@@ -8,12 +8,6 @@
   ],
   "packageRules": [
     {
-      "groupName": "reka-ui",
-      "matchPackageNames": [
-        "reka-ui"
-      ]
-    },
-    {
       "groupName": "tiptap",
       "matchPackageNames": [
         "@tiptap/*"

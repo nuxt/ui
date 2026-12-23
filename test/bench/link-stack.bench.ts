@@ -1,16 +1,16 @@
 import { describe, test } from 'vitest'
 import { h } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { Primitive } from 'reka-ui'
 import Button from '../../src/runtime/components/Button.vue'
 import Link from '../../src/runtime/vue/overrides/vue-router/Link.vue'
 import LinkBase from '../../src/runtime/components/LinkBase.vue'
+import { Primitive } from '../../src/runtime/utils/primitive'
 
 // Decomposes the no-link Button stack layer by layer so each rung's cost is
 // attributable. Every case is wrapped in the same parent whose `cls` prop
 // toggles, re-rendering the target subtree:
 //   plain <button>                 — Vue baseline
-//   Primitive                      — reka render primitive
+//   Primitive                      — our render primitive
 //   ULinkBase                      — LinkBase -> Primitive
 //   ULink (default slot)           — Link -> LinkBase -> Primitive, class via tv
 //   ULink custom + ULinkBase       — the exact pattern Button/NavigationMenu use
