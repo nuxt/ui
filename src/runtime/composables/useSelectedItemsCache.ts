@@ -62,6 +62,13 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps,
   }
 
   watch([items, selectedValues], ([newItems, values], [oldItems]) => {
+    // Nothing is selected once it is turned off, so nothing is compared either.
+    // Turning it off or on changes `selectedValues`, so this runs again.
+    if (!enabled()) {
+      cachedItems.value = []
+      return
+    }
+
     // Only the selection changed.
     if (newItems === oldItems) {
       addToCache(findAll(newItems, values))
@@ -82,13 +89,6 @@ export function useSelectedItemsCache<T>(items: Ref<T[]>, props: SelectionProps,
   watch([() => props.valueKey, () => typeof props.by === 'string' ? props.by : undefined], () => {
     cachedItems.value = []
     addToCache(findAll(items.value, selectedValues.value))
-  })
-
-  // Nothing is selected once it is turned off. Turning it on changes `selectedValues`, which fills the cache again.
-  watch(enabled, (value) => {
-    if (!value) {
-      cachedItems.value = []
-    }
   })
 
   // The items stay the same when only the label changes (like another language), so keep the ones that have the new label.

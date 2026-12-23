@@ -619,6 +619,15 @@ describe('InputMenu', () => {
       expect(by).not.toHaveBeenCalled()
     })
 
+    test('does not compare with by when the mode and items change together', async () => {
+      const by = vi.fn((a: any, b: any) => a.id === b.id)
+      const wrapper = mount(InputMenu, { props: { ...baseProps, valueKey: undefined, by, modelValue: { id: 1 } } })
+      by.mockClear()
+
+      await wrapper.setProps({ mode: 'autocomplete', modelValue: 'Ap', items: [{ name: 'Apple' }] })
+      expect(by).not.toHaveBeenCalled()
+    })
+
     test('forgets the items when switching to autocomplete mode', async () => {
       const wrapper = mount(InputMenu, {
         props: { ...baseProps, modelValue: 1 },
