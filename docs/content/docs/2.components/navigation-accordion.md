@@ -1,17 +1,12 @@
 ---
-title: ContentNavigation
+title: NavigationAccordion
 description: 'An accordion-style navigation component for organizing page links.'
-category: content
-framework: nuxt
+category: navigation
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/content/ContentNavigation.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/NavigationAccordion.vue
 ---
-
-::warning{to="/docs/getting-started/integrations/content"}
-This component is only available when the `@nuxt/content` module is installed.
-::
 
 ## Usage
 
@@ -19,7 +14,7 @@ Use the `navigation` prop with the `navigation`{lang="ts-type"} value you get wh
 
 ::component-example
 ---
-name: 'content-navigation-example'
+name: 'navigation-accordion-example'
 class: 'h-96 overflow-y-auto'
 overflowHidden: true
 props:
@@ -31,14 +26,14 @@ props:
 
 Set the `type` prop to `single` to only allow one item to be open at a time. Defaults to `multiple`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
 external:
   - navigation
 externalTypes:
-  - ContentNavigationLink[]
+  - NavigationAccordionLink[]
 items:
   type:
   - 'single'
@@ -74,14 +69,14 @@ props:
 
 Use the `color` prop to change the color of the navigation links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
 external:
   - navigation
 externalTypes:
-  - ContentNavigationLink[]
+  - NavigationAccordionLink[]
 hide:
   - class
   - navigation
@@ -113,14 +108,14 @@ props:
 
 Use the `variant` prop to change the variant of the navigation links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
 external:
   - navigation
 externalTypes:
-  - ContentNavigationLink[]
+  - NavigationAccordionLink[]
 hide:
   - class
   - navigation
@@ -158,14 +153,14 @@ Use the `highlight` prop to display a highlighted border for the active link.
 
 Use the `highlight-color` prop to change the color of the border. It defaults to the `color` prop.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
 external:
   - navigation
 externalTypes:
-  - ContentNavigationLink[]
+  - NavigationAccordionLink[]
 hide:
   - class
   - navigation
@@ -200,14 +195,14 @@ props:
 
 Use the `trailing-icon` prop to customize the trailing [Icon](/docs/components/icon) of items that have children. Defaults to `i-lucide-chevron-down`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
 external:
   - navigation
 externalTypes:
-  - ContentNavigationLink[]
+  - NavigationAccordionLink[]
 hide:
   - class
   - navigation
@@ -243,7 +238,7 @@ You can customize this icon globally in your `app.config.ts` under `ui.icons.che
 
 ### Within a layout
 
-Use the ContentNavigation component inside a [PageAside](/docs/components/page-aside) component within a layout to display the navigation of the page:
+Use the NavigationAccordion component inside a [PageAside](/docs/components/page-aside) component within a layout to display the navigation of the page:
 
 ```vue [layouts/docs.vue]{11}
 <script setup lang="ts">
@@ -256,7 +251,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
   <UPage>
     <template #start>
       <UPageAside>
-        <UContentNavigation :navigation="navigation" highlight />
+        <UNavigationAccordion :navigation="navigation" highlight />
       </UPageAside>
     </template>
 
@@ -267,7 +262,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 ### Within a header
 
-Use the ContentNavigation component inside the `content` slot of a [Header](/docs/components/header) component to display the navigation of the page on mobile:
+Use the NavigationAccordion component inside the `content` slot of a [Header](/docs/components/header) component to display the navigation of the page on mobile:
 
 ```vue [components/Header.vue]{9-11}
 <script setup lang="ts">
@@ -279,7 +274,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 <template>
   <UHeader>
     <template #body>
-      <UContentNavigation :navigation="navigation" highlight />
+      <UNavigationAccordion :navigation="navigation" highlight />
     </template>
   </UHeader>
 </template>
@@ -305,4 +300,4 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

@@ -115,12 +115,12 @@ if (import.meta.server) {
       <template v-if="release">
         <USeparator v-if="surround.some(Boolean)" />
 
-        <UContentSurround :surround="(surround as any)" />
+        <UPageSurround :surround="(surround as any)" />
       </template>
     </UPageBody>
 
     <template v-if="notes?.meta?.toc?.links?.length" #end>
-      <UContentToc :links="notes.meta.toc.links" class="z-2" highlight highlight-variant="circuit" />
+      <UPageToc :links="notes.meta.toc.links" class="z-2" highlight highlight-variant="circuit" />
     </template>
   </UPage>
 </template>

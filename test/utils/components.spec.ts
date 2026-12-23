@@ -336,7 +336,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       '<script setup lang="ts">',
       'import button from \'#build/ui/button\'',
       'import inputMenu from \'#ui/theme/input-menu\'',
-      'import contentToc from \'@nuxt/ui/runtime/theme/content/content-toc\'',
+      'import pageToc from \'@nuxt/ui/runtime/theme/page-toc\'',
       'import pageCTA from \'#build/ui/page-cta\'',
       '</script>'
     ].join('\n'))
@@ -344,7 +344,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
     const detected = await detectUsedComponents([dir], 'U', componentDir)
     expect(detected).toContain('Button')
     expect(detected).toContain('InputMenu')
-    expect(detected).toContain('ContentToc')
+    expect(detected).toContain('PageToc')
     expect(detected).toContain('PageCTA')
   })
 

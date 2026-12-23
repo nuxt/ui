@@ -8,5 +8,5 @@ if (!page.value) {
 </script>
 
 <template>
-  <UContentToc :links="page?.body?.toc?.links" />
+  <UPageToc :links="page?.body?.toc?.links" />
 </template>

@@ -102,9 +102,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
-  contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
-  contentToc?: Partial<ComponentTypes.ContentTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
   dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
@@ -139,6 +136,7 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   marquee?: Partial<ComponentTypes.MarqueeProps>
   modal?: Partial<ComponentTypes.ModalProps>
   navbar?: Partial<ComponentTypes.NavbarProps>
+  navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
   pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
@@ -152,6 +150,8 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
+  pageSurround?: Partial<ComponentTypes.PageSurroundProps>
+  pageToc?: Partial<ComponentTypes.PageTocProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>

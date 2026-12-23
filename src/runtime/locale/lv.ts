@@ -70,9 +70,6 @@ export default defineLocale<Messages>({
       noMatch: 'Nav atbilstošu datu',
       results: 'Rezultāti'
     },
-    contentToc: {
-      title: 'Šajā lapā'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Meklēt…',
       noMatch: 'Nav atbilstošu datu'
@@ -143,6 +140,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Aizvērt sānjoslu',
       open: 'Atvērt sānjoslu'
+    },
+    pageToc: {
+      title: 'Šajā lapā'
     },
     pagination: {
       first: 'Pirmā lapa',

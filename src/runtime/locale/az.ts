@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Uyğun məlumat tapılmadı',
       results: 'Nəticələr'
     },
-    contentToc: {
-      title: 'Bu səhifədə'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Axtar…',
       noMatch: 'Uyğun məlumat tapılmadı'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Yan paneli bağla',
       open: 'Yan paneli aç'
+    },
+    pageToc: {
+      title: 'Bu səhifədə'
     },
     pagination: {
       first: 'İlk səhifə',

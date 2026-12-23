@@ -26,7 +26,7 @@ When you need to know **what a component accepts** or **how its API works**, use
 
 1. **Always wrap the app in `UApp`** — required for toasts, tooltips, and programmatic overlays. Accepts a `locale` prop for i18n.
 2. **Always use semantic colors** — `text-default`, `bg-soft`, `border-default`, etc. Never use raw Tailwind palette colors like `text-gray-500`. Your own markup around the components uses the same utilities, see [tokens](references/guidelines/tokens.md).
-3. **Look up the theme before customizing a component** — call the MCP `get-component-theme` tool for its slots, variants, default classes and CSS variables. Without the MCP, read `node_modules/@nuxt/ui/dist/runtime/theme/<component>.js` (`prose/` and `content/` for those components). A theme that extends another (`extendTheme(input, {...})` in Select) only holds its own changes, read the one it extends too.
+3. **Look up the theme before customizing a component** — call the MCP `get-component-theme` tool for its slots, variants, default classes and CSS variables. Without the MCP, read `node_modules/@nuxt/ui/dist/runtime/theme/<component>.js` (`prose/` for prose components). A theme that extends another (`extendTheme(input, {...})` in Select) only holds its own changes, read the one it extends too.
 4. **Override priority** (highest wins): `class` prop → `ui` prop → nearest `<UTheme>` → `app.config.ui` → theme. Every override applies after the whole theme, compound variants included.
 5. **Icons use `i-{collection}-{name}` format** — `lucide` is the default collection. Use the MCP `search-icons` tool to find icons, or browse at [icones.js.org](https://icones.js.org).
 

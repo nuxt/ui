@@ -75,9 +75,6 @@ export default defineLocale<Messages>({
       noMatch: 'Žiadna zhoda',
       results: 'Výsledky'
     },
-    contentToc: {
-      title: 'Na tejto stránke'
-    },
     dropdownMenu: {
       filterPlaceholder: 'Hľadať…',
       noMatch: 'Žiadna zhoda'
@@ -148,6 +145,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zatvoriť bočný panel',
       open: 'Otvoriť bočný panel'
+    },
+    pageToc: {
+      title: 'Na tejto stránke'
     },
     pagination: {
       first: 'Prvá stránka',

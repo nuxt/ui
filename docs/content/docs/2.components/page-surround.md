@@ -1,17 +1,12 @@
 ---
-title: ContentSurround
+title: PageSurround
 description: 'A pair of prev and next links to navigate between pages.'
-category: content
-framework: nuxt
+category: page
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/content/ContentSurround.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/PageSurround.vue
 ---
-
-::warning{to="/docs/getting-started/integrations/content"}
-This component is only available when the `@nuxt/content` module is installed.
-::
 
 ## Usage
 
@@ -19,7 +14,7 @@ Use the `surround` prop with the `surround`{lang="ts-type"} value you get when f
 
 ::component-example
 ---
-name: 'content-surround-example'
+name: 'page-surround-example'
 props:
   class: 'w-full'
 ---
@@ -29,7 +24,7 @@ props:
 
 Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon).
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -38,18 +33,18 @@ ignore:
 external:
   - surround
 externalTypes:
-  - ContentSurroundLink[]
+  - PageSurroundLink[]
 props:
   prevIcon: 'i-lucide-chevron-left'
   nextIcon: 'i-lucide-chevron-right'
   surround:
-  - title: ContentNavigation
-    path: /docs/components/content-navigation
-    stem: docs/2.components/content-navigation
+  - title: NavigationAccordion
+    path: /docs/components/navigation-accordion
+    stem: docs/2.components/navigation-accordion
     description: An accordion-style navigation component for organizing page links.
-  - title: ContentToc
-    path: /docs/components/content-toc
-    stem: docs/2.components/content-toc
+  - title: PageToc
+    path: /docs/components/page-toc
+    stem: docs/2.components/page-toc
     description: A sticky Table of Contents with customizable slots.
 ---
 ::
@@ -58,7 +53,7 @@ props:
 
 ### Within a page
 
-Use the ContentSurround component in a page to display the prev and next links:
+Use the PageSurround component in a page to display the prev and next links:
 
 ```vue [pages/\[...slug\\].vue]{19}
 <script setup lang="ts">
@@ -79,11 +74,11 @@ if (!page.value) {
 
       <USeparator v-if="surround?.filter(Boolean).length" />
 
-      <UContentSurround :surround="(surround as any)" />
+      <UPageSurround :surround="(surround as any)" />
     </UPageBody>
 
     <template v-if="page?.body?.toc?.links?.length" #end>
-      <UContentToc :links="page.body.toc.links" />
+      <UPageToc :links="page.body.toc.links" />
     </template>
   </UPage>
 </template>
@@ -105,4 +100,4 @@ if (!page.value) {
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

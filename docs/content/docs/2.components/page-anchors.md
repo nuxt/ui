@@ -125,7 +125,7 @@ const links: PageAnchor[] = [{
 
         <USeparator type="dashed" />
 
-        <UContentNavigation :navigation="navigation" />
+        <UNavigationAccordion :navigation="navigation" />
       </UPageAside>
     </template>
 
