@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'ფუნქციის ბმული'
     },
-    pageToc: {
-      title: 'ამ გვერდზე'
-    },
     drawer: {
       close: 'დახურვა',
       pending: 'Იტვირთება',
@@ -208,6 +205,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'გვერდითი ზოლის დახურვა',
       open: 'გვერდითი ზოლის გახსნა'
+    },
+    pageToc: {
+      title: 'ამ გვერდზე'
     },
     pagination: {
       first: 'პირველი გვერდი',

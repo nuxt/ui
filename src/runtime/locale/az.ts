@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Xüsusiyyət keçidi'
     },
-    pageToc: {
-      title: 'Bu səhifədə'
-    },
     drawer: {
       close: 'Bağla',
       pending: 'Yüklənir',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Yan paneli bağla',
       open: 'Yan paneli aç'
+    },
+    pageToc: {
+      title: 'Bu səhifədə'
     },
     pagination: {
       first: 'İlk səhifə',

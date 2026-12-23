@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'ফিচারের লিংক'
     },
-    pageToc: {
-      title: 'এই পৃষ্ঠায়'
-    },
     drawer: {
       close: 'বন্ধ করুন',
       pending: 'লোড হচ্ছে',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'সাইডবার বন্ধ করুন',
       open: 'সাইডবার খুলুন'
+    },
+    pageToc: {
+      title: 'এই পৃষ্ঠায়'
     },
     pagination: {
       first: 'প্রথম পৃষ্ঠা',

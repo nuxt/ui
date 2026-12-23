@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: '기능 링크'
     },
-    pageToc: {
-      title: '이 페이지에서'
-    },
     drawer: {
       close: '닫기',
       pending: '로딩 중',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: '사이드바 닫기',
       open: '사이드바 열기'
+    },
+    pageToc: {
+      title: '이 페이지에서'
     },
     pagination: {
       first: '첫 페이지',

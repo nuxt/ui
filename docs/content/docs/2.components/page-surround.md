@@ -1,17 +1,12 @@
 ---
 title: PageSurround
 description: 'A pair of prev and next links to navigate between pages.'
-category: content
-framework: nuxt
+category: page
 links:
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/content/PageSurround.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/PageSurround.vue
 ---
-
-::warning{to="/docs/getting-started/integrations/content"}
-This component is only available when the `@nuxt/content` module is installed.
-::
 
 ## Usage
 
@@ -29,7 +24,7 @@ props:
 
 Use the `prev-icon` and `next-icon` props to customize the buttons [Icon](/docs/components/icon). They flip in right-to-left text, the `icon` of a link doesn't.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -107,4 +102,4 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => qu
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

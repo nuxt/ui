@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Мүмкүнчүлүк шилтемеси'
     },
-    pageToc: {
-      title: 'Бул бетте'
-    },
     drawer: {
       close: 'Жабуу',
       pending: 'Жүктөлүүдө',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Каптал тилкесин жабуу',
       open: 'Каптал тилкесин ачуу'
+    },
+    pageToc: {
+      title: 'Бул бетте'
     },
     pagination: {
       first: 'Биринчи бет',

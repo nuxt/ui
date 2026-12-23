@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Funktsiooni link'
     },
-    pageToc: {
-      title: 'Sellel lehel'
-    },
     drawer: {
       close: 'Sulge',
       pending: 'Laadimine',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Sulge külgriba',
       open: 'Ava külgriba'
+    },
+    pageToc: {
+      title: 'Sellel lehel'
     },
     pagination: {
       first: 'Esimene lehekülg',

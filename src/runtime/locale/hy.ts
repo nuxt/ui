@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Գործառույթի հղում'
     },
-    pageToc: {
-      title: 'Այս էջում'
-    },
     drawer: {
       close: 'Փակել',
       pending: 'Բեռնում',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Փակել կողային վահանակը',
       open: 'Բացել կողային վահանակը'
+    },
+    pageToc: {
+      title: 'Այս էջում'
     },
     pagination: {
       first: 'Առաջին էջ',

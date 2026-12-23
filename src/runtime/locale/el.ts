@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Σύνδεσμος λειτουργίας'
     },
-    pageToc: {
-      title: 'Σε αυτή τη σελίδα'
-    },
     drawer: {
       close: 'Κλείσιμο',
       pending: 'Φόρτωση',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Κλείσιμο πλευρικής μπάρας',
       open: 'Άνοιγμα πλευρικής μπάρας'
+    },
+    pageToc: {
+      title: 'Σε αυτή τη σελίδα'
     },
     pagination: {
       first: 'Πρώτη σελίδα',

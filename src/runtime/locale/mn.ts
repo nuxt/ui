@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Онцлогийн холбоос'
     },
-    pageToc: {
-      title: 'Энэ хуудсанд'
-    },
     drawer: {
       close: 'Хаах',
       pending: 'Ачаалж байна',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Хажуугийн самбарыг хаах',
       open: 'Хажуугийн самбарыг нээх'
+    },
+    pageToc: {
+      title: 'Энэ хуудсанд'
     },
     pagination: {
       first: 'Эхний хуудас',

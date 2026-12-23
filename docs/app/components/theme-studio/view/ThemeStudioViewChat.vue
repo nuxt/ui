@@ -5,7 +5,7 @@ import { useChat } from '@ai-sdk/vue'
 import { isPartStreaming } from '@nuxt/ui/utils/ai'
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
 import type { MenuItem, NavigationMenuItem } from '@nuxt/ui'
 

@@ -119,9 +119,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'ลิงก์ฟีเจอร์'
     },
-    pageToc: {
-      title: 'ในหน้านี้'
-    },
     drawer: {
       close: 'ปิด',
       pending: 'กำลังโหลด',
@@ -201,6 +198,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'ปิดแถบด้านข้าง',
       open: 'เปิดแถบด้านข้าง'
+    },
+    pageToc: {
+      title: 'ในหน้านี้'
     },
     pagination: {
       first: 'หน้าแรก',

@@ -71,7 +71,7 @@ const VUE_PROSE_NAME_PATTERN = /\b(?:Lazy)?Prose([A-Z]\w*)|(?:<|(?<!class\s*=\s*
  * `@nuxt/ui/runtime/theme/button`. The parts of a component carry its theme too:
  * `#ui/parts/tabs`, `@nuxt/ui/runtime/parts/tabs`.
  */
-const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?(?:theme|parts))\/(prose\/)?(?:content\/)?([a-z][a-z0-9-]*)(?![\w-])/g
+const THEME_IMPORT_PATTERN = /(?:#build\/ui|(?:@nuxt\/ui|#ui)\/(?:runtime\/)?(?:theme|parts))\/(prose\/)?([a-z][a-z0-9-]*)(?![\w-])/g
 
 /**
  * Pattern to match the parts of a component, imported from its own path: `@nuxt/ui/tabs`.

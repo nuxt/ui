@@ -4,6 +4,44 @@ import { migrate, migrateFiles } from '../../src/codemod'
 const run = (code: string, filename = 'app.vue', options = {}) => migrate(code, filename, options)
 const sections = (reports: { section: string }[]) => reports.map(report => report.section)
 
+describe('reports', () => {
+  const app = `<script setup lang="ts">
+import { mergeClasses } from '@nuxt/ui/utils'
+
+const { el } = useResizable('panel')
+const classes = mergeClasses('a', 'b')
+</script>
+
+<template>
+  <div ref="el" :class="classes" />
+</template>
+`
+
+  it('point at the line in the migrated file', () => {
+    const { code, reports } = run(app)
+    expect(code).not.toContain('mergeClasses')
+    const line = code.split('\n').findIndex(text => text.includes('useResizable')) + 1
+    expect(line).toBeLessThan(4)
+    expect(reports.map(report => [report.section, report.line, report.column, report.snippet])).toEqual([['useresizable-composable', line, 16, 'const { el } = useResizable(\'panel\')']])
+  })
+
+  it('point at the line below a setting moved in from another file', () => {
+    const files = [
+      { filename: 'app.config.ts', code: `export default defineAppConfig({\n  ui: { colors: { primary: 'indigo' } }\n})\n` },
+      { filename: 'main.css', code: `@import "tailwindcss";\n@import "@nuxt/ui";\n\n[data-slot="page-logos"] { gap: 1rem; }\n` }
+    ]
+    const { code, reports } = migrateFiles(files)[1]!
+    const line = code.split('\n').findIndex(text => text.includes('page-logos')) + 1
+    expect(line).toBeGreaterThan(4)
+    expect(reports.map(report => report.line)).toEqual([line])
+    expect(migrateFiles(files, { dry: true })[1]!.reports.map(report => report.line)).toEqual([4])
+  })
+
+  it('point at the line in the original file when nothing is written', () => {
+    expect(run(app, 'app.vue', { dry: true }).reports.map(report => report.line)).toEqual([4])
+  })
+})
+
 describe('components', () => {
   it('moves the search field props into `input`', () => {
     const { code, reports } = run(`<template>
@@ -328,7 +366,7 @@ describe('scripts', () => {
     const { readdirSync } = await import('node:fs')
     const { kebabCase } = await import('scule')
     const { COMPONENT_ONLY } = await import('../../src/codemod/migrations/data-slot-attributes')
-    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose'), await import('../../src/runtime/theme/content')]
+    const themes = [await import('../../src/runtime/theme'), await import('../../src/runtime/theme/prose')]
     const slots = new Set(themes.flatMap(module => Object.values(module).flatMap((theme: any) => Object.keys(theme?.slots ?? {}))))
     const names = readdirSync('src/runtime/components').filter(file => file.endsWith('.vue')).map(file => kebabCase(file.slice(0, -4))).filter(name => /^[a-z]+$/.test(name))
     expect([...COMPONENT_ONLY]).toEqual(names.filter(name => !slots.has(name)))
@@ -366,6 +404,100 @@ document.querySelector('[data-slot="header"]')
 document.querySelector('[data-slot="card"]')
 `)
     expect(sections(reports)).toEqual(['theme-context', 'usescrollshadow-composable', 'data-slot-attributes'])
+  })
+
+  it('reports Nuxt UI\'s `useResizable` and leaves a project\'s own alone', () => {
+    const report = (code: string) => run(code, 'a.ts').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)
+
+    expect(report(`const panel = useResizable('panel', { side: 'left' })\n`)).toEqual([1])
+    expect(report(`import { useResizable as useResize } from '@nuxt/ui/composables'
+const panel = useResize('panel')
+`)).toEqual([2])
+    expect(report(`import { useResizable } from '~/composables/resizable'
+const panel = useResizable(el)
+`)).toEqual([])
+    expect(report(`import { useResizable } from '@nuxt/ui/composables'
+const panel = useResizable('panel')
+function local() {
+  const useResizable = localResize
+  return useResizable(el)
+}
+function helper(useResizable) {
+  return useResizable(el)
+}
+`)).toEqual([2])
+    expect(report(`import * as resize from '~/composables/resizable'
+import * as ui from '@nuxt/ui/composables'
+const a = resize.useResizable('panel')
+const b = ui.useResizable('panel')
+`)).toEqual([4])
+    expect(report(`import { useResizable as resize } from '@nuxt/ui/composables'
+import * as ui from '@nuxt/ui/composables'
+function helper(resize, ui) {
+  return [resize(el), ui.useResizable(el)]
+}
+function destructured({ useResizable }) {
+  const { useResizable: other } = custom
+  return useResizable(el)
+}
+for (const useResizable of callbacks) {
+  useResizable(el)
+}
+const panel = useResizable('panel')
+`)).toEqual([13])
+
+    expect(report(`function helper(el) {
+  for (var useResizable of [localResize]) {}
+  return useResizable(el)
+}
+switch (mode) {
+  case 'custom':
+    const useResizable = localResize
+    useResizable(el)
+}
+const resize = function useResizable(el) {
+  return useResizable(null)
+}
+import { useToast as useResizable } from '@nuxt/ui/composables'
+useResizable()
+`)).toEqual([])
+    expect(run(`<script>
+import { useResizable as resize } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const panel = resize('panel')
+</script>
+
+<template>
+  <div :style="resize('a').style" />
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable').map(report => report.line)).toEqual([6, 10])
+
+    expect(report(`import { useResizable } from '#ui/composables/useResizable'
+const panel = useResizable('panel')
+`)).toEqual([2])
+    expect(run(`<script setup lang="ts">
+const useResizable = () => 'local'
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
+    expect(run(`<script>
+import { useResizable } from '@nuxt/ui/composables'
+</script>
+
+<script setup>
+const useResizable = () => 'local'
+useResizable()
+</script>
+
+<template>
+  {{ useResizable() }}
+</template>
+`, 'app.vue').reports.filter(report => report.section === 'useresizable-composable')).toEqual([])
   })
 
   it('suggests a kebab case `data-slot` for a camelCase slot', () => {
@@ -505,7 +637,7 @@ import type { Row } from '@tanstack/table-core'
   <UTable :grouping-options="{ getGroupedRowModel: getGroupedRowModel() }" :faceted-options="faceted" />
 </template>
 `)
-    expect(reports.map(report => report.line)).toEqual([15, 15])
+    expect(reports.map(report => report.line)).toEqual([12, 12])
     expect(run(`<template>
   <UTable :sorting-options='{ sortingFns: { "mySort": fn } }' />
 </template>
@@ -867,7 +999,6 @@ export const E = defineMarkdownComponent({ ...options, name: 'E' })
 `)
     expect(reports.filter(report => report.section === 'dashboard-components').map(report => [report.line, report.message.split(' ').slice(0, 2).join(' ')])).toEqual([
       [2, '`open` is'],
-      [2, '`resizable` is'],
       [2, '`minSize` is'],
       [3, 'With your'],
       [3, 'The slots'],
@@ -1111,6 +1242,83 @@ const Own = resolveComponent('PageGrid')
     expect(reports.filter(report => report.section === 'page-grids-and-lists').map(report => report.line)).toEqual([2, 3, 4])
   })
 
+  it('reports kebab-case page-links-and-anchors names in strings', () => {
+    const { reports } = run(`<script setup lang="ts">
+const A0 = resolveComponent('u-page-links')
+const A1 = resolveComponent('u-page-anchors')
+const Own = resolveComponent('PageLinks')
+</script>
+`)
+    expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('reports the removed PageLogos, its types and keys', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { PageLogosProps, AvatarProps } from '@nuxt/ui'
+const Logos = resolveComponent('UPageLogos')
+</script>
+
+<template>
+  <UPageLogos :items="logos" marquee />
+  <UMarquee />
+  <UTheme :ui="{ pageLogos: { logo: 'size-8' } }" />
+  <div class="[&_[data-slot=page-logos-logo]]:size-8 [&_[data-slot=page-logosx]]:size-8" />
+  <u-page-logos title="Logos" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'page-logos').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageLogosProps`'],
+      [3, '`UPageLogos`'],
+      [7, 'UPageLogos'],
+      [9, '`pageLogos`'],
+      [10, '`data-slot="page-logos-logo"`'],
+      [11, 'UPageLogos']
+    ])
+  })
+
+  it('reports the removed page links and anchors', () => {
+    const { reports } = run(`<script setup lang="ts">
+import type { PageLink, LinkProps } from '@nuxt/ui'
+const Links = resolveComponent('UPageAnchors')
+</script>
+
+<template>
+  <UPageLinks title="Community" :links="links" />
+  <UPageAnchors :links="links" />
+  <UNavigationMenu orientation="vertical" />
+  <UTheme :ui="{ pageLinks: { link: 'gap-2' } }" />
+  <div class="[&_[data-slot=page-links-link]]:gap-2 data-[slot='page-anchors']:gap-2 [&_[data-slot=page-linkset]]:gap-2" />
+  <div class="[&_[data-slot^=page-links]]:gap-2 [&_[data-slot^=page-anchors-]]:gap-2" />
+</template>
+`)
+    expect(reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([
+      [2, '`PageLink`'],
+      [3, '`UPageAnchors`'],
+      [7, 'UPageLinks'],
+      [8, 'UPageAnchors'],
+      [10, '`pageLinks`'],
+      [11, '`data-slot="page-links-link"`'],
+      [11, '`data-slot="page-anchors"`'],
+      [12, '`data-slot="page-links"`'],
+      [12, '`data-slot="page-anchors-"`']
+    ])
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+type Link = UI.PageLink
+type Other = UI.LinkProps
+</script>
+`)
+    expect(namespace.reports.filter(report => report.section === 'page-links-and-anchors').map(report => [report.line, report.message.split(' ')[0]])).toEqual([[3, '`PageLink`']])
+
+    const prefixed = migrate(`<script setup lang="ts">
+import * as C from '#components'
+const Links = C.U$PageLinks
+</script>
+`, 'app.vue', { prefix: 'U$' })
+    expect(prefixed.reports.filter(report => report.section === 'page-links-and-anchors').map(report => report.line)).toEqual([3])
+  })
+
   it('reports the removed page grids and lists', () => {
     const { code, reports } = run(`<script setup lang="ts">
 import type { PageGridProps } from '@nuxt/ui'
@@ -1259,5 +1467,217 @@ import { useContentSearch } from '#ui/composables/useContentSearch'
 </script>
 `)
     expect(alias.reports.filter(report => report.section === 'content-search').map(report => report.line)).toEqual([2, 3])
+  })
+
+  it('renames the Content components', () => {
+    const { code, reports } = run(`<script setup lang="ts">
+import type { ContentTocLink, ContentNavigationItem, ContentNavigationProps as Props } from '@nuxt/ui'
+import { LazyUContentSurround } from '#components'
+import theme from '#build/ui/content/content-toc'
+import ContentNavigation from '@nuxt/ui/components/content/ContentNavigation.vue'
+const Toc = resolveComponent('UContentToc')
+const Kebab = resolveComponent('u-content-toc')
+const links: ContentTocLink[] = []
+</script>
+
+<template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUContentSurround" />
+  <UContentToc :links="links" :ui="{ link: 'text-sm' }">
+    <template #top />
+  </UContentToc>
+  <u-content-navigation :navigation="navigation" />
+  <LazyUContentSurround :surround="surround" />
+  <UTheme :ui="{ contentToc: { root: 'top-16' } }" :props="{ contentSurround: { prevIcon: 'i-lucide-arrow-left' } }" />
+  <div class="[&_[data-slot=content-toc-link]]:p-0 [&_[data-slot=content-search-modal]]:p-0" />
+</template>
+
+<style>
+[data-slot="content-navigation-link"] { color: red; }
+[data-slot="content-surround-link"] { color: red; }
+</style>
+`)
+    expect(code).toBe(`<script setup lang="ts">
+import type { PageTocLink, ContentNavigationItem, NavigationAccordionProps as Props } from '@nuxt/ui'
+import { LazyUPageSurround } from '#components'
+import theme from '#build/ui/page-toc'
+import ContentNavigation from '@nuxt/ui/components/NavigationAccordion.vue'
+import { mapContentNavigation } from '@nuxt/ui/utils/content'
+const Toc = resolveComponent('UPageToc')
+const Kebab = resolveComponent('u-page-toc')
+const links: PageTocLink[] = []
+</script>
+
+<template>
+  <component :is="ContentNavigation" />
+  <component :is="LazyUPageSurround" />
+  <UPageToc :links="links" :ui="{ link: 'text-sm' }">
+    <template #top />
+  </UPageToc>
+  <u-navigation-accordion :items="mapContentNavigation(navigation ?? [])" />
+  <LazyUPageSurround :surround="surround" />
+  <UTheme :ui="{ pageToc: { root: 'top-16' } }" :props="{ pageSurround: { prevIcon: 'i-lucide-arrow-left' } }" />
+  <div class="[&_[data-slot=content-toc-link]]:p-0 [&_[data-slot=content-search-modal]]:p-0" />
+</template>
+
+<style>
+[data-slot="content-navigation-link"] { color: red; }
+[data-slot="page-surround-link"] { color: red; }
+</style>
+`)
+    // PageSurround keeps its slots, the selectors of the two others are reported
+    expect(reports.filter(report => report.section === 'renamed-components').map(report => report.line)).toEqual([21, 25])
+
+    const config = run(`export default defineAppConfig({
+  ui: {
+    contentNavigation: { slots: { link: 'text-sm' } },
+    navigationAccordion: { slots: { link: 'px-2' } }
+  }
+})
+`, 'app.config.ts')
+    expect(config.code).toContain(`contentNavigation: { slots: { link: 'text-sm' } }`)
+    expect(config.reports.map(report => [report.line, report.section])).toEqual([[3, 'renamed-components']])
+
+    const locale = run(`export default defineLocale({
+  name: 'Custom',
+  messages: {
+    contentToc: { title: 'Sur cette page' }
+  }
+})
+`, 'locale.ts')
+    expect(locale.code).toContain(`pageToc: { title: 'Sur cette page' }`)
+
+    const file = run(`<script setup lang="ts">
+import UContentToc from '@nuxt/ui/components/content/ContentToc.vue'
+import type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+</script>
+
+<template>
+  <UContentToc />
+</template>
+`)
+    expect(file.code).toContain(`import UPageToc from '@nuxt/ui/components/PageToc.vue'`)
+    expect(file.code).toContain(`import type { PageTocProps } from '#ui/components/PageToc.vue'`)
+    expect(file.code).toContain('<UPageToc />')
+
+    const barrel = run(`export type { ContentTocLink, ContentSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { ContentTocProps } from '@nuxt/ui'
+export type { ContentTocProps }
+`, 'types.ts')
+    expect(barrel.code).toBe(`export type { PageTocLink as ContentTocLink, PageSurroundProps as SurroundProps } from '@nuxt/ui'
+import type { PageTocProps } from '@nuxt/ui'
+export type { PageTocProps as ContentTocProps }
+`)
+    expect(run(barrel.code, 'types.ts').code).toBe(barrel.code)
+
+    const paths = run(`export { default as Toc } from '@nuxt/ui/components/content/ContentToc.vue'
+export * from '#build/ui/content/content-surround'
+const Navigation = () => import('@nuxt/ui/components/content/ContentNavigation.vue')
+`, 'components.ts')
+    expect(paths.code).toBe(`export { default as Toc } from '@nuxt/ui/components/PageToc.vue'
+export * from '#build/ui/page-surround'
+const Navigation = () => import('@nuxt/ui/components/NavigationAccordion.vue')
+`)
+
+    const shorthand = run(`<script setup lang="ts">
+import { UContentToc } from '#components'
+const registry = { UContentToc }
+</script>
+`)
+    expect(shorthand.code).toContain('const registry = { UContentToc: UPageToc }')
+
+    const edge = run(`<script setup lang="ts">
+export type { ContentTocProps } from '#ui/components/content/ContentToc.vue'
+import { UContentToc } from '#components'
+class Registry { UContentToc() { return UContentToc } }
+new Registry().UContentToc()
+</script>
+
+<template>
+  <component :is="load(() => import('@nuxt/ui/components/content/ContentToc.vue'))" />
+</template>
+`)
+    expect(edge.code).toContain(`export type { PageTocProps as ContentTocProps } from '#ui/components/PageToc.vue'`)
+    expect(edge.code).toContain('class Registry { UContentToc() { return UPageToc } }')
+    expect(edge.code).toContain('new Registry().UContentToc()')
+    expect(edge.code).toContain(`import('@nuxt/ui/components/PageToc.vue')`)
+
+    const generic = run(`<script setup lang="ts" generic="T extends ContentTocLink">
+import type { ContentTocLink } from '@nuxt/ui'
+</script>
+`)
+    expect(generic.code).toContain('generic="T extends PageTocLink"')
+
+    const quoted = run(`<script setup lang="ts" generic="T extends ContentTocLink & { kind: 'page' }">
+import type { ContentTocLink } from '@nuxt/ui'
+</script>
+`)
+    expect(quoted.code).toContain(`generic="T extends PageTocLink & { kind: 'page' }"`)
+
+    const literal = run(`<script setup lang="ts" generic="T extends ContentTocLink & { kind: 'ContentTocLink' }">
+import type { ContentTocLink } from '@nuxt/ui'
+const { t } = useLocale()
+const title = t('contentToc.title')
+const other = locale.t('contentToc')
+</script>
+`)
+    expect(literal.code).toContain(`generic="T extends PageTocLink & { kind: 'ContentTocLink' }"`)
+    expect(literal.code).toContain(`t('contentToc.title')`)
+    expect(literal.reports.map(report => report.message)).toContain('If `contentToc.title` reads the Nuxt UI locale, it is now `pageToc.title`')
+    expect(literal.code).toContain(`locale.t('contentToc')`)
+
+    const resolved = run(`<template>
+  <component :is="resolveComponent('UContentToc')" />
+</template>
+`)
+    expect(resolved.code).toContain(`resolveComponent('UPageToc')`)
+
+    const jsxNamespace = run(`import * as C from '#components'
+export default () => <C.UContentToc />
+`, 'components/Toc.tsx')
+    expect(jsxNamespace.reports.map(report => report.message)).toContain('`UContentToc` is now `UPageToc`')
+
+    const jsx = run(`import { UContentToc } from '#components'
+export default () => <UContentToc links={[]}></UContentToc>
+`, 'components/Toc.tsx')
+    expect(jsx.code).toContain('<UPageToc links={[]}></UPageToc>')
+
+    const reexport = run(`export { UContentToc as Toc, UContentSurround } from '#components'
+`, 'components/index.ts')
+    expect(reexport.code).toContain(`export { UPageToc as Toc, UPageSurround as UContentSurround } from '#components'`)
+
+    const variants = run(`<template>
+  <UTheme :variants="{ contentToc: { color: 'neutral' } }" />
+</template>
+`)
+    expect(variants.code).toContain(`:variants="{ pageToc: { color: 'neutral' } }"`)
+
+    const namespace = run(`<script setup lang="ts">
+import type * as UI from '@nuxt/ui'
+import * as C from '#components'
+type Link = UI.ContentTocLink
+type Button = UI.ButtonProps
+</script>
+
+<template>
+  <component :is="C.UContentToc" />
+</template>
+`)
+    expect(namespace.reports.map(report => [report.line, report.message])).toEqual([
+      [4, '`ContentTocLink` is now `PageTocLink`'],
+      [9, '`UContentToc` is now `UPageToc`']
+    ])
+
+    const bound = run(`export default defineAppConfig({
+  ui: { contentToc: tocTheme }
+})
+`, 'app.config.ts')
+    expect(bound.code).toContain('ui: { pageToc: tocTheme }')
+
+    const extended = run(`export default extendLocale(en, {
+  messages: { contentToc: { title: 'Contents' } }
+})
+`, 'locale.ts')
+    expect(extended.code).toContain(`messages: { pageToc: { title: 'Contents' } }`)
   })
 })

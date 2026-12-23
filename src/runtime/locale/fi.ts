@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Ominaisuuden linkki'
     },
-    pageToc: {
-      title: 'Tällä sivulla'
-    },
     drawer: {
       close: 'Sulje',
       pending: 'Ladataan',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Sulje sivupalkki',
       open: 'Avaa sivupalkki'
+    },
+    pageToc: {
+      title: 'Tällä sivulla'
     },
     pagination: {
       first: 'Ensimmäinen sivu',

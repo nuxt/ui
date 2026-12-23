@@ -1,10 +1,10 @@
 <script lang="ts">
 import type { PropType, VNode } from 'vue'
-import type { ContentNavigationItem } from '../../types/content'
+import type { ContentNavigationItem } from './NavigationAccordion.vue'
 import type { AppConfig } from '@nuxt/schema'
-import theme from '../../theme/content/page-surround'
-import type { IconProps } from '../Icon.vue'
-import type { ComponentConfig } from '../../types/tv'
+import theme from '../theme/page-surround'
+import type { IconProps } from './Icon.vue'
+import type { ComponentConfig } from '../types/tv'
 
 type PageSurround = ComponentConfig<typeof theme, AppConfig, 'pageSurround'>
 
@@ -55,13 +55,13 @@ export interface PageSurroundSlots<T extends PageSurroundLink = PageSurroundLink
 
 <script setup lang="ts" generic="T extends PageSurroundLink">
 import { computed } from 'vue'
-import { Primitive } from '../../utils/primitive'
+import { Primitive } from '../utils/primitive'
 import { createReusableTemplate } from '@vueuse/core'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { usePrefix } from '../../composables/usePrefix'
-import { tv } from '../../utils/tv'
-import ULink from '../Link.vue'
-import UIcon from '../Icon.vue'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { usePrefix } from '../composables/usePrefix'
+import { tv } from '../utils/tv'
+import ULink from './Link.vue'
+import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 

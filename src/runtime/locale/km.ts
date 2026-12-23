@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'តំណមុខងារ'
     },
-    pageToc: {
-      title: 'នៅលើទំព័រនេះ'
-    },
     drawer: {
       close: 'បិទ',
       pending: 'កំពុងផ្ទុក',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'បិទបារចំហៀង',
       open: 'បើកបារចំហៀង'
+    },
+    pageToc: {
+      title: 'នៅលើទំព័រនេះ'
     },
     pagination: {
       first: 'ទំព័រដំបូង',

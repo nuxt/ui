@@ -119,9 +119,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Веза ка функцији'
     },
-    pageToc: {
-      title: 'На овој страници'
-    },
     drawer: {
       close: 'Затвори',
       pending: 'Учитавање',
@@ -201,6 +198,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Затвори бочну траку',
       open: 'Отвори бочну траку'
+    },
+    pageToc: {
+      title: 'На овој страници'
     },
     pagination: {
       first: 'Прва страница',

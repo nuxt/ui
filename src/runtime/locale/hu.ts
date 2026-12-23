@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Funkció hivatkozása'
     },
-    pageToc: {
-      title: 'Ezen az oldalon'
-    },
     drawer: {
       close: 'Bezárás',
       pending: 'Betöltés',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Oldalsáv bezárása',
       open: 'Oldalsáv megnyitása'
+    },
+    pageToc: {
+      title: 'Ezen az oldalon'
     },
     pagination: {
       first: 'Első oldal',

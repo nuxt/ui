@@ -60,7 +60,7 @@ export interface FieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, inject, provide, watch, useTemplateRef } from 'vue'
+import { computed, inject, provide, watch, useTemplateRef, onBeforeUnmount, toRaw } from 'vue'
 import { Field as FieldRoot, FieldLabel, FieldDescription, FieldError } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
 import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
@@ -126,16 +126,33 @@ function controlId() {
 }
 
 const formInputs = inject(formInputsInjectionKey, undefined)
-watch(() => [props.name, props.errorPattern] as const, ([name, pattern]) => {
-  if (formInputs && name) {
-    formInputs.value[name] = {
+let formInput: { id?: string, pattern?: RegExp } | undefined
+function registerFormInput() {
+  if (formInputs && props.name) {
+    formInput = {
       get id() {
         return controlId()
       },
-      pattern
+      pattern: props.errorPattern
     }
+    formInputs.value[props.name] = formInput
   }
-}, { immediate: true })
+}
+
+watch(() => [props.name, props.errorPattern] as const, registerFormInput, { immediate: true })
+// Registers again when another field with the same name unmounts.
+watch(() => props.name && formInputs?.value[props.name], (input) => {
+  if (!input) {
+    registerFormInput()
+  }
+})
+
+onBeforeUnmount(() => {
+  if (formInputs && props.name && toRaw(formInputs.value[props.name]) === formInput) {
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    delete formInputs.value[props.name]
+  }
+})
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,

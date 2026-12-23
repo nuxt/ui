@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Odkaz na funkciu'
     },
-    pageToc: {
-      title: 'Na tejto stránke'
-    },
     drawer: {
       close: 'Zatvoriť',
       pending: 'Načítava sa',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zatvoriť bočný panel',
       open: 'Otvoriť bočný panel'
+    },
+    pageToc: {
+      title: 'Na tejto stránke'
     },
     pagination: {
       first: 'Prvá stránka',

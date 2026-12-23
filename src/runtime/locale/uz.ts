@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Imkoniyat havolasi'
     },
-    pageToc: {
-      title: 'Ushbu sahifada'
-    },
     drawer: {
       close: 'Yopish',
       pending: 'Yuklanmoqda',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Yon panelni yopish',
       open: 'Yon panelni ochish'
+    },
+    pageToc: {
+      title: 'Ushbu sahifada'
     },
     pagination: {
       first: 'Birinchi sahifa',

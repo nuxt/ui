@@ -12,14 +12,6 @@ Build AI chat interfaces with message streams, reasoning, tool calling, and Verc
 
 ### Install dependencies
 
-**Nuxt:**
-
-```bash
-pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
-```
-
-**Vue (Vite):**
-
 ```bash
 pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
@@ -37,7 +29,7 @@ export default defineNuxtConfig({
 })
 ```
 
-**Vue (Vite):** No module registration needed, import directly from `@comark/vue`.
+**Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue`.
 
 > `@comark/vue` provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive and renders Nuxt UI's prose components you pass to `components`.
 >
@@ -125,6 +117,9 @@ import * as proseComponents from '@nuxt/ui/components/prose'
 definePageMeta({ layout: 'dashboard' })
 
 const { isSidebarOpen } = useDashboard()
+
+const plugins = [shiki()]
+
 const input = ref('')
 
 const { messages, status, error, sendMessage, stop, regenerate } = useChat({
@@ -156,7 +151,7 @@ function onSubmit() {
               <Markdown
                 :value="part.text"
                 :streaming="isPartStreaming(part, streaming)"
-                :plugins="[shiki()]"
+                :plugins="plugins"
                 :components="proseComponents"
                 class="*:first:mt-0 *:last:mb-0"
               />
@@ -173,7 +168,7 @@ function onSubmit() {
               v-else-if="isTextUIPart(part) && message.role === 'assistant'"
               :value="part.text"
               :streaming="isPartStreaming(part, streaming)"
-              :plugins="[shiki()]"
+              :plugins="plugins"
               :components="proseComponents"
               class="*:first:mt-0 *:last:mb-0"
             />

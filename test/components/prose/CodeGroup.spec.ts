@@ -73,6 +73,17 @@ describe('CodeGroup', () => {
     expect(shown(wrapper)).toEqual(['yarn add @nuxt/ui'])
   })
 
+  it('renders each tab panel attribute on a single element', async () => {
+    const wrapper = await mountSuspended(Wrapper)
+
+    const panels = wrapper.findAll('[role="tabpanel"]')
+    const ids = panels.map(panel => panel.attributes('id'))
+
+    expect(panels).toHaveLength(3)
+    expect(new Set(ids).size).toBe(3)
+    expect(wrapper.findAll('pre[role="tabpanel"]')).toHaveLength(0)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Wrapper)
 

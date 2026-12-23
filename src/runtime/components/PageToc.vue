@@ -2,13 +2,22 @@
 import type { VNode } from 'vue'
 import type { ChangeDetails } from '@ui-sdk/core'
 import type { CollapsibleOptions, CollapsibleOpenChangeReason } from '@ui-sdk/vue/collapsible'
-import type { TocLink } from '../../types/content'
 import type { AppConfig } from '@nuxt/schema'
-import theme from '../../theme/content/page-toc'
-import type { IconProps } from '../Icon.vue'
-import type { ComponentConfig } from '../../types/tv'
+import theme from '../theme/page-toc'
+import type { IconProps } from './Icon.vue'
+import type { ComponentConfig } from '../types/tv'
 
 type PageToc = ComponentConfig<typeof theme, AppConfig, 'pageToc'>
+
+/**
+ * A heading in a table of contents, such as the `toc.links` that `@nuxt/content` and Comark generate.
+ */
+export interface TocLink {
+  id: string
+  text: string
+  depth: number
+  children?: TocLink[]
+}
 
 export type PageTocLink = TocLink & {
   class?: any
@@ -76,20 +85,20 @@ export interface PageTocSlots<T extends PageTocLink = PageTocLink> {
 </script>
 
 <script setup lang="ts" generic="T extends PageTocLink">
-import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
+import { computed, onMounted, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from '@ui-sdk/vue/collapsible'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRouter, useNuxtApp } from '#imports'
-import { useComponentProps, useComponentOverrides, useThemeConfig } from '../../composables/useComponentProps'
-import { useForwardProps } from '../../composables/useForwardProps'
-import { useScrollspy } from '../../composables/useScrollspy'
-import { useLocale } from '../../composables/useLocale'
-import { usePrefix } from '../../composables/usePrefix'
-import { Primitive } from '../../utils/primitive'
-import { tv } from '../../utils/tv'
+import { useRouter } from '#imports'
+import { useComponentProps, useComponentOverrides, useThemeConfig } from '../composables/useComponentProps'
+import { useForwardProps } from '../composables/useForwardProps'
+import { useScrollspy } from '../composables/useScrollspy'
+import { useLocale } from '../composables/useLocale'
+import { usePrefix } from '../composables/usePrefix'
+import { Primitive } from '../utils/primitive'
+import { tv } from '../utils/tv'
 import { collapsible } from '@ui-sdk/core/collapsible'
-import { usePartClasses } from '../../utils/parts'
-import UIcon from '../Icon.vue'
+import { usePartClasses } from '../utils/parts'
+import UIcon from './Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -134,8 +143,18 @@ const ui = computed(() => tv(theme, overrides.value)({
 usePartClasses([[collapsible, { root: 'collapsible' }]], () => ui.value, () => props.ui)
 
 function scrollToHeading(id: string) {
-  const encodedId = encodeURIComponent(id)
-  router.push(`#${encodedId}`)
+  const hash = `#${encodeURIComponent(id)}`
+  if (router?.options?.history) {
+    router.push(hash)
+    // Without a `scrollBehavior` the router doesn't scroll, and the click is prevented
+    if (!router.options.scrollBehavior) {
+      document.getElementById(id)?.scrollIntoView()
+    }
+  } else {
+    // Inertia and the routerless stub have no history to push the hash to
+    document.getElementById(id)?.scrollIntoView()
+    history.replaceState(history.state, '', hash)
+  }
   emits('move', id)
 }
 
@@ -247,26 +266,33 @@ const circuitMaskStyle = computed(() => {
   }
 })
 
-const nuxtApp = useNuxtApp()
+let headings: Element[] = []
+let ids = ''
 
 function refreshHeadings() {
-  const flatLinks = flattenLinks(props.links || [])
-  if (!flatLinks.length) {
-    updateHeadings([])
+  const next = flattenLinks(props.links || []).map(link => document.getElementById(link.id)).filter(heading => !!heading)
+  // The ids too: a heading whose id changes can stay the same element
+  const nextIds = next.map(heading => heading.id).join(' ')
+  if (nextIds === ids && next.length === headings.length && next.every((heading, index) => heading === headings[index])) {
     return
   }
-  const selector = flatLinks.map(l => `#${CSS.escape(l.id)}`).join(', ')
-  const headings = Array.from(document.querySelectorAll(selector))
-  updateHeadings(headings)
+
+  headings = next
+  ids = nextIds
+  updateHeadings(next)
 }
 
-const offLoadingEnd = nuxtApp.hooks.hook('page:loading:end', refreshHeadings)
-const offTransitionFinish = nuxtApp.hooks.hook('page:transition:finish', refreshHeadings)
-
-onUnmounted(() => {
-  offLoadingEnd()
-  offTransitionFinish()
+// Headings land after the TOC with lazy content or a page transition, and leave with their page
+let observer: MutationObserver | undefined
+onMounted(() => {
+  refreshHeadings()
+  observer = new MutationObserver(refreshHeadings)
+  observer.observe(document.body, { childList: true, subtree: true })
 })
+// Deep, so a link pushed in place is observed too
+watch(() => props.links, refreshHeadings, { deep: true, flush: 'post' })
+
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>

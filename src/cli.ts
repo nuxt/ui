@@ -117,7 +117,7 @@ async function run(argv: string[]) {
     consola.error('The component `prefix` of the module options can\'t be read: pass it with `--prefix`. Nothing was changed.')
     process.exit(1)
   }
-  const results = migrateFiles(sources, { prefix: values.prefix, sections, context })
+  const results = migrateFiles(sources, { prefix: values.prefix, sections, context, dry: values.dry })
 
   // All or nothing: a setting moved out of one file must not be lost when writing the other fails
   const pending = [...results.entries()].filter(([index, result]) => !result.error && result.code !== sources[index]!.code)

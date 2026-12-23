@@ -125,9 +125,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'پیوند ویژگی'
     },
-    pageToc: {
-      title: 'در این صفحه'
-    },
     drawer: {
       close: 'بستن',
       pending: 'در حال بارگذاری',
@@ -207,6 +204,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'بستن نوار کناری',
       open: 'باز کردن نوار کناری'
+    },
+    pageToc: {
+      title: 'در این صفحه'
     },
     pagination: {
       first: 'صفحه‌ی اول',

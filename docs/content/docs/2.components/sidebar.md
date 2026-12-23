@@ -194,6 +194,60 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Resizable
+
+Use the `resizable` prop to let the user drag the rail to resize the sidebar. A click on the rail still toggles it, and dragging below half the minimum width collapses it. It has no effect when `collapsible` is `none`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - ui.container
+hide:
+  - ui
+  - class
+props:
+  resizable: true
+  collapsible: icon
+  title: Navigation
+  ui.container: h-full
+items:
+  resizable:
+    - true
+    - false
+slots:
+  default: |
+
+    <Placeholder class="h-full" />
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+
+:placeholder{class="h-full"}
+::
+
+::tip
+Pass an object to set the width range in rem, the default is `{ min: 12, max: 24 }`.
+::
+
+### Peek
+
+Use the `v-model:peek` directive to show the collapsed sidebar over the page, here while the button that toggles it is hovered. The sidebar stays while the pointer is on it, and clicking the button keeps it open. It's also `resizable` here, so dragging its edge while it peeks keeps it open at that width.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-peek-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+The sidebar peeks over the page with `z-30`. Place the button above it, with `z-40` here, so it stays in place and clickable. It only peeks on desktop, and an `offcanvas` sidebar fades in place instead of sliding.
+::
+
 ### Close
 
 Use the `close` prop to display a close button in the sidebar header. The close button is only rendered when `collapsible` is not `none`.
@@ -324,6 +378,16 @@ props:
 Use the `menu` prop to customize the menu of the sidebar. It adapts to the mode you choose.
 ::
 
+### Auto close
+
+The sidebar menu closes on mobile when the route changes. Set the `auto-close` prop to `false` to keep it open.
+
+```vue
+<template>
+  <USidebar :auto-close="false" />
+</template>
+```
+
 ## Examples
 
 ### Within a dashboard layout
@@ -400,6 +464,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 In this example, leveraging [`defineShortcuts`](/docs/composables/define-shortcuts), you can toggle the open state of the Sidebar by pressing :kbd{value="O"}.
 ::
 
+### Persist width
+
+Bind the `width` of a `resizable` sidebar with `v-model:width` to keep it across page reloads. The value is in rem and sets the `--sidebar-width` CSS variable.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-resizable-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Use [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) instead of `useLocalStorage` so the page renders with the saved width on the server.
+::
+
 ### With custom width
 
 The sidebar width is controlled by the `--sidebar-width` CSS variable (defaults to `16rem`). The collapsed icon width is controlled by `--sidebar-width-icon` (defaults to `4rem`).
@@ -434,7 +516,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 The `--ui-header-height` variable defaults to `4rem` and is used by the Header. Adjust it if your navbar uses a different height.
 ::
 
-### With AI chat
+### With chat
 
 Use the sidebar on the `end` side with [ChatMessages](/docs/components/chat-messages) and [ChatPrompt](/docs/components/chat-prompt) to create an AI chat panel.
 

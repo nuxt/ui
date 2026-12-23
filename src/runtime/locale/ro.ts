@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Link către funcționalitate'
     },
-    pageToc: {
-      title: 'Pe această pagină'
-    },
     drawer: {
       close: 'Închide',
       pending: 'Se încarcă',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Închide bara laterală',
       open: 'Deschide bara laterală'
+    },
+    pageToc: {
+      title: 'Pe această pagină'
     },
     pagination: {
       first: 'Prima pagină',

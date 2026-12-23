@@ -1,6 +1,6 @@
 import { dirname, join, normalize, relative } from 'pathe'
 import type { Context, Node, Report } from './ast'
-import { createContext, declares, isObject, opaqueMembers, reportIn } from './ast'
+import { createContext, declares, followEdits, isObject, opaqueMembers, reportIn } from './ast'
 import type { Carry } from './config'
 import type { Placed } from './carry'
 import { place } from './carry'
@@ -92,13 +92,17 @@ import extractShortcutsUtility from './migrations/extractshortcuts-utility'
 import usePortalComposable from './migrations/useportal-composable'
 import useFilterComposable from './migrations/usefilter-composable'
 import itemUtilities from './migrations/item-utilities'
+import useResizableComposable from './migrations/useresizable-composable'
 import dashboardComponents from './migrations/dashboard-components'
 import contentSearch from './migrations/content-search'
 import chatPalette from './migrations/chat-palette'
 import pageGridsAndLists from './migrations/page-grids-and-lists'
+import pageLinksAndAnchors from './migrations/page-links-and-anchors'
+import pageLogos from './migrations/page-logos'
 import proseAttributes from './migrations/prose-attributes'
 import proseCalloutsAndCodeBlocks from './migrations/prose-callouts-and-code-blocks'
 import proseRegistration from './migrations/prose-registration'
+import contentOption from './migrations/content-option'
 
 export type { Carry, Report }
 
@@ -134,6 +138,7 @@ export const migrations: Migration[] = [
   inertiaOption,
   experimentalComponentDetectionOption,
   mdcAndProseOptions,
+  contentOption,
   eslintOption,
   appComponent,
   renamedComponents,
@@ -208,10 +213,13 @@ export const migrations: Migration[] = [
   usePortalComposable,
   useFilterComposable,
   itemUtilities,
+  useResizableComposable,
   dashboardComponents,
   contentSearch,
   chatPalette,
   pageGridsAndLists,
+  pageLinksAndAnchors,
+  pageLogos,
   proseAttributes,
   proseCalloutsAndCodeBlocks,
   proseRegistration
@@ -224,6 +232,8 @@ export interface MigrateOptions {
   prefix?: string
   /** Only run these sections of the guide, by heading anchor. */
   sections?: string[]
+  /** Nothing gets written: the reports keep the lines of the files as they are. */
+  dry?: boolean
   /** Carried settings to leave in place, set by `migrateFiles`. */
   stay?: Map<string, string>
   /** A file of the app declares `--font-display`, set by `migrateFiles`. */
@@ -268,6 +278,7 @@ export function migrate(code: string, filename: string, options: MigrateOptions 
     for (const section of ctx.notes) notes.add(section)
     reports.push(...ctx.reports)
     for (const entry of ctx.carry) carry.push({ ...entry, at: reportIn(ctx.code, entry.section, entry.offset, '') })
+    if (!options.dry) followEdits([...reports, ...carry.flatMap(entry => entry.at ?? [])], ctx.s)
     if (ctx.s.hasChanged()) output = ctx.s.toString()
   }
 
@@ -313,7 +324,7 @@ export function migrateFiles(files: { filename: string, code: string }[], option
         return { filename, original: code, code, changes: [], notes: [], reports: [], carry: [], error: error as Error }
       }
     })
-    const unplaced = place(placed)
+    const unplaced = place(placed, options.dry)
     if (!unplaced.length) break
     for (const { carry, message } of unplaced) {
       if (!stay.has(carry.filename)) stay.set(carry.filename, new Map())

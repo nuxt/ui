@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Link do recurso'
     },
-    pageToc: {
-      title: 'Nesta página'
-    },
     drawer: {
       close: 'Fechar',
       pending: 'Carregando',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Fechar barra lateral',
       open: 'Abrir barra lateral'
+    },
+    pageToc: {
+      title: 'Nesta página'
     },
     pagination: {
       first: 'Primeira página',

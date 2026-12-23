@@ -239,7 +239,7 @@ The same `?? props.X` pattern applies to `useAvatarGroup` (`size`) and any other
 
 Every element styled by a slot carries `data-slot="<component>-<slot>"`, except the outermost one, which carries the component name alone: `data-slot="card"`, `data-slot="card-header"`, `data-slot="button-leading-icon"`. Each value is unique across the library, so a stylesheet can target one part of one component.
 
-- `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `content-toc` for `../../theme/content/content-toc`.
+- `<component>` is the theme path in kebab-case, read from the `../theme/<path>` import: `page-hero`, `prose-h1`, and `page-toc` for `../theme/page-toc`.
 - `<slot>` is the theme slot key in kebab case: `leadingIcon` is `leading-icon`. The `ui` keys stay camelCase.
 - The outermost element is the `root` slot, or the `base` that `class` lands on when there is no `root` (Button, Select). Overlays have neither, their teleported content is `modal-content` like any other part.
 - Prose components emit no marker: one on every `<p>` and `<li>` of a rendered document is weight nobody selects on.
@@ -273,7 +273,7 @@ How you achieve it depends on how the root receives attributes:
 
   For `<Slot>` forwards and inner elements that have no `data-slot` of their own, strip it from what you forward so it cannot leak: `v-bind="{ ...$attrs, 'data-slot': undefined }"`. The same applies when attributes are forwarded from the script, like `Editor` spreading `useAttrs()` into tiptap's `editorProps.attributes`: use `omit(attrs, ['data-slot'])`.
 
-Both rules are enforced. `test/components/DataSlot.spec.ts` mounts every component with a caller `data-slot` and asserts it lands exactly once on the outermost rendered element, then mounts it bare and asserts the root is named after the component. The lint rule covers what a mount can't reach: closed overlays, `content/`, and the values a dynamic `:data-slot` can take.
+Both rules are enforced. `test/components/DataSlot.spec.ts` mounts every component with a caller `data-slot` and asserts it lands exactly once on the outermost rendered element, then mounts it bare and asserts the root is named after the component. The lint rule covers what a mount can't reach: closed overlays and the values a dynamic `:data-slot` can take.
 
 ## Components with Icons
 

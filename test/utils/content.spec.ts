@@ -1,6 +1,7 @@
 import { describe, it, expect, expectTypeOf } from 'vitest'
 import type { ContentNavigationItem as NuxtContentNavigationItem, TocLink as NuxtContentTocLink } from '@nuxt/content'
-import type { ContentNavigationItem, TocLink } from '../../src/runtime/types/content'
+import type { ContentNavigationItem } from '../../src/runtime/components/NavigationAccordion.vue'
+import type { TocLink } from '../../src/runtime/components/PageToc.vue'
 import { mapContentNavigation } from '../../src/runtime/utils/content'
 
 describe('mapContentNavigation', () => {

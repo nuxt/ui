@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Посилання на функцію'
     },
-    pageToc: {
-      title: 'На цій сторінці'
-    },
     drawer: {
       close: 'Закрити',
       pending: 'Завантаження',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Закрити бічну панель',
       open: 'Відкрити бічну панель'
+    },
+    pageToc: {
+      title: 'На цій сторінці'
     },
     pagination: {
       first: 'Перша сторінка',

@@ -1,4 +1,4 @@
-import { nextTick, reactive, watch } from 'vue'
+import { nextTick, reactive, ref, watch } from 'vue'
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -994,6 +994,62 @@ describe('Form', () => {
 
     expect(before).not.toEqual(shown())
     expect(shown()).toMatchObject({ select: '', radio: 0, number: '', checkbox: 'false', group: 0, rating: 0, otp: '', password: '' })
+  })
+
+  it('drops errors of an unmounted form field', async () => {
+    const show = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { show },
+      slotTemplate: `
+        <UField v-if="show" name="email">
+          <UInput v-model="state.email" />
+        </UField>
+      `
+    })
+    show.value = false
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'email', message: 'Error on email' }])
+
+    expect(wrapper.vm.errors).toEqual([])
+  })
+
+  it('keeps errors of a remaining radio group field with the same name', async () => {
+    const showFirst = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showFirst },
+      slotTemplate: `
+        <UField v-if="showFirst" name="value">
+          <URadioGroup v-model="state.value" :items="['a', 'b']" />
+        </UField>
+        <UField name="value">
+          <URadioGroup v-model="state.value" :items="['a', 'b']" />
+        </UField>
+      `
+    })
+    showFirst.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors.length).toBe(1)
+  })
+
+  it('keeps errors of a remaining form field with the same name', async () => {
+    const showSecond = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showSecond },
+      slotTemplate: `
+        <UField name="email">
+          <UInput v-model="state.email" />
+        </UField>
+        <UField v-if="showSecond" name="email">
+          <UInput v-model="state.email" />
+        </UField>
+      `
+    })
+    showSecond.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'email', message: 'Error on email' }])
+    expect(wrapper.vm.errors.length).toBe(1)
   })
 
   describe('state type', () => {

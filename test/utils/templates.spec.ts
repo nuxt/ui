@@ -33,7 +33,6 @@ describe('theme templates', () => {
     const css = await themeContents({})('ui.css')
 
     expect(css).not.toContain(`@source not "${themeDir}/prose";`)
-    expect(css).toContain(`@source not "${themeDir}/content";`)
     expect(css).not.toContain('@source inline(')
   })
 
@@ -63,7 +62,6 @@ describe('theme templates', () => {
     expect(css).not.toContain(`@source not "${themeDir}";`)
     expect(css).not.toContain('@source inline(')
     expect(css).toContain(`@source not "${themeDir}/prose";`)
-    expect(css).toContain(`@source not "${themeDir}/content";`)
   })
 
   // Scanning the theme files only finds unprefixed candidates

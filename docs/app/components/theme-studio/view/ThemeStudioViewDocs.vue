@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
-import shiki from '@comark/vue/plugins/shiki'
-import type { NavigationAccordionItem, PageSurroundLink, PageLink } from '@nuxt/ui'
+import shiki from '@comark/plugin-shiki'
+import type { NavigationAccordionItem, PageSurroundLink, NavigationMenuItem } from '@nuxt/ui'
 
 // built once: in the template it would be a new plugin on every render
 const plugins = [shiki()]
@@ -50,7 +50,7 @@ const surround: PageSurroundLink[] = [{
   description: 'Headings, lists, links and everything Markdown supports.'
 }]
 
-// Right column: UPageToc is content-coupled and router-driven, so the
+// Right column: UPageToc is router-driven, so the
 // same sticky layout is hand-rolled with faked active states.
 const tocLinks = [
   { label: 'Writing content', active: true },
@@ -64,12 +64,16 @@ const tocLinks = [
   }
 ]
 
-const communityLinks = computed<PageLink[]>(() => [
-  { label: 'Edit this page', icon: appConfig.ui.icons.external },
-  { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
-  { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
-  { label: 'Nuxt UI docs', icon: studioIcons.bookOpen }
-])
+const communityLinks = computed<NavigationMenuItem[]>(() => [{
+  type: 'group',
+  label: 'Community',
+  items: [
+    { label: 'Edit this page', icon: appConfig.ui.icons.external },
+    { label: 'Open as Markdown', icon: 'i-simple-icons:markdown' },
+    { label: 'Star on GitHub', icon: appConfig.ui.icons.star },
+    { label: 'Nuxt UI docs', icon: studioIcons.bookOpen }
+  ]
+}])
 
 /**
  * The template's `content/1.getting-started/3.usage.md`, verbatim. It renders
@@ -281,7 +285,7 @@ export default defineAppConfig({
 
               <USeparator type="dashed" />
 
-              <UPageLinks title="Community" :links="communityLinks" />
+              <UNavigationMenu orientation="vertical" variant="link" :items="communityLinks" :ui="{ groupLabel: 'px-0 text-sm', link: 'px-0' }" />
             </div>
           </template>
         </UPage>

@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Povezava do funkcije'
     },
-    pageToc: {
-      title: 'Na tej strani'
-    },
     drawer: {
       close: 'Zapri',
       pending: 'Nalaganje',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zapri stransko vrstico',
       open: 'Odpri stransko vrstico'
+    },
+    pageToc: {
+      title: 'Na tej strani'
     },
     pagination: {
       first: 'Prva stran',

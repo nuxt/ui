@@ -26,7 +26,7 @@ exports[`Form > custom validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>
@@ -92,7 +92,7 @@ exports[`Form > joi validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>
@@ -174,7 +174,7 @@ exports[`Form > superstruct validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>
@@ -240,7 +240,7 @@ exports[`Form > valibot validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>
@@ -306,7 +306,7 @@ exports[`Form > yup validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>
@@ -372,7 +372,7 @@ exports[`Form > zod validation works > with error 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div class="mt-2 text-error" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
+      <div class="mt-2 text-error data-disabled:opacity-75" data-slot="field-error" id="ui-sdk-v-0-0-4-error" data-invalid="">Must be at least 8 characters</div>
       <!--v-if-->
     </div>
   </div>

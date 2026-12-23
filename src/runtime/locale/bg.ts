@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Връзка към функцията'
     },
-    pageToc: {
-      title: 'Съдържание'
-    },
     drawer: {
       close: 'Затвори',
       pending: 'Зареждане',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Затвори страничната лента',
       open: 'Отвори страничната лента'
+    },
+    pageToc: {
+      title: 'Съдържание'
     },
     pagination: {
       first: 'Първа страница',

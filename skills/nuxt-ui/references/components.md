@@ -128,10 +128,9 @@ Quick-reference index of all 125+ components. For full API docs (props, slots, e
 | `UPageBody` | Main content area |
 | `UPageCard` | Content card for grids |
 | `UPageFeature` | Feature item |
-| `UPageLogos` | Logo cloud |
 | `UPageAside` | Sticky sidebar wrapper |
-| `UPageAnchors` | Simple anchor links |
-| `UPageLinks` | Related resource links |
+| `UPageToc` | Table of contents |
+| `UPageSurround` | Prev/next navigation |
 
 ## Blog & Changelog
 
@@ -194,13 +193,6 @@ Nuxt UI also registers shorthand aliases for `Callout`: `::note`, `::tip`, `::wa
 | `CodePreview` | Code + live rendered preview side by side |
 | `CodeTree` | File tree display |
 | `Script` | Script injection |
-
-## Content (Nuxt Content)
-
-| Component | Purpose |
-|---|---|
-| `UPageToc` | Table of contents |
-| `UPageSurround` | Prev/next navigation |
 
 ## Chat (AI)
 

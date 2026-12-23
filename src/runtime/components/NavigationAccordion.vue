@@ -14,6 +14,21 @@ import type { ComponentConfig } from '../types/tv'
 type NavigationAccordion = ComponentConfig<typeof theme, AppConfig, 'navigationAccordion'>
 
 /**
+ * A page in a navigation tree, such as the one `queryCollectionNavigation` returns in `@nuxt/content`.
+ */
+export interface ContentNavigationItem {
+  title: string
+  path: string
+  stem?: string
+  children?: ContentNavigationItem[]
+  /**
+   * `false` on a directory without a page of its own.
+   */
+  page?: false
+  [key: string]: unknown
+}
+
+/**
  * A link, or a section that opens its `children` below it. With `to` and `children`, it is a link and a trigger beside it.
  * The fields of `NavigationMenu`'s item, so one list of items fits both, with a `ui` of this component's slots.
  */
@@ -191,7 +206,7 @@ function valueOf(item: NavigationAccordionLinkItem, path: string, index: number)
 
 // Whether a link is the current page, or one of its descendants is. Only string `to` are matched: an object route needs the router to resolve
 function holdsCurrentPage(item: NavigationAccordionLinkItem): boolean {
-  return !!item.active || (typeof item.to === 'string' && item.to === route?.path) || !!item.children?.some(holdsCurrentPage)
+  return !!item.active || (typeof item.to === 'string' && item.to === (route?.path ?? route?.fullPath?.split(/[?#]/)[0])) || !!item.children?.some(holdsCurrentPage)
 }
 
 // The sections of a level that hold the current page, open at first

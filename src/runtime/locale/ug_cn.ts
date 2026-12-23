@@ -125,9 +125,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'ئىقتىدار ئۇلانمىسى'
     },
-    pageToc: {
-      title: 'مەزمۇن'
-    },
     drawer: {
       close: 'تاقاش',
       pending: 'يۈكلىنىۋاتىدۇ',
@@ -207,6 +204,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'تاقاش',
       open: 'ئېچىش'
+    },
+    pageToc: {
+      title: 'مەزمۇن'
     },
     pagination: {
       first: 'بىرىنچى بەت',

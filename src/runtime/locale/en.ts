@@ -119,9 +119,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Feature link'
     },
-    pageToc: {
-      title: 'On this page'
-    },
     drawer: {
       close: 'Close',
       pending: 'Loading',
@@ -201,6 +198,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Close sidebar',
       open: 'Open sidebar'
+    },
+    pageToc: {
+      title: 'On this page'
     },
     pagination: {
       first: 'First page',

@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Poveznica na značajku'
     },
-    pageToc: {
-      title: 'Na ovoj stranici'
-    },
     drawer: {
       close: 'Zatvori',
       pending: 'Učitavanje',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zatvori bočnu traku',
       open: 'Otvori bočnu traku'
+    },
+    pageToc: {
+      title: 'Na ovoj stranici'
     },
     pagination: {
       first: 'Prva stranica',

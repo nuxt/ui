@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import PageSurround from '../../../src/runtime/components/content/PageSurround.vue'
-import UIcon from '../../../src/runtime/components/Icon.vue'
-import { renderEach } from '../../component-render'
+import PageSurround from '../../src/runtime/components/PageSurround.vue'
+import { renderEach } from '../component-render'
 
 describe('PageSurround', () => {
   const surround = [{
@@ -33,7 +32,7 @@ describe('PageSurround', () => {
 
   it('mirrors its LTR arrows in right-to-left text, not the icon of a link', async () => {
     const wrapper = await mountSuspended(PageSurround, { props: { surround: [surround[0]!, { ...surround[1]!, icon: 'i-lucide-book' }] } })
-    const [prev, next] = wrapper.findAllComponents(UIcon).filter(icon => icon.attributes('data-slot') === 'page-surround-link-leading-icon')
+    const [prev, next] = wrapper.findAllComponents({ name: 'Icon' }).filter(icon => icon.attributes('data-slot') === 'page-surround-link-leading-icon')
 
     expect(prev!.props('name')).toBe('i-lucide-arrow-left')
     expect(prev!.attributes('data-mirror')).toBe('')

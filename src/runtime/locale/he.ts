@@ -125,9 +125,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'קישור לתכונה'
     },
-    pageToc: {
-      title: 'בדף זה'
-    },
     drawer: {
       close: 'סגור',
       pending: 'טוען',
@@ -207,6 +204,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'סגור סרגל צד',
       open: 'פתח סרגל צד'
+    },
+    pageToc: {
+      title: 'בדף זה'
     },
     pagination: {
       first: 'עמוד ראשון',

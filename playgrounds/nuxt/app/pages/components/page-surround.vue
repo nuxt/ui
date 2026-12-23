@@ -5,7 +5,7 @@ const surround = [{
   description: 'A navigation component for displaying a list of links.'
 }, {
   title: 'PageToc',
-  path: '/components/content/page-toc',
+  path: '/components/page-toc',
   description: 'A table of contents component for displaying a list of links.'
 }]
 </script>

@@ -47,7 +47,7 @@ A Nuxt UI component inside takes its own `color` and `variant` props, not color 
 - **Under the header**: `top-(--ui-header-height)` for a sticky aside, `min-h-[calc(100svh-var(--ui-header-height))]` for a full height page.
 - **Sections**: pick one rhythm and repeat it on every page. The page components use `py-16 sm:py-24 lg:py-32`, a `text-3xl sm:text-4xl lg:text-5xl tracking-tight` title and a `text-base sm:text-lg text-muted` description. A hero title goes one step up, `text-4xl sm:text-5xl lg:text-7xl tracking-tight`.
 - **Anchors**: `scroll-mt-(--ui-header-height)` on a section a link jumps to, so the sticky header doesn't cover it.
-- **Long text**: render it through the prose components. Their spacing, line height and heading scale come from `--ui-prose-flow`, `--ui-prose-leading` and `--ui-prose-scale-ratio`, so set those on a wrapper instead of margins on each element. In a Vue app they need `ui({ prose: true })` in `vite.config.ts`.
+- **Long text**: render it through the prose components. Their spacing, line height and heading scale come from `--ui-prose-flow`, `--ui-prose-leading` and `--ui-prose-scale-ratio`, so set those on a wrapper instead of margins on each element.
 
 ## Recipes
 

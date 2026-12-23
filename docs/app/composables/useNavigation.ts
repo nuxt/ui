@@ -49,10 +49,6 @@ const categories = {
     id: 'editor',
     title: 'Editor'
   }, {
-    id: 'content',
-    title: 'Content',
-    framework: 'nuxt'
-  }, {
     id: 'color-mode',
     title: 'Color Mode'
   }, {

@@ -41,7 +41,7 @@ function readDataSlots(dir: string) {
   const outermost: Record<string, string> = {}
 
   // Prose components emit no `data-slot`
-  for (const file of [...readdirSync(dir), ...readdirSync(join(dir, 'content')).map(file => `content/${file}`)]) {
+  for (const file of readdirSync(dir)) {
     if (!file.endsWith('.vue')) {
       continue
     }

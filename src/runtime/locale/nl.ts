@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Link naar functie'
     },
-    pageToc: {
-      title: 'Op deze pagina'
-    },
     drawer: {
       close: 'Sluiten',
       pending: 'Laden',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Zijbalk sluiten',
       open: 'Zijbalk openen'
+    },
+    pageToc: {
+      title: 'Op deze pagina'
     },
     pagination: {
       first: 'Eerste pagina',

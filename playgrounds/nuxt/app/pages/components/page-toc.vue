@@ -2,7 +2,7 @@
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
 
-import theme from '#build/ui/content/page-toc'
+import theme from '#build/ui/page-toc'
 
 const highlight = ref(true)
 const color = ref(theme.defaultVariants.color)

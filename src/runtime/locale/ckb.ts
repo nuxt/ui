@@ -125,9 +125,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'بەستەری تایبەتمەندی'
     },
-    pageToc: {
-      title: 'لەم پەڕەیەدا'
-    },
     drawer: {
       close: 'داخستن',
       pending: 'بارکردن',
@@ -207,6 +204,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'داخستنی لاتەنیشت',
       open: 'کردنەوەی لاتەنیشت'
+    },
+    pageToc: {
+      title: 'لەم پەڕەیەدا'
     },
     pagination: {
       first: 'پەڕەی یەکەم',

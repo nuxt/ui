@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Pautan ciri'
     },
-    pageToc: {
-      title: 'Di halaman ini'
-    },
     drawer: {
       close: 'Tutup',
       pending: 'Memuatkan',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Tutup bar sisi',
       open: 'Buka bar sisi'
+    },
+    pageToc: {
+      title: 'Di halaman ini'
     },
     pagination: {
       first: 'Halaman pertama',

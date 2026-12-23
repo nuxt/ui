@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Мүмкіндік сілтемесі'
     },
-    pageToc: {
-      title: 'Мазмұны'
-    },
     drawer: {
       close: 'Жабу',
       pending: 'Жүктелуде',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Жабу',
       open: 'Ашу'
+    },
+    pageToc: {
+      title: 'Мазмұны'
     },
     pagination: {
       first: 'Бірінші бет',

@@ -21,8 +21,9 @@ const PES = ['Props', 'Emits', 'Slots']
 /** The v4 components renamed in v5, with the types that keep their shape under the new name. DateInput, TimeInput and OtpInput have no locale messages. */
 export const RENAMED: Record<string, ComponentRename> = {
   CommandPalette: { to: 'Command', types: types('CommandPalette', 'Command', [...PES, 'Item', 'Group']) },
-  ContentNavigation: { to: 'NavigationAccordion', types: types('ContentNavigation', 'NavigationAccordion', PES) },
-  ContentSurround: { to: 'PageSurround', types: types('ContentSurround', 'PageSurround', ['Props', 'Slots', 'Link']) },
+  // `ContentNavigationItem` is the data `mapContentNavigation` takes, it keeps its name
+  ContentNavigation: { to: 'NavigationAccordion', types: types('ContentNavigation', 'NavigationAccordion', PES, { ContentNavigationItem: 'ContentNavigationItem' }) },
+  ContentSurround: { to: 'PageSurround', types: types('ContentSurround', 'PageSurround', ['Props', 'Slots', 'Link']), slots: true },
   ContentToc: { to: 'PageToc', types: types('ContentToc', 'PageToc', [...PES, 'Link']) },
   FieldGroup: { to: 'ButtonGroup', types: types('FieldGroup', 'ButtonGroup', ['Props', 'Slots']) },
   FileUpload: { to: 'FileInput', types: types('FileUpload', 'FileInput', PES) },

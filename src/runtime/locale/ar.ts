@@ -125,9 +125,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'رابط الميزة'
     },
-    pageToc: {
-      title: 'في هذه الصفحة'
-    },
     drawer: {
       close: 'إغلاق',
       pending: 'جارٍ التحميل',
@@ -207,6 +204,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'إغلاق الشريط الجانبي',
       open: 'فتح الشريط الجانبي'
+    },
+    pageToc: {
+      title: 'في هذه الصفحة'
     },
     pagination: {
       first: 'الصفحة الأولى',

@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: '機能へのリンク'
     },
-    pageToc: {
-      title: 'このページ内'
-    },
     drawer: {
       close: '閉じる',
       pending: '読み込み中',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'サイドバーを閉じる',
       open: 'サイドバーを開く'
+    },
+    pageToc: {
+      title: 'このページ内'
     },
     pagination: {
       first: '最初のページ',

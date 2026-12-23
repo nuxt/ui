@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: '功能連結'
     },
-    pageToc: {
-      title: '本頁內容'
-    },
     drawer: {
       close: '關閉',
       pending: '載入中',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: '關閉側邊欄',
       open: '開啟側邊欄'
+    },
+    pageToc: {
+      title: '本頁內容'
     },
     pagination: {
       first: '第一頁',

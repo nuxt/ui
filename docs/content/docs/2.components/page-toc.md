@@ -1,20 +1,15 @@
 ---
 title: PageToc
 description: 'A sticky Table of Contents with automatic active anchor link highlighting.'
-category: content
-framework: nuxt
+category: page
 links:
   - label: Collapsible
     icon: i-custom-ui-sdk
     to: https://ui-sdk.dev/docs/vue/components/collapsible
   - label: GitHub
     icon: i-simple-icons-github
-    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/content/PageToc.vue
+    to: https://github.com/nuxt/ui/blob/v5/src/runtime/components/PageToc.vue
 ---
-
-::warning{to="/docs/getting-started/integrations/content"}
-This component is only available when the `@nuxt/content` module is installed.
-::
 
 ## Usage
 
@@ -32,7 +27,7 @@ props:
 
 Use the `title` prop to change the title of the Table of Contents.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -74,7 +69,7 @@ props:
 
 Use the `color` prop to change the color of the links.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -116,7 +111,7 @@ props:
 
 Use the `highlight` prop to display a highlighted border for the active item.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -158,7 +153,7 @@ props:
 
 Use the `highlight-color` prop to change the color of the highlight. It defaults to the `color` prop.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -202,7 +197,7 @@ props:
 
 Use the `highlight-variant` prop to change the style of the highlight. Defaults to `straight`.
 
-::component-code{prefix="content"}
+::component-code
 ---
 prettier: true
 collapse: true
@@ -321,4 +316,4 @@ if (!page.value) {
 
 ## Changelog
 
-:component-changelog{prefix="content"}
+:component-changelog

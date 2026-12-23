@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'ລິ້ງຄຸນສົມບັດ'
     },
-    pageToc: {
-      title: 'ໃນໜ້ານີ້'
-    },
     drawer: {
       close: 'ປິດ',
       pending: 'ກຳລັງໂຫຼດ',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'ປິດແຖບດ້ານຂ້າງ',
       open: 'ເປີດແຖບດ້ານຂ້າງ'
+    },
+    pageToc: {
+      title: 'ໃນໜ້ານີ້'
     },
     pagination: {
       first: 'ໜ້າທຳອິດ',

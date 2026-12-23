@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Markdown } from '@comark/vue'
 import * as proseComponents from '@nuxt/ui/components/prose'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 // Replicates the official Nuxt UI Changelog template (nuxt-ui-templates/changelog)
 // in a single self-contained preview: app.vue's split layout with the sticky

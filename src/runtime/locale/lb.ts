@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Link op d\'Funktioun'
     },
-    pageToc: {
-      title: 'Op dëser Säit'
-    },
     drawer: {
       close: 'Zoumaachen',
       pending: 'Lueden',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Sidebar zoumaachen',
       open: 'Sidebar opmaachen'
+    },
+    pageToc: {
+      title: 'Op dëser Säit'
     },
     pagination: {
       first: 'Éischt Säit',

@@ -141,8 +141,10 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
  * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
  * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
  */
-export function isUnsafeComponent(value: unknown): boolean {
+export function isUnsafeComponent(value: unknown, depth = 0): boolean {
   if (!value || typeof value !== 'object') return false
+  // Nothing built by the app inherits this deep, and an endless chain would overflow the stack
+  if (depth > 8) return true
 
   const component = value as Record<string, any>
   if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
@@ -156,18 +158,27 @@ export function isUnsafeComponent(value: unknown): boolean {
   // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
   return typeof component.template === 'string'
     || (typeof component.template === 'object' && component.template !== null)
-    || isUnsafeComponent(component.extends)
-    || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
+    || isUnsafeComponent(component.extends, depth + 1)
+    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
 }
 
 /**
- * Whether a link runs script when followed (`javascript:`, `vbscript:`, `data:`), once the
- * whitespace and control characters browsers ignore in a URL are stripped.
+ * Whether a link runs script when followed, once the whitespace and control characters browsers
+ * ignore in a URL are stripped: `javascript:`, `vbscript:` and the `data:` types MDC rejects in `href`.
  * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
  */
 export function isUnsafeLink(value: unknown): boolean {
+  let link = value
+  // An array ends up joined into the attribute
+  if (Array.isArray(value)) {
+    try {
+      link = String(value)
+    } catch {
+      return true
+    }
+  }
   // eslint-disable-next-line no-control-regex
-  return typeof value === 'string' && /^(?:javascript|vbscript|data):/i.test(value.replace(/[\u0000-\u0020\u007F]/g, ''))
+  return typeof link === 'string' && /^(?:javascript:|vbscript:|data:text\/(?:html|javascript|vbscript|css|plain|xml))/i.test(link.replace(/[\u0000-\u0020\u007F]/g, ''))
 }
 
 // Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)

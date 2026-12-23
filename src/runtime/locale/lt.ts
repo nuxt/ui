@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Funkcijos nuoroda'
     },
-    pageToc: {
-      title: 'Šiame puslapyje'
-    },
     drawer: {
       close: 'Uždaryti',
       pending: 'Įkeliama',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Uždaryti šoninę juostą',
       open: 'Atidaryti šoninę juostą'
+    },
+    pageToc: {
+      title: 'Šiame puslapyje'
     },
     pagination: {
       first: 'Pirmas puslapis',

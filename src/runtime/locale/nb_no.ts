@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Lenke til funksjon'
     },
-    pageToc: {
-      title: 'På denne siden'
-    },
     drawer: {
       close: 'Lukk',
       pending: 'Laster inn',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Lukk sidepanel',
       open: 'Åpne sidepanel'
+    },
+    pageToc: {
+      title: 'På denne siden'
     },
     pagination: {
       first: 'Første side',

@@ -205,6 +205,24 @@ export function reportIn(code: string, section: string, offset: number, message:
   }
 }
 
+/** Moves reports to where their code is after the edits, so they give the lines of the file as written. */
+export function followEdits(reports: Report[], s: MagicString) {
+  if (!reports.length || !s.hasChanged()) return
+  const lines = s.toString().split('\n')
+  const segments = s.generateDecodedMap({ hires: true }).mappings.flatMap((mapped, index) => mapped.map(([column, , fromLine, fromColumn]) => ({ line: index + 1, column: column + 1, fromLine: fromLine! + 1, fromColumn: fromColumn! + 1 })))
+  for (const report of reports) {
+    // Code that was removed has no place of its own: the closest one before it
+    let closest: typeof segments[number] | undefined
+    for (const segment of segments) {
+      if (segment.fromLine > report.line || (segment.fromLine === report.line && segment.fromColumn > report.column)) continue
+      if (!closest || segment.fromLine > closest.fromLine || (segment.fromLine === closest.fromLine && segment.fromColumn > closest.fromColumn)) closest = segment
+    }
+    if (!closest) continue
+    const kept = closest.fromLine === report.line && closest.fromColumn === report.column
+    Object.assign(report, { line: closest.line, column: closest.column, ...(kept && { snippet: lines[closest.line - 1]!.trim() }) })
+  }
+}
+
 /** The component an element or identifier names, without its prefix: `UHeader`, `u-header` and `LazyUHeader` give `Header`. */
 export function componentName(tag: string, prefix: string): string | undefined {
   const name = tag.replace(/^Lazy(?=[A-Z])|^lazy-/, '')

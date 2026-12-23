@@ -304,7 +304,7 @@ const groups = computed<SelectItem[][]>(() => props.groups)
 `)
     expect(code).toContain(`<UMenu :items="[{ label: 'Delete', shortcut: 'delete' }, { label: 'Copy', shortcut: 'mod+c' }]" />`)
     expect(code).toContain(`{ label: 'Open', shortcut: 'mod+o' }`)
-    expect(reports.filter(report => report.message.startsWith('`kbds`')).map(report => [report.line, report.column])).toEqual([[2, 46], [2, 83]])
+    expect(reports.filter(report => report.message.startsWith('`kbds`')).map(report => [report.line, report.column])).toEqual([[2, 38], [2, 77]])
   })
 
   it('keeps the `virtualize` options of Table that UI SDK takes, `estimateSize` as `estimate`', () => {
@@ -464,7 +464,7 @@ import emojiMenu from '#build/ui/editor-emoji-menu'
 import button from '#build/ui/button'
 `, 'app/theme.ts')
     expect(code).toBe(`import modal from '#build/ui/dialog'
-import toc from '#build/ui/content/page-toc'
+import toc from '#build/ui/page-toc'
 import navigation from '#build/ui/navigation-accordion'
 import pin from '#build/ui/otp-input.ts'
 import dropdownMenu from '#build/ui/dropdown-menu'

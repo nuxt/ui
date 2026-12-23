@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Özellik bağlantısı'
     },
-    pageToc: {
-      title: 'Bu sayfada'
-    },
     drawer: {
       close: 'Kapat',
       pending: 'Yükleniyor',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Kenar çubuğunu kapat',
       open: 'Kenar çubuğunu aç'
+    },
+    pageToc: {
+      title: 'Bu sayfada'
     },
     pagination: {
       first: 'İlk sayfa',

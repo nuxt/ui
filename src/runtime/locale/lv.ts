@@ -119,9 +119,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Funkcijas saite'
     },
-    pageToc: {
-      title: 'Šajā lapā'
-    },
     drawer: {
       close: 'Aizvērt',
       pending: 'Ielādē',
@@ -201,6 +198,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Aizvērt sānjoslu',
       open: 'Atvērt sānjoslu'
+    },
+    pageToc: {
+      title: 'Šajā lapā'
     },
     pagination: {
       first: 'Pirmā lapa',

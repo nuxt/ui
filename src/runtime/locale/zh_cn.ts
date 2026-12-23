@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: '功能链接'
     },
-    pageToc: {
-      title: '本页内容'
-    },
     drawer: {
       close: '关闭',
       pending: '加载中',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: '关闭侧边栏',
       open: '打开侧边栏'
+    },
+    pageToc: {
+      title: '本页内容'
     },
     pagination: {
       first: '第一页',

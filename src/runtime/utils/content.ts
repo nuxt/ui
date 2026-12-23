@@ -1,4 +1,4 @@
-import type { ContentNavigationItem } from '../types/content'
+import type { ContentNavigationItem } from '../components/NavigationAccordion.vue'
 
 type MapContentNavigationItemOptions = { labelAttribute?: string, deep?: number }
 

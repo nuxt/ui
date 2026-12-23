@@ -1,5 +1,5 @@
-import { colorVariant } from '../color'
-import { defineTheme } from '../../utils/theme'
+import { colorVariant } from './color'
+import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {

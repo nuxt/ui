@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Tengill á eiginleika'
     },
-    pageToc: {
-      title: 'Á þessari síðu'
-    },
     drawer: {
       close: 'Loka',
       pending: 'Hleður',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Loka hliðarstiku',
       open: 'Opna hliðarstiku'
+    },
+    pageToc: {
+      title: 'Á þessari síðu'
     },
     pagination: {
       first: 'Fyrsta síða',

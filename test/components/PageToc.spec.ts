@@ -1,21 +1,22 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
 import { axe } from 'vitest-axe'
-import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import PageToc from '../../../src/runtime/components/content/PageToc.vue'
-import { renderEach } from '../../component-render'
-import theme from '#build/ui/content/page-toc'
+import PageToc from '../../src/runtime/components/PageToc.vue'
+import { renderEach } from '../component-render'
+import theme from '#build/ui/page-toc'
+
+const updateHeadings = vi.hoisted(() => vi.fn())
+
+vi.mock('../../src/runtime/composables/useScrollspy', () => ({
+  useScrollspy: () => ({
+    activeHeadings: ['installation'],
+    updateHeadings
+  })
+}))
 
 describe('PageToc', () => {
-  mockNuxtImport('useScrollspy', () => {
-    return () => {
-      return {
-        activeHeadings: ['installation'],
-        updateHeadings: () => {}
-      }
-    }
-  })
-
   const links = [{
     id: 'installation',
     depth: 2,
@@ -122,5 +123,43 @@ describe('PageToc', () => {
     const wrapper = await mountSuspended(PageToc, { props: { ...props, defaultOpen: true }, slots: { default: ({ open }: { open: boolean }) => open ? 'Open' : 'Closed' } })
 
     expect(wrapper.find('[data-slot="collapsible-trigger"]').text()).toBe('Open')
+  })
+
+  it('observes a heading pushed to the links', async () => {
+    const heading = document.createElement('h2')
+    heading.id = 'pushed'
+    document.body.appendChild(heading)
+    const reactiveProps = reactive({ links: [{ id: 'installation', depth: 2, text: 'Installation' }] })
+    const wrapper = await mountSuspended(PageToc, { props: reactiveProps })
+
+    updateHeadings.mockClear()
+    reactiveProps.links.push({ id: 'pushed', depth: 2, text: 'Pushed' })
+    await nextTick()
+    expect(updateHeadings).toHaveBeenLastCalledWith([heading])
+
+    wrapper.unmount()
+    heading.remove()
+  })
+
+  it('follows headings that land or change after mount', async () => {
+    const wrapper = await mountSuspended(PageToc, { props: { links: [{ id: 'late', depth: 2, text: 'Late' }] } })
+    updateHeadings.mockClear()
+
+    // A lazy page renders its headings later
+    const heading = document.createElement('h2')
+    heading.id = 'late'
+    document.body.appendChild(heading)
+    await new Promise(resolve => setTimeout(resolve))
+    expect(updateHeadings).toHaveBeenLastCalledWith([heading])
+
+    // A page transition swaps it for the next page's heading with the same id
+    const next = document.createElement('h2')
+    next.id = 'late'
+    heading.replaceWith(next)
+    await new Promise(resolve => setTimeout(resolve))
+    expect(updateHeadings).toHaveBeenLastCalledWith([next])
+
+    wrapper.unmount()
+    next.remove()
   })
 })

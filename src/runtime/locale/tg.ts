@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Пайванди хусусият'
     },
-    pageToc: {
-      title: 'Мундариҷа'
-    },
     drawer: {
       close: 'Бастан',
       pending: 'Боргирӣ',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Пӯшидан',
       open: 'Кушодан'
+    },
+    pageToc: {
+      title: 'Мундариҷа'
     },
     pagination: {
       first: 'Саҳифаи аввал',

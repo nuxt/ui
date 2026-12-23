@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Länk till funktion'
     },
-    pageToc: {
-      title: 'På denna sida'
-    },
     drawer: {
       close: 'Stäng',
       pending: 'Laddar',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Stäng sidofältet',
       open: 'Öppna sidofältet'
+    },
+    pageToc: {
+      title: 'På denna sida'
     },
     pagination: {
       first: 'Första sidan',

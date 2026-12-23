@@ -19,8 +19,8 @@ declare global {
  * Every component is mounted with `data-slot="probe"` and the probe must
  * appear exactly once, on the outermost rendered element.
  *
- * Only top-level components are covered — `content/`, `prose/` and
- * `color-mode/` components require module-specific context.
+ * Only top-level components are covered — `prose/` and `color-mode/`
+ * components require module-specific context.
  */
 
 // Components with no probe-able root by default, with the reason they are skipped.
@@ -49,7 +49,8 @@ const options: Record<string, { props?: any, slots?: any }> = {
   EditorToolbar: { props: { editor: { registerPlugin: () => {} } } },
   Form: { props: { state: {} } },
   Icon: { props: { name: 'i-lucide-check' } },
-  TriggerMenu: { props: { triggers: [] } }
+  TriggerMenu: { props: { triggers: [] } },
+  PageSurround: { props: { surround: [{ title: 'Previous', path: '/previous' }, { title: 'Next', path: '/next' }] } }
 }
 
 // `Icon` is imported through `#components` so each test environment resolves

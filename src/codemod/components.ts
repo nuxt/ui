@@ -130,8 +130,8 @@ export function valueSource(ctx: Context, attribute: Attribute): string | undefi
   if (attribute.expression) return ctx.code.slice(attribute.expression.start, attribute.expression.end)
 }
 
-/** A component file: `@nuxt/ui/components/Modal.vue`. */
-export const COMPONENT_FILE = /^(@nuxt\/ui\/(?:runtime\/)?components\/)([A-Za-z]+)(\.vue)$/
+/** A component file: `@nuxt/ui/components/Modal.vue`. The v4 content components lived under `content/`, left out of the first group. */
+export const COMPONENT_FILE = /^((?:@nuxt\/ui|#ui)\/(?:runtime\/)?components\/)(?:content\/)?([A-Za-z]+)(\.vue)$/
 
 const fileImports = new WeakMap<Context, Map<string, string>>()
 
@@ -389,13 +389,13 @@ function mapTheme(ctx: Context, section: string, component: string, config: Node
   }
 }
 
-/** The `messages` of the `defineLocale({ messages })` calls of a file. */
+/** The `messages` of the `defineLocale({ messages })` and `extendLocale(locale, { messages })` calls of a file. */
 export function localeMessages(ctx: Context): Node[] {
   const out: Node[] = []
   for (const script of ctx.scripts) {
     walk(script, (node) => {
-      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'defineLocale') {
-        const messages = property(node.arguments[0], 'messages')
+      if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && ['defineLocale', 'extendLocale'].includes(node.callee.name)) {
+        const messages = property(node.arguments[node.callee.name === 'extendLocale' ? 1 : 0], 'messages')
         if (isObject(messages)) out.push(messages)
       }
     })

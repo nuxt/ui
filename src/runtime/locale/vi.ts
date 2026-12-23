@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Liên kết tính năng'
     },
-    pageToc: {
-      title: 'Trong trang này'
-    },
     drawer: {
       close: 'Đóng',
       pending: 'Đang tải',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Đóng thanh bên',
       open: 'Mở thanh bên'
+    },
+    pageToc: {
+      title: 'Trong trang này'
     },
     pagination: {
       first: 'Trang đầu tiên',

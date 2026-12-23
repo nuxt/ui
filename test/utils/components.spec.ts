@@ -343,7 +343,7 @@ describe('detectUsedComponents', { timeout: 20000 }, () => {
       '<script setup lang="ts">',
       'import button from \'#build/ui/button\'',
       'import combobox from \'#ui/theme/combobox\'',
-      'import pageToc from \'@nuxt/ui/runtime/theme/content/page-toc\'',
+      'import pageToc from \'@nuxt/ui/runtime/theme/page-toc\'',
       'import pageCTA from \'#build/ui/page-cta\'',
       '</script>'
     ].join('\n'))

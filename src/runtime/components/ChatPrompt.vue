@@ -400,10 +400,6 @@ defineExpose({
     @submit.prevent="submit"
     @paste="onPaste"
   >
-    <div v-if="!!slots.header" data-slot="chat-prompt-header" :class="ui.header({ class: props.ui?.header })">
-      <slot name="header" />
-    </div>
-
     <div v-if="queue?.length" ref="queueRef" data-slot="chat-prompt-queue" :class="ui.queue({ class: props.ui?.queue })">
       <slot name="queue" :queue="queue" :send="sendQueued" :edit="editQueued" :remove="removeQueued">
         <button
@@ -462,6 +458,10 @@ defineExpose({
           </li>
         </ul>
       </slot>
+    </div>
+
+    <div v-if="!!slots.header" data-slot="chat-prompt-header" :class="ui.header({ class: props.ui?.header })">
+      <slot name="header" />
     </div>
 
     <div v-if="files?.length" data-slot="chat-prompt-files" :class="ui.files({ class: props.ui?.files })">

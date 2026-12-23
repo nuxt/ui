@@ -104,8 +104,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   command?: Partial<ComponentTypes.CommandProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  pageSurround?: Partial<ComponentTypes.PageSurroundProps>
-  pageToc?: Partial<ComponentTypes.PageTocProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
@@ -142,7 +140,6 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   navigationAccordion?: Partial<ComponentTypes.NavigationAccordionProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
@@ -150,9 +147,9 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
   pageHero?: Partial<ComponentTypes.PageHeroProps>
-  pageLinks?: Partial<ComponentTypes.PageLinksProps>
-  pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
+  pageSurround?: Partial<ComponentTypes.PageSurroundProps>
+  pageToc?: Partial<ComponentTypes.PageTocProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   otpInput?: Partial<ComponentTypes.OtpInputProps>
   passwordInput?: Partial<ComponentTypes.PasswordInputProps>

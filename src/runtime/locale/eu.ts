@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Ezaugarriaren esteka'
     },
-    pageToc: {
-      title: 'Orri honetan'
-    },
     drawer: {
       close: 'Itxi',
       pending: 'Kargatzen',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Alboko barra itxi',
       open: 'Alboko barra zabaldu'
+    },
+    pageToc: {
+      title: 'Orri honetan'
     },
     pagination: {
       first: 'Lehen orria',

@@ -113,9 +113,6 @@ export type Messages = {
   pageFeature: {
     link: string
   }
-  pageToc: {
-    title: string
-  }
   drawer: {
     close: string
     pending: string
@@ -197,6 +194,9 @@ export type Messages = {
   navbar: {
     close: string
     open: string
+  }
+  pageToc: {
+    title: string
   }
   pagination: {
     first: string

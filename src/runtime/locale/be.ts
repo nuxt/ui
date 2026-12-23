@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Спасылка на функцыю'
     },
-    pageToc: {
-      title: 'На гэтай старонцы'
-    },
     drawer: {
       close: 'Закрыць',
       pending: 'Загрузка',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Закрыць бакавую панэль',
       open: 'Адкрыць бакавую панэль'
+    },
+    pageToc: {
+      title: 'На гэтай старонцы'
     },
     pagination: {
       first: 'Першая старонка',

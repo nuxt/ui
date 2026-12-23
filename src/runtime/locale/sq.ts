@@ -124,9 +124,6 @@ export default defineLocale<Messages>({
     pageFeature: {
       link: 'Lidhja e veçorisë'
     },
-    pageToc: {
-      title: 'Në këtë faqe'
-    },
     drawer: {
       close: 'Mbyll',
       pending: 'Po ngarkohet',
@@ -206,6 +203,9 @@ export default defineLocale<Messages>({
     navbar: {
       close: 'Mbyll panelin anësor',
       open: 'Hap panelin anësor'
+    },
+    pageToc: {
+      title: 'Në këtë faqe'
     },
     pagination: {
       first: 'Faqja e parë',
