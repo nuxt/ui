@@ -2,7 +2,7 @@ import type { Context, Node } from '../ast'
 import { expressions, record, report, walk } from '../ast'
 import type { Migration } from '..'
 import { walkComponents } from '../components'
-import { importsFrom, localNames } from '../imports'
+import { importedName, importsFrom, localNames } from '../imports'
 
 const SECTION = 'chat-message-types'
 
@@ -14,9 +14,9 @@ function uiMessageName(ctx: Context): string | undefined {
   return [...localNames(ctx, /^ai$/, ['UIMessage']).named.keys()][0]
 }
 
-/** Whether the file declares a `name` of its own, type parameters included, or imports it from elsewhere than the AI SDK. */
+/** Whether the file declares a `name` of its own, type parameters included, or imports something else than the AI SDK `UIMessage` as `name`. */
 function takesName(ctx: Context, name: string): boolean {
-  let taken = importsFrom(ctx, /^(?!ai$)/).some(statement => statement.specifiers.some((specifier: Node) => specifier.local.name === name))
+  let taken = importsFrom(ctx, /./).some(statement => statement.specifiers.some((specifier: Node) => specifier.local.name === name && !(statement.source.value === 'ai' && importedName(specifier) === 'UIMessage')))
   for (const expression of expressions(ctx)) {
     walk(expression, (node: Node) => {
       if (node.type === 'TSTypeParameter') taken ||= (node.name?.name ?? node.name) === name

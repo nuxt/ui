@@ -1235,11 +1235,11 @@ type Props = ChatMessageProps<Meta>
     expect(code).toBe(own)
     expect(reports.map(report => [report.section, report.line])).toEqual([['chat-message-types', 3]])
 
-    const shadowed = `import type { ChatMessageProps } from '@nuxt/ui'
-type Props<UIMessage> = ChatMessageProps<UIMessage>
-`
-    expect(run(shadowed, 'chat.ts').code).toBe(shadowed)
-    expect(sections(run(shadowed, 'chat.ts').reports)).toEqual(['chat-message-types'])
+    for (const taken of ['type Props<UIMessage> = ChatMessageProps<UIMessage>', 'import type { TextUIPart as UIMessage } from \'ai\'\ntype Props = ChatMessageProps<Meta>']) {
+      const code = `import type { ChatMessageProps } from '@nuxt/ui'\n${taken}\n`
+      expect(run(code, 'chat.ts').code).toBe(code)
+      expect(sections(run(code, 'chat.ts').reports)).toEqual(['chat-message-types'])
+    }
   })
 
   it('gives the PageList advice in every report', () => {

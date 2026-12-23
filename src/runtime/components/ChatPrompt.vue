@@ -306,7 +306,7 @@ function getQueuedFileParts(item: T) {
 // Editing only takes back the text and the `File`s, any other part would be lost
 function hasOnlyText(item: T) {
   const queued = item as QueuedMessage
-  return !!queued.files || !queued.parts?.some(part => part.type !== 'text')
+  return !queued.parts?.some(part => part.type !== 'text' && !(queued.files && isFilePart(part)))
 }
 
 function getQueuedLabel(item: T) {
