@@ -471,7 +471,7 @@ name: 'toast-create-toaster-example'
 ---
 ::
 
-It's [UI SDK's toaster](https://ui-sdk.dev/docs/vue/components/toast#update-and-dismiss), with `success`, `error`, `info`, `warning`, `loading`, `promise`, `update` and `dismiss`.
+It's [UI SDK's toaster](https://ui-sdk.dev/docs/vue/components/toast#update-and-dismiss), with `success`, `error`, `info`, `warning`, `loading`, `promise`, `update` and `dismiss`. Its `duration` is UI SDK's too: pass `Infinity` to keep a toast open, `0` only does that through `useToast` and `UToaster`.
 
 ## API
 
