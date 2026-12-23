@@ -20,7 +20,8 @@ import {
   UOtpInput,
   UPasswordInput,
   UField,
-  UFileInput
+  UFileInput,
+  UForm
 } from '#components'
 
 // Mock useId to force a consistent return value in Nuxt and Vue. This is required to test aria attributes.
@@ -105,6 +106,20 @@ describe('Field', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('gives the default slot the `disabled` of the form, and dims with its own only', async () => {
+    const wrapper = await mountSuspended({
+      components: { UForm, UField },
+      template: `<div><UForm disabled>
+        <UField v-slot="{ state }" label="A"><i class="form">{{ state.disabled }}</i></UField>
+      </UForm>
+      <UField v-slot="{ state }" label="B" disabled><i class="field">{{ state.disabled }}</i></UField>
+      <UField v-slot="{ state }" label="C"><i class="none">{{ state.disabled }}</i></UField></div>`
+    })
+
+    expect(['form', 'field', 'none'].map(name => wrapper.get(`.${name}`).text())).toEqual(['true', 'true', 'false'])
+    expect(wrapper.findAll('[data-slot="field"]').map(field => field.attributes('data-disabled'))).toEqual([undefined, '', undefined])
   })
 
   // UI SDK's Field wires its control once it's mounted: the control's part does it as it renders,

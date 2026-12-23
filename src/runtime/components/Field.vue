@@ -55,6 +55,7 @@ export interface FieldSlots {
   description?(props: { description: string | undefined, state: FieldState }): VNode[]
   help?(props: { help: string | undefined, state: FieldState }): VNode[]
   error?(props: { error: string | true | undefined, state: FieldErrorState }): VNode[]
+  /** `state.disabled` includes the `disabled` of the form. */
   default?(props: { error: string | true | undefined, state: FieldState }): VNode[]
 }
 </script>
@@ -63,7 +64,7 @@ export interface FieldSlots {
 import { computed, inject, provide, watch, useTemplateRef, onBeforeUnmount, toRaw } from 'vue'
 import { Field as FieldRoot, FieldLabel, FieldDescription, FieldError } from '@ui-sdk/vue/field'
 import { useComponentProps, useComponentOverrides } from '../composables/useComponentProps'
-import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { useFieldParts } from '../parts/field'
@@ -97,6 +98,19 @@ const ui = computed(() => tv(theme, overrides.value)({
 useFieldParts(ui, () => props.ui)
 
 const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
+
+const formOptions = inject(formOptionsInjectionKey, undefined)
+
+// The state of the default slot is disabled with the form too, like the controls of Nuxt UI, so a control of your own can follow it.
+// The parts only dim with the field's own `disabled`, so the `loading` of a submit doesn't make them flicker.
+function controlState(state: FieldState): FieldState {
+  if (!formOptions?.value.disabled || state.disabled) {
+    return state
+  }
+  // Copied by hand: UI SDK reads the fields of its state lazily, so a spread is empty
+  const { invalid, valid, focused, required } = state
+  return { invalid, valid, focused, required, disabled: true }
+}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const error = computed(() => props.error === false ? undefined : props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
@@ -209,7 +223,7 @@ provide(formFieldInjectionKey, computed(() => ({
       </div>
 
       <div data-slot="field-container" :class="[(props.label || !!slots.label || props.description || !!slots.description) && ui.container({ class: props.ui?.container })]">
-        <slot :error="error" :state="state" />
+        <slot :error="error" :state="controlState(state)" />
 
         <FieldError v-slot="{ state: errorState }" :match="match">
           <slot name="error" :error="error" :state="errorState">

@@ -254,7 +254,7 @@ name: 'field-character-count-example'
 
 ### With the field state
 
-The slots receive the `state` of the Field: `invalid`, `valid`, `focused`, `required` and `disabled`. `invalid` and `valid` follow the browser's validation once a submit has shown it. Here the description changes once the username is valid.
+The slots receive the `state` of the Field: `invalid`, `valid`, `focused`, `required` and `disabled`. `invalid` and `valid` follow the browser's validation once a submit has shown it. Here the description changes once the username is valid. In the default slot, `disabled` includes the `disabled` of the form, so a control of your own can follow it.
 
 ::component-example
 ---
