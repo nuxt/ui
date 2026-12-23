@@ -210,9 +210,6 @@ export default defineNuxtConfig({
     '/raw/docs/components/content-search.md': { redirect: { to: '/raw/docs/components/command.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-search-button.md': { redirect: { to: '/raw/docs/components/command.md', statusCode: 301 }, prerender: false },
     // Content components renamed in v5
-    '/docs/components/content-navigation': { redirect: { to: '/docs/components/navigation-accordion', statusCode: 301 }, prerender: false },
-    '/docs/components/content-surround': { redirect: { to: '/docs/components/page-surround', statusCode: 301 }, prerender: false },
-    '/docs/components/content-toc': { redirect: { to: '/docs/components/page-toc', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-navigation.md': { redirect: { to: '/raw/docs/components/navigation-accordion.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-surround.md': { redirect: { to: '/raw/docs/components/page-surround.md', statusCode: 301 }, prerender: false },
     '/raw/docs/components/content-toc.md': { redirect: { to: '/raw/docs/components/page-toc.md', statusCode: 301 }, prerender: false },
