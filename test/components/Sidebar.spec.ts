@@ -62,7 +62,6 @@ describe('Sidebar', () => {
       props: {
         'open': false,
         'breakpoint': 'sm' as const,
-        'menu': { portal: false },
         'onUpdate:open': (open: boolean) => wrapper.setProps({ open })
       },
       slots: { default: () => 'Default slot' }
@@ -370,7 +369,7 @@ describe('Sidebar', () => {
 
   it('closes the mobile menu when the route changes', async () => {
     const mount = (autoClose?: boolean) => mountSuspended(Sidebar, {
-      props: { open: false, breakpoint: '2xl', menu: { portal: false }, autoClose },
+      props: { open: false, breakpoint: '2xl', autoClose },
       slots: { default: () => 'Default slot' }
     })
 
