@@ -189,6 +189,27 @@ describe('Toast', () => {
     expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(false)
   })
 
+  it('keeps toasts open without a progress bar with a Toaster duration of `0`', async () => {
+    const wrapper = await mountSuspended(Toaster, { props: { duration: 0 } })
+    useToast().add({ id: 'sticky', title: 'Sticky' })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(false)
+  })
+
+  it('stops the timer and the progress bar of an open toast updated to `duration: 0`', async () => {
+    const toast = useToast()
+    const wrapper = await mountSuspended(Toaster)
+    const { id } = toast.add({ title: 'Timed', duration: 300 })
+
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(true))
+    toast.update(id, { duration: 0 })
+    await vi.waitFor(() => expect(wrapper.find('[data-slot="toast-progress"]').exists()).toBe(false))
+
+    await new Promise(resolve => setTimeout(resolve, 600))
+    expect(wrapper.find('[data-slot="toast-title"]').text()).toBe('Timed')
+  })
+
   it('hides the progress bar with progress false on the toast or the Toaster', async () => {
     const wrapper = await mountSuspended(Toaster, { props: { progress: false } })
     useToast().add({ id: 'quiet', title: 'Quiet', duration: 5000 })

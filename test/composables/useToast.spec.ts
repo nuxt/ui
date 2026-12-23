@@ -146,6 +146,30 @@ describe('useToast', () => {
 
       defaults.duration = undefined
     })
+
+    it('keeps toasts open with a Toaster duration of `0`, unless they set their own', () => {
+      const { defaults } = useToastStore()
+      defaults.duration = 0
+
+      expect(find(toast.add({ title: 'Sticky' }).id)?.duration).toBe(Infinity)
+      expect(find(toast.add({ title: 'Timed', duration: 3000 }).id)?.duration).toBe(3000)
+
+      const loading = toast.loading('Saving')
+      toast.update(loading.id, { title: 'Saved', type: 'success' })
+      expect(find(loading.id)?.duration).toBe(Infinity)
+
+      defaults.duration = undefined
+    })
+
+    it('keeps an open toast updated to `duration: 0`, and times it again with a new duration', () => {
+      const { id } = toast.add({ title: 'Timed', duration: 3000 })
+
+      toast.update(id, { duration: 0 })
+      expect(find(id)?.duration).toBe(Infinity)
+
+      toast.update(id, { duration: 1000 })
+      expect(find(id)?.duration).toBe(1000)
+    })
   })
 
   describe('queue', () => {

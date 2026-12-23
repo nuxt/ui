@@ -269,7 +269,7 @@ F6 moves focus to the newest toast and back. Use the `shortcut` prop of `UToaste
 
 ### Change global duration
 
-Set the `duration` prop on `UToaster` to change how long every toast shows, in milliseconds.
+Set the `duration` prop on `UToaster` to change how long every toast shows, in milliseconds. Set it to `0` to keep them open until they're manually closed. A toast with its own `duration` keeps it.
 
 ```vue [app.vue]
 <template>
