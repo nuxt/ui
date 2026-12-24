@@ -144,7 +144,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.checkboxGroup ||
 function normalizeItem(item: any) {
   if (item === null) {
     return {
-      id: `${id.value}:null`,
+      id: `${fallbackId}:null`,
       value: undefined,
       label: undefined
     }
@@ -152,7 +152,7 @@ function normalizeItem(item: any) {
 
   if (typeof item === 'string' || typeof item === 'number') {
     return {
-      id: `${id.value}:${item}`,
+      id: `${fallbackId}:${item}`,
       value: String(item),
       label: String(item)
     }
@@ -167,7 +167,7 @@ function normalizeItem(item: any) {
     value,
     label,
     description,
-    id: `${id.value}:${value}`
+    id: `${fallbackId}:${value}`
   }
 }
 

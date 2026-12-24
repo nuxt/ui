@@ -992,6 +992,26 @@ describe('Form', () => {
     expect(wrapper.findAll(`[id="${wrapper.vm.errors[0].id}"]`)).toHaveLength(1)
   })
 
+  it.each(['URadioGroup', 'UCheckboxGroup'])('keeps the item ids of a %s when its id changes', async (name) => {
+    const id = ref('first')
+    const wrapper = await renderForm({
+      slotVars: { id },
+      slotTemplate: `
+        <UFormField name="value">
+          <${name} :id="id" :items="['A', 'B']">
+            <template #label="{ item }"><i :data-item-id="item.id" /></template>
+          </${name}>
+        </UFormField>
+      `
+    })
+    id.value = 'second'
+    await nextTick()
+
+    const slotIds = wrapper.findAll('[data-item-id]').map(element => element.attributes('data-item-id'))
+    expect(slotIds).toHaveLength(2)
+    expect(wrapper.findAll('[role="radio"], [role="checkbox"]').map(element => element.attributes('id'))).toEqual(slotIds)
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props
