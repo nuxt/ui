@@ -1,4 +1,4 @@
-import { inject, computed, provide, getCurrentScope, onScopeDispose, useAttrs, useId } from 'vue'
+import { inject, computed, provide, getCurrentScope, onScopeDispose, useId } from 'vue'
 import type { InjectionKey, Ref, ComputedRef } from 'vue'
 import { useDebounceFn } from '@vueuse/core'
 import type { UseEventBusReturn } from '@vueuse/core'
@@ -66,10 +66,9 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
     if (opts?.bind === false) {
       // Removes for="..." attribute on label for RadioGroup and alike.
       inputId.value = undefined
-      // The form still needs an id to point its errors to. RadioGroup and alike take `id` as an attribute.
-      const attrs = useAttrs()
+      // The form still needs an id to point its errors to.
       const fallbackId = useId()
-      const groupId = computed(() => props?.id ?? attrs.id as string | undefined ?? fallbackId)
+      const groupId = computed(() => props?.id ?? fallbackId)
       ownId = groupId
       if (groupIds) {
         groupIds.value = [...groupIds.value, groupId]

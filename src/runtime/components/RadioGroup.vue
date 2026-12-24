@@ -27,6 +27,7 @@ export type RadioGroupItem = RadioGroupValue | {
 }
 
 export interface RadioGroupProps<T extends RadioGroupItem[] = RadioGroupItem[], VK extends GetItemKeys<T> = 'value'> extends Pick<RadioGroupRootProps, 'disabled' | 'loop' | 'name' | 'required'> {
+  id?: string
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -123,7 +124,9 @@ const appConfig = useAppConfig() as RadioGroup['AppConfig']
 const rootProps = useForwardProps(props, ['as', 'loop', 'required'], emits)
 
 const { emitFormChange, emitFormInput, color: formFieldColor, name, size: formFieldSize, highlight: formFieldHighlight, id: _id, disabled: formFieldDisabled, ariaAttrs } = useFormField<RadioGroupProps<T>>(_props, { bind: false })
-const id = _id.value ?? useId()
+const fallbackId = useId()
+// eslint-disable-next-line vue/no-dupe-keys
+const id = computed(() => _id.value ?? fallbackId)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const color = computed(() => formFieldColor.value ?? props.color)
@@ -156,7 +159,7 @@ const isListVariant = computed(() => !props.variant || props.variant === 'list')
 function normalizeItem(item: any) {
   if (item === null) {
     return {
-      id: `${id}:null`,
+      id: `${id.value}:null`,
       value: undefined,
       label: undefined
     }
@@ -164,7 +167,7 @@ function normalizeItem(item: any) {
 
   if (typeof item === 'string' || typeof item === 'number' || typeof item === 'bigint') {
     return {
-      id: `${id}:${item}`,
+      id: `${id.value}:${item}`,
       value: String(item),
       label: String(item)
     }
@@ -179,7 +182,7 @@ function normalizeItem(item: any) {
     value,
     label,
     description,
-    id: `${id}:${value}`
+    id: `${id.value}:${value}`
   }
 }
 

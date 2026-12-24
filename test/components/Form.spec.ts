@@ -955,20 +955,41 @@ describe('Form', () => {
   })
 
   it('drops the id of an unmounted group', async () => {
-    const showSecond = ref(true)
+    const showFirst = ref(true)
     const wrapper: any = await renderForm({
-      slotVars: { showSecond },
+      slotVars: { showFirst },
       slotTemplate: `
         <UFormField name="value">
-          <URadioGroup id="first" :items="['A', 'B']" />
-          <URadioGroup v-if="showSecond" id="second" :items="['A', 'B']" />
+          <URadioGroup v-if="showFirst" id="first" :items="['A', 'B']" />
+          <URadioGroup id="second" :items="['A', 'B']" />
         </UFormField>
       `
     })
-    showSecond.value = false
-    await nextTick()
     wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
     expect(wrapper.vm.errors[0].id).toBe('first')
+
+    showFirst.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('second')
+    expect(wrapper.find('#second').exists()).toBe(true)
+  })
+
+  it.each(['URadioGroup', 'UCheckboxGroup', 'UListbox', 'UToggleGroup'])('still finds a %s when its id is removed', async (name) => {
+    const id = ref<string | undefined>('custom')
+    const items = name === 'UToggleGroup' ? [{ label: 'A', value: 'a' }] : ['A', 'B']
+    const wrapper: any = await renderForm({
+      slotVars: { id, items },
+      slotTemplate: `
+        <UFormField name="value">
+          <${name} :id="id" :items="items" />
+        </UFormField>
+      `
+    })
+    id.value = undefined
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.findAll(`[id="${wrapper.vm.errors[0].id}"]`)).toHaveLength(1)
   })
 
   describe('state type', () => {
