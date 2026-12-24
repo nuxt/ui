@@ -145,6 +145,20 @@ function segmentLabel(part: SegmentPart) {
   return part !== 'literal' ? t(`inputDate.${part}`) : undefined
 }
 
+// Focus lands on the segments, so a screen reader misses attributes set on the group only.
+// Without an error, just the first one is described to not repeat it on every move.
+function segmentAriaAttrs(segments: { part: SegmentPart }[], index: number) {
+  if (!ariaAttrs.value || segments[index]?.part === 'literal') return
+
+  const { 'aria-invalid': invalid, 'aria-describedby': describedby } = ariaAttrs.value
+  const isFirst = index === segments.findIndex(segment => segment.part !== 'literal')
+
+  return {
+    ...(invalid && { 'aria-invalid': true }),
+    ...(describedby && (invalid || isFirst) && { 'aria-describedby': describedby })
+  }
+}
+
 function onUpdate(value: any) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
   const event = new Event('change', { target: { value } })
@@ -207,6 +221,7 @@ defineExpose({
       :class="ui.segment({ class: props.ui?.segment })"
       :data-segment="segment.part"
       :aria-label="segmentLabel(segment.part)"
+      v-bind="segmentAriaAttrs(segments!, index)"
     >
       {{ segment.value.trim() }}
     </DateField.Input>

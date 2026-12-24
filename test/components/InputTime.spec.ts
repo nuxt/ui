@@ -148,6 +148,51 @@ describe('InputTime', () => {
     })
   })
 
+  describe('form field attributes', () => {
+    async function createField(fieldProps: string, inputProps = '') {
+      const wrapper = await renderForm({
+        slotTemplate: `
+        <UFormField name="value" ${fieldProps}>
+          <UInputTime ${inputProps} />
+        </UFormField>
+        `
+      })
+
+      const segments = wrapper.findAll('[data-segment]')
+
+      return {
+        wrapper,
+        editable: segments.filter(segment => segment.attributes('data-segment') !== 'literal'),
+        literals: segments.filter(segment => segment.attributes('data-segment') === 'literal')
+      }
+    }
+
+    test.each(['', 'range'])('sets the error on every segment %s', async (inputProps) => {
+      const { wrapper, editable, literals } = await createField('error="Error message"', inputProps)
+
+      expect(editable.length).toBeGreaterThan(1)
+      for (const segment of editable) {
+        expect(segment.attributes('aria-invalid')).toBe('true')
+        expect(wrapper.find(`[id="${segment.attributes('aria-describedby')}"]`).text()).toBe('Error message')
+      }
+      for (const segment of literals) {
+        expect(segment.attributes('aria-invalid')).toBeUndefined()
+        expect(segment.attributes('aria-describedby')).toBeUndefined()
+      }
+    })
+
+    test('describes only the first segment without an error', async () => {
+      const { wrapper, editable } = await createField('help="Help message"')
+      const [first, ...others] = editable
+
+      expect(wrapper.find(`[id="${first!.attributes('aria-describedby')}"]`).text()).toBe('Help message')
+      expect(first!.attributes('aria-invalid')).toBeUndefined()
+      for (const segment of others) {
+        expect(segment.attributes('aria-describedby')).toBeUndefined()
+      }
+    })
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(InputTime, {
       props: {
