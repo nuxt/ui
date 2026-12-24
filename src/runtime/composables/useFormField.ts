@@ -119,7 +119,7 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
     size: computed(() => props?.size ?? formField?.value.size),
     color: computed(() => formField?.value.error ? 'error' : props?.color),
     highlight: computed(() => formField?.value.error ? true : (props?.highlight || undefined)),
-    disabled: computed(() => formOptions?.value.disabled || props?.disabled || undefined),
+    disabled: computed(() => formOptions?.value.disabled || formField?.value.disabled || props?.disabled || undefined),
     emitFormBlur,
     emitFormInput,
     emitFormChange,

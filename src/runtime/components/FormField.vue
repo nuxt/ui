@@ -26,6 +26,8 @@ export interface FormFieldProps {
    */
   size?: FormField['variants']['size']
   required?: boolean
+  /** When `true`, the form control is disabled and the label, description, hint, help and error are dimmed. Also exposed on the default slot. */
+  disabled?: boolean
   /** If true, validation on input will be active immediately instead of waiting for a blur event. */
   eagerValidation?: boolean
   /**
@@ -48,7 +50,7 @@ export interface FormFieldSlots {
   description?(props: { description: string | undefined }): VNode[]
   help?(props: { help: string | undefined }): VNode[]
   error?(props: { error: string | true | undefined }): VNode[]
-  default?(props: { error: string | true | undefined }): VNode[]
+  default?(props: { error: string | true | undefined, disabled: boolean | undefined }): VNode[]
 }
 </script>
 
@@ -57,7 +59,7 @@ import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } 
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -75,10 +77,17 @@ const appConfig = useAppConfig() as FormField['AppConfig']
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.formField || {}) })({
   size: props.size,
   required: props.required,
+  disabled: props.disabled,
   orientation: props.orientation
 }))
 
 const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
+
+const formOptions = inject(formOptionsInjectionKey, undefined)
+
+// Matches what built-in controls resolve through `useFormField`, so custom controls bound to the slot stay in sync.
+// Only `props.disabled` drives the dimmed styles, so the form's submit `loading` state doesn't make fields flicker.
+const controlDisabled = computed(() => props.disabled || formOptions?.value.disabled || undefined)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const error = computed(() => props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
@@ -118,6 +127,7 @@ provide(formFieldInjectionKey, computed(() => ({
   error: error.value,
   name: props.name,
   size: props.size,
+  disabled: props.disabled,
   eagerValidation: props.eagerValidation,
   validateOnInputDelay: props.validateOnInputDelay,
   errorPattern: props.errorPattern,
@@ -153,7 +163,7 @@ provide(formFieldInjectionKey, computed(() => ({
     </div>
 
     <div :class="[(props.label || !!slots.label || props.description || !!slots.description) && ui.container({ class: props.ui?.container })]">
-      <slot :error="error" />
+      <slot :error="error" :disabled="controlDisabled" />
       <div v-if="props.error !== false && ((typeof error === 'string' && error) || !!slots.error)" :id="`${ariaId}-error`" data-slot="error" :class="ui.error({ class: props.ui?.error })">
         <slot name="error" :error="error">
           {{ error }}

@@ -47,6 +47,8 @@ items:
     url: https://faivelo.com/
     screenshotOptions:
       cookies: ['faivelo-consent=denied']
+  - name: Fayna
+    url: https://fayna.ai/
   - name: FrameZero
     url: https://www.framezero.app/
   - name: Idlen - AI Ads
@@ -93,6 +95,8 @@ items:
     url: https://siedlung-sagematt.ch/
   - name: Shelve
     url: https://shelve.cloud/
+  - name: ShinePost
+    url: https://shine-post.com/
   - name: Sigxel
     url: https://sigxel.com/
   - name: Sirawit Jewelry
