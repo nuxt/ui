@@ -144,13 +144,13 @@ const [DefineSegmentsTemplate, ReuseSegmentsTemplate] = createReusableTemplate<{
   type?: 'start' | 'end'
 }>()
 
-const inputsRef = ref<ComponentPublicInstance[]>([])
+const segmentRefs = ref<Record<'start' | 'end', (ComponentPublicInstance | null)[]>>({ start: [], end: [] })
+const inputsRef = computed(() => [...segmentRefs.value.start, ...segmentRefs.value.end].filter(input => !!input))
 
 const TimeField = computed(() => props.range ? RangeTimeField : SingleTimeField)
 
-function setInputRef(index: number, el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error - ComponentPublicInstance type mismatch in Nuxt module augmentation
-  inputsRef.value[index] = el
+function setInputRef(type: 'start' | 'end', index: number, el: Element | ComponentPublicInstance | null) {
+  segmentRefs.value[type][index] = el as ComponentPublicInstance | null
 }
 
 // Literal segments are hidden from assistive technologies.
@@ -211,7 +211,7 @@ defineExpose({
     <TimeField.Input
       v-for="(segment, index) in segments"
       :key="`${segment.part}-${index}`"
-      :ref="el => setInputRef(index, el)"
+      :ref="el => setInputRef(type ?? 'start', index, el)"
       :type="type"
       :part="segment.part"
       data-slot="segment"

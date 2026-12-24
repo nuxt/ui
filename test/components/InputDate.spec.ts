@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
-import { CalendarDate } from '@internationalized/date'
+import { CalendarDate, CalendarDateTime } from '@internationalized/date'
 import InputDate from '../../src/runtime/components/InputDate.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
@@ -55,6 +55,27 @@ describe('InputDate', () => {
     ['with trailing slot', { slots: { trailing: () => 'Trailing slot' } }],
     ['with separator slot', { slots: { separator: () => '=' } }]
   ])
+
+  test.each([false, true])('autofocus focuses the first segment with range %s', async (range) => {
+    const wrapper = await mountSuspended(InputDate, { props: { range, autofocus: true }, attachTo: document.body })
+
+    await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.find('[role="spinbutton"]').element))
+    wrapper.unmount()
+  })
+
+  it.each([false, true])('exposes the rendered segments in order with range %s', async (range) => {
+    const value = new CalendarDateTime(2025, 1, 1, 8, 15, 30)
+    const wrapper = await mountSuspended(InputDate, {
+      props: { range, granularity: 'second', modelValue: range ? { start: value, end: value } : value } as any
+    })
+
+    for (const granularity of ['second', 'minute', 'second'] as const) {
+      await wrapper.setProps({ granularity })
+
+      const inputs = (wrapper.vm as any).inputsRef.map((input: any) => input?.$el)
+      expect(inputs).toEqual(wrapper.findAll('[data-segment]').map(segment => segment.element))
+    }
+  })
 
   describe('emits', () => {
     test('update:modelValue event', async () => {
