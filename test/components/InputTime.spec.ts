@@ -149,8 +149,9 @@ describe('InputTime', () => {
   })
 
   describe('form field attributes', () => {
-    async function createField(fieldProps: string, inputProps = '') {
+    async function createField(fieldProps: string, inputProps = '', slotVars = {}) {
       const wrapper = await renderForm({
+        slotVars,
         slotTemplate: `
         <UFormField name="value" ${fieldProps}>
           <UInputTime ${inputProps} />
@@ -181,6 +182,17 @@ describe('InputTime', () => {
       }
     })
 
+    test('keeps the invalid state of an out of range value without an error', async () => {
+      const { editable } = await createField('help="Help message"', ':min-value="minValue" :model-value="modelValue"', {
+        minValue: new Time(12),
+        modelValue: new Time(8)
+      })
+
+      for (const segment of editable) {
+        expect(segment.attributes('aria-invalid')).toBe('true')
+      }
+    })
+
     test('describes only the first segment without an error', async () => {
       const { wrapper, editable } = await createField('help="Help message"')
       const [first, ...others] = editable
@@ -190,6 +202,13 @@ describe('InputTime', () => {
       for (const segment of others) {
         expect(segment.attributes('aria-describedby')).toBeUndefined()
       }
+    })
+
+    test('describes the first segment of the start and the end of a range', async () => {
+      const { editable } = await createField('help="Help message"', 'range')
+
+      const described = editable.map(segment => !!segment.attributes('aria-describedby'))
+      expect(described).toEqual([true, false, false, true, false, false])
     })
   })
 
