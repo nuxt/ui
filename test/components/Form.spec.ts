@@ -873,6 +873,145 @@ describe('Form', () => {
     expect(wrapper.vm.errors.length).toBe(1)
   })
 
+  describe('error id of grouped inputs', () => {
+    const groups = {
+      URadioGroup: '<URadioGroup :items="[\'A\', \'B\']"',
+      UCheckboxGroup: '<UCheckboxGroup :items="[\'A\', \'B\']"',
+      UToggleGroup: '<UToggleGroup :items="[{ label: \'A\', value: \'a\' }]"',
+      UListbox: '<UListbox filter :items="[\'A\', \'B\']"'
+    }
+
+    it.each(Object.entries(groups).flatMap(([name, template]) => [
+      [name, 'its own id', `${template} />`],
+      [name, 'an `id` prop', `${template} id="custom" />`]
+    ]))('%s is found with %s', async (_, type, template) => {
+      const onError = vi.fn()
+      const wrapper = await renderForm({
+        props: { onError, validate: () => [{ name: 'value', message: 'Error message' }] },
+        slotTemplate: `<UFormField name="value" label="Label">${template}</UFormField>`
+      })
+
+      await wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      const { id } = onError.mock.calls[0]![0].errors[0]
+      expect(id).toBeTruthy()
+      if (type === 'an `id` prop') {
+        expect(id).toBe('custom')
+      }
+
+      const matches = wrapper.findAll(`[id="${id}"]`)
+      expect(matches).toHaveLength(1)
+      expect(matches[0]!.attributes('data-slot')).toBe('root')
+      expect(wrapper.find('label[data-slot="label"]').attributes('for')).toBeUndefined()
+    })
+  })
+
+  it('keeps the ids of several groups in one form field apart', async () => {
+    const wrapper = await renderForm({
+      slotTemplate: `
+        <UFormField name="value">
+          <URadioGroup :items="['A', 'B']" />
+          <URadioGroup :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+
+    const ids = wrapper.findAll('[id]').map(element => element.attributes('id'))
+    expect(wrapper.findAll('[role="radio"]')).toHaveLength(4)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('does not give a listbox the id of an input in the same form field', async () => {
+    const wrapper = await renderForm({
+      slotTemplate: `
+        <UFormField name="value">
+          <UListbox :items="['A', 'B']" />
+          <UInput id="custom" />
+        </UFormField>
+      `
+    })
+
+    const matches = wrapper.findAll('[id="custom"]')
+    expect(matches).toHaveLength(1)
+    expect(matches[0]!.element.tagName).toBe('INPUT')
+  })
+
+  it('follows the id of a listbox', async () => {
+    const id = ref('first')
+    const wrapper: any = await renderForm({
+      slotVars: { id },
+      slotTemplate: `
+        <UFormField name="value">
+          <UListbox :id="id" :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+    id.value = 'second'
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('second')
+    expect(wrapper.find('#second').exists()).toBe(true)
+  })
+
+  it('drops the id of an unmounted group', async () => {
+    const showFirst = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showFirst },
+      slotTemplate: `
+        <UFormField name="value">
+          <URadioGroup v-if="showFirst" id="first" :items="['A', 'B']" />
+          <URadioGroup id="second" :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('first')
+
+    showFirst.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('second')
+    expect(wrapper.find('#second').exists()).toBe(true)
+  })
+
+  it.each(['URadioGroup', 'UCheckboxGroup', 'UListbox', 'UToggleGroup'])('still finds a %s when its id is removed', async (name) => {
+    const id = ref<string | undefined>('custom')
+    const items = name === 'UToggleGroup' ? [{ label: 'A', value: 'a' }] : ['A', 'B']
+    const wrapper: any = await renderForm({
+      slotVars: { id, items },
+      slotTemplate: `
+        <UFormField name="value">
+          <${name} :id="id" :items="items" />
+        </UFormField>
+      `
+    })
+    id.value = undefined
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.findAll(`[id="${wrapper.vm.errors[0].id}"]`)).toHaveLength(1)
+  })
+
+  it.each(['URadioGroup', 'UCheckboxGroup'])('keeps the item ids of a %s when its id changes', async (name) => {
+    const id = ref('first')
+    const wrapper = await renderForm({
+      slotVars: { id },
+      slotTemplate: `
+        <UFormField name="value">
+          <${name} :id="id" :items="['A', 'B']">
+            <template #label="{ item }"><i :data-item-id="item.id" /></template>
+          </${name}>
+        </UFormField>
+      `
+    })
+    id.value = 'second'
+    await nextTick()
+
+    const slotIds = wrapper.findAll('[data-item-id]').map(element => element.attributes('data-item-id'))
+    expect(slotIds).toHaveLength(2)
+    expect(wrapper.findAll('[role="radio"], [role="checkbox"]').map(element => element.attributes('id'))).toEqual(slotIds)
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props

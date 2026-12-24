@@ -19,6 +19,7 @@ export interface ToggleGroupItem extends Omit<ButtonProps, Exclude<LinkPropsKeys
 }
 
 export interface ToggleGroupProps<T extends ToggleGroupItem = ToggleGroupItem> extends Pick<ToggleGroupRootProps, 'type' | 'modelValue' | 'defaultValue' | 'disabled' | 'loop' | 'rovingFocus' | 'name' | 'required'> {
+  id?: string
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -114,7 +115,9 @@ const appConfig = useAppConfig() as ToggleGroup['AppConfig']
 const rootProps = useForwardProps(props, ['as', 'type', 'modelValue', 'defaultValue', 'loop', 'rovingFocus', 'orientation', 'required'], emits)
 
 const { id: _id, name, size: formFieldSize, color: formFieldColor, disabled: formFieldDisabled, labelId, ariaAttrs, emitFormChange, emitFormInput } = useFormField<ToggleGroupProps<T>>(_props, { bind: false })
-const id = _id.value ?? useId()
+const fallbackId = useId()
+// eslint-disable-next-line vue/no-dupe-keys
+const id = computed(() => _id.value ?? fallbackId)
 
 const { size: fieldGroupSize } = useFieldGroup<ToggleGroupProps<T>>(_props)
 
