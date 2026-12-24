@@ -78,7 +78,14 @@ function transformSlot(slot: any, index: number) {
 onMounted(() => {
   if (props.sync) {
     const syncKey = `code-group-${props.sync}`
-    const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
+    const syncValue = useState<string | null>(syncKey, () => {
+      try {
+        return localStorage.getItem(syncKey)
+      } catch {
+        // Accessing `localStorage` throws when the browser blocks site data
+        return null
+      }
+    })
 
     watch(syncValue, () => {
       if (!syncValue.value) return
@@ -90,7 +97,11 @@ onMounted(() => {
       if (!model.value) return
 
       syncValue.value = model.value
-      localStorage.setItem(syncKey, model.value)
+      try {
+        localStorage.setItem(syncKey, model.value)
+      } catch {
+        // The groups stay in sync, the choice is only lost on the next visit
+      }
     })
   }
 })
