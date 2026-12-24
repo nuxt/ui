@@ -142,6 +142,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.inputTime || {})
 const [DefineSegmentsTemplate, ReuseSegmentsTemplate] = createReusableTemplate<{
   segments?: { part: SegmentPart, value: string }[]
   type?: 'start' | 'end'
+  offset?: number
 }>()
 
 const inputsRef = ref<ComponentPublicInstance[]>([])
@@ -207,11 +208,11 @@ defineExpose({
 </script>
 
 <template>
-  <DefineSegmentsTemplate v-slot="{ segments, type }">
+  <DefineSegmentsTemplate v-slot="{ segments, type, offset = 0 }">
     <TimeField.Input
       v-for="(segment, index) in segments"
       :key="`${segment.part}-${index}`"
-      :ref="el => setInputRef(index, el)"
+      :ref="el => setInputRef(offset + index, el)"
       :type="type"
       :part="segment.part"
       data-slot="segment"
@@ -245,7 +246,7 @@ defineExpose({
       <slot name="separator" :ui="ui">
         <UIcon :name="props.separatorIcon || appConfig.ui.icons.minus" data-slot="separatorIcon" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
       </slot>
-      <ReuseSegmentsTemplate :segments="segments.end" type="end" />
+      <ReuseSegmentsTemplate :segments="segments.end" type="end" :offset="segments.start.length" />
     </template>
 
     <slot :ui="ui" />
