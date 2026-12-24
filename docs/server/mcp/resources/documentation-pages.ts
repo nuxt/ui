@@ -1,6 +1,6 @@
 import { defineMcpResource } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
-import { queryCollection } from '@nuxt/content/server'
+import { queryCollection } from '@nuxt/content/v3/server'
 
 export default defineMcpResource({
   uri: 'resource://nuxt-ui/documentation-pages',

@@ -77,7 +77,7 @@ const items = computed(() => Object.entries(tree.value).map(([key, value]) => ({
       </UPageHeader>
 
       <UPageBody>
-        <ContentRenderer v-if="page.body" :value="page" />
+        <ContentDocument v-if="page.body" :value="page" />
       </UPageBody>
 
       <template #right>

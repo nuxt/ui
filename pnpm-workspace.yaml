@@ -18,8 +18,8 @@ catalog:
   "@ai-sdk/gateway": ^4.0.176
   "@ai-sdk/vue": ^4.0.205
   "@codspeed/vitest-plugin": ^6.1.1
-  "@comark/vue": ^0.10.1
-  "@comark/plugin-shiki": ^0.10.1
+  "@comark/vue": ^0.11.0
+  "@comark/plugin-shiki": ^0.11.0
   "@floating-ui/dom": ^1.8.1
   "@iconify-json/logos": ^1.2.21
   "@iconify-json/lucide": ^1.2.168
@@ -28,7 +28,7 @@ catalog:
   "@iconify/vue": ^5.0.6
   "@internationalized/date": ^3.12.4
   "@internationalized/number": ^3.6.10
-  "@nuxt/content": ^3.17.0
+  "@nuxt/content": https://pkg.pr.new/@nuxt/content@71a495a
   "@nuxt/eslint-config": ^1.17.0
   "@nuxt/fonts": ^1.2.2
   "@nuxt/icon": ^2.6.5
@@ -117,7 +117,7 @@ catalog:
   mlly: ^1.8.2
   motion-v: ^2.14.1
   nuxt: ^4.7.1
-  nuxt-agent-discovery: ^0.9.0
+  nuxt-agent-discovery: https://pkg.pr.new/nuxt-agent-discovery@38cc5c8
   nuxt-component-meta: ^0.19.0
   nuxt-llms: ^0.3.3
   nuxt-og-image: ^7.4.1
@@ -199,3 +199,4 @@ minimumReleaseAgeExclude:
   - "@comark/vue@0.9.1"
   - comark@0.9.1
   - "@nuxtjs/mdc@0.23.3"
+  - comark-content@0.9.1
