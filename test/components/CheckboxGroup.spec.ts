@@ -5,6 +5,7 @@ import CheckboxGroup from '../../src/runtime/components/CheckboxGroup.vue'
 import Checkbox from '../../src/runtime/components/Checkbox.vue'
 import type { FormInputEvents } from '../../src/module'
 import { renderForm } from '../utils/form'
+import { expectEmitPayloadType } from '../utils/types'
 import theme from '#build/ui/checkbox-group'
 import themeCheckbox from '#build/ui/checkbox'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -67,6 +68,24 @@ describe('CheckboxGroup', () => {
     const [checked, blocked] = wrapper.findAll('[data-slot="item"]')
     expect(checked!.classes()).not.toContain('opacity-75')
     expect(blocked!.classes()).toContain('opacity-75')
+  })
+
+  it('supports numeric item values', async () => {
+    const wrapper = await mountSuspended(CheckboxGroup, {
+      props: { items: [{ label: 'One', value: 1 }, { label: 'Two', value: 2 }], defaultValue: [1] }
+    })
+
+    const [one, two] = wrapper.findAll('[role="checkbox"]')
+    expect(one!.attributes('aria-checked')).toBe('true')
+    expect(two!.attributes('aria-checked')).toBe('false')
+
+    await two!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[1, 2]]])
+  })
+
+  it('renders bigint items', async () => {
+    const wrapper = await mountSuspended(CheckboxGroup, { props: { items: [1n, 2n] } })
+    expect(wrapper.findAll('[data-slot="label"]').map(label => label.text())).toEqual(['1', '2'])
   })
 
   it('passes accessibility tests', async () => {
@@ -147,6 +166,18 @@ describe('CheckboxGroup', () => {
       const input = wrapper.findComponent({ name: 'CheckboxGroupRoot' })
       await input.setValue('Option 1')
       expect(wrapper.emitted()).toMatchObject({ change: [[{ type: 'change' }]] })
+    })
+
+    test('should have the correct types', () => {
+      // with string values
+      expectEmitPayloadType('update:modelValue', () => CheckboxGroup({
+        items: [{ label: 'foo', value: 'bar' }]
+      })).toEqualTypeOf<[string[]]>()
+
+      // with numeric values
+      expectEmitPayloadType('update:modelValue', () => CheckboxGroup({
+        items: [{ label: 'foo', value: 1 }]
+      })).toEqualTypeOf<[number[]]>()
     })
   })
 
