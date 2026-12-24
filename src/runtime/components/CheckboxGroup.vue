@@ -16,7 +16,7 @@ export type CheckboxGroupItem = CheckboxGroupValue | {
   label?: string
   description?: string
   disabled?: boolean
-  value?: string
+  value?: CheckboxGroupValue
   /**
    * The icon displayed when checked, or above the label when `indicator` is `hidden`.
    * @IconifyIcon
@@ -147,7 +147,7 @@ function normalizeItem(item: any) {
     }
   }
 
-  if (typeof item === 'string' || typeof item === 'number') {
+  if (typeof item === 'string' || typeof item === 'number' || typeof item === 'bigint') {
     return {
       id: `${id}:${item}`,
       value: String(item),
