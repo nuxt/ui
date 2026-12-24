@@ -922,6 +922,21 @@ describe('Form', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
+  it('does not give a listbox the id of an input in the same form field', async () => {
+    const wrapper = await renderForm({
+      slotTemplate: `
+        <UFormField name="value">
+          <UListbox :items="['A', 'B']" />
+          <UInput id="custom" />
+        </UFormField>
+      `
+    })
+
+    const matches = wrapper.findAll('[id="custom"]')
+    expect(matches).toHaveLength(1)
+    expect(matches[0]!.element.tagName).toBe('INPUT')
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props
