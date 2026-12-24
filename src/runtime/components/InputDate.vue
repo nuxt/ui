@@ -109,7 +109,6 @@ const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponen
 const [DefineSegmentsTemplate, ReuseSegmentsTemplate] = createReusableTemplate<{
   segments?: { part: SegmentPart, value: string }[]
   type?: 'start' | 'end'
-  offset?: number
 }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -134,11 +133,11 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.inputDate || {})
   fieldGroup: orientation.value
 }))
 
-const inputsRef = ref<ComponentPublicInstance[]>([])
+const segmentRefs = ref<Record<'start' | 'end', (ComponentPublicInstance | null)[]>>({ start: [], end: [] })
+const inputsRef = computed(() => [...segmentRefs.value.start, ...segmentRefs.value.end].filter(input => !!input))
 
-function setInputRef(index: number, el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error - ComponentPublicInstance type mismatch in Nuxt module augmentation
-  inputsRef.value[index] = el
+function setInputRef(type: 'start' | 'end', index: number, el: Element | ComponentPublicInstance | null) {
+  segmentRefs.value[type][index] = el as ComponentPublicInstance | null
 }
 
 // Literal segments are hidden from assistive technologies.
@@ -197,11 +196,11 @@ defineExpose({
 </script>
 
 <template>
-  <DefineSegmentsTemplate v-slot="{ segments, type, offset = 0 }">
+  <DefineSegmentsTemplate v-slot="{ segments, type }">
     <DateField.Input
       v-for="(segment, index) in segments"
       :key="`${segment.part}-${index}`"
-      :ref="el => setInputRef(offset + index, el)"
+      :ref="el => setInputRef(type ?? 'start', index, el)"
       :type="type"
       :part="segment.part"
       data-slot="segment"
@@ -235,7 +234,7 @@ defineExpose({
       <slot name="separator" :ui="ui">
         <UIcon :name="props.separatorIcon || appConfig.ui.icons.minus" data-slot="separatorIcon" :class="ui.separatorIcon({ class: props.ui?.separatorIcon })" />
       </slot>
-      <ReuseSegmentsTemplate :segments="segments.end" type="end" :offset="segments.start.length" />
+      <ReuseSegmentsTemplate :segments="segments.end" type="end" />
     </template>
 
     <slot :ui="ui" />
