@@ -59,7 +59,7 @@ import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } 
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, inputIdInjectionKey, groupIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -96,17 +96,19 @@ const id = ref(useId())
 // Copies id's initial value to bind aria-attributes such as aria-describedby.
 // This is required for the RadioGroup component which unsets the id value.
 const ariaId = id.value
+// Set by the RadioGroup and alike instead of `id`, a label can't target them.
+const groupId = ref<string>()
 
 const formInputs = inject(formInputsInjectionKey, undefined)
 let formInput: { id?: string, pattern?: RegExp } | undefined
 function registerFormInput() {
   if (formInputs && props.name) {
-    formInput = { id: id.value, pattern: props.errorPattern }
+    formInput = { id: id.value ?? groupId.value, pattern: props.errorPattern }
     formInputs.value[props.name] = formInput
   }
 }
 
-watch(id, registerFormInput, { immediate: true })
+watch([id, groupId], registerFormInput, { immediate: true })
 // Registers again when another field with the same name unmounts.
 watch(() => props.name && formInputs?.value[props.name], (input) => {
   if (!input) {
@@ -122,6 +124,7 @@ onBeforeUnmount(() => {
 })
 
 provide(inputIdInjectionKey, id)
+provide(groupIdInjectionKey, groupId)
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,

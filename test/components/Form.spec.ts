@@ -873,6 +873,55 @@ describe('Form', () => {
     expect(wrapper.vm.errors.length).toBe(1)
   })
 
+  describe('error id of grouped inputs', () => {
+    const groups = {
+      URadioGroup: '<URadioGroup :items="[\'A\', \'B\']"',
+      UCheckboxGroup: '<UCheckboxGroup :items="[\'A\', \'B\']"',
+      UToggleGroup: '<UToggleGroup :items="[{ label: \'A\', value: \'a\' }]"',
+      UListbox: '<UListbox filter :items="[\'A\', \'B\']"'
+    }
+
+    it.each(Object.entries(groups).flatMap(([name, template]) => [
+      [name, 'its own id', `${template} />`],
+      [name, 'an `id` prop', `${template} id="custom" />`]
+    ]))('%s is found with %s', async (_, type, template) => {
+      const onError = vi.fn()
+      const wrapper = await renderForm({
+        props: { onError, validate: () => [{ name: 'value', message: 'Error message' }] },
+        slotTemplate: `<UFormField name="value" label="Label">${template}</UFormField>`
+      })
+
+      await wrapper.find('form').trigger('submit')
+      await flushPromises()
+
+      const { id } = onError.mock.calls[0]![0].errors[0]
+      expect(id).toBeTruthy()
+      if (type === 'an `id` prop') {
+        expect(id).toBe('custom')
+      }
+
+      const matches = wrapper.findAll(`[id="${id}"]`)
+      expect(matches).toHaveLength(1)
+      expect(matches[0]!.attributes('data-slot')).toBe('root')
+      expect(wrapper.find('label[data-slot="label"]').attributes('for')).toBeUndefined()
+    })
+  })
+
+  it('keeps the ids of several groups in one form field apart', async () => {
+    const wrapper = await renderForm({
+      slotTemplate: `
+        <UFormField name="value">
+          <URadioGroup :items="['A', 'B']" />
+          <URadioGroup :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+
+    const ids = wrapper.findAll('[id]').map(element => element.attributes('id'))
+    expect(wrapper.findAll('[role="radio"]')).toHaveLength(4)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props

@@ -1,4 +1,4 @@
-import { inject, computed, provide, getCurrentScope, onScopeDispose } from 'vue'
+import { inject, computed, provide, getCurrentScope, onScopeDispose, useAttrs, useId } from 'vue'
 import type { InjectionKey, Ref, ComputedRef } from 'vue'
 import { useDebounceFn } from '@vueuse/core'
 import type { UseEventBusReturn } from '@vueuse/core'
@@ -20,6 +20,7 @@ export const formBusInjectionKey: InjectionKey<UseEventBusReturn<FormEvent<any>,
 export const formStateInjectionKey: InjectionKey<ComputedRef<Record<string, any> | undefined>> = Symbol('nuxt-ui.form-state')
 export const formFieldInjectionKey: InjectionKey<ComputedRef<FormFieldInjectedOptions<FormFieldProps>> | undefined> = Symbol('nuxt-ui.form-field')
 export const inputIdInjectionKey: InjectionKey<Ref<string | undefined>> = Symbol('nuxt-ui.input-id')
+export const groupIdInjectionKey: InjectionKey<Ref<string | undefined>> = Symbol('nuxt-ui.group-id')
 export const formInputsInjectionKey: InjectionKey<Ref<Record<string, { id?: string, pattern?: RegExp }>>> = Symbol('nuxt-ui.form-inputs')
 export const formLoadingInjectionKey: InjectionKey<Readonly<Ref<boolean>>> = Symbol('nuxt-ui.form-loading')
 export const formErrorsInjectionKey: InjectionKey<Readonly<Ref<FormErrorWithId[]>>> = Symbol('nuxt-ui.form-errors')
@@ -55,6 +56,8 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
   const formBus = inject(formBusInjectionKey, undefined)
   const formField = inject(formFieldInjectionKey, undefined)
   const inputId = inject(inputIdInjectionKey, undefined)
+  const groupId = inject(groupIdInjectionKey, undefined)
+  let ownId: string | undefined
 
   // Blocks the FormField injection to avoid duplicating events when nesting input components.
   provide(formFieldInjectionKey, undefined)
@@ -63,6 +66,11 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
     if (opts?.bind === false) {
       // Removes for="..." attribute on label for RadioGroup and alike.
       inputId.value = undefined
+      // The form still needs an id to point its errors to. RadioGroup and alike take `id` as an attribute.
+      ownId = props?.id ?? useAttrs().id as string | undefined ?? useId()
+      if (groupId) {
+        groupId.value = ownId
+      }
     } else if (props?.id) {
       // Updates for="..." attribute on label if props.id is provided.
       inputId.value = props?.id
@@ -113,7 +121,7 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
   }
 
   return {
-    id: computed(() => props?.id ?? inputId?.value),
+    id: computed(() => props?.id ?? inputId?.value ?? ownId),
     labelId: computed(() => formField?.value.labelId),
     name: computed(() => props?.name ?? formField?.value.name),
     size: computed(() => props?.size ?? formField?.value.size),
