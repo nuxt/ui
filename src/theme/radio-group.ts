@@ -7,7 +7,9 @@ export default (options: Required<ModuleOptions>) => ({
     fieldset: 'flex gap-x-2',
     legend: 'mb-1 block font-medium text-default',
     item: 'flex items-start',
-    container: 'flex items-center',
+    // Keep an invisible character so the container always has a text baseline
+    // independent of the checked indicator, preventing horizontal `FormField` shift.
+    container: 'flex items-center before:content-[\'x\'] before:invisible before:w-0',
     base: 'rounded-full ring ring-inset ring-accented overflow-hidden focus-visible:outline-none',
     indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full',
     wrapper: 'w-full',
