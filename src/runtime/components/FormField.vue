@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Ref, VNode } from 'vue'
+import type { ComputedRef, Ref, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/form-field'
 import type { ComponentConfig } from '../types/tv'
@@ -55,11 +55,11 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
+import { computed, ref, shallowRef, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, groupIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, inputIdInjectionKey, groupIdsInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -97,7 +97,8 @@ const id = ref(useId())
 // This is required for the RadioGroup component which unsets the id value.
 const ariaId = id.value
 // Set by the RadioGroup and alike instead of `id`, a label can't target them.
-const groupId = ref<string>()
+const groupIds = shallowRef<ComputedRef<string>[]>([])
+const groupId = computed(() => groupIds.value[0]?.value)
 
 const formInputs = inject(formInputsInjectionKey, undefined)
 let formInput: { id?: string, pattern?: RegExp } | undefined
@@ -124,7 +125,7 @@ onBeforeUnmount(() => {
 })
 
 provide(inputIdInjectionKey, id)
-provide(groupIdInjectionKey, groupId)
+provide(groupIdsInjectionKey, groupIds)
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,

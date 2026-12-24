@@ -937,6 +937,40 @@ describe('Form', () => {
     expect(matches[0]!.element.tagName).toBe('INPUT')
   })
 
+  it('follows the id of a listbox', async () => {
+    const id = ref('first')
+    const wrapper: any = await renderForm({
+      slotVars: { id },
+      slotTemplate: `
+        <UFormField name="value">
+          <UListbox :id="id" :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+    id.value = 'second'
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('second')
+    expect(wrapper.find('#second').exists()).toBe(true)
+  })
+
+  it('drops the id of an unmounted group', async () => {
+    const showSecond = ref(true)
+    const wrapper: any = await renderForm({
+      slotVars: { showSecond },
+      slotTemplate: `
+        <UFormField name="value">
+          <URadioGroup id="first" :items="['A', 'B']" />
+          <URadioGroup v-if="showSecond" id="second" :items="['A', 'B']" />
+        </UFormField>
+      `
+    })
+    showSecond.value = false
+    await nextTick()
+    wrapper.vm.setErrors([{ name: 'value', message: 'Error on value' }])
+    expect(wrapper.vm.errors[0].id).toBe('first')
+  })
+
   describe('state type', () => {
     function defineFormProps<S extends z.ZodType<object, object>>(props: FormProps<S>) {
       return props
