@@ -100,7 +100,7 @@ onMounted(() => {
       try {
         localStorage.setItem(syncKey, model.value)
       } catch {
-        // The groups stay in sync, the choice is only lost on the next visit
+        // The groups stay in sync, but the choice may not persist
       }
     })
   }

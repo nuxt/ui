@@ -1,5 +1,6 @@
 import { defineComponent, h } from 'vue'
 import { afterEach, describe, it, expect, vi } from 'vitest'
+import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Tabs from '../../../src/runtime/components/prose/Tabs.vue'
@@ -16,6 +17,11 @@ const Wrapper = defineComponent({
 })
 
 describe('Tabs', () => {
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(Wrapper)
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
   describe('when storage is not accessible', () => {
     afterEach(() => {
       vi.restoreAllMocks()
