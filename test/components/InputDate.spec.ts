@@ -183,6 +183,7 @@ describe('InputDate', () => {
         modelValue: new CalendarDate(2025, 1, 1)
       })
 
+      expect(editable).toHaveLength(3)
       for (const segment of editable) {
         expect(segment.attributes('aria-invalid')).toBe('true')
       }
@@ -200,10 +201,13 @@ describe('InputDate', () => {
     })
 
     test('describes the first segment of the start and the end of a range', async () => {
-      const { editable } = await createField('help="Help message"', 'range')
+      const { wrapper, editable } = await createField('help="Help message"', 'range')
 
-      const described = editable.map(segment => !!segment.attributes('aria-describedby'))
-      expect(described).toEqual([true, false, false, true, false, false])
+      const descriptions = editable.map((segment) => {
+        const id = segment.attributes('aria-describedby')
+        return id && wrapper.find(`[id="${id}"]`).text()
+      })
+      expect(descriptions).toEqual(['Help message', undefined, undefined, 'Help message', undefined, undefined])
     })
   })
 
