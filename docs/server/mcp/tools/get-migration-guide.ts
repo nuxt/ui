@@ -1,7 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { createError } from 'h3'
-import { queryCollection } from '@nuxt/content/server'
+import { queryCollection } from '@nuxt/content/v3/server'
 import { SITE_URL } from '../../utils/site'
 
 export default defineMcpTool({

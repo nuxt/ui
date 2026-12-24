@@ -1,7 +1,7 @@
 import { defineMcpPrompt } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
-import { queryCollection } from '@nuxt/content/server'
+import { queryCollection } from '@nuxt/content/v3/server'
 
 export default defineMcpPrompt({
   description: 'Guide through setting up a new project with a Nuxt UI template',

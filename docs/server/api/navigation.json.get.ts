@@ -1,6 +1,6 @@
 // This route will be pre-rendered as /api/navigation.json
 import { defineEventHandler } from 'h3'
-import { queryCollectionNavigation } from '@nuxt/content/server'
+import { queryCollectionNavigation } from '@nuxt/content/v3/server'
 import type { ContentNavigationItem } from '@nuxt/content'
 
 // The tree lands in the payload of every page. Each requested field comes back as `null` on
