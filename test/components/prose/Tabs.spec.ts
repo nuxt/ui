@@ -25,11 +25,14 @@ describe('Tabs', () => {
     expect(selected()).toEqual(['C', 'B'])
   })
 
-  it.each(['label', 'description'])('syncs tabs by %s with `value-key`', async (valueKey) => {
+  it.each([
+    ['label', 'A'],
+    ['description', 'value-A']
+  ])('syncs tabs by %s with `value-key`', async (valueKey, modelValue) => {
     const wrapper = await mountSuspended(defineComponent({
       setup() {
-        return () => [['A', 'B', 'C'], ['C', 'A']].map(labels => h(Tabs, { 'sync': `tabs-${valueKey}-spec`, 'value-key': valueKey, 'model-value': 'A' }, {
-          default: () => labels.map(label => h(TabsItem, { label, description: label }, () => `Content ${label}`))
+        return () => [['A', 'B', 'C'], ['C', 'A']].map(labels => h(Tabs, { 'sync': `tabs-${valueKey}-spec`, 'value-key': valueKey, 'model-value': modelValue }, {
+          default: () => labels.map(label => h(TabsItem, { label, description: `value-${label}` }, () => `Content ${label}`))
         }))
       }
     }))
