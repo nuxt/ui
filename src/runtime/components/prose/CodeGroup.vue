@@ -80,10 +80,11 @@ onMounted(() => {
     const syncKey = `code-group-${props.sync}`
     const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
 
-    watch(syncValue, () => {
-      if (!syncValue.value) return
+    // The value is the index of a tab, a group without that tab keeps its own selection
+    watch(() => items.value[Number(syncValue.value)] && syncValue.value, (value) => {
+      if (!value) return
 
-      model.value = syncValue.value
+      model.value = value
     }, { immediate: true })
 
     watch(model, () => {
