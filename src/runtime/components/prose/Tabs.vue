@@ -86,8 +86,8 @@ onMounted(() => {
     const syncKey = `tabs-${props.sync}`
     const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
 
-    // The value is the index of a tab, or its label with `value-key="label"`
-    const hasSyncedTab = () => items.value.some((item, index) => [String(index), item.label].includes(syncValue.value))
+    // The value is the index of a tab, or one of its props with `value-key`
+    const hasSyncedTab = () => items.value.some((item, index) => [String(index), ...Object.values(item)].includes(syncValue.value))
 
     // A group without that tab keeps its own selection
     watch(() => hasSyncedTab() && syncValue.value, (value) => {
