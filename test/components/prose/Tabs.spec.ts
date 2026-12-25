@@ -9,7 +9,7 @@ describe('Tabs', () => {
   it('keeps its selection when the synced tab does not exist', async () => {
     const wrapper = await mountSuspended(defineComponent({
       setup() {
-        return () => [['A', 'B', 'C'], ['A', 'B']].map(labels => h(Tabs, { sync: 'tabs-spec' }, {
+        return () => [['A', 'B', 'C'], ['1', '2']].map(labels => h(Tabs, { sync: 'tabs-spec' }, {
           default: () => labels.map(label => h(TabsItem, { label }, () => `Content ${label}`))
         }))
       }
@@ -19,10 +19,10 @@ describe('Tabs', () => {
     const selected = () => wrapper.findAll('[role="tab"][aria-selected="true"]').map(tab => tab.text())
 
     await tabs[1]!.trigger('mousedown', { button: 0 })
-    expect(selected()).toEqual(['B', 'B'])
+    expect(selected()).toEqual(['B', '2'])
 
     await tabs[2]!.trigger('mousedown', { button: 0 })
-    expect(selected()).toEqual(['C', 'B'])
+    expect(selected()).toEqual(['C', '2'])
   })
 
   it.each([

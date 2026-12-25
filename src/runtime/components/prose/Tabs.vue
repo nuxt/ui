@@ -31,10 +31,10 @@ export interface ProseTabsSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
+import { computed, watch, onMounted, ref, onBeforeUpdate, useAttrs } from 'vue'
 import { useState, useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { omit, transformUI } from '../../utils'
+import { get, omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import UTabs from '../Tabs.vue'
 
@@ -44,6 +44,7 @@ const _props = withDefaults(defineProps<ProseTabsProps>(), {
   defaultValue: '0'
 })
 const slots = defineSlots<ProseTabsSlots>()
+const attrs = useAttrs()
 
 const props = useComponentProps('prose.tabs', _props)
 
@@ -86,8 +87,9 @@ onMounted(() => {
     const syncKey = `tabs-${props.sync}`
     const syncValue = useState<string>(syncKey, () => localStorage.getItem(syncKey) as string)
 
-    // The value is the index of a tab, or one of its props with `value-key`
-    const hasSyncedTab = () => items.value.some((item, index) => [String(index), ...Object.values(item)].includes(syncValue.value))
+    // Same value as in `UTabs`, which gets `value-key` from the attributes
+    const valueKey = () => (attrs.valueKey ?? attrs['value-key'] ?? 'value') as string
+    const hasSyncedTab = () => items.value.some((item, index) => (get(item, valueKey()) ?? String(index)) === syncValue.value)
 
     // A group without that tab keeps its own selection
     watch(() => hasSyncedTab() && syncValue.value, (value) => {
