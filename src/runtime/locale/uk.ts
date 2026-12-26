@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Виберіть слайд для відображення',
-      goto: 'Перейти до {slide}',
+      goto: 'Перейти до слайда {slide}',
       next: 'Далі',
       prev: 'Назад',
       roledescription: 'карусель',
       slide: 'слайд'
     },
+    chatAttachment: {
+      uploading: 'Завантаження',
+      error: 'Не вдалося завантажити'
+    },
     chatMessages: {
       autoScroll: 'Прокрутити вниз'
     },
     chatPrompt: {
-      placeholder: 'Введіть ваше повідомлення тут…'
+      placeholder: 'Введіть ваше повідомлення тут…',
+      queue: 'Повідомлення в черзі',
+      sendNow: 'Надіслати зараз',
+      edit: 'Редагувати',
+      remove: 'Видалити'
     },
     chatPromptSubmit: {
       label: 'Відправити',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Закрити'
     },
+    editorEmojiMenu: {
+      label: 'Емодзі'
+    },
+    editorMentionMenu: {
+      label: 'Згадки'
+    },
+    editorSuggestionMenu: {
+      label: 'Пропозиції'
+    },
     error: {
       clear: 'Повернутися на головну'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'день',
       dayPeriod: 'AM/PM',
+      empty: 'Порожньо',
       era: 'ера',
       hour: 'година',
       minute: 'хвилина',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Перша сторінка',
+      label: 'пагінація',
       last: 'Остання сторінка',
       next: 'Наступна сторінка',
       page: 'Сторінка {page}',
@@ -160,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-код, символ {index} з {length}'
     },
     pricingTable: {
-      caption: 'Порівняння планів цін'
+      caption: 'Порівняння тарифних планів'
     },
     prose: {
       codeCollapse: {
         closeText: 'Згорнути',
+        label: '{text} {name}',
         name: 'код',
         openText: 'Розгорнути'
       },
       collapsible: {
         closeText: 'Сховати',
+        label: '{text} {name}',
         name: 'властивості',
         openText: 'Показати'
       },
@@ -183,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Закрити',
-      toggle: 'Перемикнути'
+      toggle: 'Перемкнути'
     },
     selectMenu: {
       create: 'Створити "{label}"',
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Значення {index} з {total}'
     },
     stepper: {
+      announcement: 'Крок {step} з {total}',
       label: 'прогрес'
     },
     table: {

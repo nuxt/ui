@@ -1,6 +1,6 @@
 import { createMarkdownParser, defineComarkPlugin } from '@comark/vue/parse'
-import shiki, { getHighlighter } from '@comark/vue/plugins/shiki'
-import type { ShikiOptions } from '@comark/vue/plugins/shiki'
+import shiki, { getHighlighter } from '@comark/plugin-shiki'
+import type { ShikiOptions } from '@comark/plugin-shiki'
 import { codeToTokens, getTokenStyleObject, stringifyTokenStyle } from 'shiki/core'
 import type { ComarkParsePostState } from '@comark/vue'
 import toc from '@comark/vue/plugins/toc'

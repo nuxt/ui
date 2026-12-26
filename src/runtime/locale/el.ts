@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'καρουζέλ',
       slide: 'διαφάνεια'
     },
+    chatAttachment: {
+      uploading: 'Μεταφόρτωση',
+      error: 'Η μεταφόρτωση απέτυχε'
+    },
     chatMessages: {
       autoScroll: 'Κύλιση προς τα κάτω'
     },
     chatPrompt: {
-      placeholder: 'Εδώ γράψτε το μήνυμά σας…'
+      placeholder: 'Εδώ γράψτε το μήνυμά σας…',
+      queue: 'Μηνύματα σε αναμονή',
+      sendNow: 'Αποστολή τώρα',
+      edit: 'Επεξεργασία',
+      remove: 'Αφαίρεση'
     },
     chatPromptSubmit: {
       label: 'Αποστολή',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Κλείσιμο'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Αναφορές'
+    },
+    editorSuggestionMenu: {
+      label: 'Προτάσεις'
+    },
     error: {
       clear: 'Επιστροφή στην αρχική'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ημέρα',
       dayPeriod: 'πμ/μμ',
+      empty: 'Κενό',
       era: 'περίοδος',
       hour: 'ώρα',
       minute: 'λεπτό',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Πρώτη σελίδα',
+      label: 'σελιδοποίηση',
       last: 'Τελευταία σελίδα',
       next: 'Επόμενη σελίδα',
       page: 'Σελίδα {page}',
@@ -165,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Σύμπτυξη',
-        name: 'κώδικας',
+        label: '{text} {name}',
+        name: 'κώδικα',
         openText: 'Επέκταση'
       },
       collapsible: {
         closeText: 'Απόκρυψη',
-        name: 'ιδιότητες',
+        label: '{text} {name}',
+        name: 'ιδιοτήτων',
         openText: 'Εμφάνιση'
       },
       pre: {
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Τιμή {index} από {total}'
     },
     stepper: {
+      announcement: 'Βήμα {step} από {total}',
       label: 'πρόοδος'
     },
     table: {

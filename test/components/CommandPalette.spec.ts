@@ -168,6 +168,27 @@ describe('CommandPalette', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('renders the empty state without a listbox when the search has no results', async () => {
+    const wrapper = await mountSuspended(CommandPalette, { props: { ...props, ui: { content: 'custom-content' } } })
+    const input = wrapper.get('input')
+    const content = wrapper.get('[data-slot="content"]')
+
+    expect(content.attributes('role')).toBe('listbox')
+    expect(content.get('[data-slot="viewport"]').attributes('role')).toBe('presentation')
+    expect(content.find('[role="option"]').exists()).toBe(true)
+
+    await input.setValue('zzz')
+    await vi.waitFor(() => expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data'))
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false)
+    const emptyContent = wrapper.get('[data-slot="content"]')
+    expect(emptyContent.classes()).toContain('custom-content')
+    expect(emptyContent.find('[data-slot="empty"]').exists()).toBe(true)
+
+    await input.setValue('')
+    await vi.waitFor(() => expect(wrapper.get('[data-slot="content"][role="listbox"]').find('[role="option"]').exists()).toBe(true))
+    expect(wrapper.find('[data-slot="empty"]').exists()).toBe(false)
+  })
+
   it('does not filter any group when ignoreFilter is set', async () => {
     const wrapper = await mountSuspended(CommandPalette, { props: { ...props, searchTerm: 'zzz', ignoreFilter: true } })
 
@@ -187,6 +208,31 @@ describe('CommandPalette', () => {
 
     const labels = wrapper.findAll('[data-slot="itemLabelBase"]').map(label => label.text())
     expect(labels).toEqual(['Add new folder', 'bug', 'feature', 'enhancement', 'benjamincanac'])
+  })
+
+  it('filters children of an item when ignoreFilter is set', async () => {
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: {
+        groups: [{ id: 'fruits', items: [{ label: 'Fruits', children: [{ label: 'apple' }, { label: 'banana' }] }, { label: 'Vegetables' }] }],
+        ignoreFilter: true
+      }
+    })
+    const input = wrapper.find('input')
+    const labels = async (searchTerm: string) => {
+      await input.setValue(searchTerm)
+      await new Promise(resolve => setTimeout(resolve, 30))
+      return wrapper.findAll('[data-slot="itemLabelBase"]').map(label => label.text())
+    }
+
+    expect(await labels('apple')).toEqual(['Fruits', 'Vegetables'])
+
+    await input.setValue('')
+    await wrapper.find('[data-slot="item"]').trigger('click')
+    expect(await labels('apple')).toEqual(['apple'])
+
+    await input.setValue('')
+    await input.trigger('keydown', { key: 'Backspace' })
+    expect(await labels('apple')).toEqual(['Fruits', 'Vegetables'])
   })
 
   // Results arriving after mount (e.g. `useLazyFetch({ server: false })`) must

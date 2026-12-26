@@ -40,6 +40,7 @@ export default defineConfig({
         }
       },
       router: false,
+      prose: true,
       autoImport: false,
       components: false
     })

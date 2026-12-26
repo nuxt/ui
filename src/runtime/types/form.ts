@@ -104,6 +104,7 @@ export interface FormFieldInjectedOptions<T> {
   size?: GetObjectField<T, 'size'>
   error?: string | boolean
   invalid?: boolean
+  disabled?: boolean
   eagerValidation?: boolean
   validateOnInputDelay?: number
   errorPattern?: RegExp

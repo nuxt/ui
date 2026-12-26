@@ -29,18 +29,26 @@ export default defineLocale<Messages>({
       yearPicker: 'Aasta valik'
     },
     carousel: {
-      dots: 'Valige kuvatav slaid',
+      dots: 'Vali kuvatav slaid',
       goto: 'Mine slaidile {slide}',
-      next: 'Järg',
-      prev: 'Eel',
+      next: 'Järgmine',
+      prev: 'Eelmine',
       roledescription: 'karussell',
       slide: 'slaid'
+    },
+    chatAttachment: {
+      uploading: 'Üleslaadimine',
+      error: 'Üleslaadimine ebaõnnestus'
     },
     chatMessages: {
       autoScroll: 'Keri alla'
     },
     chatPrompt: {
-      placeholder: 'Siia kirjutage oma sõnum…'
+      placeholder: 'Kirjuta oma sõnum siia…',
+      queue: 'Järjekorras sõnumid',
+      sendNow: 'Saada kohe',
+      edit: 'Muuda',
+      remove: 'Eemalda'
     },
     chatPromptSubmit: {
       label: 'Saada',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Sulge'
     },
+    editorEmojiMenu: {
+      label: 'Emojid'
+    },
+    editorMentionMenu: {
+      label: 'Mainimised'
+    },
+    editorSuggestionMenu: {
+      label: 'Soovitused'
+    },
     error: {
       clear: 'Tagasi avalehele'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'päev',
       dayPeriod: 'AM/PM',
+      empty: 'Tühi',
       era: 'ajastu',
       hour: 'tund',
       minute: 'minut',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Esimene lehekülg',
+      label: 'lehekülgede navigeerimine',
       last: 'Viimane lehekülg',
       next: 'Järgmine lehekülg',
       page: 'Lehekülg {page}',
@@ -160,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-kood, märk {index} {length}-st'
     },
     pricingTable: {
-      caption: 'Hinna plaanide võrdlus'
+      caption: 'Hinnaplaanide võrdlus'
     },
     prose: {
       codeCollapse: {
         closeText: 'Ahenda',
+        label: '{text} {name}',
         name: 'kood',
         openText: 'Laienda'
       },
       collapsible: {
         closeText: 'Peida',
+        label: '{text} {name}',
         name: 'omadused',
         openText: 'Näita'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Väärtus {index} {total}-st'
     },
     stepper: {
+      announcement: 'Samm {step} {total}-st',
       label: 'edenemine'
     },
     table: {

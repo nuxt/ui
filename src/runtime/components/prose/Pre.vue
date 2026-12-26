@@ -4,10 +4,11 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/prose/pre'
 import type { IconProps } from '../Icon.vue'
 import type { ButtonProps } from '../Button.vue'
-import type { LinkPropsKeys } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'ui.prose'>
+
+type CopyKeys = 'label' | 'color' | 'activeColor' | 'variant' | 'activeVariant' | 'size' | 'square' | 'block' | 'icon' | 'leading' | 'leadingIcon' | 'trailing' | 'trailingIcon' | 'loading' | 'loadingIcon' | 'disabled' | 'active' | 'class' | 'ui'
 
 export interface ProsePreProps {
   icon?: IconProps['name']
@@ -22,7 +23,7 @@ export interface ProsePreProps {
    * `{ size: 'sm', color: 'neutral', variant: 'outline' }`{lang="ts-type"}
    * @defaultValue true
    */
-  copy?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  copy?: boolean | Pick<ButtonProps, CopyKeys>
   class?: any
   ui?: ProsePre['slots']
 }
@@ -42,6 +43,8 @@ import { tv } from '../../utils/tv'
 import UCodeIcon from './CodeIcon.vue'
 import UButton from '../Button.vue'
 
+defineOptions({ inheritAttrs: false })
+
 const _props = withDefaults(defineProps<ProsePreProps>(), {
   copy: true
 })
@@ -59,6 +62,11 @@ const baseRef = useTemplateRef('baseRef')
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.prose?.pre || {}) })())
 
+// Only the props that customize the button: `copy` can be bound from markdown, so links,
+// objects spread further down and anything that would fall through as an attribute stay out
+const copyKeys: string[] = ['label', 'color', 'activeColor', 'variant', 'activeVariant', 'size', 'square', 'block', 'icon', 'leading', 'leadingIcon', 'trailing', 'trailingIcon', 'loading', 'loadingIcon', 'disabled', 'active', 'class', 'ui'] satisfies CopyKeys[]
+const copyProps = computed(() => props.copy && typeof props.copy === 'object' ? Object.fromEntries(Object.entries(props.copy).filter(([key]) => copyKeys.includes(key))) : {})
+
 function copyCode() {
   const code = props.code ?? baseRef.value?.textContent ?? ''
 
@@ -67,7 +75,7 @@ function copyCode() {
 </script>
 
 <template>
-  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })">
+  <div :class="ui.root({ class: [props.ui?.root], filename: !!props.filename })" v-bind="$attrs">
     <div v-if="props.filename && !props.hideHeader" :class="ui.header({ class: props.ui?.header })">
       <UCodeIcon :icon="props.icon" :filename="props.filename" :class="ui.icon({ class: props.ui?.icon })" />
 
@@ -81,11 +89,11 @@ function copyCode() {
       variant="outline"
       size="sm"
       :aria-label="t('prose.pre.copy')"
-      v-bind="(typeof props.copy === 'object' ? props.copy : {})"
+      v-bind="copyProps"
       :class="ui.copy({ class: props.ui?.copy })"
       @click="copyCode"
     />
 
-    <pre ref="baseRef" :class="ui.base({ class: [props.ui?.base, props.class] })" v-bind="$attrs"><slot /></pre>
+    <pre ref="baseRef" :class="ui.base({ class: [props.ui?.base, props.class] })"><slot /></pre>
   </div>
 </template>

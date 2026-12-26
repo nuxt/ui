@@ -1,9 +1,10 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import PageCard from '../../src/runtime/components/PageCard.vue'
 import theme from '#build/ui/page-card'
+import { requestIdleCallback } from '../../src/runtime/utils/prefetch'
 
 describe('PageCard', () => {
   const variants = Object.keys(theme.variants.variant) as any
@@ -68,6 +69,63 @@ describe('PageCard', () => {
     })
     expect(wrapper.attributes('aria-label')).toBe('test-label')
     expect(wrapper.attributes('data-testid')).toBe('test-id')
+  })
+
+  describe('spotlight', () => {
+    const idle = () => new Promise<void>(resolve => requestIdleCallback(resolve))
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('does not track the card without `spotlight`', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const wrapper = await mountSuspended(PageCard, { props, attachTo: document.body })
+      await idle()
+
+      expect(observe).not.toHaveBeenCalledWith(wrapper.element)
+      wrapper.unmount()
+    })
+
+    it('stops tracking the card once `spotlight` is disabled or the card unmounts', async () => {
+      const unobserve = vi.spyOn(IntersectionObserver.prototype, 'unobserve')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      await idle()
+
+      await wrapper.setProps({ spotlight: false })
+      expect(unobserve).toHaveBeenCalledWith(wrapper.element)
+
+      await wrapper.setProps({ spotlight: true })
+      unobserve.mockClear()
+      wrapper.unmount()
+      expect(unobserve).toHaveBeenCalledWith(wrapper.element)
+    })
+
+    it('tracks the card with `spotlight` once idle', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      expect(observe).not.toHaveBeenCalledWith(wrapper.element)
+
+      await idle()
+
+      expect(observe).toHaveBeenCalledWith(wrapper.element)
+      wrapper.unmount()
+    })
+
+    it('tracks the new root element when `as` changes', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const unobserve = vi.spyOn(IntersectionObserver.prototype, 'unobserve')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      await idle()
+      const root = wrapper.element
+
+      await wrapper.setProps({ as: 'section' })
+
+      expect(wrapper.element).not.toBe(root)
+      expect(unobserve).toHaveBeenCalledWith(root)
+      expect(observe).toHaveBeenCalledWith(wrapper.element)
+      wrapper.unmount()
+    })
   })
 
   it('forwards attrs to link when `to` prop is set', async () => {

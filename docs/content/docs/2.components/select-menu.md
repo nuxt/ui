@@ -180,6 +180,10 @@ props:
 Use the `by` prop to compare objects by a field instead of reference when the `model-value` is an object.
 ::
 
+::note
+The `#leading`, `#default` and `#trailing` slots receive the selected item as `item`, so you can still read its other properties when `model-value` only holds its key.
+::
+
 ### Multiple
 
 Use the `multiple` prop to allow multiple selections, the selected items will be separated by a comma in the trigger.
@@ -340,6 +344,33 @@ external:
 props:
   modelValue: 'Backlog'
   arrow: true
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  class: 'w-48'
+---
+::
+
+### Unmount :badge{label="Soon" class="align-text-top"}
+
+Use the `unmount-on-hide` prop to prevent the content from being unmounted when the SelectMenu is closed. Defaults to `true`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - class
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
   items:
     - Backlog
     - Todo

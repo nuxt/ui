@@ -24,23 +24,31 @@ export default defineLocale<Messages>({
       monthPicker: 'Hilabete-hautatzailea',
       nextMonth: 'Hurrengo hilabetea',
       nextYear: 'Hurrengo urtea',
-      prevMonth: 'Aurretiko hilabetea',
-      prevYear: 'Aurretiko urtea',
+      prevMonth: 'Aurreko hilabetea',
+      prevYear: 'Aurreko urtea',
       yearPicker: 'Urte-hautatzailea'
     },
     carousel: {
       dots: 'Erakutsi beharreko diapositiba aukeratu',
-      goto: 'Joan diapositibara {slide}',
+      goto: 'Joan {slide}. diapositibara',
       next: 'Hurrengoa',
-      prev: 'Aurretikoa',
+      prev: 'Aurrekoa',
       roledescription: 'karrusela',
       slide: 'diapositiba'
+    },
+    chatAttachment: {
+      uploading: 'Igotzen',
+      error: 'Ezin izan da igo'
     },
     chatMessages: {
       autoScroll: 'Korritu behera'
     },
     chatPrompt: {
-      placeholder: 'Idatzi zure mezua hemen…'
+      placeholder: 'Idatzi zure mezua hemen…',
+      queue: 'Ilaran dauden mezuak',
+      sendNow: 'Bidali orain',
+      edit: 'Editatu',
+      remove: 'Kendu'
     },
     chatPromptSubmit: {
       label: 'Bidali',
@@ -50,7 +58,7 @@ export default defineLocale<Messages>({
     chatReasoning: {
       thinking: 'Pentsatzen…',
       thought: 'Pentsatu du',
-      thoughtFor: '{duration} pentsatzen'
+      thoughtFor: '{duration} pentsatu du'
     },
     colorMode: {
       dark: 'Iluna',
@@ -89,7 +97,7 @@ export default defineLocale<Messages>({
       label: 'Bilatu…'
     },
     dashboardSidebarCollapse: {
-      collapse: 'Alboko barra itxi',
+      collapse: 'Alboko barra tolestu',
       expand: 'Alboko barra zabaldu'
     },
     dashboardSidebarToggle: {
@@ -98,6 +106,15 @@ export default defineLocale<Messages>({
     },
     drawer: {
       close: 'Itxi'
+    },
+    editorEmojiMenu: {
+      label: 'Emojiak'
+    },
+    editorMentionMenu: {
+      label: 'Aipamenak'
+    },
+    editorSuggestionMenu: {
+      label: 'Iradokizunak'
     },
     error: {
       clear: 'Hasierara itzuli'
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'eguna',
       dayPeriod: 'AM/PM',
+      empty: 'Hutsik',
       era: 'aroa',
       hour: 'ordua',
       minute: 'minutua',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Lehen orria',
+      label: 'orrikatzea',
       last: 'Azken orria',
       next: 'Hurrengo orria',
       page: '{page}. orria',
@@ -160,24 +179,26 @@ export default defineLocale<Messages>({
       input: 'PIN kodea, {length}(e)tik {index}. karakterea'
     },
     pricingTable: {
-      caption: 'Prezio-plana alderatzea'
+      caption: 'Prezio-planen alderaketa'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Murriztu',
+        closeText: 'Tolestu',
+        label: '{text} {name}',
         name: 'kodea',
         openText: 'Zabaldu'
       },
       collapsible: {
         closeText: 'Ezkutatu',
+        label: '{text} {name}',
         name: 'propietateak',
         openText: 'Erakutsi'
       },
       pre: {
-        copy: 'Kopiatu kodea clipboard-era'
+        copy: 'Kopiatu kodea arbelera'
       },
       prompt: {
-        copy: 'Kopiatu prompt',
+        copy: 'Kopiatu prompta',
         openIn: '{name}(e)n ireki'
       }
     },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total}(e)tik {index}. balioa'
     },
     stepper: {
+      announcement: '{total}(e)tik {step}. urratsa',
       label: 'aurrerapena'
     },
     table: {

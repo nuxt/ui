@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Vyberte snímek k zobrazení',
-      goto: 'Přejít na {slide}',
+      goto: 'Přejít na snímek {slide}',
       next: 'Další',
       prev: 'Předchozí',
       roledescription: 'karusel',
       slide: 'snímek'
     },
+    chatAttachment: {
+      uploading: 'Nahrávání',
+      error: 'Nahrání se nezdařilo'
+    },
     chatMessages: {
       autoScroll: 'Posunout dolů'
     },
     chatPrompt: {
-      placeholder: 'Zde napište svůj text…'
+      placeholder: 'Zde napište svůj text…',
+      queue: 'Zprávy ve frontě',
+      sendNow: 'Odeslat nyní',
+      edit: 'Upravit',
+      remove: 'Odebrat'
     },
     chatPromptSubmit: {
       label: 'Odeslat',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zavřít'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Zmínky'
+    },
+    editorSuggestionMenu: {
+      label: 'Návrhy'
+    },
     error: {
       clear: 'Zpět na úvod'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'den',
       dayPeriod: 'AM/PM',
+      empty: 'Prázdné',
       era: 'letopočet',
       hour: 'hodina',
       minute: 'minuta',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'První stránka',
+      label: 'stránkování',
       last: 'Poslední stránka',
       next: 'Další stránka',
       page: 'Stránka {page}',
@@ -165,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Sbalit',
+        label: '{text} {name}',
         name: 'kód',
         openText: 'Rozbalit'
       },
       collapsible: {
         closeText: 'Skrýt',
+        label: '{text} {name}',
         name: 'vlastnosti',
         openText: 'Zobrazit'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Hodnota {index} z {total}'
     },
     stepper: {
+      announcement: 'Krok {step} z {total}',
       label: 'průběh'
     },
     table: {

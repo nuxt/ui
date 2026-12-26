@@ -54,3 +54,39 @@ export function sanitizeCSSVariables(input: { light?: Record<string, any>, dark?
   }
   return { light: clean(input.light), dark: clean(input.dark) }
 }
+
+const UNSAFE_OVERRIDE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
+// Components read `defaultVariants` as the default of any prop, so a link or the AI
+// only sets the props a theme is about, to a variant name.
+const DEFAULT_VARIANT_PROPS = new Set(['color', 'size', 'variant'])
+const VARIANT_NAME = /^[\w-]{1,30}$/
+
+function cleanDefaultVariants(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(Object.entries(value).filter(([key, item]) => DEFAULT_VARIANT_PROPS.has(key) && typeof item === 'string' && VARIANT_NAME.test(item)))
+}
+
+function cleanOverride(value: unknown, depth: number): unknown {
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return value
+  if (depth > 6 || !value || typeof value !== 'object') return undefined
+  if (Array.isArray(value)) return value.map(item => cleanOverride(item, depth + 1)).filter(item => item !== undefined)
+
+  const result: Record<string, unknown> = {}
+  for (const [key, item] of Object.entries(value)) {
+    if (UNSAFE_OVERRIDE_KEYS.has(key)) continue
+    // Nested too, like `prose.img`
+    const cleaned = key === 'defaultVariants' ? cleanDefaultVariants(item) : cleanOverride(item, depth + 1)
+    if (cleaned !== undefined) result[key] = cleaned
+  }
+  return result
+}
+
+/**
+ * A component override from a link or the AI is theme data: class strings in `slots`,
+ * `variants` and `compoundVariants`, and the `color`, `size` and `variant` it defaults to.
+ */
+export function sanitizeComponentOverride(input: unknown): Record<string, any> {
+  const result = cleanOverride(input, 0)
+  return result && typeof result === 'object' && !Array.isArray(result) ? result as Record<string, any> : {}
+}

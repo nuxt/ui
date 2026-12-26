@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Folie zur Anzeige auswählen',
-      goto: 'Gehe zu {slide}',
+      goto: 'Zu Folie {slide} wechseln',
       next: 'Weiter',
       prev: 'Zurück',
       roledescription: 'Karussell',
       slide: 'Folie'
     },
+    chatAttachment: {
+      uploading: 'Wird hochgeladen',
+      error: 'Hochladen fehlgeschlagen'
+    },
     chatMessages: {
       autoScroll: 'Nach unten scrollen'
     },
     chatPrompt: {
-      placeholder: 'Hier schreiben Sie Ihre Nachricht…'
+      placeholder: 'Schreiben Sie hier Ihre Nachricht…',
+      queue: 'Nachrichten in der Warteschlange',
+      sendNow: 'Jetzt senden',
+      edit: 'Bearbeiten',
+      remove: 'Entfernen'
     },
     chatPromptSubmit: {
       label: 'Senden',
@@ -70,7 +78,7 @@ export default defineLocale<Messages>({
     contentSearch: {
       links: 'Links',
       search: 'Ergebnisse',
-      theme: 'Thema'
+      theme: 'Design'
     },
     contentSearchButton: {
       label: 'Suchen…'
@@ -83,7 +91,7 @@ export default defineLocale<Messages>({
       search: 'Suchen…'
     },
     dashboardSearch: {
-      theme: 'Thema'
+      theme: 'Design'
     },
     dashboardSearchButton: {
       label: 'Suchen…'
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Schliessen'
     },
+    editorEmojiMenu: {
+      label: 'Emojis'
+    },
+    editorMentionMenu: {
+      label: 'Erwähnungen'
+    },
+    editorSuggestionMenu: {
+      label: 'Vorschläge'
+    },
     error: {
       clear: 'Zurück zur Startseite'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'Tag',
       dayPeriod: 'AM/PM',
+      empty: 'Leer',
       era: 'Epoche',
       hour: 'Stunde',
       minute: 'Minute',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Erste Seite',
+      label: 'Seitennavigation',
       last: 'Letzte Seite',
       next: 'Nächste Seite',
       page: 'Seite {page}',
@@ -164,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Reduzieren',
+        closeText: 'einklappen',
+        label: '{name} {text}',
         name: 'Code',
-        openText: 'Erweitern'
+        openText: 'ausklappen'
       },
       collapsible: {
-        closeText: 'Ausblenden',
+        closeText: 'ausblenden',
+        label: '{name} {text}',
         name: 'Eigenschaften',
-        openText: 'Anzeigen'
+        openText: 'anzeigen'
       },
       pre: {
         copy: 'Code in die Zwischenablage kopieren'
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Wert {index} von {total}'
     },
     stepper: {
+      announcement: 'Schritt {step} von {total}',
       label: 'Fortschritt'
     },
     table: {

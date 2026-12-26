@@ -23,6 +23,15 @@ export default {
         label: `after:content-['*'] after:ms-0.5 after:text-error`
       }
     },
+    disabled: {
+      true: {
+        label: 'cursor-not-allowed opacity-75',
+        description: 'opacity-75',
+        hint: 'opacity-75',
+        help: 'opacity-75',
+        error: 'opacity-75'
+      }
+    },
     orientation: {
       vertical: {
         container: 'mt-1'

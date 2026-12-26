@@ -31,17 +31,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'اختر الشريحة المراد عرضها',
-      goto: 'الذهاب إلى شريحة {slide}',
+      goto: 'الذهاب إلى الشريحة {slide}',
       next: 'التالي',
       prev: 'السابق',
       roledescription: 'عرض شرائح',
       slide: 'شريحة'
     },
+    chatAttachment: {
+      uploading: 'جارٍ الرفع',
+      error: 'فشل الرفع'
+    },
     chatMessages: {
       autoScroll: 'التمرير إلى الأسفل'
     },
     chatPrompt: {
-      placeholder: 'اكتب رسالتك هنا…'
+      placeholder: 'اكتب رسالتك هنا…',
+      queue: 'الرسائل في قائمة الانتظار',
+      sendNow: 'إرسال الآن',
+      edit: 'تعديل',
+      remove: 'إزالة'
     },
     chatPromptSubmit: {
       label: 'إرسال',
@@ -100,6 +108,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'إغلاق'
     },
+    editorEmojiMenu: {
+      label: 'الرموز التعبيرية'
+    },
+    editorMentionMenu: {
+      label: 'الإشارات'
+    },
+    editorSuggestionMenu: {
+      label: 'الاقتراحات'
+    },
     error: {
       clear: 'العودة إلى الصفحة الرئيسية'
     },
@@ -113,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'اليوم',
       dayPeriod: 'ص/م',
+      empty: 'فارغ',
       era: 'العصر',
       hour: 'الساعة',
       minute: 'الدقيقة',
@@ -152,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'الصفحة الأولى',
+      label: 'ترقيم الصفحات',
       last: 'الصفحة الأخيرة',
       next: 'الصفحة التالية',
       page: 'الصفحة {page}',
@@ -166,12 +185,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'طي',
-        name: 'كود',
+        label: '{text} {name}',
+        name: 'الكود',
         openText: 'توسيع'
       },
       collapsible: {
         closeText: 'إخفاء',
-        name: 'خصائص',
+        label: '{text} {name}',
+        name: 'الخصائص',
         openText: 'إظهار'
       },
       pre: {
@@ -205,6 +226,7 @@ export default defineLocale<Messages>({
       value: 'القيمة {index} من {total}'
     },
     stepper: {
+      announcement: 'الخطوة {step} من {total}',
       label: 'التقدم'
     },
     table: {

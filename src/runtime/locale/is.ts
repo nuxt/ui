@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'hringekja',
       slide: 'mynd'
     },
+    chatAttachment: {
+      uploading: 'Hleður upp',
+      error: 'Upphleðsla mistókst'
+    },
     chatMessages: {
       autoScroll: 'Skruna niður'
     },
     chatPrompt: {
-      placeholder: 'Skrifaðu skilaboðin þín hér…'
+      placeholder: 'Skrifaðu skilaboðin þín hér…',
+      queue: 'Skilaboð í biðröð',
+      sendNow: 'Senda núna',
+      edit: 'Breyta',
+      remove: 'Fjarlægja'
     },
     chatPromptSubmit: {
       label: 'Senda fyrirspurn',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Loka'
     },
+    editorEmojiMenu: {
+      label: 'Tjáknmyndir'
+    },
+    editorMentionMenu: {
+      label: 'Tilvísanir'
+    },
+    editorSuggestionMenu: {
+      label: 'Tillögur'
+    },
     error: {
       clear: 'Til baka heim'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dagur',
       dayPeriod: 'AM/PM',
+      empty: 'Tómt',
       era: 'tímabil',
       hour: 'klukkustund',
       minute: 'mínúta',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Fyrsta síða',
+      label: 'síðuskipting',
       last: 'Síðasta síða',
       next: 'Næsta síða',
       page: 'Síða {page}',
@@ -165,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Fella saman',
-        name: 'kóði',
+        label: '{text} {name}',
+        name: 'kóða',
         openText: 'Stækka'
       },
       collapsible: {
         closeText: 'Fela',
-        name: 'eiginleikar',
+        label: '{text} {name}',
+        name: 'eiginleika',
         openText: 'Sýna'
       },
       pre: {
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Gildi {index} af {total}'
     },
     stepper: {
+      announcement: 'Skref {step} af {total}',
       label: 'framvinda'
     },
     table: {

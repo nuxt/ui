@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'ຄາຣູເຊວ',
       slide: 'ສະໄລ້'
     },
+    chatAttachment: {
+      uploading: 'ກຳລັງອັບໂຫຼດ',
+      error: 'ອັບໂຫຼດບໍ່ສຳເລັດ'
+    },
     chatMessages: {
       autoScroll: 'ເລື່ອນລົງລຸ່ມສຸດ'
     },
     chatPrompt: {
-      placeholder: 'ພິມຂໍ້ຄວາມຂອງທ່ານທີ່ນີ້…'
+      placeholder: 'ພິມຂໍ້ຄວາມຂອງທ່ານທີ່ນີ້…',
+      queue: 'ຂໍ້ຄວາມທີ່ລໍຖ້າ',
+      sendNow: 'ສົ່ງດຽວນີ້',
+      edit: 'ແກ້ໄຂ',
+      remove: 'ລຶບອອກ'
     },
     chatPromptSubmit: {
       label: 'ສົ່ງຄຳສັ່ງ',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'ປິດ'
     },
+    editorEmojiMenu: {
+      label: 'ອີໂມຈິ'
+    },
+    editorMentionMenu: {
+      label: 'ການກ່າວເຖິງ'
+    },
+    editorSuggestionMenu: {
+      label: 'ຄຳແນະນຳ'
+    },
     error: {
       clear: 'ກັບໄປໜ້າຫຼັກ'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'ວັນ',
       dayPeriod: 'AM/PM',
+      empty: 'ຫວ່າງເປົ່າ',
       era: 'ສະໄໝ',
       hour: 'ຊົ່ວໂມງ',
       minute: 'ນາທີ',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'ໜ້າທຳອິດ',
+      label: 'ການແບ່ງໜ້າ',
       last: 'ໜ້າສຸດທ້າຍ',
       next: 'ໜ້າຕໍ່ໄປ',
       page: 'ໜ້າ {page}',
@@ -165,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'ຫຍໍ້',
+        label: '{text} {name}',
         name: 'ໂຄ້ດ',
         openText: 'ຂະຫຍາຍ'
       },
       collapsible: {
         closeText: 'ເຊື່ອງ',
+        label: '{text} {name}',
         name: 'ຄຸນສົມບັດ',
         openText: 'ສະແດງ'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'ຄ່າທີ {index} ຈາກ {total}'
     },
     stepper: {
+      announcement: 'ຂັ້ນຕອນທີ {step} ຈາກ {total}',
       label: 'ຄວາມຄືບໜ້າ'
     },
     table: {

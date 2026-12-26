@@ -126,7 +126,7 @@ exports[`InputTags > renders with name correctly 1`] = `
 `;
 
 exports[`InputTags > renders with neutral variant ghost correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 has-focus-visible:outline-3 md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
+"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent outline-inverted/25 has-focus-visible:outline-3 md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -134,7 +134,7 @@ exports[`InputTags > renders with neutral variant ghost correctly 1`] = `
 `;
 
 exports[`InputTags > renders with neutral variant ghost highlight correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 has-focus-visible:outline-3 ring ring-inset ring-inverted md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
+"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent outline-inverted/25 has-focus-visible:outline-3 ring ring-inset ring-inverted md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -214,7 +214,7 @@ exports[`InputTags > renders with placeholder correctly 1`] = `
 `;
 
 exports[`InputTags > renders with primary variant ghost correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 has-focus-visible:outline-3 md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
+"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent outline-primary/25 has-focus-visible:outline-3 md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -222,7 +222,7 @@ exports[`InputTags > renders with primary variant ghost correctly 1`] = `
 `;
 
 exports[`InputTags > renders with primary variant ghost highlight correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 has-focus-visible:outline-3 ring ring-inset ring-primary md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
+"<div data-slot="root" class="relative inline-flex items-center flex-wrap rounded-md transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated has-focus:bg-elevated disabled:bg-transparent outline-primary/25 has-focus-visible:outline-3 ring ring-inset ring-primary md:text-sm" dir="ltr"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" data-slot="input" class="flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->

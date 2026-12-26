@@ -80,7 +80,6 @@ export type StepperSlots<T extends StepperItem = StepperItem> = {
 <script setup lang="ts" generic="T extends StepperItem">
 import { computed } from 'vue'
 import { StepperRoot, StepperItem, StepperTrigger, StepperIndicator, StepperSeparator, StepperTitle, StepperDescription } from 'reka-ui'
-import { reactivePick } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -104,7 +103,7 @@ const modelValue = defineModel<string | number>()
 const { t } = useLocale()
 const appConfig = useAppConfig() as Stepper['AppConfig']
 
-const rootProps = useForwardProps(reactivePick(props, 'as', 'linear'))
+const rootProps = useForwardProps(props, ['as', 'linear'])
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.stepper || {}) })({
@@ -126,9 +125,23 @@ const currentStepIndex = computed({
   }
 })
 
+// Reka UI numbers steps from 1, `currentStepIndex` is the 0-based index in `items`
+const rootStep = computed({
+  get() {
+    return currentStepIndex.value + 1
+  },
+  set(value: number) {
+    currentStepIndex.value = value - 1
+  }
+})
+
 const currentStep = computed(() => props.items?.[currentStepIndex.value])
 const hasNext = computed(() => currentStepIndex.value < props.items?.length - 1)
 const hasPrev = computed(() => currentStepIndex.value > 0)
+
+function announce(step: number, total: number) {
+  return t('stepper.announcement', { step, total })
+}
 
 defineExpose({
   next() {
@@ -151,9 +164,10 @@ defineExpose({
 <template>
   <StepperRoot
     v-bind="rootProps"
-    v-model="currentStepIndex"
+    v-model="rootStep"
     :orientation="props.orientation"
     :aria-label="t('stepper.label')"
+    :announce="announce"
     data-slot="root"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
   >
@@ -161,7 +175,7 @@ defineExpose({
       <StepperItem
         v-for="(item, count) in props.items"
         :key="count"
-        :step="count"
+        :step="count + 1"
         :disabled="item.disabled || props.disabled"
         data-slot="item"
         :class="ui.item({ class: [props.ui?.item, item.ui?.item, item.class] })"

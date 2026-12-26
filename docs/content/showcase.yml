@@ -11,6 +11,8 @@ hero:
 items:
   - name: Ace
     url: https://acecompany.nl/
+  - name: MotorMarket
+    url: https://motormarket.md/ro
   - name: Annuaire TSA
     url: https://annuaire-tsa.fr/
   - name: Avelune Online
@@ -19,6 +21,10 @@ items:
     url: https://brusnika-lms.com/
     screenshotOptions:
       cookies: ['cookie-consent=accepted']
+  - name: Capacities
+    url: https://capacities.io/
+  - name: CitrusMail
+    url: https://faivelo.com/citrus-mail
   - name: Codemo
     url: https://codemo.dev/
   - name: CodeSnap
@@ -37,6 +43,12 @@ items:
     url: https://elevenspectacles.com/
   - name: Espace Asso by Benevolt
     url: https://asso.benevolt.fr/
+  - name: Faivelo
+    url: https://faivelo.com/
+    screenshotOptions:
+      cookies: ['faivelo-consent=denied']
+  - name: Fayna
+    url: https://fayna.ai/
   - name: FrameZero
     url: https://www.framezero.app/
   - name: Idlen - AI Ads
@@ -83,6 +95,8 @@ items:
     url: https://siedlung-sagematt.ch/
   - name: Shelve
     url: https://shelve.cloud/
+  - name: ShinePost
+    url: https://shine-post.com/
   - name: Sigxel
     url: https://sigxel.com/
   - name: Sirawit Jewelry
@@ -107,6 +121,10 @@ items:
     url: https://triadtrainer.vercel.app/
   - name: Uneed
     url: https://uneed.best/
+  - name: Virtual RH
+    url: https://virtualrh.fr/
+    screenshotOptions:
+      cookies: ['cookie-consent=denied']
   - name: Volta
     url: https://volta.net/
   - name: WhatsBox

@@ -14,7 +14,7 @@ export default defineLocale<Messages>({
       submit: 'Идома додан'
     },
     banner: {
-      close: 'Пӯшидан'
+      close: 'Бастан'
     },
     breadcrumb: {
       label: 'занҷираи навигатсия'
@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Слайдро барои намоиш интихоб кунед',
-      goto: 'Ба слайди {slide} гузаред',
+      goto: 'Гузаштан ба слайди {slide}',
       next: 'Баъдӣ',
       prev: 'Қаблӣ',
       roledescription: 'карусел',
       slide: 'слайд'
     },
+    chatAttachment: {
+      uploading: 'Боргузорӣ',
+      error: 'Боргузорӣ ноком шуд'
+    },
     chatMessages: {
       autoScroll: 'Ба поён ҳаракат додан'
     },
     chatPrompt: {
-      placeholder: 'Пайём ворид кунед…'
+      placeholder: 'Паём ворид кунед…',
+      queue: 'Паёмҳо дар навбат',
+      sendNow: 'Ҳозир фиристодан',
+      edit: 'Таҳрир',
+      remove: 'Хориҷ кардан'
     },
     chatPromptSubmit: {
       label: 'Фиристодан',
@@ -73,7 +81,7 @@ export default defineLocale<Messages>({
       theme: 'Мавзӯъ'
     },
     contentSearchButton: {
-      label: 'Ҷустуҷӯ'
+      label: 'Ҷустуҷӯ…'
     },
     contentToc: {
       title: 'Мундариҷа'
@@ -86,7 +94,7 @@ export default defineLocale<Messages>({
       theme: 'Мавзӯъ'
     },
     dashboardSearchButton: {
-      label: 'Ҷустуҷӯ'
+      label: 'Ҷустуҷӯ…'
     },
     dashboardSidebarCollapse: {
       collapse: 'Кам кардан',
@@ -99,11 +107,20 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Бастан'
     },
+    editorEmojiMenu: {
+      label: 'Эмодзиҳо'
+    },
+    editorMentionMenu: {
+      label: 'Зикрҳо'
+    },
+    editorSuggestionMenu: {
+      label: 'Пешниҳодҳо'
+    },
     error: {
-      clear: 'Тоза кардан'
+      clear: 'Бозгашт ба саҳифаи асосӣ'
     },
     fileUpload: {
-      removeFile: '{filename}-ро хориҷ кунед'
+      removeFile: 'Хориҷ кардани {filename}'
     },
     header: {
       close: 'Пӯшидан',
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'рӯз',
       dayPeriod: 'AM/PM',
+      empty: 'Холӣ',
       era: 'давра',
       hour: 'соат',
       minute: 'дақиқа',
@@ -121,7 +139,7 @@ export default defineLocale<Messages>({
       year: 'сол'
     },
     inputMenu: {
-      create: '"{label}" созед',
+      create: 'Сохтани "{label}"',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       trigger: 'Нишон додани имконот'
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Саҳифаи аввал',
+      label: 'саҳифабандӣ',
       last: 'Саҳифаи охирин',
       next: 'Саҳифаи баъдӣ',
       page: 'Саҳифаи {page}',
@@ -164,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Кам кардан',
-        name: 'код',
-        openText: 'Васеъ кардан'
+        closeText: 'кам кардан',
+        label: '{name} {text}',
+        name: 'Кодро',
+        openText: 'васеъ кардан'
       },
       collapsible: {
-        closeText: 'Пинҳон кардан',
-        name: 'хусусиятҳо',
-        openText: 'Намоиш додан'
+        closeText: 'пинҳон кардан',
+        label: '{name} {text}',
+        name: 'Хусусиятҳоро',
+        openText: 'намоиш додан'
       },
       pre: {
         copy: 'Нусха бардоштан'
@@ -183,10 +204,10 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Бастан',
-      toggle: 'Иваз кардан'
+      toggle: 'Кушодан/бастан'
     },
     selectMenu: {
-      create: '"{label}" созед',
+      create: 'Сохтани "{label}"',
       noData: 'Маълумот нест',
       noMatch: 'Маълумоти мувофиқ ёфт нашуд',
       search: 'Ҷустуҷӯ…'
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Қимати {index} аз {total}'
     },
     stepper: {
+      announcement: 'Қадами {step} аз {total}',
       label: 'пешрафт'
     },
     table: {

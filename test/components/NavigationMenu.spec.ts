@@ -1,4 +1,3 @@
-import { nextTick } from 'vue'
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -149,6 +148,29 @@ describe('NavigationMenu', () => {
     expect(wrapper.find('[data-slot="content"]').attributes('data-state')).toBe('open')
   })
 
+  it('keeps nested vertical sections out of `modelValue`', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'vertical',
+        valueKey: 'label',
+        modelValue: ['Parent'],
+        items: [{
+          label: 'Parent',
+          children: [
+            { label: 'Page', to: '/page' },
+            { label: 'Nested', children: [{ label: 'Child', to: '/child' }] }
+          ]
+        }]
+      }
+    })
+
+    const nested = wrapper.findAll('[data-slot="childItem"] [data-slot="link"]').find(link => link.text().includes('Nested'))
+    await nested!.trigger('click')
+
+    expect(nested!.attributes('data-state')).toBe('open')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
   it('toggles a horizontal item with `to` from its trailing area', async () => {
     const wrapper = await mountSuspended(NavigationMenu, {
       props: {
@@ -157,11 +179,12 @@ describe('NavigationMenu', () => {
       }
     })
 
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
-    wrapper.find('[data-slot="linkTrailing"]').element.dispatchEvent(event)
-    await nextTick()
+    let event: Event | undefined
+    wrapper.element.addEventListener('click', (e: Event) => event = e)
 
-    expect(event.defaultPrevented).toBe(true)
+    await wrapper.find('[data-slot="linkTrailing"]').trigger('click')
+
+    expect(event?.defaultPrevented).toBe(true)
     expect(wrapper.find('[data-slot="link"]').attributes('data-state')).toBe('open')
   })
 
