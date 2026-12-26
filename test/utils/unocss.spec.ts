@@ -108,12 +108,14 @@ describe('sources', () => {
   })
 
   it('reads the packages in `dirs` once Vite prebundles them', () => {
-    const plugin = createUnoIncludePlugin(['/app/node_modules/.pnpm/pkg@1.0.0/node_modules/pkg'])
-    plugin.configResolved({ root: '/app', cacheDir: '/app/node_modules/.vite' })
-    const reads = (source: string) => !!plugin.transform(`//#region ${source}\nexport default 'p-4'`, '/app/node_modules/.vite/deps/bundle.js?v=9a5f8b79')
+    const plugin = createUnoIncludePlugin(['/repo/app/node_modules/.pnpm/pkg@1.0.0/node_modules/pkg', '/repo/packages/linked'])
+    plugin.configResolved({ root: '/repo/app', cacheDir: '/repo/app/.cache/vite' })
+    const reads = (source: string) => !!plugin.transform(`// ${source}\nexport default 'p-4'`, '/repo/app/.cache/vite/deps/bundle.js?v=9a5f8b79')
 
     expect(reads('node_modules/.pnpm/pkg@1.0.0/node_modules/pkg/dist/index.js')).toBe(true)
+    expect(reads('../packages/linked/index.js')).toBe(true)
     expect(reads('node_modules/pkg-other/index.js')).toBe(false)
+    expect(reads('../packages/linked-other/index.js')).toBe(false)
   })
 
   it('leaves raw imports and other files as they are', () => {

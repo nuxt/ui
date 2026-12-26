@@ -143,9 +143,16 @@ const harmless = (property, tailwind, unocss) =>
   // `--un-gradient-*` ignores `variablePrefix`, and gradients don't transition their stops
   || (property.endsWith('transition-property') && tailwind?.replaceAll('--tw-', '--un-').startsWith(unocss?.replaceAll('--tw-', '--un-').split(',').slice(0, 7).join(',')))
 
-// The parts of a selector, whatever their order and the `:is()` around them
-const parts = value => (value.replace(/:(?:is|where)(?=\()/g, '').match(/\[[^\]]*\]|[.:][\w\\/-]+|&|~/g) ?? []).sort().join(' ')
+// The parts of a selector, whatever their order and the `:is()` around them. `:has()` stays
+// as it is, and `>` and `+` stay with what follows them.
+const parts = value => (value.replace(/:(?:is|where)(?=\()/g, '').match(/:has\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[>+]\s*[^\s()]+|\[[^\]]*\]|[.:][\w\\/-]+|&|~/g) ?? []).sort().join(' ')
 const reordered = (tailwind, unocss) => parts(tailwind) === parts(unocss)
+
+const EMOJI_FONTS = '"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"'
+const SYSTEM_FONTS = {
+  tailwind: `-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif,${EMOJI_FONTS}`,
+  unocss: `ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,${EMOJI_FONTS}`
+}
 
 // Differences read one by one that render the same, and why: the classes, then the values and
 // the selectors that can differ. Anything else about these classes still fails.
@@ -168,8 +175,8 @@ const known = [
   { classes: /duration-0$/, values: /^--tw-duration: 0ms → 0s$/ },
   // Each step of the keyframes has its own timing function
   { classes: /animate-bounce$/, values: /^animation-timing-function: ease → linear$/ },
-  // The default stack of system fonts, in another order
-  { classes: /^font-(?:heading|sans)$/, values: /^font-family: [^→]+sans-serif[^→]+ → [^→]+sans-serif[^→]+$/ },
+  // The default stack of each engine, both start with the font of the system
+  { classes: /^font-(?:heading|sans)$/, values: new RegExp(`^font-family: ${SYSTEM_FONTS.tailwind} → ${SYSTEM_FONTS.unocss}$`) },
   { classes: /shadow-none$/, values: /^--tw-shadow: 0 0 #0000 → 0 0 #0_0_0_0$/ },
   { classes: /^ring-white$/, values: /^--tw-ring-color: #fff → #43_43_43_43$/ },
   // Tailwind CSS writes `scale` with the value, `presetWind4` through its variables

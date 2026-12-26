@@ -1,5 +1,5 @@
 import { consola } from 'consola'
-import { normalize } from 'pathe'
+import { normalize, relative } from 'pathe'
 
 /**
  * The defaults of the UnoCSS Vite plugin we register: an app's `uno.config.ts`
@@ -22,19 +22,10 @@ export async function getUnoDefaults(): Promise<Record<string, any>> {
  */
 export function createUnoIncludePlugin(dirs: string[] | ((root: string) => string[])) {
   const included = new Set<string>()
-  const packages = new Set<string>()
+  // How a prebundled file names its sources, `// ../packages/ui/index.js`
+  const sources = new Set<string>()
   let cacheDir: string | undefined
-  const include = (dirs: string[]) => {
-    for (const dir of dirs) {
-      const path = `${normalize(dir).replace(/\/$/, '')}/`
-      included.add(path)
-      // The path a prebundled file names its sources with, without the store of the package manager
-      const index = path.lastIndexOf('/node_modules/')
-      if (index !== -1) {
-        packages.add(path.slice(index + 1))
-      }
-    }
-  }
+  const include = (dirs: string[]) => dirs.forEach(dir => included.add(`${normalize(dir).replace(/\/$/, '')}/`))
   if (Array.isArray(dirs)) {
     include(dirs)
   }
@@ -46,6 +37,11 @@ export function createUnoIncludePlugin(dirs: string[] | ((root: string) => strin
       cacheDir = config.cacheDir && `${normalize(config.cacheDir)}/`
       if (!Array.isArray(dirs)) {
         include(dirs(config.root))
+      }
+      for (const dir of included) {
+        // Without the store of the package manager, or from the root for a linked package
+        const index = dir.lastIndexOf('/node_modules/')
+        sources.add(index === -1 ? ` ${relative(normalize(config.root), dir)}/` : dir.slice(index + 1))
       }
     },
     transform(code: string, id: string) {
@@ -59,7 +55,7 @@ export function createUnoIncludePlugin(dirs: string[] | ((root: string) => strin
 
       // In dev, Vite serves the packages it prebundles from its cache
       const read = cacheDir && path.startsWith(cacheDir)
-        ? [...packages].some(name => code.includes(name))
+        ? [...sources].some(source => code.includes(source))
         : !path.includes('/node_modules/') || [...included].some(dir => path.startsWith(dir))
       if (read) {
         return { code: `${code}\n${extension === '.vue' ? '<!-- @unocss-include -->' : '// @unocss-include'}\n`, map: null }
