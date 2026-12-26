@@ -14,6 +14,7 @@ import { getClientBundleIcons } from './utils/icons'
 import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
+import { getUnoDefaults } from './utils/unocss'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import { name, version } from '../package.json'
 
@@ -40,6 +41,15 @@ export interface ModuleOptions {
    * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#colormode
    */
   colorMode?: boolean
+
+  /**
+   * The engine that generates the CSS of your app and of Nuxt UI
+   * - `tailwindcss`: import `tailwindcss` and `@nuxt/ui` in your stylesheet
+   * - `unocss`: install `unocss` and drop both imports. Configure it in `uno.config.ts`
+   *   with `presetNuxtUI` from `@nuxt/ui/unocss`
+   * @defaultValue `tailwindcss`
+   */
+  css?: 'tailwindcss' | 'unocss'
 
   /**
    * The prefix of your Tailwind CSS import, `@import "tailwindcss" prefix(tw)`,
@@ -142,12 +152,21 @@ export default defineNuxtModule<ModuleOptions>({
 
     nuxt.options.ui = options
 
+    const isUno = options.css === 'unocss'
+    if (isUno) {
+      // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
+      options.componentDetection = false
+      options.tailwindPrefix = undefined
+    }
+
     nuxt.options.alias['#ui'] = resolve('./runtime')
 
     // Read the prefix off the app's `@import "tailwindcss" prefix(...)`, so it's set in one place
     const stylesheets = await Promise.all(nuxt.options.css.filter(entry => typeof entry === 'string').map(entry => resolvePath(entry)))
     const tailwind = await findTailwindPrefix(stylesheets)
-    if (tailwind) {
+    if (tailwind && isUno) {
+      logger.warn(`Nuxt UI \`css\` is \`unocss\` but \`${relative(nuxt.options.rootDir, tailwind.path)}\` imports Tailwind CSS: remove the \`tailwindcss\` and \`@nuxt/ui\` imports, UnoCSS brings both.`)
+    } else if (tailwind) {
       if (!options.tailwindPrefix) {
         options.tailwindPrefix = tailwind.prefix ?? undefined
       } else if (options.tailwindPrefix !== tailwind.prefix) {
@@ -196,13 +215,27 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.tailwindPrefix ? options.tailwindPrefix + ':' : ''}isolate`].filter(Boolean).join(' ')
 
-    nuxt.hook('vite:extend', async ({ config }) => {
-      const plugin = await import('@tailwindcss/vite').then(r => r.default)
-      config.plugins ||= []
-      config.plugins.push(plugin())
-    })
-    if (nuxt.options.builder !== '@nuxt/vite-builder') {
-      nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
+    if (isUno) {
+      // UnoCSS writes its CSS once every module is known, too late for Nuxt to inline it
+      nuxt.options.features.inlineStyles = false
+      addPluginTemplate({
+        filename: 'ui-unocss.mjs',
+        getContents: () => `import 'uno.css'\nexport default () => {}\n`
+      })
+      nuxt.hook('vite:extend', async ({ config }) => {
+        const plugin = await import('unocss/vite').then(r => r.default)
+        config.plugins ||= []
+        config.plugins.push(...plugin(await getUnoDefaults(resolve('./runtime'))))
+      })
+    } else {
+      nuxt.hook('vite:extend', async ({ config }) => {
+        const plugin = await import('@tailwindcss/vite').then(r => r.default)
+        config.plugins ||= []
+        config.plugins.push(plugin())
+      })
+      if (nuxt.options.builder !== '@nuxt/vite-builder') {
+        nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
+      }
     }
 
     addBuildPlugin(createUnplugin(() => OptionalDepsPlugin(resolve('./runtime'))))
@@ -267,7 +300,7 @@ export default defineNuxtPlugin({
       )
     )
 
-    if (options.eslint !== false) {
+    if (options.eslint !== false && !isUno) {
       const eslintOptions = typeof options.eslint === 'object' ? options.eslint : {}
       const hasPlugin = hasNuxtModule('@nuxt/eslint') && !!await tryResolveModule('eslint-plugin-better-tailwindcss', directoryToURL(nuxt.options.rootDir))
       if (!hasPlugin) {

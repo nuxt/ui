@@ -25,6 +25,10 @@
       "types": "./dist/colors.d.mts",
       "import": "./dist/colors.mjs"
     },
+    "./unocss": {
+      "types": "./dist/unocss.d.mts",
+      "import": "./dist/unocss.mjs"
+    },
     "./unplugin": {
       "types": "./dist/unplugin.d.mts",
       "import": "./dist/unplugin.mjs"
@@ -71,6 +75,9 @@
     "*": {
       ".": [
         "./dist/module.d.mts"
+      ],
+      "unocss": [
+        "./dist/unocss.d.mts"
       ],
       "unplugin": [
         "./dist/unplugin.d.mts"
@@ -226,6 +233,7 @@
     "jiti": "catalog:",
     "nuxt": "catalog:",
     "unbuild": "catalog:",
+    "unocss": "catalog:",
     "vitest": "catalog:",
     "vitest-axe": "catalog:",
     "vitest-environment-nuxt": "catalog:",
@@ -260,6 +268,7 @@
     "superstruct": "^2",
     "tailwindcss": "^4.2",
     "typescript": "^5.6.3 || ^6 || ^7",
+    "unocss": "^66.15.0",
     "valibot": "^1",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0 || ^5",
@@ -267,6 +276,9 @@
     "zod": "^3.24.0 || ^4"
   },
   "peerDependenciesMeta": {
+    "unocss": {
+      "optional": true
+    },
     "@inertiajs/vue3": {
       "optional": true
     },

@@ -1,0 +1,215 @@
+// Generates every class of the library with Tailwind CSS and with UnoCSS, and
+// compares what each does in Chromium: conditions, selector and computed values.
+// A class UnoCSS reads but writes wrong shows up here, where a coverage list misses it.
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createJiti } from 'jiti'
+import { glob } from 'tinyglobby'
+import { cn } from 'cn'
+import { createGenerator, toEscapedSelector } from 'unocss'
+import { __unstable__loadDesignSystem, compile } from 'tailwindcss'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const require = createRequire(import.meta.url)
+const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright')
+const jiti = createJiti(import.meta.url)
+const { presetNuxtUI } = await jiti.import('../src/runtime/css/unocss.ts')
+
+const css = resolve(root, 'src/runtime/css')
+const entry = `@import "tailwindcss" theme(static);\n@import "${css}/index.css";`
+const loadStylesheet = async (id, base) => {
+  const path = id === 'tailwindcss' ? require.resolve('tailwindcss/index.css') : resolve(base, id)
+  return { path, base: dirname(path), content: id.startsWith('#build') ? '' : readFileSync(path, 'utf8') }
+}
+const options = { base: root, loadStylesheet, loadModule: async () => ({ base: root, module: () => {} }) }
+
+const files = await glob('src/runtime/{components,theme,vue}/**/*.{vue,ts}', { cwd: root, absolute: true })
+// Without the safelist, which would come with every class
+const uno = await createGenerator({ presets: presetNuxtUI().map(preset => ({ ...preset, safelist: [] })) })
+const candidates = new Set()
+for (const file of files) {
+  for (const word of readFileSync(file, 'utf8').split(/[\s'"`;]+/)) candidates.add(word.replace(/^[({]+|[,)}]+$/g, '')).add(word)
+}
+const design = await __unstable__loadDesignSystem(entry, options)
+const list = [...candidates].filter(Boolean)
+const tailwind = Object.fromEntries(design.candidatesToCss(list).flatMap((rule, i) => rule ? [[list[i], rule]] : []))
+const classes = Object.keys(tailwind)
+
+const base = { tailwind: (await compile(entry, options)).build(classes), unocss: (await uno.generate(new Set(classes))).getLayers(['properties', 'theme', 'base']) }
+const pairs = []
+const missing = []
+for (const name of classes) {
+  const { css, matched } = await uno.generate(new Set([name]), { preflights: false })
+  if (matched.size) pairs.push([name, tailwind[name], css])
+  else missing.push(name)
+}
+
+const browser = await chromium.launch()
+const read = async (base, rules) => {
+  const page = await browser.newPage()
+  await page.setContent(`<style>${base}</style><div id="parent"><div id="probe"></div></div>`)
+  const result = await page.evaluate((rules) => {
+    const probe = document.getElementById('probe')
+    // A variable a component sets on a parent: without a value, both sides are invalid and look equal
+    const root = getComputedStyle(document.documentElement)
+    for (const [, name] of rules.flatMap(rule => [...rule[0].matchAll(/var\((--ui-(?:control|field)-[\w-]+)/g), ...rule[0].matchAll(/\((--ui-(?:control|field)-[\w-]+)/g)])) {
+      if (!root.getPropertyValue(name)) probe.parentElement.style.setProperty(name, '7px')
+    }
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
+    const COLOR = /(?:oklch|oklab|color|rgba?|lab|hsla?|color-mix)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g
+    const memo = {}
+    // The same condition or selector, written another way
+    const condition = value => value.replace(/\(min-width: ([^)]+)\)/, '(width >= $1)').replace(/\(max-width: calc\(([^)]+) - 0\.1px\)\)/, '(width < $1)')
+    const select = (value) => {
+      let previous
+      do {
+        previous = value
+        value = value.replace(/:is\(&\)/g, '&').replace(/:where\(&\)/g, '&').replace(/^&:is\((.+) \*\)$/, ':is($1 &)').replace(/^(&(?:[^\s:]|:(?!is\(:where\())*):is\((:where\(\.(?:group|peer).+?) \*\)$/, ':is($2 $1)').replace(/:has\(:is\((.+)\)\)$/, ':has($1)').replace(/:is\(& \*\):is\((.+)\)$/, ':is(& *)$1')
+      } while (value !== previous)
+      return value
+    }
+    const color = value => memo[value] ??= CSS.supports('color', value) ? (canvas.clearRect(0, 0, 1, 1), canvas.fillStyle = value, canvas.fillRect(0, 0, 1, 1), `#${[...canvas.getImageData(0, 0, 1, 1).data].map(x => Math.round(x / 6)).join('_')}`) : value
+    const clean = value => value.replace(COLOR, color).replace(/-?\d*\.\d+/g, n => String(+(+n).toFixed(1))).replace(/\s*([,()/*])\s*/g, '$1').replace(/\s+/g, ' ').replace(/currentColor/g, 'currentcolor').trim()
+    return rules.map(([name, css]) => {
+      const style = document.head.appendChild(document.createElement('style'))
+      style.textContent = css
+      const escaped = `.${CSS.escape(name)}`
+      const found = {}
+      const raw = {}
+      const walk = (list, conditions, selector) => {
+        for (const rule of list) {
+          if (rule instanceof CSSPropertyRule || rule instanceof CSSKeyframesRule || rule instanceof CSSLayerStatementRule) continue
+          let next = conditions
+          let current = selector
+          if (rule.selectorText) {
+            const own = rule.selectorText.replaceAll(escaped, '&')
+            current = selector ? own.includes('&') ? own.replaceAll('&', selector) : `${selector} ${own}` : own
+          } else if (rule.conditionText !== undefined) next = [...conditions, `${rule.constructor.name.slice(3, -4)} ${rule.conditionText}`]
+          if (rule.style?.length) {
+            probe.style.cssText = rule.style.cssText
+            const computed = getComputedStyle(probe)
+            const key = [...next.filter(c => !/^Supports \(color: color-mix/.test(c)).map(condition).sort(), select(current)].join(' | ')
+            for (const property of rule.style) {
+              (raw[key] ??= {})[property] = rule.style.getPropertyValue(property).trim()
+              let value = computed.getPropertyValue(property).trim()
+              // A variable keeps its text: resolve the ones holding a length, `calc(1/2 * 100%)` or `50%`
+              if (property.startsWith('--') && value && CSS.supports('margin-left', value)) {
+                probe.style.setProperty('margin-left', value)
+                value = computed.marginLeft
+                probe.style.cssText = rule.style.cssText
+              }
+              (found[key] ??= {})[property] = clean(value) + (rule.style.getPropertyPriority(property) ? '!' : '')
+            }
+            probe.style.cssText = ''
+          }
+          if (rule.cssRules?.length) walk(rule.cssRules, next, current)
+        }
+      }
+      walk(style.sheet.cssRules, [], '')
+      style.remove()
+      return { found, raw }
+    })
+  }, rules)
+  await page.close()
+  return result
+}
+const [readA, readB] = await Promise.all([read(base.tailwind, pairs.map(p => [p[0], p[1]])), read(base.unocss, pairs.map(p => [p[0], p[2]]))])
+await browser.close()
+const [a, b] = [readA, readB].map(list => list.map(item => item.found))
+const raw = Object.fromEntries(pairs.map(([name], i) => [name, { tailwind: readA[i].raw, unocss: readB[i].raw }]))
+
+// The same result reached another way
+const harmless = (property, tailwind, unocss) =>
+  // Already `solid` from the reset, or read by utilities `presetWind4` writes in full
+  (/border-[\w-]+-style$|--tw-(?:scale-z|font-weight|outline-style)$/.test(property) && (!unocss || !tailwind))
+  // Spelled `clip` in one and `clip-path` in the other
+  || /^clip(?:-path)?$/.test(property)
+  // `--un-gradient-*` ignores `variablePrefix`, and gradients don't transition their stops
+  || (property.endsWith('transition-property') && tailwind?.replaceAll('--tw-', '--un-').startsWith(unocss?.replaceAll('--tw-', '--un-').split(',').slice(0, 7).join(',')))
+
+// Differences read one by one that render the same, and why
+const known = [
+  [/bg-linear-to-/, '`presetWind4` writes one gradient, Tailwind CSS a second one behind `@supports`'],
+  [/marker:|selection:/, '`presetWind4` leaves out the old `::-webkit-details-marker`, and joins the selectors'],
+  [/peer-(?:not-)?data-.*peer-/, 'Chained peers are siblings in any order'],
+  [/^group-has-/, 'One more class of specificity on the group'],
+  [/^rtl:group-active:|not-group-data-|^dark:\*\*:|scroll-shadow-x$/, 'The same conditions in another order'],
+  [/transition-none$|duration-0$|animate-bounce$|^font-heading$|shadow-none$|^ring-white$|^(?:lg:)?scale-\[|^lg:divide-x$|^font-sans$/, 'The same value spelled another way, or a default the reset sets']
+]
+
+const selectors = []
+const values = []
+pairs.forEach(([name], i) => {
+  if (known.some(([pattern]) => pattern.test(name))) return
+  const [ka, kb] = [Object.keys(a[i]), Object.keys(b[i])]
+  if (ka.sort().join('\n') !== kb.sort().join('\n')) selectors.push([name, ka.filter(k => !kb.includes(k)), kb.filter(k => !ka.includes(k))])
+  const flat = (r, other) => Object.fromEntries(Object.entries(r).flatMap(([key, style]) => Object.entries(style).map(([p, v]) => [Object.keys(r).length > 1 && key in other ? `${key} { ${p}` : p, v])))
+  const [va, vb] = [flat(a[i], b[i]), flat(b[i], a[i])]
+  const diff = [...new Set([...Object.keys(va), ...Object.keys(vb)])].filter(p => va[p] !== vb[p] && !harmless(p, va[p], vb[p]))
+  if (diff.length) values.push([name, diff.map(p => `${p}: ${va[p]} → ${vb[p]}`)])
+})
+// Two classes of a slot that set the same property: the same one has to win in both.
+// Compares specificity first, then the order of the rules in the stylesheet.
+const themes = [await jiti.import('../src/runtime/theme/index.ts'), await jiti.import('../src/runtime/theme/prose/index.ts')].flatMap(m => Object.entries(m)).filter(([, theme]) => theme?.slots)
+const all = (await uno.generate(new Set(classes), { preflights: false })).css
+const rank = {
+  tailwind: Object.fromEntries(design.getClassOrder(classes)),
+  unocss: Object.fromEntries(classes.map((name) => {
+    const selector = toEscapedSelector(name)
+    let index = all.indexOf(selector)
+    while (index !== -1 && /[\w\\-]/.test(all[index + selector.length] ?? '')) index = all.indexOf(selector, index + 1)
+    return [name, index]
+  }))
+}
+const specificity = (key) => {
+  let selector = key.split(' | ').at(-1)
+  for (let start = selector.indexOf(':where('); start !== -1; start = selector.indexOf(':where(')) {
+    let end = start + 7
+    for (let depth = 1; depth; end++) depth += selector[end] === '(' ? 1 : selector[end] === ')' ? -1 : 0
+    selector = selector.slice(0, start) + selector.slice(end)
+  }
+  // Classes, attributes and pseudo-classes, then types and pseudo-elements
+  const bare = selector.replace(/\[[^\]]*\]/g, '[]')
+  return (bare.match(/&|\.[a-z]|\[|(?<!:):(?!is\(|not\(|has\()[a-z]/g) ?? []).length + (bare.match(/(?<![\w:.&-])[a-z][a-z0-9]*(?![\w(-])/g) ?? []).length / 100
+}
+// What the rule styles: the element itself, a pseudo-element or a descendant
+const target = key => key.split(' | ').at(-1).replace(/:is\((?:[^()]|\((?:[^()]|\([^()]*\))*\))* &\)/g, '&').replace(/&(?:\[[^\]]*\]|:[\w-]+(?:\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?)*/g, '&')
+const info = Object.fromEntries(pairs.map(([name], i) => [name, { tailwind: a[i], unocss: b[i] }]))
+const winner = (engine, x, y) => {
+  const [rx, ry] = [Object.entries(info[x][engine]), Object.entries(info[y][engine])]
+  const results = new Set()
+  for (const [kx, sx] of rx) for (const [ky, sy] of ry) {
+    if (target(kx) !== target(ky)) continue
+    const shared = Object.keys(sx).filter(p => !p.startsWith('--tw-') && p in sy && sx[p] !== sy[p])
+    // Both write a composition of variables, or the winner reads the variable the other sets
+    const [wx, wy] = [raw[x][engine][kx], raw[y][engine][ky]]
+    const reads = (property, one, other) => Object.keys(other).some(name => name.startsWith('--tw-') && one[property].startsWith(`var(${name}`))
+    for (const property of shared.filter(p => wx[p] !== wy[p] && !reads(p, wx, wy) && !reads(p, wy, wx))) {
+      const important = sx[property].endsWith('!') - sy[property].endsWith('!')
+      results.add(`${property}: ${(important || specificity(kx) - specificity(ky) || (rank[engine][x] > rank[engine][y] ? 1 : -1)) > 0 ? x : y}`)
+    }
+  }
+  return [...results].sort()
+}
+const order = new Map()
+for (const [component, theme] of themes) {
+  for (const slot of Object.keys(theme.slots)) {
+    const split = value => typeof value === 'string' ? value.split(/\s+/).filter(Boolean) : Array.isArray(value) ? value.flatMap(split) : []
+    const entries = [...split(theme.slots[slot]).map(name => [name])]
+    for (const [variant, values] of Object.entries(theme.variants ?? {})) for (const [value, slots] of Object.entries(values ?? {})) entries.push(...split(slots?.[slot]).map(name => [name, variant, value]))
+    for (const compound of [theme.compoundVariants ?? []].flat(Infinity)) entries.push(...split(compound.class?.[slot]).map(name => [name]))
+    for (const [i, [x, vx, valueX]] of entries.entries()) for (const [y, vy, valueY] of entries.slice(i + 1)) {
+      if (x === y || !info[x] || !info[y] || (vx && vx === vy && valueX !== valueY) || order.has(`${x} ${y}`)) continue
+      const tailwindWinner = winner('tailwind', x, y)
+      if (!tailwindWinner.length || cn(x, y).split(' ').length < 2) continue
+      const unocssWinner = winner('unocss', x, y).filter(w => !tailwindWinner.includes(w) && tailwindWinner.some(t => t.split(': ')[0] === w.split(': ')[0]))
+      if (unocssWinner.length) order.set(`${x} ${y}`, [`${component}.${slot}`, x, y, unocssWinner])
+    }
+  }
+}
+console.log(`${order.size} pairs of classes with another winner`)
+console.log(`${classes.length} classes, ${classes.filter(name => known.some(([pattern]) => pattern.test(name))).length} known, ${missing.length} missing, ${values.length} with other values, ${selectors.length} with another selector`)
+if (process.argv.includes('--json')) (await import('node:fs')).writeFileSync(process.argv.at(-1), JSON.stringify({ missing, values, selectors, order: [...order.values()] }, null, 1))
+process.exitCode = missing.length || values.length || selectors.length || order.size ? 1 : 0

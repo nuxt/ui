@@ -14,6 +14,7 @@ export const defaultOptions = {
   prefix: 'U',
   fonts: true,
   colorMode: true,
+  css: 'tailwindcss' as 'tailwindcss' | 'unocss',
   tailwindPrefix: undefined,
   componentDetection: true,
   eslint: undefined

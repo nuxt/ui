@@ -1,3 +1,6 @@
+// `UI_CSS=unocss pnpm run dev` runs the playground on UnoCSS
+const css = process.env.UI_CSS === 'unocss' ? 'unocss' : 'tailwindcss'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui'
@@ -7,12 +10,16 @@ export default defineNuxtConfig({
     enabled: true
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [css === 'unocss' ? '~/assets/css/unocss.css' : '~/assets/css/main.css'],
 
   content: {
     experimental: {
       sqliteConnector: 'native'
     }
+  },
+
+  ui: {
+    css
   },
 
   routeRules: {

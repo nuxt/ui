@@ -110,7 +110,13 @@ export const runtimeDir = normalize(fileURLToPath(new URL('./runtime', import.me
 export const runtimeUrl = pathToFileURL(`${runtimeDir}/`).href
 
 export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options = {}, meta) => {
-  const options = defu(_options, { fonts: false }, defaultOptions)
+  const options = defu(_options, { fonts: false }, defaultOptions) as NuxtUIOptions & typeof defaultOptions
+  const isUno = options.css === 'unocss'
+  if (isUno) {
+    // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
+    options.componentDetection = false
+    options.tailwindPrefix = undefined
+  }
 
   // `clientBundle` is a build-time concern, so keep it out of the runtime app config.
   const { clientBundle, ...icon } = options.icon || {}
@@ -122,7 +128,8 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
     OptionalDepsPlugin(runtimeDir),
     ComponentImportPlugin(options, meta),
     AutoImportPlugin(options, meta),
-    tailwind(),
+    // `@nuxt/ui/vite` adds the UnoCSS one
+    ...isUno ? [] : [tailwind()],
     IconsPlugin(options, appConfig),
     PluginsPlugin(options),
     TemplatePlugin(options, appConfig, runtimeDir),

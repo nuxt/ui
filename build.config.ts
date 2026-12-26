@@ -9,6 +9,8 @@ export default defineBuildConfig({
     './src/eslint',
     // Tailwind CSS plugin for colors
     './src/colors',
+    // UnoCSS preset, for apps that swap Tailwind CSS
+    './src/unocss',
     // `nuxt-ui migrate`, the v4 to v5 codemod
     './src/cli'
   ],
@@ -25,5 +27,5 @@ export default defineBuildConfig({
       options.esbuild = { ...options.esbuild, charset: 'utf8' }
     }
   },
-  externals: ['#build/ui', 'vite', 'eslint', 'eslint-plugin-better-tailwindcss']
+  externals: ['#build/ui', 'vite', 'eslint', 'eslint-plugin-better-tailwindcss', 'unocss', 'unocss/vite', 'unocss/preset-wind4']
 })

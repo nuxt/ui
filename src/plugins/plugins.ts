@@ -30,7 +30,7 @@ export default function PluginsPlugin(options: NuxtUIOptions) {
     },
     loadInclude: id => id === 'virtual:nuxt-ui-plugins',
     load() {
-      return `
+      return `${options.css === 'unocss' ? 'import \'virtual:uno.css\'' : ''}
         ${plugins.map(p => `import ${genSafeVariableName(p)} from "${p}"`).join('\n')}
 
 export default {
