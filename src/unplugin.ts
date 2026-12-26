@@ -118,7 +118,6 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
   if (isUno) {
     // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
     options.componentDetection = false
-    options.tailwindPrefix = undefined
   }
 
   // `clientBundle` is a build-time concern, so keep it out of the runtime app config.

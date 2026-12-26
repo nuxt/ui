@@ -13,5 +13,9 @@ export default function NuxtUIVitePlugin(options?: NuxtUIOptions): VitePlugin {
     return plugin
   }
   // Vite awaits the promise
-  return [plugin, createUnoPlugins(root => [runtimeDir, ...resolveExtraScanDirs(options.root || root, options.scanPackages)])] as unknown as VitePlugin
+  return [plugin, createUnoPlugins({
+    runtimeDir,
+    packages: root => resolveExtraScanDirs(options.root || root, options.scanPackages),
+    prefix: options.tailwindPrefix
+  })] as unknown as VitePlugin
 }

@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { consola } from 'consola'
 import { createJiti } from 'jiti'
-import { join, normalize } from 'pathe'
+import { dirname, join, normalize } from 'pathe'
 import { createGenerator } from 'unocss'
 import { describe, it, expect, vi } from 'vitest'
 import type { PresetNuxtUIOptions } from '../../src/runtime/css/unocss'
@@ -9,7 +11,7 @@ import type { PresetNuxtUIOptions } from '../../src/runtime/css/unocss'
 // The preset reads the stylesheets next to it, so it has to load from its own file
 const jiti = createJiti(join(process.cwd(), 'test/utils/'))
 const { parseTokens, presetNuxtUI, resolveFunctions, unwrapLayer } = await jiti.import<typeof import('../../src/runtime/css/unocss')>('../../src/runtime/css/unocss.ts')
-const { createUnoIncludePlugin, createUnoVariablesPlugin } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
+const { applyUnoPrefix, createUnoIncludePlugin, createUnoPackagesPlugin, createUnoVariablesPlugin } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
 const { default: ui } = await jiti.import<typeof import('../../src/vite')>('../../src/vite.ts')
 
 // `pnpm run test:css` compares every class of the library with Tailwind CSS, these cover the rest
@@ -107,37 +109,67 @@ describe('sources', () => {
     expect(reads('/app/node_modules/other/index.js?v=9a5f8b79')).toBe(false)
   })
 
-  it('reads the packages in `dirs` once Vite prebundles them', () => {
-    const plugin = createUnoIncludePlugin(['/repo/app/node_modules/.pnpm/pkg@1.0.0/node_modules/pkg', '/repo/packages/linked'])
-    plugin.configResolved({ root: '/repo/app', cacheDir: '/repo/app/.cache/vite' })
-    const reads = (source: string) => !!plugin.transform(`// ${source}\nexport default 'p-4'`, '/repo/app/.cache/vite/deps/bundle.js?v=9a5f8b79')
-
-    expect(reads('node_modules/.pnpm/pkg@1.0.0/node_modules/pkg/dist/index.js')).toBe(true)
-    expect(reads('../packages/linked/index.js')).toBe(true)
-    expect(reads('node_modules/pkg-other/index.js')).toBe(false)
-    expect(reads('../packages/linked-other/index.js')).toBe(false)
-  })
-
-  it('reads a linked package named from the working directory', () => {
-    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/repo')
-    const plugin = createUnoIncludePlugin(['/repo/packages/linked'])
-    plugin.configResolved({ root: '/repo/src/renderer', cacheDir: '/repo/.cache/vite' })
-    cwd.mockRestore()
-
-    expect(plugin.transform(`// packages/linked/index.js\nexport default 'p-4'`, '/repo/.cache/vite/deps/linked.js')).toBeDefined()
-  })
-
-  it('leaves prebundled files alone when the app directory is the root', () => {
-    const plugin = createUnoIncludePlugin(['/app'])
-    plugin.configResolved({ root: '/app', cacheDir: '/app/.cache/vite' })
-
-    expect(plugin.transform(`// node_modules/pkg/index.js\n  // A comment\nexport default 1 / 2`, '/app/.cache/vite/deps/pkg.js')).toBeUndefined()
-  })
-
   it('leaves raw imports and other files as they are', () => {
     expect(reads('/app/pages/index.vue?raw')).toBe(false)
     expect(reads('/app/content/index.md')).toBe(false)
     expect(plugin.transform('<template />', '/app/index.vue')?.code).toBe('<template />\n<!-- @unocss-include -->\n')
+  })
+})
+
+describe('prefix', () => {
+  const generatePrefixed = async (code: string, id?: string) => {
+    const uno = await createGenerator({ presets: presetNuxtUI(), shortcuts: { btn: 'p-4 hover:p-2' } })
+    applyUnoPrefix(uno.config, 'tw', id => id.startsWith(runtime))
+    return (await uno.generate(code, { id, preflights: true })).css
+  }
+
+  it('only reads the classes with the prefix', async () => {
+    const css = await generatePrefixed('tw:text-muted tw:hover:p-1 tw:btn p-3 hover:p-5')
+
+    expect(css).toContain('.tw\\:text-muted{')
+    expect(css).toContain('.tw\\:hover\\:p-1:hover{')
+    expect(css).toContain('.tw\\:btn{')
+    expect(css).toContain('.tw\\:btn:hover{')
+    expect(css).not.toMatch(/\.(?:p-3|hover\\:p-5)/)
+  })
+
+  it('adds it to the classes of our components', async () => {
+    const css = await generatePrefixed(`const base = 'text-muted hover:p-1'`, `${runtime}/theme/button.ts`)
+
+    expect(css).toContain('.tw\\:text-muted{')
+    expect(css).toContain('.tw\\:hover\\:p-1:hover{')
+  })
+
+  it('adds it to the markers and the color scopes, not to the classes a variant names', async () => {
+    const css = await generatePrefixed('tw:group-hover:p-1 tw:peer-disabled/name:p-2 tw:[.group_&]:p-3 tw:text-(--ui-accent)')
+
+    expect(css).toContain(':where(.tw\\:group):hover')
+    expect(css).toContain('.tw\\:peer\\/name:disabled~')
+    expect(css).toContain('\n.group .tw')
+    expect(css).toContain('.tw\\:\\[--ui-accent\\:var\\(--ui-primary\\)\\]')
+    expect(css).not.toContain('.\\[--ui-accent')
+  })
+
+  it('still reads the palette shades of the stylesheets', async () => {
+    expect(await generatePrefixed('var(--color-teal-500')).toMatch(/--colors?-teal-500:/)
+  })
+})
+
+describe('packages', () => {
+  it('reads the files of the packages, not the ones they install', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'nuxt-ui-unocss-'))
+    for (const file of ['dist/index.mjs', 'Card.vue', 'dist/index.d.mts', 'node_modules/other/index.js', 'README.md']) {
+      await mkdir(dirname(join(root, 'pkg', file)), { recursive: true })
+      await writeFile(join(root, 'pkg', file), file)
+    }
+    const extract = vi.fn(async (_code: string, _id?: string) => {})
+    const context = { ready: Promise.resolve(), uno: { config: { presets: [] } }, extract }
+
+    await createUnoPackagesPlugin(context, root => [join(root, 'pkg')]).configResolved({ root })
+    await createUnoPackagesPlugin(context, () => []).configResolved({ root })
+    await rm(root, { recursive: true })
+
+    expect(extract.mock.calls.map(([code]) => code).sort()).toEqual(['Card.vue', 'dist/index.mjs'])
   })
 })
 

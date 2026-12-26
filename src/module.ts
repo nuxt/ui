@@ -160,7 +160,6 @@ export default defineNuxtModule<ModuleOptions>({
     if (isUno) {
       // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
       options.componentDetection = false
-      options.tailwindPrefix = undefined
     }
 
     nuxt.options.alias['#ui'] = resolve('./runtime')
@@ -233,11 +232,12 @@ export default defineNuxtModule<ModuleOptions>({
       })
       nuxt.hook('vite:extend', async ({ config }) => {
         config.plugins ||= []
-        config.plugins.push(...await createUnoPlugins([
-          resolve('./runtime'),
-          ...getLayerDirectories(nuxt).map(layer => layer.app),
-          ...resolveExtraScanDirs(nuxt.options.rootDir, options.scanPackages)
-        ]))
+        config.plugins.push(...await createUnoPlugins({
+          runtimeDir: resolve('./runtime'),
+          dirs: getLayerDirectories(nuxt).map(layer => layer.app),
+          packages: () => resolveExtraScanDirs(nuxt.options.rootDir, options.scanPackages),
+          prefix: options.tailwindPrefix
+        }))
       })
     } else {
       nuxt.hook('vite:extend', async ({ config }) => {

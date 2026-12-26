@@ -19,18 +19,23 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
 const jiti = createJiti(import.meta.url)
 const { parseTokens, presetNuxtUI } = await jiti.import('../src/runtime/css/unocss.ts')
+const { getPrefixedBase } = await jiti.import('../src/utils/theme.ts')
+const { applyUnoPrefix } = await jiti.import('../src/utils/unocss.ts')
 
+// `pnpm run test:css tw` compares them with a class prefix
+const prefix = process.argv[2]
 const css = resolve(root, 'src/runtime/css')
-const entry = `@import "tailwindcss" theme(static);\n@import "${css}/index.css";`
+const entry = `@import "tailwindcss" theme(static)${prefix ? ` prefix(${prefix})` : ''};\n@import "${css}/index.css";`
 const loadStylesheet = async (id, base) => {
   const path = id === 'tailwindcss' ? require.resolve('tailwindcss/index.css') : resolve(base, id)
-  return { path, base: dirname(path), content: id.startsWith('#build') ? '' : readFileSync(path, 'utf8') }
+  return { path, base: dirname(path), content: id.startsWith('#build') ? prefix && id === '#build/ui.base.css' ? getPrefixedBase(readFileSync(resolve(css, 'accent.css'), 'utf8'), prefix) : '' : readFileSync(path, 'utf8') }
 }
 const options = { base: root, loadStylesheet, loadModule: async () => ({ base: root, module: () => {} }) }
 
 const files = await glob('src/runtime/{components,theme,vue}/**/*.{vue,ts}', { cwd: root, absolute: true })
 // Without the safelist, which would come with every class
 const uno = await createGenerator({ presets: presetNuxtUI().map(preset => ({ ...preset, safelist: [] })) })
+if (prefix) applyUnoPrefix(uno.config, prefix, () => false)
 const candidates = new Set()
 for (const file of files) {
   for (const word of readFileSync(file, 'utf8').split(/[\s'"`;]+/)) candidates.add(word.replace(/^[({]+|[,)}]+$/g, '')).add(word)
@@ -45,7 +50,7 @@ for (const [utility, namespace] of Object.entries(NAMESPACES)) {
 }
 for (const name of ['divide-x-2', 'divide-x-[3px]']) candidates.add(name)
 const design = await __unstable__loadDesignSystem(entry, options)
-const list = [...candidates].filter(Boolean)
+const list = [...candidates].filter(Boolean).map(name => prefix ? `${prefix}:${name}` : name)
 const tailwind = Object.fromEntries(design.candidatesToCss(list).flatMap((rule, i) => rule ? [[list[i], rule]] : []))
 const classes = Object.keys(tailwind)
 
@@ -80,7 +85,7 @@ const read = async (base, rules) => {
       let previous
       do {
         previous = value
-        value = value.replace(/:is\(&\)/g, '&').replace(/:where\(&\)/g, '&').replace(/^&:is\((.+) \*\)$/, ':is($1 &)').replace(/^(&(?:[^\s:]|:(?!is\(:where\())*):is\((:where\(\.(?:group|peer).+?) \*\)$/, ':is($2 $1)').replace(/:has\(:is\((.+)\)\)$/, ':has($1)').replace(/:is\(& \*\):is\((.+)\)$/, ':is(& *)$1')
+        value = value.replace(/:is\(&\)/g, '&').replace(/:where\(&\)/g, '&').replace(/^&:is\((.+) \*\)$/, ':is($1 &)').replace(/^(&(?:[^\s:]|:(?!is\(:where\())*):is\((:where\(\.(?:[\w-]+\\:)?(?:group|peer).+?) \*\)$/, ':is($2 $1)').replace(/:has\(:is\((.+)\)\)$/, ':has($1)').replace(/:is\(& \*\):is\((.+)\)$/, ':is(& *)$1')
       } while (value !== previous)
       return value
     }
@@ -175,8 +180,9 @@ const known = [
   { classes: /duration-0$/, values: /^--tw-duration: 0ms → 0s$/ },
   // Each step of the keyframes has its own timing function
   { classes: /animate-bounce$/, values: /^animation-timing-function: ease → linear$/ },
-  // The default stack of each engine, both start with the font of the system
-  { classes: /^font-(?:heading|sans)$/, values: new RegExp(`^font-family: ${SYSTEM_FONTS.tailwind} → ${SYSTEM_FONTS.unocss}$`) },
+  // The default stack of each engine, both start with the font of the system. Chrome on macOS
+  // reads `BlinkMacSystemFont` back as `"system-ui"`
+  { classes: /^font-(?:heading|sans)$/, values: new RegExp(`^font-family: ${SYSTEM_FONTS.tailwind} → ${SYSTEM_FONTS.unocss}$`.replaceAll('BlinkMacSystemFont', '(?:BlinkMacSystemFont|"system-ui")')) },
   { classes: /shadow-none$/, values: /^--tw-shadow: 0 0 #0000 → 0 0 #0_0_0_0$/ },
   { classes: /^ring-white$/, values: /^--tw-ring-color: #fff → #43_43_43_43$/ },
   // Tailwind CSS writes `scale` with the value, `presetWind4` through its variables
@@ -186,7 +192,7 @@ const known = [
 const selectors = []
 const values = []
 pairs.forEach(([name], i) => {
-  const allowed = known.filter(({ classes }) => classes.test(name))
+  const allowed = known.filter(({ classes }) => classes.test(prefix ? name.slice(prefix.length + 1) : name))
   const [ka, kb] = [Object.keys(a[i]).sort(), Object.keys(b[i]).sort()]
   const [onlyA, onlyB] = [ka.filter(k => !kb.includes(k)).join(' , '), kb.filter(k => !ka.includes(k)).join(' , ')]
   if ((onlyA || onlyB) && !allowed.some(({ selectors }) => selectors?.(onlyA, onlyB))) selectors.push([name, onlyA, onlyB])

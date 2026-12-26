@@ -125,7 +125,7 @@ describe('theme templates', () => {
   it('repeats the color scopes for the prefixed class in the base layer', async () => {
     const css = await themeContents({ tailwindPrefix: 'tw' })('ui.base.css')
 
-    expect(css).toMatch(/^@layer base \{\n {2}\.tw\\:\\\[--ui-accent\\:var\\\(--ui-primary\\\)\\\] \{/)
+    expect(css).toMatch(/^@layer base \{\n {2}:root, :host \{\n(?: {4}--[\w-]+: var\(--tw-[\w-]+\);\n)+ {2}\}\n\n {2}\.tw\\:\\\[--ui-accent\\:var\\\(--ui-primary\\\)\\\] \{/)
     expect(css).toContain('.tw\\:\\[--ui-accent\\:var\\(--ui-warning\\)\\] {\n    --ui-accent-bg-hover: var(--ui-warning-bg-hover);')
     expect(css).toContain('.tw\\:\\[--ui-accent\\:var\\(--ui-neutral\\)\\] {\n    --ui-accent-bg-hover: var(--ui-neutral-bg-hover,')
     expect(css).not.toContain('  .\\[--ui-accent')

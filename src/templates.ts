@@ -7,11 +7,10 @@ import { addTemplate, addTypeTemplate, hasNuxtModule, logger, resolvePath, updat
 import type { Nuxt, NuxtApp, NuxtPage, NuxtTemplate, NuxtTypeTemplate } from '@nuxt/schema'
 import type { Resolver } from '@nuxt/kit'
 import type { ModuleOptions } from './module'
-import { getThemeClasses } from './utils/theme'
+import { getPrefixedBase, getThemeClasses } from './utils/theme'
 import { findAddedColors, getColorsDeclaration } from './utils/tailwind'
 import { detectUsedComponents, resolveExtraScanDirs } from './utils/components'
 import * as theme from './runtime/theme'
-import { colors } from './runtime/theme/color'
 import * as themeProse from './runtime/theme/prose'
 
 // The classes components pass to `usePrefix`, which only adds the prefix at
@@ -252,9 +251,7 @@ export default detected as Set<string> | null
     }
   })
 
-  // The color scopes key their accent roles on the scope class, which the engine
-  // prefixes at runtime, so the rules repeat for the prefixed class. Imported from
-  // `base.css`, so they land in the same cascade layer as `accent.css`.
+  // Imported from `base.css`, so it lands in the same cascade layer as `accent.css`.
   templates.push({
     filename: 'ui.base.css',
     write: true,
@@ -265,15 +262,7 @@ export default detected as Set<string> | null
         return ''
       }
 
-      // A Windows checkout can hold the file with CRLF line endings
-      const accent = (await readFile(resolve('./runtime/css/accent.css'), 'utf8')).replace(/\r\n/g, '\n')
-      const scopes = accent.match(/\.\\\[--ui-accent\\:var\\\(--ui-[a-z]+\\\)\\\]\s*\{[^}]*\}/g) ?? []
-      // One rule per color: fewer means the shipped CSS no longer looks the way this reads it
-      if (scopes.length < colors.length) {
-        throw new Error(`[@nuxt/ui] Found ${scopes.length} color scope rules in \`accent.css\` for the prefix, expected ${colors.length}.`)
-      }
-
-      return `@layer base {\n  ${scopes.map(rule => rule.replace('.\\[--ui-accent', `.${prefix}\\:\\[--ui-accent`)).join('\n\n  ')}\n}\n`
+      return getPrefixedBase(await readFile(resolve('./runtime/css/accent.css'), 'utf8'), prefix)
     }
   })
 

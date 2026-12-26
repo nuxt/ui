@@ -149,7 +149,8 @@ const variants: Variant[] = [
     name: 'nuxt-ui-order',
     order: -100,
     match: (matcher, { rawSelector, theme }) => {
-      const names = matcher === rawSelector ? splitVariants(matcher).slice(0, -1) : []
+      // The whole class, or what follows its prefix
+      const names = matcher === rawSelector || rawSelector.endsWith(`:${matcher}`) ? splitVariants(matcher).slice(0, -1) : []
       return names.length ? { matcher, layer: `${LAYER}${names.map(name => getVariantKey(name, theme)).sort().reverse().join('.')}` } : undefined
     }
   },
