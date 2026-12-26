@@ -249,7 +249,7 @@ export default defineNuxtConfig({
 
 ### UnoCSS (experimental)
 
-With `css: 'unocss'` in the Nuxt UI options, the stylesheet has no `tailwindcss` or `@nuxt/ui` import, and `@theme`, `@plugin` and `tailwindPrefix` don't apply. Colors go in `uno.config.ts`: `presets: [presetNuxtUI({ colors: { primary: 'indigo' } })]`, from `@nuxt/ui/unocss`. Classes and tokens stay the same.
+With `css: 'unocss'` in the Nuxt UI options, the stylesheet has no `tailwindcss` or `@nuxt/ui` import, and `@theme` and `@plugin` don't apply. `tailwindPrefix` alone sets the prefix, and CSS variables keep their name. Colors go in `uno.config.ts`: `presets: [presetNuxtUI({ colors: { primary: 'indigo' } })]`, from `@nuxt/ui/unocss`. Classes and tokens stay the same.
 
 ### Tree-shaking with `componentDetection`
 
