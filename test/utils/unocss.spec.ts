@@ -118,6 +118,22 @@ describe('sources', () => {
     expect(reads('../packages/linked-other/index.js')).toBe(false)
   })
 
+  it('reads a linked package named from the working directory', () => {
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/repo')
+    const plugin = createUnoIncludePlugin(['/repo/packages/linked'])
+    plugin.configResolved({ root: '/repo/src/renderer', cacheDir: '/repo/.cache/vite' })
+    cwd.mockRestore()
+
+    expect(plugin.transform(`// packages/linked/index.js\nexport default 'p-4'`, '/repo/.cache/vite/deps/linked.js')).toBeDefined()
+  })
+
+  it('leaves prebundled files alone when the app directory is the root', () => {
+    const plugin = createUnoIncludePlugin(['/app'])
+    plugin.configResolved({ root: '/app', cacheDir: '/app/.cache/vite' })
+
+    expect(plugin.transform(`// node_modules/pkg/index.js\n  // A comment\nexport default 1 / 2`, '/app/.cache/vite/deps/pkg.js')).toBeUndefined()
+  })
+
   it('leaves raw imports and other files as they are', () => {
     expect(reads('/app/pages/index.vue?raw')).toBe(false)
     expect(reads('/app/content/index.md')).toBe(false)

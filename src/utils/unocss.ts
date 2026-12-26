@@ -39,9 +39,20 @@ export function createUnoIncludePlugin(dirs: string[] | ((root: string) => strin
         include(dirs(config.root))
       }
       for (const dir of included) {
-        // Without the store of the package manager, or from the root for a linked package
         const index = dir.lastIndexOf('/node_modules/')
-        sources.add(index === -1 ? ` ${relative(normalize(config.root), dir)}/` : dir.slice(index + 1))
+        if (index !== -1) {
+          // Without the store of the package manager
+          sources.add(dir.slice(index + 1))
+          continue
+        }
+        // A linked package: Vite names it from the root, or from the working directory before v8
+        for (const from of [config.root, process.cwd()]) {
+          const path = relative(normalize(from), dir)
+          // Empty for the directory of the app, which is never prebundled
+          if (path) {
+            sources.add(` ${path}/`)
+          }
+        }
       }
     },
     transform(code: string, id: string) {
