@@ -98,19 +98,23 @@ export function createUnoFilesPlugin(context: UnoContext, { packages, content = 
     await Promise.all(files.flat().map(extractFile))
   }
 
+  const extractAll = async (root: string) => {
+    await context.ready
+    await extractDirs(SCRIPTS, packages(root))
+    await extractDirs('**/*.{md,yml,yaml,json}', content)
+
+    const { files, classes } = await server?.() ?? { files: [], classes: [] }
+    await Promise.all(files.map(extractFile))
+    if (classes.length) {
+      await context.extract(classes.join(' '), 'nuxt-ui-server-components')
+    }
+  }
+  let extracted: Promise<void> | undefined
+
   return {
     name: 'nuxt:ui:unocss-files',
-    async configResolved(config: { root: string }) {
-      await context.ready
-      await extractDirs(SCRIPTS, packages(config.root))
-      await extractDirs('**/*.{md,yml,yaml,json}', content)
-
-      const { files, classes } = await server?.() ?? { files: [], classes: [] }
-      await Promise.all(files.map(extractFile))
-      if (classes.length) {
-        await context.extract(classes.join(' '), 'nuxt-ui-server-components')
-      }
-    },
+    // Nuxt resolves a config for the client and one for the server
+    configResolved: (config: { root: string }) => extracted ??= extractAll(config.root),
     configureServer(server: { watcher: { add: (paths: string[]) => void, on: (event: 'all', listener: (event: string, file: string) => void) => void } }) {
       if (!contentDirs.length) {
         return
@@ -133,7 +137,7 @@ export function createUnoFilesPlugin(context: UnoContext, { packages, content = 
  * files, and so are the components of ours it uses.
  */
 export async function getServerSources(dirs: string[], { runtimeDir, componentPrefix, prefix }: { runtimeDir: string, componentPrefix: string, prefix?: string }) {
-  const files = (await Promise.all(dirs.map(cwd => glob(SCRIPTS, { cwd, absolute: true, ignore: IGNORE })))).flat()
+  const files = (await Promise.all(dirs.map(cwd => glob(SCRIPTS, { cwd, absolute: true, ignore: [...IGNORE, '**/dist/**'] })))).flat()
   if (!files.some(file => /\.server\.vue$|\/islands\/.+\.vue$/.test(file))) {
     return { files: [], classes: [] }
   }
