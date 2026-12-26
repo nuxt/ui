@@ -70,6 +70,7 @@ const read = async (base, rules) => {
     for (const [, name] of rules.flatMap(rule => [...rule[0].matchAll(/var\((--ui-(?:control|field)-[\w-]+)/g), ...rule[0].matchAll(/\((--ui-(?:control|field)-[\w-]+)/g)])) {
       if (!root.getPropertyValue(name)) probe.parentElement.style.setProperty(name, '7px')
     }
+    probe.parentElement.style.setProperty('--ui-accent', 'var(--ui-primary)')
     const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
     const COLOR = /(?:oklch|oklab|color|rgba?|lab|hsla?|color-mix)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g
     const memo = {}
@@ -142,26 +143,50 @@ const harmless = (property, tailwind, unocss) =>
   // `--un-gradient-*` ignores `variablePrefix`, and gradients don't transition their stops
   || (property.endsWith('transition-property') && tailwind?.replaceAll('--tw-', '--un-').startsWith(unocss?.replaceAll('--tw-', '--un-').split(',').slice(0, 7).join(',')))
 
-// Differences read one by one that render the same, and why
+// The parts of a selector, whatever their order and the `:is()` around them
+const parts = value => (value.replace(/:(?:is|where)(?=\()/g, '').match(/\[[^\]]*\]|[.:][\w\\/-]+|&|~/g) ?? []).sort().join(' ')
+const reordered = (tailwind, unocss) => parts(tailwind) === parts(unocss)
+
+// Differences read one by one that render the same, and why: the classes, then the values and
+// the selectors that can differ. Anything else about these classes still fails.
 const known = [
-  [/bg-linear-to-/, '`presetWind4` writes one gradient, Tailwind CSS a second one behind `@supports`'],
-  [/marker:|selection:/, '`presetWind4` leaves out the old `::-webkit-details-marker`, and joins the selectors'],
-  [/peer-(?:not-)?data-.*peer-/, 'Chained peers are siblings in any order'],
-  [/^group-has-/, 'One more class of specificity on the group'],
-  [/^rtl:group-active:|not-group-data-|^dark:\*\*:|scroll-shadow-x$/, 'The same conditions in another order'],
-  [/transition-none$|duration-0$|animate-bounce$|^font-heading$|shadow-none$|^ring-white$|^(?:lg:)?scale-\[|^lg:divide-x$|^font-sans$/, 'The same value spelled another way, or a default the reset sets']
+  {
+    // `presetWind4` writes one gradient, Tailwind CSS a second one behind `@supports`
+    classes: /bg-linear-to-/,
+    values: /(?:^|\{ )(?:--tw-gradient-position: to \w+ → undefined|background-image: (?:none → undefined|undefined → none)|content: (?:"" → undefined|undefined → ""))$/,
+    selectors: (tailwind, unocss) => /^Supports \(background-image: linear-gradient\(in lab, red, red\)\) \|/.test(tailwind) && !unocss
+  },
+  {
+    // `presetWind4` leaves out the old `::-webkit-details-marker`, and joins the selectors
+    classes: /marker:|selection:/,
+    selectors: (tailwind, unocss) => tailwind.split(' , ').filter(key => !key.endsWith('::-webkit-details-marker')).join(', ') === unocss
+  },
+  // Chained peers are siblings in any order, and `group-has-*` gets one more class of specificity
+  { classes: /peer-(?:not-)?data-.*peer-|^group-has-|^rtl:group-active:|not-group-data-|^dark:\*\*:|scroll-shadow-x$/, selectors: reordered },
+  // The same value spelled another way, or a default the reset sets
+  { classes: /transition-none$/, values: /^transition-(?:behavior: undefined → normal|duration: undefined → 0s|delay: undefined → 0s|timing-function: undefined → ease)$/ },
+  { classes: /duration-0$/, values: /^--tw-duration: 0ms → 0s$/ },
+  // Each step of the keyframes has its own timing function
+  { classes: /animate-bounce$/, values: /^animation-timing-function: ease → linear$/ },
+  // The default stack of system fonts, in another order
+  { classes: /^font-(?:heading|sans)$/, values: /^font-family: [^→]+sans-serif[^→]+ → [^→]+sans-serif[^→]+$/ },
+  { classes: /shadow-none$/, values: /^--tw-shadow: 0 0 #0000 → 0 0 #0_0_0_0$/ },
+  { classes: /^ring-white$/, values: /^--tw-ring-color: #fff → #43_43_43_43$/ },
+  // Tailwind CSS writes `scale` with the value, `presetWind4` through its variables
+  { classes: /^(?:lg:)?scale-\[/, values: /^--tw-scale-[xy]: undefined → / }
 ]
 
 const selectors = []
 const values = []
 pairs.forEach(([name], i) => {
-  if (known.some(([pattern]) => pattern.test(name))) return
-  const [ka, kb] = [Object.keys(a[i]), Object.keys(b[i])]
-  if (ka.sort().join('\n') !== kb.sort().join('\n')) selectors.push([name, ka.filter(k => !kb.includes(k)), kb.filter(k => !ka.includes(k))])
+  const allowed = known.filter(({ classes }) => classes.test(name))
+  const [ka, kb] = [Object.keys(a[i]).sort(), Object.keys(b[i]).sort()]
+  const [onlyA, onlyB] = [ka.filter(k => !kb.includes(k)).join(' , '), kb.filter(k => !ka.includes(k)).join(' , ')]
+  if ((onlyA || onlyB) && !allowed.some(({ selectors }) => selectors?.(onlyA, onlyB))) selectors.push([name, onlyA, onlyB])
   const flat = (r, other) => Object.fromEntries(Object.entries(r).flatMap(([key, style]) => Object.entries(style).map(([p, v]) => [Object.keys(r).length > 1 && key in other ? `${key} { ${p}` : p, v])))
   const [va, vb] = [flat(a[i], b[i]), flat(b[i], a[i])]
-  const diff = [...new Set([...Object.keys(va), ...Object.keys(vb)])].filter(p => va[p] !== vb[p] && !harmless(p, va[p], vb[p]))
-  if (diff.length) values.push([name, diff.map(p => `${p}: ${va[p]} → ${vb[p]}`)])
+  const diff = [...new Set([...Object.keys(va), ...Object.keys(vb)])].filter(p => va[p] !== vb[p] && !harmless(p, va[p], vb[p])).map(p => `${p}: ${va[p]} → ${vb[p]}`).filter(line => !allowed.some(({ values }) => values?.test(line)))
+  if (diff.length) values.push([name, diff])
 })
 // Two classes of a slot that set the same property: the same one has to win in both.
 // Compares specificity first, then the order of the rules in the stylesheet.
@@ -228,7 +253,7 @@ const report = (title, lines) => {
 }
 report('Not generated by UnoCSS', missing)
 report('Other values, Tailwind CSS → UnoCSS', values.map(([name, diff]) => `${name}  ${diff.join(' ; ')}`))
-report('Other conditions or selectors, Tailwind CSS → UnoCSS', selectors.map(([name, tailwind, unocss]) => `${name}  ${tailwind.join(' , ')} → ${unocss.join(' , ')}`))
+report('Other conditions or selectors, Tailwind CSS → UnoCSS', selectors.map(([name, tailwind, unocss]) => `${name}  ${tailwind} → ${unocss}`))
 report('Conflicts won by another class with UnoCSS', [...order.values()].map(([slot, x, y, winners]) => `${slot}  ${x} / ${y}  ${winners.join(' ; ')}`))
 
 const failed = missing.length + values.length + selectors.length + order.size

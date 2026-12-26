@@ -14,8 +14,8 @@ export interface PresetNuxtUIOptions {
    * @example { primary: 'indigo', neutral: 'zinc' }
    */
   colors?: ColorsOptions | ColorsOptions[]
-  /** The options of `presetWind4`, which this preset brings. */
-  wind4?: PresetWind4Options
+  /** The options of `presetWind4`, which this preset brings. The utilities of Nuxt UI share its `tw-` variables. */
+  wind4?: Omit<PresetWind4Options, 'variablePrefix'>
 }
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -54,11 +54,11 @@ export function unwrapLayer(css: string): string {
 }
 
 /** What Tailwind CSS resolves at build time in our stylesheets: imports, functions and the `sm` variant. */
-export function resolveFunctions(css: string): string {
+export function resolveFunctions(css: string, sm = '40rem'): string {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/@import[^;]+;/g, '')
-    .replace(/@variant sm\b/g, '@media (width >= 40rem)')
+    .replace(/@variant sm\b/g, `@media (width >= ${sm})`)
     .replace(/--spacing\(([\d.]+)\)/g, 'calc(var(--spacing) * $1)')
     .replace(/--theme\(--text-(\w+),([^()]+)\)/g, 'var(--text-$1-fontSize,$2)')
     .replace(/--theme\((--[\w-]+),([^()]+)\)/g, 'var($1,$2)')
@@ -350,7 +350,7 @@ const utilities: Rule[] = [
   } as CSSObject)],
   // A palette shade read as a variable, `var(--color-violet-500)`, the name Tailwind CSS gives it.
   // The extractor drops the dashes, `presetWind4` reads them as a negative value
-  [/^var-color-([a-z]+)(?:-(\d+))?$/, ([, name, shade], { theme }: any) => {
+  [/^var-color-([a-z][\w-]*?)(?:-(\d+))?$/, ([, name, shade], { theme }: any) => {
     const color = theme.colors?.[name!]
     const value = shade ? color?.[shade] : color?.DEFAULT ?? color
     return typeof value === 'string' ? { [symbols.selector]: () => ':root, :host', [`--color-${name}${shade ? `-${shade}` : ''}`]: value } as CSSObject : undefined
@@ -396,7 +396,7 @@ export function presetNuxtUI(options: PresetNuxtUIOptions = {}): Preset<any>[] {
   }
 
   // The first variant that matches wins, and the last rule
-  return [{ name: '@nuxt/ui/variants', variants }, presetWind4({ variablePrefix: 'tw-', ...options.wind4 }) as Preset<any>, {
+  return [{ name: '@nuxt/ui/variants', variants }, presetWind4({ ...options.wind4, variablePrefix: 'tw-' }) as Preset<any>, {
     name: '@nuxt/ui',
     theme: { colors, radius: tokens.radius },
     // A ratio, like Tailwind CSS: a fixed line height would reach children with another size
@@ -430,8 +430,8 @@ export function presetNuxtUI(options: PresetNuxtUIOptions = {}): Preset<any>[] {
       getCSS: ({ theme }: any) => `:root, :host { --spacing: ${theme.spacing.DEFAULT}; ${['ease', 'radius', 'shadow'].flatMap(key => Object.entries(theme[key] ?? {}).filter(([name]) => name !== 'DEFAULT').map(([name, value]) => `--${key}-${name}: ${value};`)).join(' ')} }`
     }, {
       layer: 'base',
-      getCSS: ({ theme }) => [
-        ...['keyframes.css', 'accent.css', 'base.css'].map(file => unwrapLayer(resolveFunctions(read(`./${file}`)))),
+      getCSS: ({ theme }: any) => [
+        ...['keyframes.css', 'accent.css', 'base.css'].map(file => unwrapLayer(resolveFunctions(read(`./${file}`), theme.breakpoint?.sm))),
         getColorsCSS(blocks, theme)
       ].join('\n')
     }]

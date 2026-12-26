@@ -22,7 +22,19 @@ export async function getUnoDefaults(): Promise<Record<string, any>> {
  */
 export function createUnoIncludePlugin(dirs: string[] | ((root: string) => string[])) {
   const included = new Set<string>()
-  const include = (dirs: string[]) => dirs.forEach(dir => included.add(`${normalize(dir).replace(/\/$/, '')}/`))
+  const packages = new Set<string>()
+  let cacheDir: string | undefined
+  const include = (dirs: string[]) => {
+    for (const dir of dirs) {
+      const path = `${normalize(dir).replace(/\/$/, '')}/`
+      included.add(path)
+      // The path a prebundled file names its sources with, without the store of the package manager
+      const index = path.lastIndexOf('/node_modules/')
+      if (index !== -1) {
+        packages.add(path.slice(index + 1))
+      }
+    }
+  }
   if (Array.isArray(dirs)) {
     include(dirs)
   }
@@ -30,7 +42,8 @@ export function createUnoIncludePlugin(dirs: string[] | ((root: string) => strin
   return {
     name: 'nuxt:ui:unocss-include',
     enforce: 'pre' as const,
-    configResolved(config: { root: string }) {
+    configResolved(config: { root: string, cacheDir?: string }) {
+      cacheDir = config.cacheDir && `${normalize(config.cacheDir)}/`
       if (!Array.isArray(dirs)) {
         include(dirs(config.root))
       }
@@ -40,7 +53,15 @@ export function createUnoIncludePlugin(dirs: string[] | ((root: string) => strin
       // to stay as it is, and the blocks of a component come with it
       const path = id.replace(/\?v=\w+$/, '')
       const extension = path.match(/\.(?:vue|[cm]?[jt]sx?)$/)?.[0]
-      if (extension && (!path.includes('/node_modules/') || [...included].some(dir => path.startsWith(dir)))) {
+      if (!extension) {
+        return
+      }
+
+      // In dev, Vite serves the packages it prebundles from its cache
+      const read = cacheDir && path.startsWith(cacheDir)
+        ? [...packages].some(name => code.includes(name))
+        : !path.includes('/node_modules/') || [...included].some(dir => path.startsWith(dir))
+      if (read) {
         return { code: `${code}\n${extension === '.vue' ? '<!-- @unocss-include -->' : '// @unocss-include'}\n`, map: null }
       }
     }

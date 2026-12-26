@@ -58,6 +58,13 @@ describe('presetNuxtUI', () => {
     expect(await generate('text-brand2', { colors: { brand2: 'violet' } })).toMatch(/\.text-brand2\{color:var\(--ui-brand2-text-strong/)
   })
 
+  it('follows the `sm` breakpoint of the app in the base styles', async () => {
+    const uno = await createGenerator({ presets: presetNuxtUI(), theme: { breakpoint: { sm: '50rem' } } as any })
+    const { css } = await uno.generate('', { preflights: true })
+    expect(css).toContain('(width >= 50rem)')
+    expect(css).not.toContain('(width >= 40rem)')
+  })
+
   it('keeps the text sizes of the app as they are', async () => {
     const uno = await createGenerator({ presets: presetNuxtUI(), theme: { text: { tiny: { fontSize: '0.625rem' } } } as any })
     expect((await uno.generate('text-tiny')).css).toContain('.text-tiny{')
@@ -98,6 +105,15 @@ describe('sources', () => {
   it('reads them with the version Vite adds in dev', () => {
     expect(reads('/app/node_modules/pkg/theme.js?v=9a5f8b79')).toBe(true)
     expect(reads('/app/node_modules/other/index.js?v=9a5f8b79')).toBe(false)
+  })
+
+  it('reads the packages in `dirs` once Vite prebundles them', () => {
+    const plugin = createUnoIncludePlugin(['/app/node_modules/.pnpm/pkg@1.0.0/node_modules/pkg'])
+    plugin.configResolved({ root: '/app', cacheDir: '/app/node_modules/.vite' })
+    const reads = (source: string) => !!plugin.transform(`//#region ${source}\nexport default 'p-4'`, '/app/node_modules/.vite/deps/bundle.js?v=9a5f8b79')
+
+    expect(reads('node_modules/.pnpm/pkg@1.0.0/node_modules/pkg/dist/index.js')).toBe(true)
+    expect(reads('node_modules/pkg-other/index.js')).toBe(false)
   })
 
   it('leaves raw imports and other files as they are', () => {
