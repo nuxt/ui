@@ -154,6 +154,9 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.ui = options
 
     const isUno = options.css === 'unocss'
+    if (isUno && nuxt.options.builder !== '@nuxt/vite-builder') {
+      throw new Error('[@nuxt/ui] `ui.css: \'unocss\'` only works with the Vite builder.')
+    }
     if (isUno) {
       // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
       options.componentDetection = false

@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs'
+import { consola } from 'consola'
 import { createJiti } from 'jiti'
 import { join, normalize } from 'pathe'
 import { createGenerator } from 'unocss'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import type { PresetNuxtUIOptions } from '../../src/runtime/css/unocss'
 
 // The preset reads the stylesheets next to it, so it has to load from its own file
 const jiti = createJiti(join(process.cwd(), 'test/utils/'))
 const { parseTokens, presetNuxtUI, resolveFunctions, unwrapLayer } = await jiti.import<typeof import('../../src/runtime/css/unocss')>('../../src/runtime/css/unocss.ts')
-const { createUnoIncludePlugin } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
+const { createUnoIncludePlugin, createUnoVariablesPlugin } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
 const { default: ui } = await jiti.import<typeof import('../../src/vite')>('../../src/vite.ts')
 
 // `pnpm run test:css` compares every class of the library with Tailwind CSS, these cover the rest
@@ -53,6 +54,15 @@ describe('presetNuxtUI', () => {
     await expect(generate('', { colors: { primary: 'nope' } })).rejects.toThrow('nope')
   })
 
+  it('gives an added color its text shade, with a digit in its name too', async () => {
+    expect(await generate('text-brand2', { colors: { brand2: 'violet' } })).toMatch(/\.text-brand2\{color:var\(--ui-brand2-text-strong/)
+  })
+
+  it('keeps the text sizes of the app as they are', async () => {
+    const uno = await createGenerator({ presets: presetNuxtUI(), theme: { text: { tiny: { fontSize: '0.625rem' } } } as any })
+    expect((await uno.generate('text-tiny')).css).toContain('.text-tiny{')
+  })
+
   it('writes the palette shades read as a variable', async () => {
     expect(await generate('{ color: \'var(--color-violet-400)\' }')).toMatch(/--color-violet-400:oklch/)
   })
@@ -85,10 +95,42 @@ describe('sources', () => {
     expect(reads('/app/node_modules/pkg-other/Card.vue')).toBe(false)
   })
 
+  it('reads them with the version Vite adds in dev', () => {
+    expect(reads('/app/node_modules/pkg/theme.js?v=9a5f8b79')).toBe(true)
+    expect(reads('/app/node_modules/other/index.js?v=9a5f8b79')).toBe(false)
+  })
+
   it('leaves raw imports and other files as they are', () => {
     expect(reads('/app/pages/index.vue?raw')).toBe(false)
     expect(reads('/app/content/index.md')).toBe(false)
     expect(plugin.transform('<template />', '/app/index.vue')?.code).toBe('<template />\n<!-- @unocss-include -->\n')
+  })
+})
+
+describe('variables', () => {
+  const setup = (presets: string[]) => {
+    const extract = vi.fn(async () => {})
+    return { extract, plugin: createUnoVariablesPlugin({ ready: Promise.resolve(), uno: { config: { presets: presets.map(name => ({ name })) } }, extract }) }
+  }
+
+  it('warns when the config of the app leaves the preset out', async () => {
+    const warn = vi.spyOn(consola, 'warn').mockImplementation(() => {})
+
+    await setup(['@nuxt/ui']).plugin.configResolved()
+    expect(warn).not.toHaveBeenCalled()
+
+    await setup(['@unocss/preset-wind4']).plugin.configResolved()
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('presetNuxtUI()'))
+    warn.mockRestore()
+  })
+
+  it('reads the palette shades of the stylesheets, and nothing else', async () => {
+    const { extract, plugin } = setup(['@nuxt/ui'])
+
+    await plugin.transform('.flex { color: var(--color-teal-500) }', '/app/main.css')
+    await plugin.transform('.flex { color: red }', '/app/other.css')
+    await plugin.transform('const color = "var(--color-red-500)"', '/app/index.ts')
+    expect(extract.mock.calls).toEqual([['var(--color-teal-500', '/app/main.css#nuxt-ui-variables']])
   })
 })
 

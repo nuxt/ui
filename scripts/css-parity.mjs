@@ -18,7 +18,7 @@ import { __unstable__loadDesignSystem, compile } from 'tailwindcss'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const require = createRequire(import.meta.url)
 const jiti = createJiti(import.meta.url)
-const { presetNuxtUI } = await jiti.import('../src/runtime/css/unocss.ts')
+const { parseTokens, presetNuxtUI } = await jiti.import('../src/runtime/css/unocss.ts')
 
 const css = resolve(root, 'src/runtime/css')
 const entry = `@import "tailwindcss" theme(static);\n@import "${css}/index.css";`
@@ -35,6 +35,15 @@ const candidates = new Set()
 for (const file of files) {
   for (const word of readFileSync(file, 'utf8').split(/[\s'"`;]+/)) candidates.add(word.replace(/^[({]+|[,)}]+$/g, '')).add(word)
 }
+// The semantic utilities an app writes itself, with each way to set an opacity
+const tokens = parseTokens(readFileSync(resolve(css, 'tokens.css'), 'utf8'))
+const NAMESPACES = { 'text': 'text-color', 'bg': 'background-color', 'bg-opaque': 'background-color', 'from': 'background-color', 'via': 'background-color', 'to': 'background-color', 'border': 'border-color', 'border-t': 'border-color', 'border-s': 'border-color', 'border-x': 'border-color', 'border-bs': 'border-color', 'ring': 'ring-color', 'inset-ring': 'ring-color', 'ring-offset': 'ring-offset-color', 'divide': 'divide-color', 'outline': 'outline-color', 'stroke': 'stroke', 'fill': 'fill' }
+for (const [utility, namespace] of Object.entries(NAMESPACES)) {
+  for (const name of Object.keys(tokens[namespace] ?? {})) {
+    for (const opacity of ['', '/50', '/12.5', '/[0.5]']) candidates.add(`${utility}-${name}${opacity}`)
+  }
+}
+for (const name of ['divide-x-2', 'divide-x-[3px]']) candidates.add(name)
 const design = await __unstable__loadDesignSystem(entry, options)
 const list = [...candidates].filter(Boolean)
 const tailwind = Object.fromEntries(design.candidatesToCss(list).flatMap((rule, i) => rule ? [[list[i], rule]] : []))

@@ -189,6 +189,14 @@ const variants: Variant[] = [
       return match ? { matcher: `${match[1]}[calc(${match[2]}*-1)]${match[3]}` } : undefined
     }
   },
+  // An opacity as a fraction, `bg-primary/[0.5]`. After a text size it's a line height
+  {
+    name: 'nuxt-ui-opacity',
+    match: (matcher) => {
+      const match = matcher.match(/^((?:bg|text|border|ring|inset-ring|outline|stroke|fill|from|via|to|divide|shadow|decoration|caret|accent)-(?!(?:xs|sm|base|lg|xl)\/)[a-z][\w-]*)\/\[(\d+(?:\.\d+)?|\.\d+)(%?)\](!?)$/)
+      return match ? { matcher: `${match[1]}/${match[3] ? match[2] : +(Number(match[2]) * 100).toFixed(4)}${match[4]}` } : undefined
+    }
+  },
   // Generated content by default, which `presetWind4` leaves to `before:content-['']`
   {
     name: 'nuxt-ui-pseudo',
@@ -252,14 +260,16 @@ const variants: Variant[] = [
   }
 ]
 
-const SIDES = { t: ['top'], b: ['bottom'], l: ['left'], r: ['right'], s: ['inline-start'], e: ['inline-end'], x: ['inline'], y: ['block'] }
+// A token, or a color the app adds, which can hold digits
+const TOKEN = String.raw`[a-z][a-z\d-]*`
+const SIDES = { t: ['top'], b: ['bottom'], l: ['left'], r: ['right'], s: ['inline-start'], e: ['inline-end'], x: ['inline'], y: ['block'], bs: ['block-start'], be: ['block-end'] }
 
 const mix = (value: string, opacity?: string) => opacity ? `color-mix(in oklab, ${value} ${opacity}%, transparent)` : value
 
 /** A rule per utility that reads a namespace of `tokens.css`, `text-muted` and `bg-soft` alike. */
 function getTokenRules(tokens: Tokens): Rule[] {
   const utility = (name: string, namespace: string, declare: (value: string) => CSSObject): Rule => [
-    new RegExp(`^${name}-([a-z][a-z-]*)(?:/(\\d+))?$`),
+    new RegExp(`^${name}-(${TOKEN})(?:/(\\d+(?:\\.\\d+)?))?$`),
     ([, token, opacity]) => {
       const value = tokens[namespace]?.[token!]
       return value ? declare(mix(value, opacity)) : undefined
@@ -285,10 +295,12 @@ function getTokenRules(tokens: Tokens): Rule[] {
       [`--tw-gradient-${stop}`]: color,
       '--tw-gradient-stops': 'var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))'
     }))),
-    [/^divide-([a-z][a-z-]*)$/, ([, token], { symbols }) => {
-      const value = tokens['divide-color']?.[token!]
-      return value ? { [symbols.selector]: (s: string) => `:where(${s} > :not(:last-child))`, 'border-color': value } as CSSObject : undefined
-    }]
+    utility('via', 'background-color', color => ({
+      '--tw-gradient-via': color,
+      '--tw-gradient-via-stops': 'var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position)',
+      '--tw-gradient-stops': 'var(--tw-gradient-via-stops)'
+    })),
+    utility('divide', 'divide-color', color => ({ [symbols.selector]: (s: string) => `:where(${s} > :not(:last-child))`, 'border-color': color } as CSSObject))
   ]
 }
 
@@ -329,7 +341,13 @@ const utilities: Rule[] = [
     ] as CSSObject[]
   }],
   // Logical, where `presetWind4` writes left and right
-  ['divide-x', [{ [symbols.selector]: (s: string) => `:where(${s} > :not(:last-child))`, 'border-inline-start-width': '0px', 'border-inline-end-width': '1px' }]] as any,
+  [/^divide-x(?:-(\d+)|-\[(\d[\w.]*)\])?$/, ([, width, arbitrary]) => ({
+    [symbols.selector]: (s: string) => `:where(${s} > :not(:last-child))`,
+    '--tw-divide-x-reverse': '0',
+    'border-inline-style': 'var(--tw-border-style)',
+    'border-inline-start-width': `calc(${arbitrary ?? `${width ?? 1}px`} * var(--tw-divide-x-reverse))`,
+    'border-inline-end-width': `calc(${arbitrary ?? `${width ?? 1}px`} * calc(1 - var(--tw-divide-x-reverse)))`
+  } as CSSObject)],
   // A palette shade read as a variable, `var(--color-violet-500)`, the name Tailwind CSS gives it.
   // The extractor drops the dashes, `presetWind4` reads them as a negative value
   [/^var-color-([a-z]+)(?:-(\d+))?$/, ([, name, shade], { theme }: any) => {
@@ -384,12 +402,12 @@ export function presetNuxtUI(options: PresetNuxtUIOptions = {}): Preset<any>[] {
     // A ratio, like Tailwind CSS: a fixed line height would reach children with another size
     extendTheme: (theme: any) => {
       for (const size of Object.values<any>(theme.text ?? {})) {
-        if (size?.fontSize.endsWith('rem') && size?.lineHeight.endsWith('rem')) {
+        if ([size?.fontSize, size?.lineHeight].every(value => typeof value === 'string' && value.endsWith('rem'))) {
           size.lineHeight = `calc(${Number.parseFloat(size.lineHeight)} / ${Number.parseFloat(size.fontSize)})`
         }
       }
     },
-    extractors: [{ name: '@nuxt/ui/variables', extract: ({ code }) => Array.from(code.matchAll(/var\(--(color-[a-z]+(?:-\d+)?)/g), ([, name]) => `var-${name}`) }],
+    extractors: [{ name: '@nuxt/ui/variables', extract: ({ code }) => Array.from(code.matchAll(/var\(--(color-[\w-]+)/g), ([, name]) => `var-${name}`) }],
     rules: [...getTokenRules(tokens), ...utilities],
     // On the root node, from the module's config: no source holds it
     safelist: ['isolate'],

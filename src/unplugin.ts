@@ -112,6 +112,9 @@ export const runtimeUrl = pathToFileURL(`${runtimeDir}/`).href
 export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options = {}, meta) => {
   const options = defu(_options, { fonts: false }, defaultOptions) as NuxtUIOptions & typeof defaultOptions
   const isUno = options.css === 'unocss'
+  if (isUno && meta.framework !== 'vite') {
+    throw new Error('[@nuxt/ui] `css: \'unocss\'` only works with Vite, through `@nuxt/ui/vite`.')
+  }
   if (isUno) {
     // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
     options.componentDetection = false
