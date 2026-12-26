@@ -48,7 +48,7 @@ export interface Context {
   reports: Report[]
   /** Object properties removed so far, so the next migration sees what's left. */
   removed: WeakSet<Node>
-  /** Object properties written over, like `theme` with `tailwindPrefix`. */
+  /** Object properties written over, like `theme` with `classPrefix`. */
   replaced: WeakSet<Node>
   /** Values of removed or replaced properties: nothing is written into them. */
   dead: WeakSet<Node>

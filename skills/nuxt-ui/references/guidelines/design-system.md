@@ -228,7 +228,7 @@ export default defineAppConfig({
 
 For part of the app only, use the `'*'` key of `<UTheme :props>`: `<UTheme :props="{ '*': { size: 'sm' } }">`.
 
-### `tailwindPrefix`
+### `classPrefix`
 
 When using Tailwind CSS with a prefix, configure the same prefix in Nuxt UI so component classes match:
 
@@ -236,7 +236,7 @@ When using Tailwind CSS with a prefix, configure the same prefix in Nuxt UI so c
 // nuxt.config.ts
 export default defineNuxtConfig({
   ui: {
-    tailwindPrefix: 'tw'
+    classPrefix: 'tw'
   }
 })
 ```
@@ -246,6 +246,10 @@ export default defineNuxtConfig({
 @import "tailwindcss" prefix(tw);
 @import "@nuxt/ui";
 ```
+
+### UnoCSS (experimental)
+
+With `css: 'unocss'` in the Nuxt UI options, the stylesheet has no `tailwindcss` or `@nuxt/ui` import, and `@theme` and `@plugin` don't apply. `classPrefix` alone sets the prefix, and CSS variables keep their name. Colors go in `uno.config.ts`: `presets: [presetNuxtUI({ colors: { primary: 'indigo' } })]`, from `@nuxt/ui/unocss`, with `static: true` to write every palette shade. Classes and tokens stay the same.
 
 ### Tree-shaking with `componentDetection`
 

@@ -110,19 +110,28 @@ export const runtimeDir = normalize(fileURLToPath(new URL('./runtime', import.me
 export const runtimeUrl = pathToFileURL(`${runtimeDir}/`).href
 
 export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options = {}, meta) => {
-  const options = defu(_options, { fonts: false }, defaultOptions)
+  const options = defu(_options, { fonts: false }, defaultOptions) as NuxtUIOptions & typeof defaultOptions
+  const isUno = options.css === 'unocss'
+  if (isUno && meta.framework !== 'vite') {
+    throw new Error('[@nuxt/ui] `css: \'unocss\'` only works with Vite, through `@nuxt/ui/vite`.')
+  }
+  if (isUno) {
+    // UnoCSS reads the modules a build loads, so only the components in use reach the CSS
+    options.componentDetection = false
+  }
 
   // `clientBundle` is a build-time concern, so keep it out of the runtime app config.
   const { clientBundle, ...icon } = options.icon || {}
   // The rest of the `ui` config reaches the app through `app.use(ui, { ui })`.
-  const appConfig = defu({ ui: { icons: options.icons }, colorMode: options.colorMode, icon }, { ui: getDefaultConfig(options.tailwindPrefix) })
+  const appConfig = defu({ ui: { icons: options.icons }, colorMode: options.colorMode, icon }, { ui: getDefaultConfig(options.classPrefix) })
 
   return [
     NuxtEnvironmentPlugin(options),
     OptionalDepsPlugin(runtimeDir),
     ComponentImportPlugin(options, meta),
     AutoImportPlugin(options, meta),
-    tailwind(),
+    // `@nuxt/ui/vite` adds the UnoCSS one
+    ...isUno ? [] : [tailwind()],
     IconsPlugin(options, appConfig),
     PluginsPlugin(options),
     TemplatePlugin(options, appConfig, runtimeDir),

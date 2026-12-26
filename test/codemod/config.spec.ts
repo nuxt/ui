@@ -28,7 +28,7 @@ describe('config', () => {
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   ui: {
-    tailwindPrefix: 'tw',
+    classPrefix: 'tw',
     componentDetection: true
   }
 })
@@ -438,7 +438,7 @@ export default { plugins: [ui({ router: (enabled ? true : false) ? 'inertia' : t
   }
 })
 `, 'nuxt.config.ts').code).toBe(`export default defineNuxtConfig({
-  ui: { tailwindPrefix: 'tw', theme: { unknown: true },
+  ui: { classPrefix: 'tw', theme: { unknown: true },
     fonts: false
   }
 })

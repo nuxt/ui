@@ -1,11 +1,11 @@
 import icons from '../runtime/theme/icons'
 
-export function getDefaultConfig(tailwindPrefix?: string) {
+export function getDefaultConfig(classPrefix?: string) {
   return {
     icons,
-    prefix: tailwindPrefix,
+    prefix: classPrefix,
     tv: {
-      prefix: tailwindPrefix
+      prefix: classPrefix
     }
   }
 }
@@ -14,7 +14,8 @@ export const defaultOptions = {
   prefix: 'U',
   fonts: true,
   colorMode: true,
-  tailwindPrefix: undefined,
+  css: 'tailwindcss' as 'tailwindcss' | 'unocss',
+  classPrefix: undefined,
   componentDetection: true,
   eslint: undefined
 }

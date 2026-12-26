@@ -271,7 +271,7 @@ export function removeProperty(ctx: Context, object: Node, property: Node) {
   }
 }
 
-/** Replaces a property with other properties, like `theme: { prefix }` with `tailwindPrefix`. */
+/** Replaces a property with other properties, like `theme: { prefix }` with `classPrefix`. */
 export function replaceProperty(ctx: Context, property: Node, text: string) {
   ctx.s.overwrite(property.start, property.end, text, { contentOnly: true })
   ctx.replaced.add(property)

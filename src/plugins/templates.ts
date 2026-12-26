@@ -118,7 +118,7 @@ export default function TemplatePlugin(options: NuxtUIOptions, appConfig: Record
         }
       },
       // Detect again when the source changes, for the dev warning to follow the
-      // components in use. `ui.css` only lists them with a `tailwindPrefix`: it's
+      // components in use. `ui.css` only lists them with a `classPrefix`: it's
       // rewritten when the set changes, for a new component to get its theme CSS
       configureServer(server) {
         if (!options.componentDetection) {

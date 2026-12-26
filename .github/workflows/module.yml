@@ -77,6 +77,55 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && github.repository_owner == 'nuxt'
         run: pnpx pkg-pr-new publish --compact --no-template --pnpm
 
+  # On its own while UnoCSS is experimental: a class it doesn't read shows here, without holding the preview package
+  unocss:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Prepare
+        run: pnpm run dev:prepare
+
+      # Every class of the library, generated with Tailwind CSS and with UnoCSS, in the Chrome of the runner
+      - name: Compare with Tailwind CSS
+        run: pnpm run test:css
+
+      - name: Compare with Tailwind CSS, with a class prefix
+        run: pnpm run test:css tw
+
+      # The published stylesheets are minified, so the playgrounds read them from the build
+      - name: Build
+        run: pnpm run build
+
+      - parallel:
+          - name: Build Nuxt playground
+            run: pnpm run dev:build
+            env:
+              UI_CSS: unocss
+          - name: Build Vue playground
+            run: pnpm run dev:vue:build
+            env:
+              UI_CSS: unocss
+
   consumer:
     needs: build
 

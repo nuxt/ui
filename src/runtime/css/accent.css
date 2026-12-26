@@ -1,7 +1,7 @@
 /* The accent roles of each color scope, keyed on the class the `color` variant
    adds, like `[--ui-accent:var(--ui-primary)]`. A class selector is matched through
    the class hash, while an attribute selector is tested on every element. With
-   `tailwindPrefix`, `#build/ui.base.css` repeats these rules for the prefixed class. */
+   `classPrefix`, `#build/ui.base.css` repeats these rules for the prefixed class. */
 @layer base {
   /* Any accent scope resets the roles, so a colored component nested in another
      doesn't inherit them. Zero specificity lets a color's own scope win, prefixed ones too. */
