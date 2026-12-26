@@ -247,6 +247,10 @@ export default defineNuxtConfig({
 @import "@nuxt/ui";
 ```
 
+### UnoCSS (experimental)
+
+With `css: 'unocss'` in the Nuxt UI options, the stylesheet has no `tailwindcss` or `@nuxt/ui` import, and `@theme`, `@plugin` and `tailwindPrefix` don't apply. Colors go in `uno.config.ts`: `presets: [presetNuxtUI({ colors: { primary: 'indigo' } })]`, from `@nuxt/ui/unocss`. Classes and tokens stay the same.
+
 ### Tree-shaking with `componentDetection`
 
 Nuxt UI only generates the CSS of the components your app uses, detected by scanning your source and Markdown content. It's on by default. For components resolved from a dynamic name (e.g., `<component :is="...">`), list them so they're included:

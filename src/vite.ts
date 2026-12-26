@@ -1,6 +1,7 @@
 import { NuxtUIPlugin, runtimeDir } from './unplugin'
 import type { NuxtUIOptions } from './unplugin'
-import { getUnoDefaults } from './utils/unocss'
+import { resolveExtraScanDirs } from './utils/components'
+import { createUnoPlugins } from './utils/unocss'
 
 export type { NuxtUIOptions, NuxtUIPluginOptions } from './unplugin'
 
@@ -11,9 +12,6 @@ export default function NuxtUIVitePlugin(options?: NuxtUIOptions): VitePlugin {
   if (options?.css !== 'unocss') {
     return plugin
   }
-  // Loaded on demand: only an app that picks UnoCSS installs it. Vite awaits it
-  return [plugin, (async () => {
-    const [unocss, defaults] = await Promise.all([import('unocss/vite').then(r => r.default), getUnoDefaults(runtimeDir)])
-    return unocss(defaults)
-  })()] as unknown as VitePlugin
+  // Vite awaits the promise
+  return [plugin, createUnoPlugins([runtimeDir, ...resolveExtraScanDirs(options.root || process.cwd(), options.scanPackages)])] as unknown as VitePlugin
 }

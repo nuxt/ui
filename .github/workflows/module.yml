@@ -56,6 +56,11 @@ jobs:
           - name: Test
             run: pnpm run test run
 
+      # Every class of the library, generated with Tailwind CSS and with UnoCSS, in the Chrome of the runner
+      - name: Compare UnoCSS with Tailwind CSS
+        if: matrix.os == 'ubuntu-latest'
+        run: pnpm run test:css
+
       - name: Build
         run: pnpm run build
 
@@ -64,6 +69,13 @@ jobs:
             run: pnpm run dev:build
           - name: Build Vue playground
             run: pnpm run dev:vue:build
+
+      # One after the other, over the builds above: the published stylesheets are minified, so only this reads them
+      - name: Build playgrounds with UnoCSS
+        if: matrix.os == 'ubuntu-latest'
+        run: pnpm run dev:build && pnpm run dev:vue:build
+        env:
+          UI_CSS: unocss
 
       # Runs against the built package: with the stub from `dev:prepare`, the playground
       # would typecheck all of `src/` outside of Nuxt instead of the published declarations.

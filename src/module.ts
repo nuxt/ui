@@ -10,11 +10,12 @@ import type { NuxtUIESLintOptions } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
+import { resolveExtraScanDirs } from './utils/components'
 import { getClientBundleIcons } from './utils/icons'
 import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
-import { getUnoDefaults } from './utils/unocss'
+import { createUnoPlugins } from './utils/unocss'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import { name, version } from '../package.json'
 
@@ -220,12 +221,20 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.features.inlineStyles = false
       addPluginTemplate({
         filename: 'ui-unocss.mjs',
-        getContents: () => `import 'uno.css'\nexport default () => {}\n`
+        // With the classes set in `nuxt.config.ts`, that no module of the app holds
+        getContents: () => {
+          const { rootAttrs, head } = nuxt.options.app
+          const classes = [rootAttrs?.class, head?.htmlAttrs?.class, head?.bodyAttrs?.class].filter(value => typeof value === 'string')
+          return `// @unocss-include ${classes.join(' ').replace(/\s+/g, ' ')}\nimport 'uno.css'\nexport default () => {}\n`
+        }
       })
       nuxt.hook('vite:extend', async ({ config }) => {
-        const plugin = await import('unocss/vite').then(r => r.default)
         config.plugins ||= []
-        config.plugins.push(...plugin(await getUnoDefaults(resolve('./runtime'))))
+        config.plugins.push(...await createUnoPlugins([
+          resolve('./runtime'),
+          ...getLayerDirectories(nuxt).map(layer => layer.app),
+          ...resolveExtraScanDirs(nuxt.options.rootDir, options.scanPackages)
+        ]))
       })
     } else {
       nuxt.hook('vite:extend', async ({ config }) => {
