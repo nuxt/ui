@@ -23,7 +23,7 @@ export type TVMergeConfig = {
   merge?: boolean
   /**
    * The Tailwind prefix, so `tw:px-2` is read as `px-2`. Set for you from the
-   * `tailwindPrefix` module option.
+   * `classPrefix` module option.
    */
   prefix?: string
   /**

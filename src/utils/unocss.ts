@@ -1,7 +1,10 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { consola } from 'consola'
-import { normalize } from 'pathe'
+import { join, normalize } from 'pathe'
 import { glob } from 'tinyglobby'
+import { detectUsedComponents } from './components'
+import { getThemeClasses, getThemes } from './theme'
 
 /**
  * The defaults of the UnoCSS Vite plugin we register: an app's `uno.config.ts`
@@ -70,20 +73,79 @@ export function createUnoVariablesPlugin(context: UnoContext) {
   }
 }
 
+const SCRIPTS = '**/*.{vue,js,cjs,mjs,jsx,ts,cts,mts,tsx}'
+const IGNORE = ['**/node_modules/**', '**/.nuxt/**', '**/.output/**', '**/*.d.{ts,cts,mts}']
+
+export interface UnoSources {
+  /** The directories of the `scanPackages`, from the root of the app. */
+  packages: (root: string) => string[]
+  /** The directories with the Markdown of the app. */
+  content?: string[]
+  /** What only the server renders, see `getServerSources`. */
+  server?: () => Promise<{ files: string[], classes: string[] }>
+}
+
 /**
- * Reads the files of the `scanPackages`, the way `@source` does for Tailwind CSS: in dev,
- * Vite serves them from its cache, bundled with the other packages.
+ * Reads the files no module of the build holds, the way `@source` does for Tailwind CSS:
+ * the `scanPackages`, which Vite serves in dev from its cache, bundled with the other
+ * packages, the Markdown and the server components.
  */
-export function createUnoPackagesPlugin(context: UnoContext, packages: (root: string) => string[]) {
+export function createUnoFilesPlugin(context: UnoContext, { packages, content = [], server }: UnoSources) {
+  const contentDirs = content.map(dir => `${normalize(dir).replace(/\/$/, '')}/`)
+  const extractFile = async (file: string) => context.extract(await readFile(file, 'utf8'), file)
+  const extractDirs = async (pattern: string, dirs: string[]) => {
+    const files = await Promise.all(dirs.map(cwd => glob(pattern, { cwd, absolute: true, ignore: IGNORE })))
+    await Promise.all(files.flat().map(extractFile))
+  }
+
   return {
-    name: 'nuxt:ui:unocss-packages',
+    name: 'nuxt:ui:unocss-files',
     async configResolved(config: { root: string }) {
       await context.ready
-      for (const cwd of packages(config.root)) {
-        const files = await glob('**/*.{vue,js,cjs,mjs,jsx,ts,cts,mts,tsx}', { cwd, absolute: true, ignore: ['**/node_modules/**', '**/*.d.{ts,cts,mts}'] })
-        await Promise.all(files.map(async file => context.extract(await readFile(file, 'utf8'), file)))
+      await extractDirs(SCRIPTS, packages(config.root))
+      await extractDirs('**/*.{md,yml,yaml,json}', content)
+
+      const { files, classes } = await server?.() ?? { files: [], classes: [] }
+      await Promise.all(files.map(extractFile))
+      if (classes.length) {
+        await context.extract(classes.join(' '), 'nuxt-ui-server-components')
       }
+    },
+    configureServer(server: { watcher: { add: (paths: string[]) => void, on: (event: 'all', listener: (event: string, file: string) => void) => void } }) {
+      if (!contentDirs.length) {
+        return
+      }
+      server.watcher.add(contentDirs)
+      server.watcher.on('all', async (event, file) => {
+        const path = normalize(file)
+        if (['add', 'change'].includes(event) && /\.(?:md|ya?ml|json)$/.test(path) && contentDirs.some(dir => path.startsWith(dir))) {
+          // It can be gone by then
+          await extractFile(path).catch(() => {})
+        }
+      })
     }
+  }
+}
+
+/**
+ * What an app with server components needs besides its modules: UnoCSS writes the CSS with the
+ * client build, which doesn't load them, nor what only they render. So the app is read from its
+ * files, and so are the components of ours it uses.
+ */
+export async function getServerSources(dirs: string[], { runtimeDir, componentPrefix, prefix }: { runtimeDir: string, componentPrefix: string, prefix?: string }) {
+  const files = (await Promise.all(dirs.map(cwd => glob(SCRIPTS, { cwd, absolute: true, ignore: IGNORE })))).flat()
+  if (!files.some(file => /\.server\.vue$|\/islands\/.+\.vue$/.test(file))) {
+    return { files: [], classes: [] }
+  }
+
+  const componentDir = join(runtimeDir, 'components')
+  const components = [...await detectUsedComponents(dirs, componentPrefix, componentDir, undefined, { warn: false }) ?? []]
+  return {
+    files: [
+      ...files,
+      ...components.map(name => join(componentDir, name.startsWith('Prose') ? `prose/${name.slice(5)}.vue` : `${name}.vue`)).filter(file => existsSync(file))
+    ],
+    classes: components.length ? getThemeClasses(getThemes(components), prefix) : []
   }
 }
 
@@ -127,18 +189,16 @@ export function applyUnoPrefix(config: any, prefix: string, isLibrary: (id: stri
   }))
 }
 
-interface UnoPluginsOptions {
+interface UnoPluginsOptions extends UnoSources {
   /** The components and themes of the library. */
   runtimeDir: string
   /** The other directories to read, when a build loads their files. */
   dirs?: string[]
-  /** The directories of the `scanPackages`, from the root of the app. */
-  packages: (root: string) => string[]
   prefix?: string
 }
 
 /** The Vite plugins of UnoCSS, loaded on demand: only an app that picks it installs it. */
-export async function createUnoPlugins({ runtimeDir, dirs = [], packages, prefix }: UnoPluginsOptions): Promise<any[]> {
+export async function createUnoPlugins({ runtimeDir, dirs = [], prefix, ...sources }: UnoPluginsOptions): Promise<any[]> {
   const unocss = await import('unocss/vite').then(r => r.default).catch((error) => {
     if (['ERR_MODULE_NOT_FOUND', 'MODULE_NOT_FOUND'].includes(error?.code)) {
       throw new Error('[@nuxt/ui] `css: \'unocss\'` needs the `unocss` package, add it to your project.', { cause: error })
@@ -158,5 +218,5 @@ export async function createUnoPlugins({ runtimeDir, dirs = [], packages, prefix
     context.uno.events.on('config', apply)
   }
 
-  return [createUnoIncludePlugin([runtimeDir, ...dirs]), ...plugins, createUnoPackagesPlugin(context, packages), createUnoVariablesPlugin(context)]
+  return [createUnoIncludePlugin([runtimeDir, ...dirs]), ...plugins, createUnoFilesPlugin(context, sources), createUnoVariablesPlugin(context)]
 }

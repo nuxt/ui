@@ -5,13 +5,13 @@ import { consola } from 'consola'
 import { createJiti } from 'jiti'
 import { dirname, join, normalize } from 'pathe'
 import { createGenerator } from 'unocss'
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import type { PresetNuxtUIOptions } from '../../src/runtime/css/unocss'
 
 // The preset reads the stylesheets next to it, so it has to load from its own file
 const jiti = createJiti(join(process.cwd(), 'test/utils/'))
 const { parseTokens, presetNuxtUI, resolveFunctions, unwrapLayer } = await jiti.import<typeof import('../../src/runtime/css/unocss')>('../../src/runtime/css/unocss.ts')
-const { applyUnoPrefix, createUnoIncludePlugin, createUnoPackagesPlugin, createUnoVariablesPlugin } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
+const { applyUnoPrefix, createUnoFilesPlugin, createUnoIncludePlugin, createUnoVariablesPlugin, getServerSources } = await jiti.import<typeof import('../../src/utils/unocss')>('../../src/utils/unocss.ts')
 const { default: ui } = await jiti.import<typeof import('../../src/vite')>('../../src/vite.ts')
 
 // `pnpm run test:css` compares every class of the library with Tailwind CSS, these cover the rest
@@ -77,6 +77,17 @@ describe('presetNuxtUI', () => {
   })
 
   // The published stylesheets are minified
+  it('writes every palette shade with `static`', async () => {
+    const theme = readFileSync(join(process.cwd(), 'node_modules/tailwindcss/theme.css'), 'utf8')
+    const css = await generate('', { static: true })
+
+    for (const [name] of theme.matchAll(/--color-[\w-]+(?=:)/g)) {
+      expect(css, name).toContain(`${name}:`)
+    }
+    expect(css).toContain('--color-primary-500:')
+    expect(await generate('')).not.toContain('--color-red-500:')
+  })
+
   it('reads minified stylesheets', () => {
     const minify = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([:{};])\s*/g, '$1')
     const tokens = readFileSync(join(runtime, 'css/tokens.css'), 'utf8')
@@ -155,21 +166,59 @@ describe('prefix', () => {
   })
 })
 
-describe('packages', () => {
-  it('reads the files of the packages, not the ones they install', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'nuxt-ui-unocss-'))
-    for (const file of ['dist/index.mjs', 'Card.vue', 'dist/index.d.mts', 'node_modules/other/index.js', 'README.md']) {
-      await mkdir(dirname(join(root, 'pkg', file)), { recursive: true })
-      await writeFile(join(root, 'pkg', file), file)
+describe('files', () => {
+  let root: string
+  const setup = async (files: Record<string, string>) => {
+    for (const [file, code] of Object.entries(files)) {
+      await mkdir(dirname(join(root, file)), { recursive: true })
+      await writeFile(join(root, file), code)
     }
     const extract = vi.fn(async (_code: string, _id?: string) => {})
-    const context = { ready: Promise.resolve(), uno: { config: { presets: [] } }, extract }
+    return { extract, context: { ready: Promise.resolve(), uno: { config: { presets: [] } }, extract }, read: () => extract.mock.calls.map(([code]) => code).sort() }
+  }
 
-    await createUnoPackagesPlugin(context, root => [join(root, 'pkg')]).configResolved({ root })
-    await createUnoPackagesPlugin(context, () => []).configResolved({ root })
-    await rm(root, { recursive: true })
+  beforeEach(async () => {
+    root = normalize(await mkdtemp(join(tmpdir(), 'nuxt-ui-unocss-')))
+  })
+  afterEach(() => rm(root, { recursive: true }))
 
-    expect(extract.mock.calls.map(([code]) => code).sort()).toEqual(['Card.vue', 'dist/index.mjs'])
+  it('reads the files of the packages, not the ones they install', async () => {
+    const { context, read } = await setup({ 'pkg/dist/index.mjs': 'script', 'pkg/Card.vue': 'component', 'pkg/dist/index.d.mts': 'types', 'pkg/node_modules/other/index.js': 'other', 'pkg/README.md': 'readme' })
+
+    await createUnoFilesPlugin(context, { packages: () => [] }).configResolved({ root })
+    expect(read()).toEqual([])
+
+    await createUnoFilesPlugin(context, { packages: root => [join(root, 'pkg')] }).configResolved({ root })
+    expect(read()).toEqual(['component', 'script'])
+  })
+
+  it('reads the content, again when it changes in dev', async () => {
+    const { context, extract, read } = await setup({ 'content/index.md': 'page', 'content/data/nav.yml': 'nav', 'content/image.svg': 'image' })
+    const plugin = createUnoFilesPlugin(context, { packages: () => [], content: [join(root, 'content')] })
+
+    await plugin.configResolved({ root })
+    expect(read()).toEqual(['nav', 'page'])
+
+    const watcher = { add: vi.fn(), on: vi.fn() }
+    plugin.configureServer({ watcher })
+    const listener = watcher.on.mock.calls[0]![1]
+    extract.mockClear()
+    await Promise.all([listener('change', join(root, 'content/index.md')), listener('unlink', join(root, 'content/data/nav.yml')), listener('change', join(root, 'content/image.svg')), listener('change', join(root, 'other/index.md'))])
+    expect(read()).toEqual(['page'])
+  })
+
+  it('reads the app and the components it uses only with server components', async () => {
+    const sources = () => getServerSources([join(root, 'app')], { runtimeDir: runtime, componentPrefix: 'U', prefix: 'tw' })
+
+    await setup({ 'app/app.vue': '<template><UBadge /></template>' })
+    expect(await sources()).toEqual({ files: [], classes: [] })
+
+    await setup({ 'app/components/Foo.server.vue': '<template><p class="p-4" /></template>' })
+    const { files, classes } = await sources()
+    expect(files).toEqual(expect.arrayContaining([join(root, 'app/components/Foo.server.vue'), join(runtime, 'components/Badge.vue')]))
+    expect(files).not.toContain(join(runtime, 'components/Table.vue'))
+    expect(classes).toContain('tw:font-medium')
+    expect(classes).not.toContain('tw:min-w-full')
   })
 })
 

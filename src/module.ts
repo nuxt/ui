@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join, relative } from 'pathe'
@@ -15,7 +16,7 @@ import { getClientBundleIcons } from './utils/icons'
 import { generateI18nPlugin, getLocaleKeys } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
 import { findTailwindPrefix } from './utils/tailwind'
-import { createUnoPlugins } from './utils/unocss'
+import { createUnoPlugins, getServerSources } from './utils/unocss'
 import OptionalDepsPlugin from './plugins/optional-deps'
 import { name, version } from '../package.json'
 
@@ -53,12 +54,12 @@ export interface ModuleOptions {
   css?: 'tailwindcss' | 'unocss'
 
   /**
-   * The prefix of your Tailwind CSS import, `@import "tailwindcss" prefix(tw)`,
-   * so components prefix their classes the same way
-   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#tailwindprefix
+   * The prefix of the classes of the components. With Tailwind CSS, the one of your
+   * import, `@import "tailwindcss" prefix(tw)`
+   * @see https://ui.nuxt.com/docs/getting-started/installation/nuxt#classprefix
    * @example 'tw'
    */
-  tailwindPrefix?: string
+  classPrefix?: string
 
   /**
    * Add the `@nuxt/ui/eslint` config to the one `@nuxt/eslint` generates, with
@@ -170,14 +171,14 @@ export default defineNuxtModule<ModuleOptions>({
     if (tailwind && isUno) {
       logger.warn(`Nuxt UI \`css\` is \`unocss\` but \`${relative(nuxt.options.rootDir, tailwind.path)}\` imports Tailwind CSS: remove the \`tailwindcss\` and \`@nuxt/ui\` imports, UnoCSS brings both.`)
     } else if (tailwind) {
-      if (!options.tailwindPrefix) {
-        options.tailwindPrefix = tailwind.prefix ?? undefined
-      } else if (options.tailwindPrefix !== tailwind.prefix) {
-        logger.warn(`Nuxt UI \`tailwindPrefix\` is \`${options.tailwindPrefix}\` but \`${relative(nuxt.options.rootDir, tailwind.path)}\` imports Tailwind CSS ${tailwind.prefix ? `with \`prefix(${tailwind.prefix})\`` : 'without a prefix'}: components will render classes Tailwind CSS doesn't generate`)
+      if (!options.classPrefix) {
+        options.classPrefix = tailwind.prefix ?? undefined
+      } else if (options.classPrefix !== tailwind.prefix) {
+        logger.warn(`Nuxt UI \`classPrefix\` is \`${options.classPrefix}\` but \`${relative(nuxt.options.rootDir, tailwind.path)}\` imports Tailwind CSS ${tailwind.prefix ? `with \`prefix(${tailwind.prefix})\`` : 'without a prefix'}: components will render classes Tailwind CSS doesn't generate`)
       }
     }
 
-    nuxt.options.appConfig.ui = defu(nuxt.options.appConfig.ui || {}, getDefaultConfig(options.tailwindPrefix)) as typeof nuxt.options.appConfig.ui
+    nuxt.options.appConfig.ui = defu(nuxt.options.appConfig.ui || {}, getDefaultConfig(options.classPrefix)) as typeof nuxt.options.appConfig.ui
 
     // Pre-bundle the icons Nuxt UI uses into `@nuxt/icon`'s client bundle so they're
     // embedded at build time instead of fetched at runtime. Its `clientBundle.scan`
@@ -216,7 +217,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
-    nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.tailwindPrefix ? options.tailwindPrefix + ':' : ''}isolate`].filter(Boolean).join(' ')
+    nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.classPrefix ? options.classPrefix + ':' : ''}isolate`].filter(Boolean).join(' ')
 
     if (isUno) {
       // UnoCSS writes its CSS once every module is known, too late for Nuxt to inline it
@@ -231,12 +232,18 @@ export default defineNuxtModule<ModuleOptions>({
         }
       })
       nuxt.hook('vite:extend', async ({ config }) => {
+        const layers = getLayerDirectories(nuxt)
+        const dirs = layers.map(layer => layer.app)
+        const runtimeDir = resolve('./runtime')
+        const prefix = options.classPrefix
         config.plugins ||= []
         config.plugins.push(...await createUnoPlugins({
-          runtimeDir: resolve('./runtime'),
-          dirs: getLayerDirectories(nuxt).map(layer => layer.app),
+          runtimeDir,
+          dirs,
           packages: () => resolveExtraScanDirs(nuxt.options.rootDir, options.scanPackages),
-          prefix: options.tailwindPrefix
+          content: layers.map(layer => `${layer.root}content`).filter(dir => existsSync(dir)),
+          server: () => getServerSources(dirs, { runtimeDir, componentPrefix: options.prefix!, prefix }),
+          prefix
         }))
       })
     } else {

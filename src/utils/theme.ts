@@ -1,5 +1,24 @@
-import { applyPrefix } from '../runtime/utils/prefix'
+import { camelCase } from 'scule'
+import * as theme from '../runtime/theme'
 import { colors } from '../runtime/theme/color'
+import * as themeProse from '../runtime/theme/prose'
+import { applyPrefix } from '../runtime/utils/prefix'
+
+/**
+ * The themes of the components, or every theme without any. One prose component brings
+ * the prose themes.
+ */
+export function getThemes(components?: Iterable<string>): Record<string, any>[] {
+  const names = [...components ?? []]
+  if (!names.length) {
+    return [...Object.values(theme), ...Object.values(themeProse)]
+  }
+
+  return [
+    ...names.some(name => name.startsWith('Prose')) ? Object.values(themeProse) : [],
+    ...names.map(name => (theme as Record<string, any>)[camelCase(name)]).filter(Boolean)
+  ]
+}
 
 /**
  * Every class the themes resolve to, prefixed the way the engine prefixes them

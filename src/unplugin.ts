@@ -123,7 +123,7 @@ export const NuxtUIPlugin = createUnplugin<NuxtUIOptions | undefined>((_options 
   // `clientBundle` is a build-time concern, so keep it out of the runtime app config.
   const { clientBundle, ...icon } = options.icon || {}
   // The rest of the `ui` config reaches the app through `app.use(ui, { ui })`.
-  const appConfig = defu({ ui: { icons: options.icons }, colorMode: options.colorMode, icon }, { ui: getDefaultConfig(options.tailwindPrefix) })
+  const appConfig = defu({ ui: { icons: options.icons }, colorMode: options.colorMode, icon }, { ui: getDefaultConfig(options.classPrefix) })
 
   return [
     NuxtEnvironmentPlugin(options),

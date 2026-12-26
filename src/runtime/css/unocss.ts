@@ -14,6 +14,12 @@ export interface PresetNuxtUIOptions {
    * @example { primary: 'indigo', neutral: 'zinc' }
    */
   colors?: ColorsOptions | ColorsOptions[]
+  /**
+   * Writes the variable of every palette shade, like `--color-sky-500`, not only the ones
+   * your code and stylesheets name. The `theme(static)` of Tailwind CSS, for colors picked at runtime.
+   * @defaultValue false
+   */
+  static?: boolean
   /** The options of `presetWind4`, which this preset brings. The utilities of Nuxt UI share its `tw-` variables. */
   wind4?: Omit<PresetWind4Options, 'variablePrefix'>
 }
@@ -375,6 +381,13 @@ const utilities: Rule[] = [
   })]
 ]
 
+/** The names the `var-color-*` rule reads, for the colors Tailwind CSS has a variable for. */
+function getPaletteNames(colors: Record<string, string | Record<string, unknown>>): string[] {
+  return Object.entries(colors).flatMap(([name, color]) => typeof color === 'string'
+    ? `var-color-${name}`
+    : Object.keys(color).filter(shade => /^\d+$/.test(shade)).map(shade => `var-color-${name}-${shade}`))
+}
+
 /**
  * What `@import "tailwindcss"; @import "@nuxt/ui";` brings, for UnoCSS: Tailwind CSS's
  * utilities through `presetWind4`, and our tokens, utilities and base styles, read
@@ -411,7 +424,7 @@ export function presetNuxtUI(options: PresetNuxtUIOptions = {}): Preset<any>[] {
     extractors: [{ name: '@nuxt/ui/variables', extract: ({ code }) => Array.from(code.matchAll(/var\(--(color-[\w-]+)/g), ([, name]) => `var-${name}`) }],
     rules: [...getTokenRules(tokens), ...utilities],
     // On the root node, from the module's config: no source holds it
-    safelist: ['isolate'],
+    safelist: ['isolate', ({ theme }: any) => options.static ? getPaletteNames(theme.colors) : []],
     // `presetWind4` writes `var(--a--b)` as `var(--avar(--b))` inside `calc()`
     postprocess: (util) => {
       for (const entry of util.entries) {

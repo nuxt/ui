@@ -16,7 +16,7 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
   it('rewrites `ui.css` and updates the detected list when a newly used component shows up', async () => {
     writeFileSync(join(root, 'App.vue'), '<template><UButton /></template>\n')
 
-    const plugin = TemplatePlugin({ ...defaultOptions, tailwindPrefix: 'tw' } as any, { ui: getDefaultConfig('tw') }, runtimeDir) as any
+    const plugin = TemplatePlugin({ ...defaultOptions, classPrefix: 'tw' } as any, { ui: getDefaultConfig('tw') }, runtimeDir) as any
     const { resolve: { alias } } = await plugin.vite.config({ root }, { command: 'serve' })
     const uiCss = alias['#build/ui.css']
     expect(readFileSync(uiCss, 'utf8')).not.toContain('grid-cols-7')

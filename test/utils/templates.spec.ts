@@ -13,7 +13,7 @@ const themeDir = resolve('./runtime/theme')
 
 function themeContents(overrides: Record<string, any>, vue?: { detectedComponents?: Set<string>, dev?: boolean }) {
   const options = { ...defaultOptions, ...overrides }
-  const templates = getTemplates(options as any, getDefaultConfig(options.tailwindPrefix), undefined, resolve, vue)
+  const templates = getTemplates(options as any, getDefaultConfig(options.classPrefix), undefined, resolve, vue)
   return (filename: string) => templates.find(template => template.filename === filename)!.getContents!({} as any)
 }
 
@@ -66,7 +66,7 @@ describe('theme templates', () => {
 
   // Scanning the theme files only finds unprefixed candidates
   it('keeps the inline list in dev with the prefix', async () => {
-    const css = await themeContents({ tailwindPrefix: 'tw', componentDetection: true }, { detectedComponents: new Set(['Button']), dev: true })('ui.css')
+    const css = await themeContents({ classPrefix: 'tw', componentDetection: true }, { detectedComponents: new Set(['Button']), dev: true })('ui.css')
     const classes = inlineClasses(css)
 
     expect(css).toContain(`@source not "${themeDir}";`)
@@ -114,7 +114,7 @@ describe('theme templates', () => {
   })
 
   it('generates only the sources', async () => {
-    const contents = themeContents({ tailwindPrefix: 'tw' })
+    const contents = themeContents({ classPrefix: 'tw' })
 
     expect(await contents('ui.css')).not.toContain('@layer')
     // The accent roles are declared in `ui.base.css`, a theme class may still read one
@@ -123,7 +123,7 @@ describe('theme templates', () => {
   })
 
   it('repeats the color scopes for the prefixed class in the base layer', async () => {
-    const css = await themeContents({ tailwindPrefix: 'tw' })('ui.base.css')
+    const css = await themeContents({ classPrefix: 'tw' })('ui.base.css')
 
     expect(css).toMatch(/^@layer base \{\n {2}:root, :host \{\n(?: {4}--[\w-]+: var\(--tw-[\w-]+\);\n)+ {2}\}\n\n {2}\.tw\\:\\\[--ui-accent\\:var\\\(--ui-primary\\\)\\\] \{/)
     expect(css).toContain('.tw\\:\\[--ui-accent\\:var\\(--ui-warning\\)\\] {\n    --ui-accent-bg-hover: var(--ui-warning-bg-hover);')
@@ -133,14 +133,14 @@ describe('theme templates', () => {
   })
 
   it('lists the prefixed classes inline with the prefix', async () => {
-    const css = await themeContents({ tailwindPrefix: 'tw' })('ui.css')
+    const css = await themeContents({ classPrefix: 'tw' })('ui.css')
 
     expect(css).toContain(`@source not "${themeDir}";`)
     expect(inlineClasses(css)).toContain('tw:rounded-md')
   })
 
   it('lists only the detected components\' classes with the prefix', async () => {
-    const css = await themeContents({ tailwindPrefix: 'tw', componentDetection: true }, { detectedComponents: new Set(['Button']) })('ui.css')
+    const css = await themeContents({ classPrefix: 'tw', componentDetection: true }, { detectedComponents: new Set(['Button']) })('ui.css')
     const classes = inlineClasses(css)
 
     expect(classes).toContain('tw:rounded-md')
@@ -163,8 +163,8 @@ describe('prefixedClasses', () => {
     expect([...classes].sort()).toEqual(prefixedClasses)
   })
 
-  it('adds them to `ui.css` with `tailwindPrefix`', async () => {
-    const css = await themeContents({ tailwindPrefix: 'tw' })('ui.css')
+  it('adds them to `ui.css` with `classPrefix`', async () => {
+    const css = await themeContents({ classPrefix: 'tw' })('ui.css')
 
     expect(css).toContain(`@source inline("${prefixedClasses.map(cls => `tw:${cls}`).join(' ')}");`)
   })

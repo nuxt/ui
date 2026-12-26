@@ -30,14 +30,14 @@ afterAll(() => rmSync(app, { recursive: true, force: true }))
 
 async function build(overrides: Record<string, any>, vue?: { detectedComponents?: Set<string> }, css = '', before = '') {
   const options = { ...defaultOptions, ...overrides }
-  const templates = getTemplates(options as any, getDefaultConfig(options.tailwindPrefix), undefined, (...paths: string[]) => join(dist, ...paths), vue)
+  const templates = getTemplates(options as any, getDefaultConfig(options.classPrefix), undefined, (...paths: string[]) => join(dist, ...paths), vue)
   for (const filename of ['ui.css', 'ui.base.css']) {
     writeFileSync(join(app, filename), await templates.find(template => template.filename === filename)!.getContents!({} as any))
   }
 
   const { compile } = await load('@tailwindcss/node')
   const { Scanner } = await load('@tailwindcss/oxide')
-  const tailwind = overrides.tailwindPrefix ? `@import "tailwindcss" prefix(${overrides.tailwindPrefix});` : '@import "tailwindcss";'
+  const tailwind = overrides.classPrefix ? `@import "tailwindcss" prefix(${overrides.classPrefix});` : '@import "tailwindcss";'
   const compiler = await compile(`${tailwind}\n${before}\n@import "${join(dist, 'runtime/css/index.css')}";\n${css}`, {
     base: app,
     onDependency: () => {},
@@ -158,7 +158,7 @@ describe('colors plugin', () => {
   })
 
   it('resolves the palette with a Tailwind prefix', async () => {
-    const css = await build({ tailwindPrefix: 'tw' }, undefined, '@plugin "@nuxt/ui/colors" { primary: indigo; }')
+    const css = await build({ classPrefix: 'tw' }, undefined, '@plugin "@nuxt/ui/colors" { primary: indigo; }')
 
     expect(rule(css, ':root, :host')).toContain(`--ui-color-primary-500: ${colors.indigo[500]};`)
   })
@@ -279,7 +279,7 @@ describe('colors plugin', () => {
     })
 
     it('keeps its selector with a Tailwind prefix', async () => {
-      const css = await build({ tailwindPrefix: 'tw' }, undefined, theme('primary: emerald;'))
+      const css = await build({ classPrefix: 'tw' }, undefined, theme('primary: emerald;'))
 
       expect(rule(css, forest)).toContain(`--ui-color-primary-500: ${colors.emerald[500]};`)
     })
@@ -323,7 +323,7 @@ describe('colors plugin', () => {
     })
 
     it('keeps its scopes unprefixed with a Tailwind prefix, where its utilities take it', async () => {
-      const css = await build({ tailwindPrefix: 'tw' }, undefined, plugin('tertiary: indigo;', '@source inline("tw:bg-tertiary");'))
+      const css = await build({ classPrefix: 'tw' }, undefined, plugin('tertiary: indigo;', '@source inline("tw:bg-tertiary");'))
 
       expect(css).toContain('.\\[--ui-accent\\:var\\(--ui-tertiary\\)\\] {')
       expect(css).toContain('.tw\\:bg-tertiary {\n    background-color: var(--ui-tertiary);')

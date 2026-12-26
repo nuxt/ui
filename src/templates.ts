@@ -7,7 +7,7 @@ import { addTemplate, addTypeTemplate, hasNuxtModule, logger, resolvePath, updat
 import type { Nuxt, NuxtApp, NuxtPage, NuxtTemplate, NuxtTypeTemplate } from '@nuxt/schema'
 import type { Resolver } from '@nuxt/kit'
 import type { ModuleOptions } from './module'
-import { getPrefixedBase, getThemeClasses } from './utils/theme'
+import { getPrefixedBase, getThemeClasses, getThemes } from './utils/theme'
 import { findAddedColors, getColorsDeclaration } from './utils/tailwind'
 import { detectUsedComponents, resolveExtraScanDirs } from './utils/components'
 import * as theme from './runtime/theme'
@@ -160,25 +160,10 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     // their dependencies included, reach the CSS.
     const detectedComponents = await getDetectedComponents(app)
 
-    const themes: Record<string, any>[] = []
     // Detection brings every prose component as soon as one is used
     const hasProse = !detectedComponents?.size || [...detectedComponents].some(component => component.startsWith('Prose'))
 
-    if (detectedComponents?.size) {
-      if (hasProse) {
-        themes.push(...Object.values(themeProse))
-      }
-
-      for (const component of detectedComponents) {
-        const camelComponent = camelCase(component)
-
-        if ((theme as any)[camelComponent]) {
-          themes.push((theme as any)[camelComponent])
-        }
-      }
-    } else {
-      themes.push(...Object.values(theme), ...Object.values(themeProse))
-    }
+    const themes = getThemes(detectedComponents)
 
     // Scanning the theme files can't narrow them to the detected components: a
     // theme that extends another (Select from Input) only holds its own classes.
@@ -187,11 +172,11 @@ export function getTemplates(options: ModuleOptions, uiConfig: Record<string, an
     // either way, the themes' resolved classes are listed inline instead.
     // Detection only narrows the build: the list comes from the themes imported
     // at startup, so in dev the files are scanned for an edit to reach the CSS.
-    if ((detectedComponents?.size && !isDev()) || options.tailwindPrefix) {
+    if ((detectedComponents?.size && !isDev()) || options.classPrefix) {
       sources.push(`@source not "${themeDir}";`)
-      sources.push(`@source inline(${JSON.stringify(getThemeClasses(themes, options.tailwindPrefix).join(' '))});`)
-      if (options.tailwindPrefix) {
-        sources.push(`@source inline(${JSON.stringify(prefixedClasses.map(cls => `${options.tailwindPrefix}:${cls}`).join(' '))});`)
+      sources.push(`@source inline(${JSON.stringify(getThemeClasses(themes, options.classPrefix).join(' '))});`)
+      if (options.classPrefix) {
+        sources.push(`@source inline(${JSON.stringify(prefixedClasses.map(cls => `${options.classPrefix}:${cls}`).join(' '))});`)
       }
     } else {
       if (!hasProse) {
@@ -257,7 +242,7 @@ export default detected as Set<string> | null
     write: true,
     dependsOn: [],
     getContents: async () => {
-      const prefix = options.tailwindPrefix
+      const prefix = options.classPrefix
       if (!prefix) {
         return ''
       }
@@ -311,7 +296,7 @@ type AppConfigUI = {
   unstyled?: boolean
 } & TVConfig<typeof ui & CustomThemes>
 
-// The module writes \`prefix\` from \`tailwindPrefix\`, so it's read at runtime but not set here
+// The module writes \`prefix\` from \`classPrefix\`, so it's read at runtime but not set here
 type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'icons' | 'tv'>> & { prefix?: string } & typeof ui & CustomThemes
 
 declare module '@nuxt/schema' {

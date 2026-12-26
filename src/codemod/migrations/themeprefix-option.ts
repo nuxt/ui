@@ -5,18 +5,18 @@ import { insertBefore, moduleOptions, objectOption, propertyNode, remaining, rem
 
 const SECTION = 'themeprefix-option'
 
-/** `theme.prefix` becomes `tailwindPrefix`, and `theme` is removed. */
+/** `theme.prefix` becomes `classPrefix`, and `theme` is removed. */
 function run(ctx: Context) {
   for (const { object: options } of moduleOptions(ctx)) {
     const theme = objectOption(ctx, options, 'theme')
     const prefix = theme && propertyNode(theme.object, 'prefix')
     if (theme && prefix && !ctx.removed.has(prefix)) {
-      if (propertyNode(options, 'tailwindPrefix')) {
+      if (propertyNode(options, 'classPrefix')) {
         removeNested(ctx, options, theme, prefix)
       } else if (remaining(ctx, theme.object).length === 1) {
-        replaceProperty(ctx, theme.property, `tailwindPrefix: ${sourceAt(ctx, prefix.value, '')}`)
+        replaceProperty(ctx, theme.property, `classPrefix: ${sourceAt(ctx, prefix.value, '')}`)
       } else {
-        insertBefore(ctx, options, theme.property, [`tailwindPrefix: ${sourceAt(ctx, prefix.value, '')}`])
+        insertBefore(ctx, options, theme.property, [`classPrefix: ${sourceAt(ctx, prefix.value, '')}`])
         removeProperty(ctx, theme.object, prefix)
       }
       record(ctx, SECTION)
