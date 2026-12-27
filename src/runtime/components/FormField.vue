@@ -59,7 +59,7 @@ import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } 
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, parentInputInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -122,6 +122,8 @@ onBeforeUnmount(() => {
 })
 
 provide(inputIdInjectionKey, id)
+// When this field is inside an input's slot, its content belongs to this field and must not trigger events on that input.
+provide(parentInputInjectionKey, undefined)
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,

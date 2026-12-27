@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterAll, afterEach, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
+import { reactive } from 'vue'
 import { renderEach } from '../component-render'
 import { CalendarDate } from '@internationalized/date'
 import InputDate from '../../src/runtime/components/InputDate.vue'
@@ -140,6 +141,60 @@ describe('InputDate', () => {
       first!.element.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: second!.element }))
       await flushPromises()
       expect(wrapper.text()).not.toContain('Error message')
+    })
+  })
+
+  describe('form integration with a calendar in a slot', async () => {
+    async function createForm(validateOn: FormInputEvents[]) {
+      const state = reactive<{ value?: CalendarDate }>({})
+      const wrapper = await renderForm({
+        state,
+        props: {
+          validateOn,
+          validateOnInputDelay: 0,
+          async validate(state: any) {
+            if (!state.value) {
+              return [{ name: 'value', message: 'Error message' }]
+            }
+            return []
+          }
+        },
+        slotTemplate: `
+        <UFormField name="value">
+          <UInputDate id="input" v-model="state.value">
+            <template #trailing>
+              <UCalendar v-model="state.value" />
+            </template>
+          </UInputDate>
+        </UFormField>
+        `
+      })
+
+      // Shows the error first, so each test checks that it gets cleared
+      await (wrapper.vm as any).validate({ silent: true })
+      await flushPromises()
+      expect(wrapper.text()).toContain('Error message')
+
+      const calendar = wrapper.findComponent({ name: 'CalendarRoot' })
+
+      return { wrapper, state, calendar }
+    }
+
+    test.each(['change', 'input'] as const)('validate on %s works when a day is selected', async (event) => {
+      const { wrapper, calendar } = await createForm([event])
+
+      await calendar.vm.$emit('update:modelValue', new CalendarDate(2025, 1, 15))
+      await flushPromises()
+      expect(wrapper.text()).not.toContain('Error message')
+    })
+
+    // Only user interactions emit form events, like every other input
+    test('does not validate when the value is set from code', async () => {
+      const { wrapper, state } = await createForm(['change', 'input'])
+
+      state.value = new CalendarDate(2025, 1, 15)
+      await flushPromises()
+      expect(wrapper.text()).toContain('Error message')
     })
   })
 
