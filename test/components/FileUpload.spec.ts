@@ -1,9 +1,11 @@
-import { describe, it, expect, vi, test } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect, vi, test } from 'vitest'
+import type { MockInstance } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
-import { h } from 'vue'
+import type { VueWrapper } from '@vue/test-utils'
+import { h, markRaw, nextTick, reactive } from 'vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import FileUpload from '../../src/runtime/components/FileUpload.vue'
 import type { FileUploadItem } from '../../src/runtime/components/FileUpload.vue'
@@ -264,6 +266,72 @@ describe('FileUpload', () => {
     await setFilesOnInput(wrapper.find('input'), [file])
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([item, file])
+  })
+
+  describe('file previews', () => {
+    let revokeObjectURL: MockInstance<typeof URL.revokeObjectURL>
+
+    beforeEach(() => {
+      // Browsers return a new URL on every call, even for the same file
+      let id = 0
+      vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:preview-${++id}`)
+      revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+    })
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    // Vue never proxies a browser `File`, but it does proxy the one from happy-dom
+    const first = markRaw(new File([], 'first.png', { type: 'image/png' }))
+    const second = markRaw(new File([], 'second.png', { type: 'image/png' }))
+
+    const getPreviews = (wrapper: VueWrapper<any>) => wrapper.findAll('[data-slot="file"] img').map(img => img.attributes('src'))
+
+    it('keeps the preview of a file between renders', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { modelValue: [first], multiple: true } })
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-1'])
+
+      await wrapper.setProps({ disabled: true })
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-1'])
+
+      await wrapper.setProps({ modelValue: [first, second] })
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-1', 'blob:preview-2'])
+      expect(revokeObjectURL).not.toHaveBeenCalled()
+    })
+
+    it('revokes the preview of a removed file', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { modelValue: [first, second], multiple: true } })
+
+      await wrapper.setProps({ modelValue: [second] })
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-2'])
+      expect(revokeObjectURL.mock.calls).toEqual([['blob:preview-1']])
+    })
+
+    it('revokes the preview of a file removed in place', async () => {
+      const files = reactive([first, second])
+      const wrapper = await mountSuspended(FileUpload, { props: { modelValue: files, multiple: true } })
+
+      files.splice(0, 1)
+      await nextTick()
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-2'])
+      expect(revokeObjectURL.mock.calls).toEqual([['blob:preview-1']])
+    })
+
+    it('revokes the preview of a replaced file', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { modelValue: first } })
+
+      await wrapper.setProps({ modelValue: second })
+      expect(getPreviews(wrapper)).toEqual(['blob:preview-2'])
+      expect(revokeObjectURL.mock.calls).toEqual([['blob:preview-1']])
+    })
+
+    it('revokes the remaining previews on unmount', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { modelValue: [first, second], multiple: true } })
+
+      wrapper.unmount()
+      expect(revokeObjectURL.mock.calls).toEqual([['blob:preview-1'], ['blob:preview-2']])
+    })
   })
 
   describe('dropzone', () => {

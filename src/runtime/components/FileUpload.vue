@@ -149,7 +149,7 @@ export interface FileUploadSlots<M extends boolean = false, T extends FileUpload
 </script>
 
 <script setup lang="ts" generic="M extends boolean = false, T extends FileUploadItem = File">
-import { computed, toRef, toRefs, watch } from 'vue'
+import { computed, onUnmounted, toRef, toRefs, watch } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
@@ -245,12 +245,21 @@ function getFileAvatar(file: FileUploadItem): AvatarProps | undefined {
   return props.fileImage ? file.avatar : undefined
 }
 
+// Called on every render, so each file keeps one object URL until it leaves the model
+const objectUrls = new Map<File, string>()
+
 function getFilePreview(file: FileUploadItem): string | undefined {
   if (!props.fileImage) return undefined
   if (file.avatar?.src) return file.avatar.src
   if (!(file instanceof File)) return undefined
 
-  return URL.createObjectURL(file)
+  let url = objectUrls.get(file)
+  if (!url) {
+    url = URL.createObjectURL(file)
+    objectUrls.set(file, url)
+  }
+
+  return url
 }
 
 function setModelValue(value: T | File | (T | File)[] | null) {
@@ -313,6 +322,20 @@ watch(modelValue, (newValue) => {
     inputRef.value.$el.value = ''
   }
 })
+
+function revokeObjectUrls(keep: (T | File)[] = []) {
+  for (const [file, url] of objectUrls) {
+    if (!keep.includes(file)) {
+      URL.revokeObjectURL(url)
+      objectUrls.delete(file)
+    }
+  }
+}
+
+// The getter copies the files to also react to an array changed in place
+watch(() => [modelValue.value ?? []].flat() as (T | File)[], files => revokeObjectUrls(files), { flush: 'post' })
+
+onUnmounted(() => revokeObjectUrls())
 
 defineExpose({
   inputRef: toRef(() => inputRef.value?.$el as HTMLInputElement),
