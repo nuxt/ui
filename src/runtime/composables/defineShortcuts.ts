@@ -158,6 +158,10 @@ export function defineShortcuts(config: MaybeRef<ShortcutsConfig>, options: Shor
         if (shortcut.key !== chainedKey) {
           continue
         }
+        // Holding a key is one press, so its auto-repeat must not complete a chain like `h-h` that opts out of repeating.
+        if (e.repeat && !shortcut.repeat) {
+          continue
+        }
 
         if (shortcut.enabled) {
           // The chain completed, so the held-back standalone from its first key must not fire.
@@ -217,6 +221,7 @@ export function defineShortcuts(config: MaybeRef<ShortcutsConfig>, options: Shor
           // Keep blocking the default action (e.g. scrolling on ArrowDown), as the first press did.
           e.preventDefault()
         }
+        clearChainedInput()
         return
       }
 
