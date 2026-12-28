@@ -407,15 +407,18 @@ function nameMatcher(names: (keyof O)[]): (error: FormErrorWithId) => boolean {
 }
 
 function filterErrorsByTarget(currentErrors: FormErrorWithId[], target: keyof I | string | RegExp): FormErrorWithId[] {
-  return currentErrors.filter(err =>
-    target instanceof RegExp
-      ? !(err.name && target.test(err.name))
-      : !err.name || err.name !== target
-  )
+  const matches = target instanceof RegExp
+    ? (error: FormErrorWithId) => !!error.name && target.test(error.name)
+    : nameMatcher([target as keyof O])
+
+  return currentErrors.filter(error => !matches(error))
 }
 
 function isLocalError(error: FormError): boolean {
-  return !error.name || !!inputs.value[error.name]
+  if (!error.name || inputs.value[error.name]) return true
+  // A field can wrap a nested form and match its errors, these are collected from the nested form
+  if (Array.from(nestedForms.value.values()).some(form => form.name && error.name!.startsWith(form.name + '.'))) return false
+  return nameMatcher(Object.keys(inputs.value) as (keyof O)[])(error)
 }
 
 const api = {
@@ -464,14 +467,7 @@ const api = {
 
   clear(name?: keyof I | string | RegExp) {
     // Keep local errors not matching the target
-    const localErrors = name
-      ? errors.value.filter(err =>
-          isLocalError(err)
-          && (name instanceof RegExp
-            ? !(err.name && name.test(err.name))
-            : err.name !== name)
-        )
-      : []
+    const localErrors = name ? filterErrorsByTarget(errors.value.filter(isLocalError), name) : []
 
     // Clear from nested forms and collect remaining errors
     const nestedErrors: FormError[] = []
