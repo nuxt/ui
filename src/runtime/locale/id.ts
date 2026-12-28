@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'korsel',
       slide: 'slide'
     },
+    chatAttachment: {
+      uploading: 'Mengunggah',
+      error: 'Gagal mengunggah'
+    },
     chatMessages: {
       autoScroll: 'Gulir ke bawah'
     },
     chatPrompt: {
-      placeholder: 'Tulis pesan Anda di sini…'
+      placeholder: 'Tulis pesan Anda di sini…',
+      queue: 'Pesan dalam antrean',
+      sendNow: 'Kirim sekarang',
+      edit: 'Edit',
+      remove: 'Hapus'
     },
     chatPromptSubmit: {
       label: 'Kirim',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Tutup'
     },
+    editorEmojiMenu: {
+      label: 'Emoji'
+    },
+    editorMentionMenu: {
+      label: 'Sebutan'
+    },
+    editorSuggestionMenu: {
+      label: 'Saran'
+    },
     error: {
       clear: 'Kembali ke beranda'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'hari',
       dayPeriod: 'AM/PM',
+      empty: 'Kosong',
       era: 'era',
       hour: 'jam',
       minute: 'menit',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Halaman pertama',
+      label: 'navigasi halaman',
       last: 'Halaman terakhir',
       next: 'Halaman selanjutnya',
       page: 'Halaman {page}',
@@ -165,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Ciutkan',
+        label: '{text} {name}',
         name: 'kode',
         openText: 'Perluas'
       },
       collapsible: {
         closeText: 'Sembunyikan',
+        label: '{text} {name}',
         name: 'properti',
         openText: 'Tampilkan'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} dari {total}'
     },
     stepper: {
+      announcement: 'Langkah {step} dari {total}',
       label: 'kemajuan'
     },
     table: {

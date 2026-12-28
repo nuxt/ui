@@ -167,6 +167,10 @@ props:
 Use the `by` prop to compare objects by a field instead of reference when the `model-value` is an object.
 ::
 
+::note
+The `#leading`, `#default` and `#trailing` slots receive the selected item as `item`, so you can still read its other properties when `model-value` only holds its key.
+::
+
 ### Multiple
 
 Use the `multiple` prop to allow multiple selections, the selected items will be displayed as tags.
@@ -337,6 +341,35 @@ props:
     - In Progress
     - Done
 ---
+::
+
+### Unmount :badge{label="Soon" class="align-text-top"}
+
+Use the `unmount-on-hide` prop to prevent the content from being unmounted when the InputMenu is closed. Defaults to `true`.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+::note
+This prop has no effect when `mode` is set to `autocomplete`.
 ::
 
 ### Color
@@ -829,7 +862,7 @@ name: 'input-menu-icon-example'
 ---
 ::
 
-### With floating label :badge{label="Soon" class="align-text-top"}
+### With floating label :badge{label="4.12+" class="align-text-top"}
 
 You can use the `#default` slot to add a floating label to the InputMenu.
 

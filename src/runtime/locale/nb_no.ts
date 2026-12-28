@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'karusell',
       slide: 'lysbilde'
     },
+    chatAttachment: {
+      uploading: 'Laster opp',
+      error: 'Opplasting mislyktes'
+    },
     chatMessages: {
       autoScroll: 'Rull til bunnen'
     },
     chatPrompt: {
-      placeholder: 'Skriv din melding her…'
+      placeholder: 'Skriv din melding her…',
+      queue: 'Meldinger i kø',
+      sendNow: 'Send nå',
+      edit: 'Rediger',
+      remove: 'Fjern'
     },
     chatPromptSubmit: {
       label: 'Send',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Lukk'
     },
+    editorEmojiMenu: {
+      label: 'Emojier'
+    },
+    editorMentionMenu: {
+      label: 'Omtaler'
+    },
+    editorSuggestionMenu: {
+      label: 'Forslag'
+    },
     error: {
       clear: 'Tilbake til forsiden'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'dag',
       dayPeriod: 'AM/PM',
+      empty: 'Tom',
       era: 'tidsalder',
       hour: 'time',
       minute: 'minutt',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Første side',
+      label: 'sidenavigasjon',
       last: 'Siste side',
       next: 'Neste side',
       page: 'Side {page}',
@@ -160,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-kode, tegn {index} av {length}'
     },
     pricingTable: {
-      caption: 'Prisplaneringssammenligning'
+      caption: 'Sammenligning av prisplaner'
     },
     prose: {
       codeCollapse: {
         closeText: 'Skjul',
+        label: '{text} {name}',
         name: 'kode',
         openText: 'Utvid'
       },
       collapsible: {
         closeText: 'Skjul',
+        label: '{text} {name}',
         name: 'egenskaper',
         openText: 'Vis'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Verdi {index} av {total}'
     },
     stepper: {
+      announcement: 'Trinn {step} av {total}',
       label: 'fremdrift'
     },
     table: {

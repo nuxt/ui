@@ -80,6 +80,10 @@ export function compare<T>(value?: T, currentValue?: T, comparator?: string | ((
     return false
   }
 
+  if (value === null || currentValue === null) {
+    return value === currentValue
+  }
+
   if (typeof value === 'string') {
     return value === currentValue
   }
@@ -132,6 +136,45 @@ export function isEmpty(value: unknown): boolean {
   return false
 }
 
+export function findItem<T extends Array<any>, V>(
+  items: T,
+  value: V | undefined | null,
+  options: {
+    valueKey?: GetItemKeys<T>
+    by?: string | ((a: any, b: any) => boolean)
+  } = {}
+): T[number] | undefined {
+  const { valueKey, by } = options
+
+  return items.find((item) => {
+    const itemValue = (typeof item === 'object' && item !== null && valueKey)
+      ? get(item, valueKey as string)
+      : item
+    return compare(itemValue, value, by)
+  })
+}
+
+export function getSelectedItem<T extends Array<any>>(
+  items: T,
+  value: unknown,
+  options: {
+    valueKey?: GetItemKeys<T>
+    by?: string | ((a: any, b: any) => boolean)
+    multiple?: boolean
+  } = {}
+): T[number] | T[number][] | undefined {
+  const { multiple, ...findOptions } = options
+
+  // Without `valueKey` the model value is the item itself, so keep it when `items` no longer contains it (e.g. async items).
+  const resolve = (v: unknown) => findItem(items, v, findOptions) ?? ((findOptions.valueKey || v == null) ? undefined : v)
+
+  if (multiple) {
+    return Array.isArray(value) ? value.map(resolve).filter(item => item !== undefined) : []
+  }
+
+  return resolve(value)
+}
+
 export function getDisplayValue<T extends Array<any>, V>(
   items: T,
   value: V | undefined | null,
@@ -143,12 +186,7 @@ export function getDisplayValue<T extends Array<any>, V>(
 ): string | undefined {
   const { valueKey, labelKey, by } = options
 
-  const foundItem = items.find((item) => {
-    const itemValue = (typeof item === 'object' && item !== null && valueKey)
-      ? get(item, valueKey as string)
-      : item
-    return compare(itemValue, value, by)
-  })
+  const foundItem = findItem(items, value, { valueKey, by })
 
   if (isEmpty(value) && foundItem) {
     return labelKey ? get(foundItem as Record<string, any>, labelKey as string) : undefined
@@ -218,20 +256,107 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
 }
 
 /**
+ * Whether a value is a plain object Vue would compile from a `template` string at render time,
+ * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
+ * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
+ */
+export function isUnsafeComponent(value: unknown, depth = 0): boolean {
+  if (!value || typeof value !== 'object') return false
+  // Nothing built by the app inherits this deep, and an endless chain would overflow the stack
+  if (depth > 8) return true
+
+  const component = value as Record<string, any>
+  if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
+
+  // A VNode or built-in (Teleport, Suspense, KeepAlive) marker is never valid `as` or icon data:
+  // a forged one would render its `type` and `props` as is, `innerHTML` included.
+  // Vue also unwraps a `__v_raw` key in development, after this check (a real reactive proxy
+  // doesn't own it). The built-ins themselves carry functions (`process`), JSON never does.
+  if ((component.__v_isVNode || component.__isTeleport || component.__isSuspense || component.__isKeepAlive || Object.hasOwn(component, '__v_raw')) && !Object.values(component).some(item => typeof item === 'function')) return true
+
+  // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
+  return typeof component.template === 'string'
+    || (typeof component.template === 'object' && component.template !== null)
+    || isUnsafeComponent(component.extends, depth + 1)
+    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
+}
+
+/**
+ * Whether a value passed as a component through data (like `items[].component`) was built by the app:
+ * a function, a component with a `render`, `ssrRender` or `setup` function, or a VNode of one.
+ * Bindings in untrusted markdown only carry JSON, which never holds a function or a symbol.
+ */
+export function isAppComponent(value: unknown, vnode = false): boolean {
+  if (typeof value === 'function') return true
+  if (!value || typeof value !== 'object') return false
+
+  const component = value as Record<string, any>
+  // The `type` of a VNode is never a VNode itself, and an endless chain would overflow the stack
+  if (component.__v_isVNode) return !vnode && (typeof component.type === 'symbol' || isAppComponent(component.type, true))
+
+  return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
+}
+
+// Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)
+const UNSAFE_TAGS = new Set(['script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'base', 'link', 'meta', 'noscript'])
+
+/**
+ * Whether a value is unsafe to render as an element or component through `as`:
+ * an unsafe component object, or a tag like `script` or `iframe`.
+ */
+export function isUnsafeAs(value: unknown): boolean {
+  // A string that isn't a plain tag name (`img src=x onerror=…`) ends up as raw markup in the opening tag
+  if (typeof value === 'string') return !/^[a-z][a-z0-9-]*$/i.test(value) || UNSAFE_TAGS.has(value.toLowerCase())
+  return isUnsafeComponent(value)
+}
+
+/**
+ * Drops attributes holding a value `isUnsafeComponent` rejects (or an `as` that `isUnsafeAs`
+ * rejects), for components forwarding `$attrs` to a Reka part that renders its `as`.
+ */
+export function omitUnsafeAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => key === 'as' ? !isUnsafeAs(value) : !isUnsafeComponent(value)))
+}
+
+/**
+ * Whether a link runs script when followed, once the whitespace and control characters browsers
+ * ignore in a URL are stripped: `javascript:`, `vbscript:` and the `data:` types MDC rejects in `href`.
+ * MDC only checks `href` and `src`, so a `to` bound from markdown reaches here unchecked.
+ */
+export function isUnsafeLink(value: unknown): boolean {
+  let link = value
+  // An array ends up joined into the attribute
+  if (Array.isArray(value)) {
+    try {
+      link = String(value)
+    } catch {
+      return true
+    }
+  }
+  // eslint-disable-next-line no-control-regex
+  return typeof link === 'string' && /^(?:javascript:|vbscript:|data:text\/(?:html|javascript|vbscript|css|plain|xml))/i.test(link.replace(/[\u0000-\u0020\u007F]/g, ''))
+}
+
+/**
  * Resolves an `as` prop that accepts either a single element / component (applied to `root`)
  * or an object targeting multiple elements, e.g. `{ root: 'div', title: 'h3' }`.
  */
 export function resolveAs<T extends { root: any }>(as: any, defaults: T): T {
+  if (isUnsafeAs(as)) return defaults
+
   if (
     typeof as === 'string'
     || typeof as === 'function'
     || typeof as?.render === 'function'
     || typeof as?.setup === 'function'
+    // Components inheriting their `render` or `setup`
+    || !!as?.extends
+    || !!as?.mixins
   ) {
     return { ...defaults, root: as }
   }
 
-  return defu(as, defaults) as T
+  return defu(Object.fromEntries(Object.entries(as ?? {}).filter(([, value]) => !isUnsafeAs(value))), defaults) as T
 }
 
 export * from './content'

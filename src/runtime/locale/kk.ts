@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'карусель',
       slide: 'слайд'
     },
+    chatAttachment: {
+      uploading: 'Жүктелуде',
+      error: 'Жүктеу сәтсіз аяқталды'
+    },
     chatMessages: {
       autoScroll: 'Төмен айналдыру'
     },
     chatPrompt: {
-      placeholder: 'Хабар енгізіңіз…'
+      placeholder: 'Хабар енгізіңіз…',
+      queue: 'Кезектегі хабарламалар',
+      sendNow: 'Қазір жіберу',
+      edit: 'Өңдеу',
+      remove: 'Жою'
     },
     chatPromptSubmit: {
       label: 'Жіберу',
@@ -73,7 +81,7 @@ export default defineLocale<Messages>({
       theme: 'Тақырып'
     },
     contentSearchButton: {
-      label: 'Іздеу'
+      label: 'Іздеу…'
     },
     contentToc: {
       title: 'Мазмұны'
@@ -86,7 +94,7 @@ export default defineLocale<Messages>({
       theme: 'Тақырып'
     },
     dashboardSearchButton: {
-      label: 'Іздеу'
+      label: 'Іздеу…'
     },
     dashboardSidebarCollapse: {
       collapse: 'Жию',
@@ -99,8 +107,17 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Жабу'
     },
+    editorEmojiMenu: {
+      label: 'Эмодзилер'
+    },
+    editorMentionMenu: {
+      label: 'Белгілеулер'
+    },
+    editorSuggestionMenu: {
+      label: 'Ұсыныстар'
+    },
     error: {
-      clear: 'Тазалау'
+      clear: 'Басты бетке оралу'
     },
     fileUpload: {
       removeFile: '{filename} жою'
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'күн',
       dayPeriod: 'AM/PM',
+      empty: 'Бос',
       era: 'дәуір',
       hour: 'сағат',
       minute: 'минут',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Бірінші бет',
+      label: 'беттеу',
       last: 'Соңғы бет',
       next: 'Келесі бет',
       page: '{page}-бет',
@@ -164,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Жиыру',
-        name: 'код',
-        openText: 'Кеңейту'
+        closeText: 'жиыру',
+        label: '{name} {text}',
+        name: 'Кодты',
+        openText: 'кеңейту'
       },
       collapsible: {
-        closeText: 'Жасыру',
-        name: 'қасиеттер',
-        openText: 'Көрсету'
+        closeText: 'жасыру',
+        label: '{name} {text}',
+        name: 'Қасиеттерді',
+        openText: 'көрсету'
       },
       pre: {
         copy: 'Кодты алмасу буферіне көшіру'
@@ -183,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Жабу',
-      toggle: 'Ауыстыру'
+      toggle: 'Ашу/жабу'
     },
     selectMenu: {
       create: '"{label}" жасау',
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total} ішінен {index}-мән'
     },
     stepper: {
+      announcement: '{total} ішінен {step}-қадам',
       label: 'прогресс'
     },
     table: {

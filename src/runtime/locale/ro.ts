@@ -29,18 +29,26 @@ export default defineLocale<Messages>({
       yearPicker: 'Selector de an'
     },
     carousel: {
-      dots: 'Alegeți diapozitivul de afișat',
+      dots: 'Alege diapozitivul de afișat',
       goto: 'Mergi la diapozitivul {slide}',
       next: 'Următor',
       prev: 'Anterior',
       roledescription: 'carusel',
       slide: 'diapozitiv'
     },
+    chatAttachment: {
+      uploading: 'Se încarcă',
+      error: 'Încărcarea a eșuat'
+    },
     chatMessages: {
       autoScroll: 'Derulează în jos'
     },
     chatPrompt: {
-      placeholder: 'Scrieți mesajul dvs. aici…'
+      placeholder: 'Scrie mesajul aici…',
+      queue: 'Mesaje în așteptare',
+      sendNow: 'Trimite acum',
+      edit: 'Editează',
+      remove: 'Elimină'
     },
     chatPromptSubmit: {
       label: 'Trimite',
@@ -50,7 +58,7 @@ export default defineLocale<Messages>({
     chatReasoning: {
       thinking: 'Se gândește…',
       thought: 'A gândit',
-      thoughtFor: 'A gândit {duration}'
+      thoughtFor: 'A gândit timp de {duration}'
     },
     colorMode: {
       dark: 'Întunecat',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Închide'
     },
+    editorEmojiMenu: {
+      label: 'Emoji-uri'
+    },
+    editorMentionMenu: {
+      label: 'Mențiuni'
+    },
+    editorSuggestionMenu: {
+      label: 'Sugestii'
+    },
     error: {
       clear: 'Înapoi la pagina principală'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'zi',
       dayPeriod: 'AM/PM',
+      empty: 'Gol',
       era: 'eră',
       hour: 'oră',
       minute: 'minut',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Prima pagină',
+      label: 'paginare',
       last: 'Ultima pagină',
       next: 'Pagina următoare',
       page: 'Pagina {page}',
@@ -165,12 +184,14 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: 'Restrânge',
-        name: 'cod',
+        label: '{text} {name}',
+        name: 'codul',
         openText: 'Extinde'
       },
       collapsible: {
         closeText: 'Ascunde',
-        name: 'proprietăți',
+        label: '{text} {name}',
+        name: 'proprietățile',
         openText: 'Afișează'
       },
       pre: {
@@ -183,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Închide',
-      toggle: 'Comutare'
+      toggle: 'Comută'
     },
     selectMenu: {
       create: 'Creează "{label}"',
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Valoarea {index} din {total}'
     },
     stepper: {
+      announcement: 'Pasul {step} din {total}',
       label: 'progres'
     },
     table: {

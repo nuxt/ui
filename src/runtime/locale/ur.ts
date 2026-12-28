@@ -37,11 +37,19 @@ export default defineLocale<Messages>({
       roledescription: 'کیروسل',
       slide: 'سلائیڈ'
     },
+    chatAttachment: {
+      uploading: 'اپ لوڈ ہو رہا ہے',
+      error: 'اپ لوڈ ناکام ہو گیا'
+    },
     chatMessages: {
       autoScroll: 'نیچے سکرول کریں'
     },
     chatPrompt: {
-      placeholder: 'یہاں اپنا پیغام لکھیں'
+      placeholder: 'یہاں اپنا پیغام لکھیں…',
+      queue: 'قطار میں پیغامات',
+      sendNow: 'ابھی بھیجیں',
+      edit: 'ترمیم کریں',
+      remove: 'ہٹائیں'
     },
     chatPromptSubmit: {
       label: 'پیغام بھیجیں',
@@ -100,6 +108,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'بند کریں'
     },
+    editorEmojiMenu: {
+      label: 'ایموجیز'
+    },
+    editorMentionMenu: {
+      label: 'تذکرے'
+    },
+    editorSuggestionMenu: {
+      label: 'تجاویز'
+    },
     error: {
       clear: 'ہوم پیج پر واپس جائیں'
     },
@@ -113,6 +130,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'دن',
       dayPeriod: 'AM/PM',
+      empty: 'خالی',
       era: 'دور',
       hour: 'گھنٹہ',
       minute: 'منٹ',
@@ -152,6 +170,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'پہلا صفحہ',
+      label: 'صفحہ بندی',
       last: 'آخری صفحہ',
       next: 'اگلا صفحہ',
       page: 'صفحہ {page}',
@@ -161,16 +180,18 @@ export default defineLocale<Messages>({
       input: 'PIN کوڈ، {length} میں سے حرف {index}'
     },
     pricingTable: {
-      caption: 'قیمت پلنز کی مقایسہ'
+      caption: 'قیمت کے پلانز کا موازنہ'
     },
     prose: {
       codeCollapse: {
         closeText: 'سکیڑیں',
+        label: '{name} {text}',
         name: 'کوڈ',
         openText: 'پھیلائیں'
       },
       collapsible: {
         closeText: 'چھپائیں',
+        label: '{name} {text}',
         name: 'خصوصیات',
         openText: 'دکھائیں'
       },
@@ -205,6 +226,7 @@ export default defineLocale<Messages>({
       value: '{total} میں سے قدر {index}'
     },
     stepper: {
+      announcement: '{total} میں سے مرحلہ {step}',
       label: 'پیش رفت'
     },
     table: {

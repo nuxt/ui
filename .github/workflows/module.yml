@@ -27,9 +27,6 @@ jobs:
         os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest"]') }} # macos-latest
         node: [24]
 
-    env:
-      NUXT_GITHUB_TOKEN: ${{ secrets.NUXT_GITHUB_TOKEN }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -173,6 +170,7 @@ jobs:
           - changelog
           - editor
           - calendar
+          - shop
         include:
           # Build with vite directly since the `build` script also runs the database migrations
           - template: chat-vue
@@ -219,9 +217,6 @@ jobs:
     permissions:
       contents: read
       id-token: write # for OpenID Connect authentication with CodSpeed
-
-    env:
-      NUXT_GITHUB_TOKEN: ${{ secrets.NUXT_GITHUB_TOKEN }}
 
     strategy:
       matrix:

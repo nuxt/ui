@@ -27,14 +27,17 @@
       "allowedVersions": "<3.3.0"
     },
     {
-      "matchPackageNames": [
-        "@nuxt/image"
-      ],
-      "allowedVersions": "<2.1.0"
-    },
-    {
       "matchDepTypes": [
         "peerDependencies"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "node"
       ],
       "enabled": false
     }

@@ -5,7 +5,7 @@ import { FONT_WEIGHT_DEFAULTS, FONTS, RADIUSES, NEUTRAL_COLORS, PRIMARY_COLORS }
 import { themeIcons, ICON_PACKS } from '../utils/theme/icons'
 import { cssVariableDefaults } from '../utils/theme/tokens'
 import type { SerializeOptions } from '../utils/theme/engine/serialize'
-import { SAFE_NAME, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
+import { SAFE_NAME, sanitizeComponentOverride, sanitizeCustomColors, sanitizeCSSVariables } from '../utils/theme/sanitize'
 // Tables only, never the engine barrel: this composable rides the entry
 // chunk on every page, and the barrel would drag presets, the palette math
 // and the serializer with it. The serializer loads on demand below.
@@ -250,12 +250,12 @@ export function useTheme() {
   })
 
   const style = [
-    { innerHTML: radiusStyle, id: 'nuxt-ui-radius', tagPriority: -2 },
-    { innerHTML: fontSizeStyle, id: 'nuxt-ui-font-size', tagPriority: -2 },
-    { innerHTML: blackAsPrimaryStyle, id: 'nuxt-ui-black-as-primary', tagPriority: -2 },
-    { innerHTML: fontStyle, id: 'nuxt-ui-font', tagPriority: -2 },
-    { innerHTML: customColorsStyle, id: THEME_TAG_IDS.customColors, tagPriority: -2 },
-    { innerHTML: cssVariablesStyle, id: THEME_TAG_IDS.cssVariables, tagPriority: -2 }
+    { innerHTML: radiusStyle, id: 'nuxt-ui-radius', tagPriority: 'critical' as const },
+    { innerHTML: fontSizeStyle, id: 'nuxt-ui-font-size', tagPriority: 'critical' as const },
+    { innerHTML: blackAsPrimaryStyle, id: 'nuxt-ui-black-as-primary', tagPriority: 'critical' as const },
+    { innerHTML: fontStyle, id: 'nuxt-ui-font', tagPriority: 'critical' as const },
+    { innerHTML: customColorsStyle, id: THEME_TAG_IDS.customColors, tagPriority: 'critical' as const },
+    { innerHTML: cssVariablesStyle, id: THEME_TAG_IDS.cssVariables, tagPriority: 'critical' as const }
   ]
 
   /**
@@ -463,7 +463,7 @@ export function useTheme() {
         // icons app-wide) and prototype-polluting keys
         if (key === 'colors' || key === 'icons' || key === '__proto__' || key === 'constructor' || key === 'prototype') continue
 
-        savedExtras.ui[key] = defu(value as Record<string, any>, savedExtras.ui[key] || {})
+        savedExtras.ui[key] = defu(sanitizeComponentOverride(value), savedExtras.ui[key] || {})
       }
     }
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref, shallowRef, triggerRef } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -33,6 +33,7 @@ describe('ChatMessages', () => {
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with indicator slot', { props: { ...props, status: 'submitted' }, slots: { indicator: () => 'Indicator slot' } }],
     ['with viewport slot', { props, slots: { viewport: () => 'Viewport slot' } }],
+    ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }],
     ['with content slot', { props, slots: { content: () => 'Content slot' } }],
     ['with files slot', { props, slots: { files: () => 'Files slot' } }]
   ])
@@ -67,6 +68,118 @@ describe('ChatMessages', () => {
     wrapper.unmount()
   })
 
+  it.each([
+    ['without', undefined, 'root'],
+    ['with', () => 'Prompt', 'footer']
+  ])('positions the auto scroll button %s a footer', async (_, footer, parent) => {
+    const Parent = defineComponent({
+      setup() {
+        return () => h('div', { style: 'overflow-y: auto' }, [h(ChatMessages, { ...props, shouldScrollToBottom: false }, footer ? { footer } : {})])
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent, { attachTo: document.body })
+    Object.defineProperties(wrapper.element, {
+      scrollHeight: { value: 1000 },
+      clientHeight: { value: 100 }
+    })
+    wrapper.element.dispatchEvent(new Event('scroll'))
+    await nextTick()
+
+    const viewport = wrapper.find('[data-slot="viewport"]')
+    expect(viewport.classes()).toContain('absolute')
+    expect(viewport.classes().includes('top-[86%]')).toBe(parent === 'root')
+    // Out of the list's flow with a footer, so it doesn't add a gap while it shows
+    expect(viewport.element.parentElement?.dataset.slot).toBe(parent)
+
+    wrapper.unmount()
+  })
+
+  it('scrolls the scroll parent in `scrollToMessage`', async () => {
+    const chatRef = ref<{ scrollToMessage: (id: string, smooth?: boolean) => void } | null>(null)
+    const Parent = defineComponent({
+      setup() {
+        return () => h('div', { style: 'overflow-y: auto; scroll-padding-top: 8px' }, [h(ChatMessages, { ref: chatRef, ...props, shouldScrollToBottom: false })])
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent, { attachTo: document.body })
+    vi.spyOn(wrapper.element, 'getBoundingClientRect').mockReturnValue({ top: 100 } as DOMRect)
+    for (const article of wrapper.findAll('article')) {
+      (article.element as HTMLElement).style.scrollMarginTop = '4px'
+      vi.spyOn(article.element, 'getBoundingClientRect').mockReturnValue({ top: 150 } as DOMRect)
+    }
+    const scrollTo = vi.fn()
+    wrapper.element.scrollTo = scrollTo
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+
+    chatRef.value!.scrollToMessage(props.messages[0]!.id, false)
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 38, behavior: 'instant' })
+    expect(scrollIntoView).not.toHaveBeenCalled()
+
+    scrollIntoView.mockRestore()
+    wrapper.unmount()
+  })
+
+  // Below earlier messages, the top padding scrolls out of view and the room depends on the message's scroll margin.
+  // The first message can't scroll up to its scroll margin, it stays below the top padding.
+  it.each([
+    ['below earlier messages', 100, '326px'],
+    ['at the top of the content', 16, '334px']
+  ])('measures the room and scrolls on the frame after a submit %s', async (_, messageTop, room) => {
+    const messages = shallowRef([props.messages[1]!, { ...props.messages[0]!, id: 'm-user' }])
+    const status = ref<'ready' | 'submitted'>('ready')
+    const Parent = defineComponent({
+      setup() {
+        return () => h('div', { style: 'overflow-y: auto; padding-top: 16px' }, [h(ChatMessages, { messages: messages.value, status: status.value, shouldScrollToBottom: false }, { footer: () => 'Prompt' })])
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent, { attachTo: document.body })
+    // A 1px border on each side, the room is measured against the visible height inside it
+    vi.spyOn(wrapper.element, 'getBoundingClientRect').mockReturnValue({ top: 0, height: 502 } as DOMRect)
+    vi.spyOn(wrapper.element, 'clientHeight', 'get').mockReturnValue(500)
+    const scrollTo = vi.fn()
+    wrapper.element.scrollTo = scrollTo
+    const footer = wrapper.find('[data-slot="footer"]').element
+    const footerHeight = vi.spyOn(footer as HTMLElement, 'offsetHeight', 'get').mockReturnValue(200)
+    for (const article of wrapper.findAll('article')) {
+      (article.element as HTMLElement).style.scrollMarginTop = '24px'
+      vi.spyOn(article.element as HTMLElement, 'offsetHeight', 'get').mockReturnValue(50)
+      vi.spyOn(article.element, 'getBoundingClientRect').mockReturnValue({ top: messageTop } as DOMRect)
+    }
+
+    status.value = 'submitted'
+    await nextTick()
+    await nextTick()
+    expect(scrollTo).not.toHaveBeenCalled()
+
+    // The prompt shrinks once cleared, after the submit
+    footerHeight.mockReturnValue(100)
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    await nextTick()
+
+    expect((wrapper.find('[role="log"]').element as HTMLElement).style.getPropertyValue('--last-message-height')).toBe(room)
+    expect(scrollTo).toHaveBeenCalledOnce()
+
+    wrapper.unmount()
+  })
+
+  it('sets aria-busy while submitted or streaming', async () => {
+    const wrapper = await mountSuspended(ChatMessages, { props: { ...props, status: 'ready' } })
+    expect(wrapper.attributes('aria-busy')).toBeUndefined()
+
+    await wrapper.setProps({ status: 'submitted' })
+    expect(wrapper.attributes('aria-busy')).toBe('true')
+
+    await wrapper.setProps({ status: 'streaming' })
+    expect(wrapper.attributes('aria-busy')).toBe('true')
+
+    await wrapper.setProps({ status: 'ready' })
+    expect(wrapper.attributes('aria-busy')).toBeUndefined()
+  })
+
   it('forwards content slot props together with `message`', async () => {
     const messages = [
       { id: 'm-1', role: 'user' as const, parts: [{ type: 'text' as const, text: 'a' }], metadata: { foo: 'bar' } },
@@ -97,6 +210,29 @@ describe('ChatMessages', () => {
       parts: messages[1]!.parts,
       message: messages[1]
     })
+  })
+
+  it('passes `streaming` to forwarded slots for the last message only', async () => {
+    const messages = [
+      { id: 'm-1', role: 'user' as const, parts: [{ type: 'text' as const, text: 'a' }] },
+      { id: 'm-2', role: 'assistant' as const, parts: [{ type: 'text' as const, text: 'b' }] }
+    ]
+    const captured: Record<string, boolean>[] = []
+    const wrapper = await mountSuspended(ChatMessages, {
+      props: { messages, status: 'streaming' },
+      slots: {
+        content: ({ message, streaming }) => {
+          captured.push({ [message.role]: streaming })
+          return 'x'
+        }
+      }
+    })
+
+    expect(captured).toEqual([{ user: false }, { assistant: true }])
+
+    captured.length = 0
+    await wrapper.setProps({ status: 'ready' })
+    expect(captured).toEqual([{ user: false }, { assistant: false }])
   })
 
   it('hides the streaming indicator once the assistant message produces parts', async () => {

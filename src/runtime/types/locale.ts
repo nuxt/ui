@@ -30,11 +30,19 @@ export type Messages = {
     roledescription: string
     slide: string
   }
+  chatAttachment: {
+    uploading: string
+    error: string
+  }
   chatMessages: {
     autoScroll: string
   }
   chatPrompt: {
     placeholder: string
+    queue: string
+    sendNow: string
+    edit: string
+    remove: string
   }
   chatPromptSubmit: {
     label: string
@@ -96,6 +104,15 @@ export type Messages = {
   drawer: {
     close: string
   }
+  editorEmojiMenu: {
+    label: string
+  }
+  editorMentionMenu: {
+    label: string
+  }
+  editorSuggestionMenu: {
+    label: string
+  }
   error: {
     clear: string
   }
@@ -111,6 +128,7 @@ export type Messages = {
   inputDate: {
     day: string
     dayPeriod: string
+    empty: string
     era: string
     hour: string
     minute: string
@@ -150,6 +168,7 @@ export type Messages = {
   }
   pagination: {
     first: string
+    label: string
     last: string
     next: string
     page: string
@@ -164,11 +183,13 @@ export type Messages = {
   prose: {
     codeCollapse: {
       closeText: string
+      label: string
       name: string
       openText: string
     }
     collapsible: {
       closeText: string
+      label: string
       name: string
       openText: string
     }
@@ -208,6 +229,7 @@ export type Messages = {
     value: string
   }
   stepper: {
+    announcement: string
     label: string
   }
   table: {

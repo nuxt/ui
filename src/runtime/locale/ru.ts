@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Выберите слайд для отображения',
-      goto: 'Перейти к {slide}',
+      goto: 'Перейти к слайду {slide}',
       next: 'Далее',
       prev: 'Назад',
       roledescription: 'карусель',
       slide: 'слайд'
     },
+    chatAttachment: {
+      uploading: 'Загрузка',
+      error: 'Не удалось загрузить'
+    },
     chatMessages: {
       autoScroll: 'Прокрутить вниз'
     },
     chatPrompt: {
-      placeholder: 'Введите ваше сообщение здесь…'
+      placeholder: 'Введите ваше сообщение здесь…',
+      queue: 'Сообщения в очереди',
+      sendNow: 'Отправить сейчас',
+      edit: 'Редактировать',
+      remove: 'Удалить'
     },
     chatPromptSubmit: {
       label: 'Отправить',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Закрыть'
     },
+    editorEmojiMenu: {
+      label: 'Эмодзи'
+    },
+    editorMentionMenu: {
+      label: 'Упоминания'
+    },
+    editorSuggestionMenu: {
+      label: 'Предложения'
+    },
     error: {
       clear: 'Вернуться на главную'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'день',
       dayPeriod: 'AM/PM',
+      empty: 'Пусто',
       era: 'эра',
       hour: 'час',
       minute: 'минута',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Первая страница',
+      label: 'постраничная навигация',
       last: 'Последняя страница',
       next: 'Следующая страница',
       page: 'Страница {page}',
@@ -160,16 +179,18 @@ export default defineLocale<Messages>({
       input: 'PIN-код, символ {index} из {length}'
     },
     pricingTable: {
-      caption: 'Сравнение ценных планов'
+      caption: 'Сравнение тарифных планов'
     },
     prose: {
       codeCollapse: {
         closeText: 'Свернуть',
+        label: '{text} {name}',
         name: 'код',
         openText: 'Развернуть'
       },
       collapsible: {
         closeText: 'Скрыть',
+        label: '{text} {name}',
         name: 'свойства',
         openText: 'Показать'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Значение {index} из {total}'
     },
     stepper: {
+      announcement: 'Шаг {step} из {total}',
       label: 'прогресс'
     },
     table: {

@@ -129,14 +129,14 @@ exports[`Input > renders with name correctly 1`] = `
 `;
 
 exports[`Input > renders with neutral variant ghost correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 md:text-sm" autocomplete="off" data-slot="base">
+"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 md:text-sm" autocomplete="off" data-slot="base">
   <!--v-if-->
   <!--v-if-->
 </div>"
 `;
 
 exports[`Input > renders with neutral variant ghost highlight correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 ring ring-inset ring-inverted md:text-sm" autocomplete="off" data-slot="base">
+"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-inverted/25 focus-visible:outline-3 ring ring-inset ring-inverted md:text-sm" autocomplete="off" data-slot="base">
   <!--v-if-->
   <!--v-if-->
 </div>"
@@ -206,14 +206,14 @@ exports[`Input > renders with placeholder correctly 1`] = `
 `;
 
 exports[`Input > renders with primary variant ghost correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 focus-visible:outline-3 md:text-sm" autocomplete="off" data-slot="base">
+"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-primary/25 focus-visible:outline-3 md:text-sm" autocomplete="off" data-slot="base">
   <!--v-if-->
   <!--v-if-->
 </div>"
 `;
 
 exports[`Input > renders with primary variant ghost highlight correctly 1`] = `
-"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent outline-primary/25 focus-visible:outline-3 ring ring-inset ring-primary md:text-sm" autocomplete="off" data-slot="base">
+"<div data-slot="root" class="relative inline-flex items-center"><input type="text" class="w-full rounded-md border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75 transition-colors px-2.5 py-1.5 text-base/5 gap-1.5 text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent outline-primary/25 focus-visible:outline-3 ring ring-inset ring-primary md:text-sm" autocomplete="off" data-slot="base">
   <!--v-if-->
   <!--v-if-->
 </div>"

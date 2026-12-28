@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Göstərmək üçün slayd seçin',
-      goto: 'Slayd {slide} keç',
+      goto: '{slide} nömrəli slayda keç',
       next: 'Növbəti',
       prev: 'Əvvəlki',
       roledescription: 'karusel',
       slide: 'slayd'
     },
+    chatAttachment: {
+      uploading: 'Yüklənir',
+      error: 'Yükləmə alınmadı'
+    },
     chatMessages: {
       autoScroll: 'Aşağı sürüşdür'
     },
     chatPrompt: {
-      placeholder: 'Buraya mesajınızı yazın…'
+      placeholder: 'Buraya mesajınızı yazın…',
+      queue: 'Növbədəki mesajlar',
+      sendNow: 'İndi göndər',
+      edit: 'Redaktə et',
+      remove: 'Sil'
     },
     chatPromptSubmit: {
       label: 'Göndər',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Bağla'
     },
+    editorEmojiMenu: {
+      label: 'Emojilər'
+    },
+    editorMentionMenu: {
+      label: 'İstinadlar'
+    },
+    editorSuggestionMenu: {
+      label: 'Təkliflər'
+    },
     error: {
       clear: 'Ana səhifəyə qayıt'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'gün',
       dayPeriod: 'AM/PM',
+      empty: 'Boş',
       era: 'era',
       hour: 'saat',
       minute: 'dəqiqə',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'İlk səhifə',
+      label: 'səhifələmə',
       last: 'Son səhifə',
       next: 'Növbəti səhifə',
       page: 'Səhifə {page}',
@@ -164,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Daralt',
-        name: 'kod',
-        openText: 'Genişlət'
+        closeText: 'daralt',
+        label: '{name} {text}',
+        name: 'Kodu',
+        openText: 'genişlət'
       },
       collapsible: {
-        closeText: 'Gizlət',
-        name: 'xüsusiyyətlər',
-        openText: 'Göstər'
+        closeText: 'gizlət',
+        label: '{name} {text}',
+        name: 'Xüsusiyyətləri',
+        openText: 'göstər'
       },
       pre: {
         copy: 'Kodu buferə kopyala'
@@ -183,7 +204,7 @@ export default defineLocale<Messages>({
     },
     sidebar: {
       close: 'Bağla',
-      toggle: 'Dəyişdir'
+      toggle: 'Aç/bağla'
     },
     selectMenu: {
       create: '"{label}" yarat',
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Dəyər {index} / {total}'
     },
     stepper: {
+      announcement: 'Addım {step} / {total}',
       label: 'irəliləyiş'
     },
     table: {

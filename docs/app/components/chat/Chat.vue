@@ -2,7 +2,7 @@
 import type { ToolUIPart, DynamicToolUIPart } from 'ai'
 import { DefaultChatTransport, isToolUIPart, isReasoningUIPart, isTextUIPart, getToolName } from 'ai'
 import { useChat as useAIChat } from '@ai-sdk/vue'
-import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
+import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
 import type { DocsChatMessage, DocsChatTools } from '~~/server/api/ai.post'
 
 const input = ref('')
@@ -74,8 +74,20 @@ function processThemeToolCalls() {
   }
 }
 
-const { messages: chatMessages, status, error, sendMessage, regenerate, stop } = useAIChat<DocsChatMessage>({
+const {
+  messages: chatMessages,
+  status,
+  sendMessage,
+  regenerate,
+  stop,
+  clearError,
+  experimental_queuedMessages,
+  experimental_removeQueuedMessage,
+  experimental_sendQueuedMessageNow
+} = useAIChat<DocsChatMessage>({
   messages: messages.value,
+  // Messages sent while a response streams wait in `experimental_queuedMessages`, the AI SDK sends them one at a time
+  experimental_queue: true,
   transport: new DefaultChatTransport<DocsChatMessage>({
     api: '/api/ai',
     body: () => ({ framework: framework.value })
@@ -115,16 +127,21 @@ watchEffect(() => {
 
 const canClear = computed(() => messages.value.length > 0)
 
+function send(text: string, page: string) {
+  track('AI Chat Message Sent')
+
+  // A queued question keeps the page it was asked on
+  sendMessage({ text, metadata: { currentPage: page } })
+}
+
 function onSubmit() {
-  if (!input.value.trim()) {
+  const text = input.value.trim()
+  if (!text) {
     return
   }
 
-  track('AI Chat Message Sent')
-
-  sendMessage({ text: input.value, metadata: { currentPage: currentPage.value } })
-
   input.value = ''
+  send(text, currentPage.value)
 }
 
 // Sync external messages (e.g. from search→chat flow) into the chat instance.
@@ -132,6 +149,15 @@ function onSubmit() {
 // _skipSync prevents loops when onFinish writes back to the shared messages ref.
 watch(messages, (newMessages) => {
   if (_skipSync) return
+
+  // A question asked from the search palette or "Explain this page" while a
+  // response streams goes to the queue, syncing would restart the chat mid-answer
+  const last = newMessages.at(-1)
+  if (last?.role === 'user' && (status.value === 'submitted' || status.value === 'streaming')) {
+    pending.value = false
+    send(getTextFromMessage(last), last.metadata?.currentPage ?? currentPage.value)
+    return
+  }
 
   chatMessages.value = newMessages
   if (chatMessages.value.at(-1)?.role === 'user') {
@@ -220,6 +246,7 @@ function askQuestion(question: string) {
 // The sidebar keeps its content mounted when closed (offcanvas), so the prompt's
 // `autofocus` only fires once. Refocus it each time the sidebar reopens.
 const promptRef = useTemplateRef('promptRef')
+
 watch(open, (value) => {
   if (value) {
     nextTick(() => {
@@ -259,8 +286,13 @@ function clearMessages() {
   if (status.value === 'streaming' || status.value === 'submitted') {
     stop()
   }
+  for (const message of experimental_queuedMessages.value) {
+    experimental_removeQueuedMessage(message.id)
+  }
   messages.value = []
   chatMessages.value = []
+  // A failed response would otherwise keep the empty prompt disabled
+  clearError()
   _themeApplied.clear()
 }
 </script>
@@ -273,7 +305,7 @@ function clearMessages() {
     rail
     breakpoint="xl"
     :style="{ '--sidebar-width': '24rem' }"
-    :ui="{ footer: 'p-0', actions: 'gap-0.5' }"
+    :ui="{ body: 'pb-0', actions: 'gap-0.5' }"
     class="bg-default"
   >
     <template #actions>
@@ -339,89 +371,93 @@ function clearMessages() {
       }"
     >
       <UChatMessages
-        v-if="chatMessages.length"
         should-auto-scroll
         :messages="chatMessages"
         :status="status"
         compact
         class="px-0 gap-2"
-        :user="{ ui: { container: 'max-w-full' } }"
+        :user="{ ui: { container: 'max-w-full', text: 'text-sm/6' } }"
+        :ui="{ footer: 'py-4 before:absolute before:inset-x-0 before:bottom-0 before:h-4 before:bg-default' }"
       >
-        <template #indicator>
-          <UChatTool :icon="studioIcons.brain" text="Thinking..." streaming />
-        </template>
-
-        <template #content="{ message }">
-          <template v-for="(part, index) in message.parts" :key="`${message.id}-${part.type}-${index}`">
-            <UChatReasoning
-              v-if="isReasoningUIPart(part)"
-              :text="part.text"
-              :streaming="isPartStreaming(part)"
-              :icon="studioIcons.brain"
-            >
-              <ChatMarkdown
-                :value="part.text"
-                :streaming="isPartStreaming(part)"
-              />
-            </UChatReasoning>
-
-            <template v-else-if="isTextUIPart(part) && part.text.length > 0">
-              <ChatMarkdown
-                v-if="message.role === 'assistant'"
-                :value="part.text"
-                :streaming="isPartStreaming(part)"
-              />
-              <p v-else-if="message.role === 'user'" class="whitespace-pre-wrap text-sm/6">
-                {{ part.text }}
-              </p>
-            </template>
-
-            <UChatTool
-              v-else-if="isToolUIPart(part)"
-              :text="getToolText(part)"
-              :icon="getToolIcon(part)"
-              :streaming="isToolStreaming(part)"
+        <template v-if="!chatMessages.length" #default>
+          <div class="flex flex-col gap-6">
+            <UPageLinks
+              v-for="category in suggestions"
+              :key="category.category"
+              :title="category.category"
+              :links="category.items.map(item => ({ label: item, onClick: () => askQuestion(item) }))"
             />
-          </template>
+          </div>
         </template>
-      </UChatMessages>
 
-      <div v-else class="flex flex-col gap-6">
-        <UPageLinks
-          v-for="category in suggestions"
-          :key="category.category"
-          :title="category.category"
-          :links="category.items.map(item => ({ label: item, onClick: () => askQuestion(item) }))"
-        />
-      </div>
-    </UTheme>
+        <template #indicator>
+          <div class="flex items-center gap-1.5">
+            <ChatIndicator />
 
-    <template #footer>
-      <UChatPrompt
-        ref="promptRef"
-        v-model="input"
-        :error="error"
-        placeholder="Ask me anything..."
-        variant="naked"
-        size="sm"
-        autofocus
-        class="px-4"
-        @submit="onSubmit"
-      >
-        <template #footer>
-          <ULink to="https://vercel.com/ai-gateway" target="_blank" class="inline-flex items-center gap-1 text-xs text-dimmed hover:text-muted">
-            Powered by <UIcon name="i-simple-icons-vercel" class="size-3" /> AI Gateway
-          </ULink>
+            <UChatShimmer text="Thinking..." class="text-sm" />
+          </div>
+        </template>
 
-          <UChatPromptSubmit
-            size="sm"
-            :status="status"
-            :disabled="!input.trim()"
-            @stop="stop()"
-            @reload="regenerate()"
+        <template #part="{ part, message, streaming }">
+          <UChatReasoning
+            v-if="isReasoningUIPart(part)"
+            :text="part.text"
+            :streaming="isPartStreaming(part, streaming)"
+            chevron="leading"
+          >
+            <ChatMarkdown
+              :value="part.text"
+              :streaming="isPartStreaming(part, streaming)"
+            />
+          </UChatReasoning>
+
+          <ChatMarkdown
+            v-else-if="isTextUIPart(part) && part.text.length > 0 && message.role === 'assistant'"
+            :value="part.text"
+            :streaming="isPartStreaming(part, streaming)"
+          />
+
+          <UChatTool
+            v-else-if="isToolUIPart(part)"
+            :text="getToolText(part)"
+            :icon="getToolIcon(part)"
+            :streaming="isToolStreaming(part, streaming)"
+            :error="part.state === 'output-error'"
           />
         </template>
-      </UChatPrompt>
-    </template>
+
+        <template #footer>
+          <UChatPrompt
+            ref="promptRef"
+            v-model="input"
+            :queue="experimental_queuedMessages"
+            :status="status"
+            :placeholder="status === 'submitted' || status === 'streaming' ? 'Queue a follow-up...' : 'Ask me anything...'"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            autofocus
+            @submit="onSubmit"
+            @send="message => experimental_sendQueuedMessageNow(message.id)"
+            @remove="message => experimental_removeQueuedMessage(message.id)"
+          >
+            <template #footer>
+              <ULink to="https://vercel.com/ai-gateway" target="_blank" class="inline-flex items-center gap-1 text-xs text-dimmed hover:text-muted">
+                Powered by <UIcon name="i-simple-icons-vercel" class="size-3" /> AI Gateway
+              </ULink>
+
+              <UChatPromptSubmit
+                color="neutral"
+                size="sm"
+                :status="status"
+                :disabled="!input.trim()"
+                @stop="stop()"
+                @reload="regenerate()"
+              />
+            </template>
+          </UChatPrompt>
+        </template>
+      </UChatMessages>
+    </UTheme>
   </USidebar>
 </template>

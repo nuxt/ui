@@ -30,20 +30,28 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Ընտրեք ցուցադրելու սլայդը',
-      goto: 'Անցնել {slide}-ին',
+      goto: 'Անցնել սլայդ {slide}-ին',
       next: 'Առաջ',
       prev: 'Հետ',
       roledescription: 'կարուսել',
       slide: 'սլայդ'
     },
+    chatAttachment: {
+      uploading: 'Վերբեռնվում է',
+      error: 'Վերբեռնումը ձախողվեց'
+    },
     chatMessages: {
       autoScroll: 'Ոլորել ներքև'
     },
     chatPrompt: {
-      placeholder: 'Շարունակել'
+      placeholder: 'Մուտքագրեք ձեր հաղորդագրությունը…',
+      queue: 'Հերթում գտնվող հաղորդագրություններ',
+      sendNow: 'Ուղարկել հիմա',
+      edit: 'Խմբագրել',
+      remove: 'Հեռացնել'
     },
     chatPromptSubmit: {
-      label: 'Շարունակել',
+      label: 'Ուղարկել',
       reload: 'Կրկին փորձել',
       stop: 'Դադարեցնել ստեղծումը'
     },
@@ -89,7 +97,7 @@ export default defineLocale<Messages>({
       label: 'Որոնել…'
     },
     dashboardSidebarCollapse: {
-      collapse: 'Կոլապսել կողային վահանակը',
+      collapse: 'Ծալել կողային վահանակը',
       expand: 'Ընդլայնել կողային վահանակը'
     },
     dashboardSidebarToggle: {
@@ -98,6 +106,15 @@ export default defineLocale<Messages>({
     },
     drawer: {
       close: 'Փակել'
+    },
+    editorEmojiMenu: {
+      label: 'Էմոջիներ'
+    },
+    editorMentionMenu: {
+      label: 'Հիշատակումներ'
+    },
+    editorSuggestionMenu: {
+      label: 'Առաջարկներ'
     },
     error: {
       clear: 'Վերադառնալ գլխավոր էջ'
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'օր',
       dayPeriod: 'AM/PM',
+      empty: 'Դատարկ',
       era: 'դարաշրջան',
       hour: 'ժամ',
       minute: 'րոպե',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Առաջին էջ',
+      label: 'էջավորում',
       last: 'Վերջին էջ',
       next: 'Հաջորդ էջ',
       page: 'Էջ {page}',
@@ -160,17 +179,19 @@ export default defineLocale<Messages>({
       input: 'PIN կոդ, նիշ {index}՝ {length}-ից'
     },
     pricingTable: {
-      caption: 'Գնումների համեմատություն'
+      caption: 'Սակագնային պլանների համեմատություն'
     },
     prose: {
       codeCollapse: {
-        closeText: 'Կոլապսել',
-        name: 'կոդ',
+        closeText: 'Ծալել',
+        label: '{text} {name}',
+        name: 'կոդը',
         openText: 'Ընդլայնել'
       },
       collapsible: {
         closeText: 'Թաքցնել',
-        name: 'հատկություններ',
+        label: '{text} {name}',
+        name: 'հատկությունները',
         openText: 'Ցույց տալ'
       },
       pre: {
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Արժեք {index}՝ {total}-ից'
     },
     stepper: {
+      announcement: 'Քայլ {step}՝ {total}-ից',
       label: 'առաջընթաց'
     },
     table: {

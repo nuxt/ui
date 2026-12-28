@@ -36,11 +36,19 @@ export default defineLocale<Messages>({
       roledescription: 'カルーセル',
       slide: 'スライド'
     },
+    chatAttachment: {
+      uploading: 'アップロード中',
+      error: 'アップロードに失敗しました'
+    },
     chatMessages: {
       autoScroll: '一番下までスクロール'
     },
     chatPrompt: {
-      placeholder: 'ここにメッセージを入力してください…'
+      placeholder: 'ここにメッセージを入力してください…',
+      queue: 'キュー内のメッセージ',
+      sendNow: '今すぐ送信',
+      edit: '編集',
+      remove: '削除'
     },
     chatPromptSubmit: {
       label: '送信',
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: '閉じる'
     },
+    editorEmojiMenu: {
+      label: '絵文字'
+    },
+    editorMentionMenu: {
+      label: 'メンション'
+    },
+    editorSuggestionMenu: {
+      label: '候補'
+    },
     error: {
       clear: 'ホームに戻る'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '日',
       dayPeriod: '午前/午後',
+      empty: '未入力',
       era: '時代',
       hour: '時',
       minute: '分',
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '最初のページ',
+      label: 'ページネーション',
       last: '最後のページ',
       next: '次のページ',
       page: '{page}ページ',
@@ -165,11 +184,13 @@ export default defineLocale<Messages>({
     prose: {
       codeCollapse: {
         closeText: '折りたたむ',
+        label: '{name}を{text}',
         name: 'コード',
         openText: '展開'
       },
       collapsible: {
         closeText: '非表示',
+        label: '{name}を{text}',
         name: 'プロパティ',
         openText: '表示'
       },
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: '{total}個中{index}番目の値'
     },
     stepper: {
+      announcement: '{total}ステップ中{step}番目のステップ',
       label: '進捗'
     },
     table: {

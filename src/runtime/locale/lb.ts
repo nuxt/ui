@@ -30,17 +30,25 @@ export default defineLocale<Messages>({
     },
     carousel: {
       dots: 'Wielt Dia fir ze weisen',
-      goto: 'Gitt op d\'Slide {slide}',
-      next: 'Näch.',
-      prev: 'Präz.',
+      goto: 'Gitt op d\'Dia {slide}',
+      next: 'Weider',
+      prev: 'Zréck',
       roledescription: 'Karussell',
       slide: 'Dia'
+    },
+    chatAttachment: {
+      uploading: 'Gëtt eropgelueden',
+      error: 'Eropluede feelgeschloen'
     },
     chatMessages: {
       autoScroll: 'No ënnen scrollen'
     },
     chatPrompt: {
-      placeholder: 'Tippt hei Äre Message…'
+      placeholder: 'Tippt hei Äre Message…',
+      queue: 'Messagen an der Schlaang',
+      sendNow: 'Elo schécken',
+      edit: 'Änneren',
+      remove: 'Ewechhuelen'
     },
     chatPromptSubmit: {
       label: 'Prompt schécken',
@@ -54,9 +62,9 @@ export default defineLocale<Messages>({
     },
     colorMode: {
       dark: 'Donkel',
-      light: 'Liicht',
+      light: 'Hell',
       switchToDark: 'Op de Donkelmodus wiesselen',
-      switchToLight: 'Op de Liichtmodus wiesselen',
+      switchToLight: 'Op den hellen Modus wiesselen',
       system: 'System'
     },
     commandPalette: {
@@ -99,6 +107,15 @@ export default defineLocale<Messages>({
     drawer: {
       close: 'Zoumaachen'
     },
+    editorEmojiMenu: {
+      label: 'Emojien'
+    },
+    editorMentionMenu: {
+      label: 'Ernimmungen'
+    },
+    editorSuggestionMenu: {
+      label: 'Virschléi'
+    },
     error: {
       clear: 'Zréck op d\'Startsäit'
     },
@@ -112,6 +129,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'Dag',
       dayPeriod: 'AM/PM',
+      empty: 'Eidel',
       era: 'Epoch',
       hour: 'Stonn',
       minute: 'Minutt',
@@ -127,8 +145,8 @@ export default defineLocale<Messages>({
       trigger: 'Optiounen uweisen'
     },
     inputNumber: {
-      decrement: 'Dekrementéieren',
-      increment: 'Inkrementéieren',
+      decrement: 'Reduzéieren',
+      increment: 'Erhéijen',
       roledescription: 'Zuelefeld'
     },
     inputRating: {
@@ -151,6 +169,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Éischt Säit',
+      label: 'Säitennavigatioun',
       last: 'Lescht Säit',
       next: 'Nächst Säit',
       page: 'Säit {page}',
@@ -164,14 +183,16 @@ export default defineLocale<Messages>({
     },
     prose: {
       codeCollapse: {
-        closeText: 'Zouklappen',
-        name: 'code',
-        openText: 'Opklappen'
+        closeText: 'zouklappen',
+        label: '{name} {text}',
+        name: 'Code',
+        openText: 'opklappen'
       },
       collapsible: {
-        closeText: 'Verstoppen',
-        name: 'eegenschaften',
-        openText: 'Uweisen'
+        closeText: 'verstoppen',
+        label: '{name} {text}',
+        name: 'Eegenschaften',
+        openText: 'uweisen'
       },
       pre: {
         copy: 'Code an d\'Zwëschspäicher kopéieren'
@@ -204,6 +225,7 @@ export default defineLocale<Messages>({
       value: 'Wäert {index} vu {total}'
     },
     stepper: {
+      announcement: 'Schrëtt {step} vu {total}',
       label: 'Fortschrëtt'
     },
     table: {

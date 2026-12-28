@@ -156,6 +156,25 @@ describe('CodeTree', () => {
     expect(wrapper.text()).toContain('content of app/app.vue')
   })
 
+  it('renders VNodes and components passed through `items`', async () => {
+    const Content = defineComponent({ render: () => 'content of b.ts' })
+    const wrapper = await mountSuspended(CodeTree, {
+      props: {
+        defaultValue: 'a.ts',
+        items: [
+          { label: 'a.ts', component: h(Pre, { filename: 'a.ts' }, () => 'content of a.ts') },
+          { label: 'b.ts', component: Content }
+        ]
+      }
+    })
+
+    expect(wrapper.text()).toContain('content of a.ts')
+
+    await wrapper.findAll('button').find(btn => btn.text().trim() === 'b.ts')!.trigger('click')
+
+    expect(wrapper.text()).toContain('content of b.ts')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Wrapper, {
       props: {
