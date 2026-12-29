@@ -68,9 +68,6 @@ export default defineNuxtConfig({
           langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge']
         }
       }
-    },
-    experimental: {
-      sqliteConnector: 'native'
     }
   },
 
@@ -506,9 +503,6 @@ export default defineNuxtConfig({
     domain: 'https://ui.nuxt.com',
     title: 'Nuxt UI',
     description: 'A comprehensive Vue UI component library (Nuxt optional) with 125+ accessible, production-ready, Tailwind CSS components for building modern web applications.',
-    // Disable content module's built-in raw markdown route, `/raw/**` is served
-    // by nuxt-agent-discovery through the adapter in server/plugins/agent-discovery.ts
-    contentRawMarkdown: false,
     full: {
       title: 'Nuxt UI Full Documentation',
       description: 'This is the full documentation for Nuxt UI. It includes all the Markdown files written with the MDC syntax.'

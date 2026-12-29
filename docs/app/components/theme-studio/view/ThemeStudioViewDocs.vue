@@ -74,7 +74,7 @@ const communityLinks = computed<PageLink[]>(() => [
 
 /**
  * The template's `content/1.getting-started/3.usage.md`, verbatim. It renders
- * through ContentRenderer there and through Comark here, both of which map
+ * through ContentDocument there and through Comark here, both of which map
  * markdown onto the same Prose components, so the callout props, the code
  * block filenames and the heading ids all come out of the markdown itself.
  */

@@ -1,5 +1,5 @@
 import { defineNitroPlugin } from 'nitropack/runtime'
-import { queryCollection } from '@nuxt/content/server'
+import { queryCollection } from '@nuxt/content/v3/server'
 import { rawUrl } from '#agent-discovery'
 import { transformMDC } from '../utils/transformMDC'
 import { renderLlmsSection, WHEN_TO_USE_SECTION } from '../utils/llms'
@@ -9,7 +9,7 @@ import { SITE_URL } from '../utils/site'
  * What `nuxt-agent-discovery` cannot know on its own.
  *
  * `agent-discovery:document` turns the MDC components in a documentation page
- * into plain markdown before the minimark tree is stringified for `/raw/**.md`,
+ * into plain markdown before the Comark tree is rendered for `/raw/**.md`,
  * which is where the raw route used to call `transformMDC()` itself.
  */
 export default defineNitroPlugin((nitroApp) => {

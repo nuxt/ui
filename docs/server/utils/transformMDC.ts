@@ -1,15 +1,13 @@
 import type { H3Event } from 'h3'
 import json5 from 'json5'
 import { camelCase, kebabCase } from 'scule'
-import { visit } from '@nuxt/content/runtime'
-import { textContent } from 'minimark'
-import { queryCollection } from '@nuxt/content/server'
+import { textContent, visit } from 'minimark'
+import { queryCollection } from '@nuxt/content/v3/server'
 import * as theme from '../../.nuxt/ui'
 // the alias nuxt-component-meta's own route imports, so the server bundles the meta once
 // @ts-expect-error - no types available
 import meta from '#nuxt-component-meta/nitro'
 import { compactProps, getDefaultVariants, hasLinkPassthrough, partitionLinkProps } from './componentMeta'
-import { fencedBlock, pipeTable } from './markdown'
 // @ts-expect-error - no types available
 import { getComponentExample } from '#component-example/nitro'
 import { SITE_URL } from './site'
@@ -124,7 +122,16 @@ type Document = {
   body: any
 }
 
+/** The document `nuxt-agent-discovery` reads from Content v4. */
+type ComarkDocument = {
+  nodes: any[]
+  data?: Record<string, any>
+}
+
 const parseBoolean = (value?: string): boolean => value === 'true'
+
+// Comark parses object and array bindings, the rest stay strings
+const parseBinding = (value: unknown): any => typeof value === 'string' ? json5.parse(value) : value
 
 function getComponentMeta(componentName: string) {
   const pascalCaseName = componentName.charAt(0).toUpperCase() + componentName.slice(1)
@@ -160,16 +167,15 @@ function getComponentMeta(componentName: string) {
 
 function replaceNodeWithPre(node: any[], language: string, code: string, filename?: string) {
   node[0] = 'pre'
-  node[1] = { language, code }
+  node[1] = { language }
   if (filename) node[1].filename = filename
-  // The stringifier reads `code`, so the slot content the node held is dead
-  // weight every later pass would otherwise keep walking.
-  node.length = 2
+  node[2] = ['code', {}, code]
+  node.length = 3
 }
 
-// A Vue attribute for a template snippet. Bound props arrive as `:key` with
-// a JSON string value, which is re-emitted as a single-quoted object literal
-// so the double quotes of the attribute survive.
+// A Vue attribute for a template snippet. Bound props arrive as `:key`, objects
+// and arrays parsed, and are re-emitted as a single-quoted object literal so the
+// double quotes of the attribute survive.
 function templateAttribute(key: string, value: unknown): string {
   const quote = (text: string) => `"${text.replace(/"/g, '&quot;')}"`
 
@@ -186,19 +192,11 @@ function templateAttribute(key: string, value: unknown): string {
     }
     return `${key}=${quote(value)}`
   }
+  const name = key.startsWith(':') ? key : `:${key}`
   if (typeof value === 'object') {
-    return `:${key}=${quote(stringifyValue(value, '\''))}`
+    return `${name}=${quote(stringifyValue(value, '\''))}`
   }
-  return `:${key}="${value}"`
-}
-
-// A paragraph holding ready-made markdown: the stringifier writes a string
-// child as is, so this is how a block it has no handler for gets through.
-function replaceNodeWithMarkdown(node: any[], markdown: string) {
-  node[0] = 'p'
-  node[1] = {}
-  node[2] = markdown
-  node.length = 3
+  return `${name}="${value}"`
 }
 
 // A preview without a `#code` slot is a component demo written in MDC, so
@@ -233,14 +231,27 @@ const BLOCK_ELEMENTS = new Set([
   'ul', 'ol', 'li', 'blockquote', 'table', 'hr'
 ])
 
+const INLINE_ELEMENTS = new Set([
+  'a', 'strong', 'b', 'em', 'i', 'code', 'del', 'br', 'img', 'span', 'kbd', 'badge', ...DROPPED_INLINE
+])
+
+// Comark unwraps a component's only paragraph, so consecutive inline nodes
+// are put back in one.
 function collectBlockChildren(nodes: any[]): any[] {
   const result: any[] = []
+  let inline: any[] = []
+  const flush = () => {
+    if (inline.some(child => typeof child !== 'string' || child.trim())) {
+      result.push(['p', {}, ...inline])
+    }
+    inline = []
+  }
+
   for (const child of nodes) {
-    if (typeof child === 'string') {
-      if (child.trim()) {
-        result.push(['p', {}, child])
-      }
+    if (typeof child === 'string' || INLINE_ELEMENTS.has(child?.[0])) {
+      inline.push(child)
     } else if (Array.isArray(child)) {
+      flush()
       if (BLOCK_ELEMENTS.has(child[0])) {
         result.push(child)
       } else {
@@ -248,6 +259,8 @@ function collectBlockChildren(nodes: any[]): any[] {
       }
     }
   }
+  flush()
+
   return result
 }
 
@@ -564,7 +577,9 @@ const generateComponentCode = ({
 </template>`
 }
 
-export async function transformMDC(event: H3Event, doc: Document): Promise<Document> {
+export async function transformMDC(event: H3Event, page: ComarkDocument): Promise<Document> {
+  // `body.value` shares the `nodes` array, so the visitors below edit the page in place
+  const doc: Document = { title: page.data?.title, body: { type: 'minimark', value: page.nodes } }
   const componentName = camelCase(doc.title)
 
   visitAndReplace(doc, 'component-theme', (node) => {
@@ -586,14 +601,14 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
 
   visitAndReplace(doc, 'component-code', (node) => {
     const attributes = node[1] as ComponentAttributes
-    const props = attributes[':props'] ? json5.parse(attributes[':props']) : {}
-    const external = attributes[':external'] ? json5.parse(attributes[':external']) : []
-    const externalTypes = attributes[':externalTypes'] ? json5.parse(attributes[':externalTypes']) : []
-    const ignore = attributes[':ignore'] ? json5.parse(attributes[':ignore']) : []
-    const hide = attributes[':hide'] ? json5.parse(attributes[':hide']) : []
-    const slots = attributes[':slots'] ? json5.parse(attributes[':slots']) : {}
-    const model = attributes[':model'] ? json5.parse(attributes[':model']) : []
-    const cast = attributes[':cast'] ? json5.parse(attributes[':cast']) : {}
+    const props = attributes[':props'] ? parseBinding(attributes[':props']) : {}
+    const external = attributes[':external'] ? parseBinding(attributes[':external']) : []
+    const externalTypes = attributes[':externalTypes'] ? parseBinding(attributes[':externalTypes']) : []
+    const ignore = attributes[':ignore'] ? parseBinding(attributes[':ignore']) : []
+    const hide = attributes[':hide'] ? parseBinding(attributes[':hide']) : []
+    const slots = attributes[':slots'] ? parseBinding(attributes[':slots']) : {}
+    const model = attributes[':model'] ? parseBinding(attributes[':model']) : []
+    const cast = attributes[':cast'] ? parseBinding(attributes[':cast']) : {}
     const slug = attributes.slug
     const prose = attributes.prose !== undefined || parseBoolean(attributes[':prose'])
     const effectiveName = slug ? camelCase(slug) : componentName
@@ -710,7 +725,7 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
   // otherwise be dissolved into its parts and its rendered heading kept.
   visitAndReplace(doc, 'code-preview', (node) => {
     const children = node.slice(2)
-    const codeSlot = children.find(child => Array.isArray(child) && child[0] === 'template' && child[1]?.['v-slot:code'] !== undefined)
+    const codeSlot = children.find(child => Array.isArray(child) && child[0] === 'template' && child[1]?.name === 'code')
 
     if (codeSlot) {
       replaceWithChildren(node, codeSlot.slice(2))
@@ -724,32 +739,20 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
 
   // Transform callout components (tip, note, warning, caution, callout) to blockquotes
   const calloutTypes = ['tip', 'note', 'warning', 'caution', 'callout']
-  const calloutLabels: Record<string, string> = {
-    tip: 'TIP',
-    note: 'NOTE',
-    warning: 'WARNING',
-    caution: 'CAUTION',
-    callout: 'NOTE'
-  }
-
   for (const calloutType of calloutTypes) {
     visitAndReplace(doc, calloutType, (node) => {
       const attrs = node[1] || {}
       const content = node.slice(2)
-      const label = calloutLabels[calloutType]
 
       const blockquoteChildren: any[] = []
-
-      let firstLine = `[!${label}]`
       if (attrs.to) {
-        firstLine += `\nSee: ${attrs.to}`
+        blockquoteChildren.push(['p', {}, `See: ${attrs.to}`])
       }
-      blockquoteChildren.push(['p', {}, firstLine])
-
       blockquoteChildren.push(...collectBlockChildren(content))
 
       node[0] = 'blockquote'
-      node[1] = {}
+      // Rendered as a GitHub alert, `[!NOTE]`
+      node[1] = { as: calloutType === 'callout' ? 'note' : calloutType }
       node.length = 2
       for (const child of blockquoteChildren) {
         node.push(child)
@@ -764,9 +767,7 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
 
     for (const child of children) {
       if (Array.isArray(child) && child[0] === 'template') {
-        const slotAttr = child[1]?.['v-slot:nuxt'] !== undefined
-          ? 'nuxt'
-          : child[1]?.['v-slot:vue'] !== undefined ? 'vue' : null
+        const slotAttr = child[1]?.name
         if (slotAttr === 'nuxt') {
           allChildren.push(['p', {}, ['strong', {}, 'Nuxt:']])
           allChildren.push(...collectBlockChildren(child.slice(2)))
@@ -966,9 +967,8 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
   })
 
   // Inline components with no markdown of their own. A kbd becomes inline
-  // code with a readable label (minimark writes inline HTML on its own lines,
-  // so `<kbd>` is not an option), a styled span is unwrapped to its text, and
-  // a decorative icon or an interactive widget is dropped.
+  // code with a readable label, a styled span is unwrapped to its text, and a
+  // decorative icon or an interactive widget is dropped.
   visitAndReplace(doc, 'kbd', (node) => {
     // `:kbd{value="K"}` carries its key as an attribute, `<kbd>K</kbd>` as text.
     const value = String(node[1]?.value ?? textContent(node as any))
@@ -992,22 +992,13 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     return true
   }, node => node)
 
-  // minimark has no pipe-table handler and writes every table as HTML, so the
-  // rows are rendered here, each cell reduced to inline markdown. Last of the
-  // inline passes, so a kbd or icon inside a cell has already been reduced.
-  visitAndReplace(doc, 'table', (node) => {
-    replaceNodeWithMarkdown(node, pipeTable(node))
-  })
-
-  // minimark always opens a three-backtick fence, which code holding fences
-  // of its own (the typography pages documenting code blocks) breaks out of.
-  visitAndReplace(doc, 'pre', (node) => {
-    const attrs = node[1] || {}
-    const code = String(attrs.code ?? '')
-    if (code.includes('```')) {
-      replaceNodeWithMarkdown(node, fencedBlock(code, attrs.language, attrs.filename, attrs.meta))
-    }
-  })
+  // Comark writes the attributes it can't derive from the markdown, like
+  // `{#id}` on a heading or `{lang="ts-type"}` on inline code
+  for (const tag of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code']) {
+    visitAndReplace(doc, tag, (node) => {
+      node[1] = {}
+    })
+  }
 
   // Flatten __flatten markers by splicing their children into parents
   if (Array.isArray(doc.body)) {

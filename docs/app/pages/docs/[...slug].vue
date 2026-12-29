@@ -181,7 +181,7 @@ const links = computed(() => [{
     </UPageHeader>
 
     <UPageBody>
-      <ContentRenderer v-if="page.body" :value="page" />
+      <ContentDocument v-if="page.body" :value="page" />
 
       <USeparator v-if="surround?.filter(Boolean).length" />
 
