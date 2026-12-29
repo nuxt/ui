@@ -947,6 +947,40 @@ exports[`DropdownMenu > renders with labelKey correctly 1`] = `
 <!--teleport end-->"
 `;
 
+exports[`DropdownMenu > renders with radio group items correctly 1`] = `
+"<!--v-if-->
+<!--teleport start-->
+
+
+
+
+<div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
+  <div data-dismissable-layer="" style="pointer-events: auto; --reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0" aria-labelledby="" data-slot="content" class="min-w-32 max-h-(--reka-dropdown-menu-content-available-height) bg-default shadow-lg rounded-md ring ring-default overflow-hidden data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) flex flex-col" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="center" dir="ltr">
+    <!--v-if-->
+    <div role="presentation" data-slot="viewport" class="relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1">
+      <div role="group" aria-labelledby="reka-menu-group-v-1" data-slot="group" class="p-1 isolate">
+        <div role="group" aria-labelledby="reka-menu-group-v-2" aria-label="Appearance" data-slot="radioGroup">
+          <div data-reka-collection-item="" role="menuitemradio" tabindex="-1" aria-checked="true" data-state="checked" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:text-highlighted data-[state=open]:text-highlighted data-highlighted:before:bg-elevated/50 data-[state=open]:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5">
+            <!--v-if--><span data-slot="itemWrapper" class="flex-1 flex flex-col text-start min-w-0"><span data-slot="itemLabel" class="truncate">Light<!--v-if--></span>
+            <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex gap-1.5 items-center"><!--v-if--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-state="checked" data-slot="itemTrailingIcon" class="shrink-0 size-5"></svg></span>
+          </div>
+          <div data-reka-collection-item="" role="menuitemradio" tabindex="-1" aria-checked="false" data-state="unchecked" data-slot="item" class="group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:text-highlighted data-[state=open]:text-highlighted data-highlighted:before:bg-elevated/50 data-[state=open]:before:bg-elevated/50 transition-colors before:transition-colors p-1.5 text-sm gap-1.5">
+            <!--v-if--><span data-slot="itemWrapper" class="flex-1 flex flex-col text-start min-w-0"><span data-slot="itemLabel" class="truncate">Dark<!--v-if--></span>
+            <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex gap-1.5 items-center"><!--v-if--><!----></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>
+
+
+
+
+<!--teleport end-->"
+`;
+
 exports[`DropdownMenu > renders with size lg correctly 1`] = `
 "<!--v-if-->
 <!--teleport start-->

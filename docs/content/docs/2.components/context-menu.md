@@ -94,13 +94,16 @@ Use the `items` prop as an array of objects with the following properties:
 - `icon?: string`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `kbds?: string[] | KbdProps[]`{lang="ts-type"}
-- [`type?: "link" | "label" | "separator" | "checkbox"`{lang="ts-type"}](#with-checkbox-items)
+- `type?: "link" | "label" | "separator" | "checkbox" | "radiogroup"`{lang="ts-type"}
 - [`color?: "error" | "primary" | "secondary" | "success" | "info" | "warning" | "neutral"`{lang="ts-type"}](#with-color-items)
 - [`checked?: boolean`{lang="ts-type"}](#with-checkbox-items)
 - `disabled?: boolean`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `onSelect?: (e: Event) => void`{lang="ts-type"}
 - [`onUpdateChecked?: (checked: boolean) => void`{lang="ts-type"}](#with-checkbox-items)
+- [`modelValue?: any`{lang="ts-type"}](#with-radio-group-items)
+- [`onUpdateModelValue?: (value: any) => void`{lang="ts-type"}](#with-radio-group-items)
+- [`value?: any`{lang="ts-type"}](#with-radio-group-items)
 - `children?: ContextMenuItem[] | ContextMenuItem[][]`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `ui?: { item?: ClassNameValue, label?: ClassNameValue, separator?: ClassNameValue, itemLeadingIcon?: ClassNameValue, itemLeadingAvatarSize?: ClassNameValue, itemLeadingAvatar?: ClassNameValue, itemLabel?: ClassNameValue, itemLabelExternalIcon?: ClassNameValue, itemTrailing?: ClassNameValue, itemTrailingIcon?: ClassNameValue, itemTrailingKbds?: ClassNameValue, itemTrailingKbdsSize?: ClassNameValue }`{lang="ts-type"}
@@ -350,6 +353,19 @@ name: 'context-menu-checkbox-items-example'
 
 ::note
 To ensure reactivity for the `checked` state of items, it's recommended to wrap your `items` array inside a `computed`.
+::
+
+### With radio group items :badge{label="Soon" class="align-text-top"}
+
+Set `type` to `radiogroup` and give each option in `children` a unique primitive `value`. Pass the selected value as `modelValue` and update it with `onUpdateModelValue`. No option is selected while `modelValue` is `undefined`. Nested arrays of options are flattened into a single group, and `label` and `separator` items inside it are ignored.
+
+The group's `label` provides its accessible name. Add a separate `label` item above the group for a visible title.
+
+::component-example
+---
+collapse: true
+name: 'context-menu-radio-group-items-example'
+---
 ::
 
 ### With color items

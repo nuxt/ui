@@ -28,16 +28,22 @@ export interface ContextMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custo
    * The item type.
    * @defaultValue 'link'
    */
-  type?: 'label' | 'separator' | 'link' | 'checkbox'
+  type?: 'label' | 'separator' | 'link' | 'checkbox' | 'radiogroup'
   slot?: string
   loading?: boolean
   disabled?: boolean
   checked?: boolean
+  /** The selected value of a `radiogroup` item, `undefined` for none. */
+  modelValue?: any
+  /** The value of an option inside a `radiogroup` item, compared with `===`. */
+  value?: any
   open?: boolean
   defaultOpen?: boolean
   children?: ArrayOrNested<ContextMenuItem>
   onSelect?: (e: Event) => void
   onUpdateChecked?: (checked: boolean) => void
+  /** Called with the value of the option that is picked in a `radiogroup` item, even if it is already selected. */
+  onUpdateModelValue?: (value: any) => void
   class?: any
   ui?: Partial<Pick<ContextMenu['slots'], 'content' | 'item' | 'label' | 'separator' | 'itemLeadingIcon' | 'itemLeadingAvatarSize' | 'itemLeadingAvatar' | 'itemWrapper' | 'itemLabel' | 'itemDescription' | 'itemLabelExternalIcon' | 'itemTrailing' | 'itemTrailingIcon' | 'itemTrailingKbds' | 'itemTrailingKbdsSize'>>
   [key: string]: any

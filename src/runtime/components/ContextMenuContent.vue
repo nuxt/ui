@@ -39,7 +39,7 @@ interface ContextMenuContentEmits extends RekaContextMenuContentEmits {}
 
 <script setup lang="ts" generic="T extends ArrayOrNested<ContextMenuItem>">
 import { computed, toRef } from 'vue'
-import { ContextMenuPortal, ContextMenuContent, ContextMenuItem as RekaContextMenuItem, ContextMenuGroup, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuItemIndicator, ContextMenuLabel, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, useForwardPropsEmits } from 'reka-ui'
+import { ContextMenuPortal, ContextMenuContent, ContextMenuItem as RekaContextMenuItem, ContextMenuGroup, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuItemIndicator, ContextMenuLabel, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, useForwardPropsEmits } from 'reka-ui'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { FieldGroupReset } from '../composables/useFieldGroup'
@@ -54,7 +54,7 @@ import UIcon from './Icon.vue'
 import UKbd from './Kbd.vue'
 import UContextMenuContent from './ContextMenuContent.vue'
 
-const ContextMenu = { Portal: ContextMenuPortal, Content: ContextMenuContent, Item: RekaContextMenuItem, Group: ContextMenuGroup, Separator: ContextMenuSeparator, CheckboxItem: ContextMenuCheckboxItem, ItemIndicator: ContextMenuItemIndicator, Label: ContextMenuLabel, Sub: ContextMenuSub, SubContent: ContextMenuSubContent, SubTrigger: ContextMenuSubTrigger }
+const ContextMenu = { Portal: ContextMenuPortal, Content: ContextMenuContent, Item: RekaContextMenuItem, Group: ContextMenuGroup, Separator: ContextMenuSeparator, CheckboxItem: ContextMenuCheckboxItem, RadioGroup: ContextMenuRadioGroup, RadioItem: ContextMenuRadioItem, ItemIndicator: ContextMenuItemIndicator, Label: ContextMenuLabel, Sub: ContextMenuSub, SubContent: ContextMenuSubContent, SubTrigger: ContextMenuSubTrigger }
 
 const props = defineProps<ContextMenuContentProps<T>>()
 const emits = defineEmits<ContextMenuContentEmits>()
@@ -77,6 +77,9 @@ const groups = computed<ContextMenuItem[][]>(() =>
       : [props.items]
     : []
 )
+// Reka turns an `undefined` model value into `''`, which could match an option.
+const unsetValue: any = Symbol('unset')
+const getRadioOptions = (item: ContextMenuItem) => (item.children?.flat() ?? []).filter(option => option.type !== 'label' && option.type !== 'separator')
 </script>
 
 <template>
@@ -131,6 +134,28 @@ const groups = computed<ContextMenuItem[][]>(() =>
                 <ReuseItemTemplate :item="item" :index="index" />
               </ContextMenu.Label>
               <ContextMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="ui.separator({ class: [uiOverride?.separator, item.ui?.separator, item.class] })" />
+              <template v-else-if="item.type === 'radiogroup'">
+                <ContextMenu.RadioGroup
+                  v-if="getRadioOptions(item).length"
+                  :model-value="item.modelValue === undefined ? unsetValue : item.modelValue"
+                  :aria-label="get(item, props.labelKey as string)"
+                  data-slot="radioGroup"
+                  @update:model-value="item.onUpdateModelValue"
+                >
+                  <ContextMenu.RadioItem
+                    v-for="(option, optionIndex) in getRadioOptions(item)"
+                    :key="optionIndex"
+                    :value="option.value"
+                    :disabled="!!(item.disabled || option.disabled)"
+                    :text-value="get(option, props.labelKey as string)"
+                    data-slot="item"
+                    :class="ui.item({ class: [uiOverride?.item, option.ui?.item, option.class], color: option.color })"
+                    @select="option.onSelect"
+                  >
+                    <ReuseItemTemplate :item="option" :index="optionIndex" />
+                  </ContextMenu.RadioItem>
+                </ContextMenu.RadioGroup>
+              </template>
               <ContextMenu.Sub v-else-if="item?.children?.length" :open="item.open" :default-open="item.defaultOpen">
                 <ContextMenu.SubTrigger
                   as="button"

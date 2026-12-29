@@ -5,7 +5,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { AppConfig } from '@nuxt/schema'
 import { ContextMenuRoot } from 'reka-ui'
 import ContextMenu from '../../src/runtime/components/ContextMenu.vue'
-import type { ContextMenuProps } from '../../src/runtime/components/ContextMenu.vue'
+import type { ContextMenuItem, ContextMenuProps } from '../../src/runtime/components/ContextMenu.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
 import type { ComponentConfig } from '../../src/runtime/types/tv'
 import { expectSlotProps } from '../utils/types'
@@ -114,11 +114,22 @@ describe('ContextMenu', () => {
 
   const props = { portal: false, items }
 
+  const radioGroup = {
+    type: 'radiogroup',
+    label: 'Appearance',
+    modelValue: 1,
+    children: [
+      [{ label: 'Light', value: 1 }],
+      [{ label: 'Dark', value: 2 }]
+    ]
+  } satisfies ContextMenuItem
+
   renderEach(
     ContextMenuWrapper,
     [
     // Props
       ['with items', { props }],
+      ['with radio group items', { props: { ...props, items: [radioGroup] } }],
       ['with items with description', { props: { ...props, items: itemsWithDescription } }],
       ['with labelKey', { props: { ...props, labelKey: 'icon' } }],
       ['with descriptionKey', { props: { ...props, items: itemsWithDescription, descriptionKey: 'label' } }],
@@ -155,6 +166,40 @@ describe('ContextMenu', () => {
 
     expect(wrapper.find('[data-slot="content"]').exists()).toBe(true)
     expect(wrapper.findComponent(ContextMenuRoot).props('pressOpenDelay')).toBe(100)
+  })
+
+  it('renders and selects radio options in place', async () => {
+    const onSelect = vi.fn((event: Event) => event.preventDefault())
+    const onUpdateModelValue = vi.fn()
+    const options = radioGroup.children.flat()
+    const group = {
+      ...radioGroup,
+      title: 'Appearance options',
+      children: [options[0]!, { type: 'separator' as const }, { ...options[1]!, slot: 'choice', onSelect }],
+      onUpdateModelValue
+    }
+    const wrapper = await mountSuspended(ContextMenu, {
+      props: { ...props, open: true, labelKey: 'title', items: [group, { type: 'radiogroup', children: [[]] }] },
+      slots: { 'default': () => h('span', 'Right Click'), 'choice-label': () => 'Dark mode' }
+    })
+
+    const content = wrapper.get('[role="menu"]')
+    const radios = content.get('[role="group"][aria-label="Appearance options"]').findAll('[role="menuitemradio"]')
+    expect(radios.map(radio => radio.attributes('aria-checked'))).toEqual(['true', 'false'])
+    expect(radios[1]!.text()).toBe('Dark mode')
+    expect(content.find('[role="menuitem"][aria-haspopup]').exists()).toBe(false)
+    expect(content.text()).not.toContain('Appearance options')
+
+    await radios[1]!.trigger('click')
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(2)
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith(expect.any(Event))
+
+    await wrapper.setProps({ items: [{ ...group, modelValue: 2, disabled: true }] })
+    expect(radios.map(radio => radio.attributes('aria-checked'))).toEqual(['false', 'true'])
+    expect(radios.every(radio => radio.attributes('aria-disabled') === 'true')).toBe(true)
+
+    await wrapper.setProps({ items: [{ ...group, modelValue: undefined, children: [{ label: 'Empty', value: '' }, { label: 'Null', value: null }, { label: 'No value' }] }] })
+    expect(content.findAll('[role="menuitemradio"]').map(radio => radio.attributes('aria-checked'))).toEqual(['false', 'false', 'false'])
   })
 
   it.each([
