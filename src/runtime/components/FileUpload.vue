@@ -157,7 +157,7 @@ import { useLocale } from '../composables/useLocale'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
-import { formatFileSize } from '../utils/file'
+import { formatFileSize, setInputFiles } from '../utils/file'
 import { tv } from '../utils/tv'
 import UAvatar from './Avatar.vue'
 import UButton from './Button.vue'
@@ -299,7 +299,13 @@ function removeFile(index?: number) {
   }
 
   const files = [...modelValue.value as (T | File)[]]
-  files.splice(index, 1)
+  const [removed] = files.splice(index, 1)
+
+  // The input keeps the last picked files: picking a removed one again would fire no `change`, and a form submit would still send it.
+  const input = inputRef.value?.$el as HTMLInputElement | undefined
+  if (input && !disabled.value && removed instanceof File) {
+    setInputFiles(input, files.filter(file => file instanceof File))
+  }
 
   onUpdate(files, true)
 

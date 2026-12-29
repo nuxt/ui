@@ -1,6 +1,7 @@
 import type { ComponentPublicInstance, MaybeRef } from 'vue'
 import { ref, computed, unref, onMounted, watch, reactive, effectScope } from 'vue'
 import { useFileDialog, useDropZone } from '@vueuse/core'
+import { setInputFiles } from '../utils/file'
 
 export interface UseFileUploadOptions {
   /**
@@ -87,13 +88,7 @@ export function useFileUpload(options: UseFileUploadOptions) {
 
     // Sync dropped files to the input element for proper native validation
     if (fromDropZone && inputRef.value?.$el) {
-      try {
-        const dt = new DataTransfer()
-        files.forEach(file => dt.items.add(file))
-        inputRef.value.$el.files = dt.files
-      } catch (e) {
-        console.warn('Could not sync files to input element:', e)
-      }
+      setInputFiles(inputRef.value.$el, files)
     }
 
     onUpdate(files)
