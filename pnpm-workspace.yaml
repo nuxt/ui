@@ -14,21 +14,21 @@ linkWorkspacePackages: true
 catalogMode: strict
 
 catalog:
-  "@ai-sdk/anthropic": ^4.0.125
-  "@ai-sdk/gateway": ^4.0.176
-  "@ai-sdk/vue": ^4.0.205
+  "@ai-sdk/anthropic": ^4.0.129
+  "@ai-sdk/gateway": ^4.0.181
+  "@ai-sdk/vue": ^4.0.211
   "@codspeed/vitest-plugin": ^6.1.1
-  "@comark/vue": ^0.10.1
-  "@comark/plugin-shiki": ^0.10.1
+  "@comark/vue": ^0.11.0
+  "@comark/plugin-shiki": ^0.11.0
   "@floating-ui/dom": ^1.8.1
   "@iconify-json/logos": ^1.2.21
-  "@iconify-json/lucide": ^1.2.168
-  "@iconify-json/simple-icons": ^1.2.107
-  "@iconify-json/vscode-icons": ^1.2.109
+  "@iconify-json/lucide": ^1.2.170
+  "@iconify-json/simple-icons": ^1.2.108
+  "@iconify-json/vscode-icons": ^1.2.111
   "@iconify/vue": ^5.0.6
   "@internationalized/date": ^3.12.4
   "@internationalized/number": ^3.6.10
-  "@nuxt/content": ^3.17.0
+  "@nuxt/content": ^3.17.1
   "@nuxt/eslint-config": ^1.17.0
   "@nuxt/fonts": ^1.2.2
   "@nuxt/icon": ^2.6.5
@@ -45,15 +45,15 @@ catalog:
   "@nuxtjs/robots": ^7.3.1
   "@nuxtjs/sitemap": ^9.4.1
   "@octokit/rest": ^22.0.1
-  "@regle/core": ^1.30.2
-  "@regle/rules": ^1.30.2
-  "@shikijs/types": ^4.6.1
+  "@regle/core": ^1.31.0
+  "@regle/rules": ^1.31.0
+  "@shikijs/types": ^4.8.2
   "@standard-schema/spec": ^1.1.0
   "@tailwindcss/postcss": ^4.3.5
   "@tailwindcss/vite": ^4.3.5
-  "@takumi-rs/core": ^2.23.2
+  "@takumi-rs/core": ^2.24.2
   "@tanstack/table-core": ^8.21.3
-  "@tanstack/charts": ^1.5.1
+  "@tanstack/charts": ^1.6.1
   "@tanstack/vue-table": ^8.21.3
   "@tanstack/vue-virtual": ^3.14.4
   "@tiptap/core": ^3.35.3
@@ -86,8 +86,8 @@ catalog:
   "@vueuse/integrations": ^14.4.0
   "@vueuse/nuxt": ^14.4.0
   "@vueuse/shared": ^14.4.0
-  ai: ^7.1.15
-  botid: ^1.5.16
+  ai: ^7.1.21
+  botid: ^1.5.17
   capture-website: ^5.1.0
   citty: ^0.2.2
   colortranslator: ^5.0.0
@@ -111,11 +111,11 @@ catalog:
   joi: ^18.3.2
   json5: ^2.2.3
   knitwork: ^1.3.0
-  magic-string: ^1.5.1
-  maska: ^3.2.2
+  magic-string: ^1.5.3
+  maska: ^3.3.0
   minimark: ^0.2.0
   mlly: ^1.8.2
-  motion-v: ^2.14.1
+  motion-v: ^2.15.0
   nuxt: ^4.7.1
   nuxt-agent-discovery: ^0.9.0
   nuxt-component-meta: ^0.19.0
@@ -127,7 +127,7 @@ catalog:
   prettier: ^3.10.3
   reka-ui: 2.12.0
   scule: ^1.3.0
-  shiki: ^4.6.1
+  shiki: ^4.8.2
   shiki-transformer-color-highlight: ^1.1.0
   shiki-transformer-icon-highlight: ^0.2.1
   sortablejs: ^1.15.7
@@ -149,15 +149,15 @@ catalog:
   unplugin-vue-components: ^32.1.0
   valibot: ^1.6.0
   vaul-vue: 0.4.1
-  vite: ^8.4.4
+  vite: ^8.4.6
   vitest: ^5.1.2
   vitest-axe: ^0.1.0
   vitest-environment-nuxt: ^2.0.0
   vue: ^3.5.48
   vue-component-meta: ^3.4.3
-  vue-component-type-helpers: ^3.4.3
-  vue-router: ^5.7.6
-  vue-tsc: ^3.3.11
+  vue-component-type-helpers: ^3.4.5
+  vue-router: ^5.7.7
+  vue-tsc: ^3.4.5
   yup: ^1.7.1
   zod: ^4.6.7
 
