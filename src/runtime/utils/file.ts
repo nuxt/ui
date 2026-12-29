@@ -18,3 +18,13 @@ export function formatFileSize(bytes?: number): string | undefined {
 
   return `${formattedSize}${sizes[i]}`
 }
+
+export function setInputFiles(input: HTMLInputElement, files: File[]) {
+  try {
+    const dt = new DataTransfer()
+    files.forEach(file => dt.items.add(file))
+    input.files = dt.files
+  } catch (e) {
+    console.warn('Could not sync files to input element:', e)
+  }
+}

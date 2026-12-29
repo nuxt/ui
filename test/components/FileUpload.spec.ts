@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { flushPromises, mount } from '@vue/test-utils'
-import { h } from 'vue'
+import { h, markRaw } from 'vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import FileUpload from '../../src/runtime/components/FileUpload.vue'
 import type { FileUploadItem } from '../../src/runtime/components/FileUpload.vue'
@@ -264,6 +264,114 @@ describe('FileUpload', () => {
     await setFilesOnInput(wrapper.find('input'), [file])
 
     expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toEqual([item, file])
+  })
+
+  describe('removing files', () => {
+    const createFile = (name: string) => markRaw(new File(['foo'], name, { type: 'text/plain' }))
+
+    async function createUpload(props: Record<string, any> = {}) {
+      const wrapper: any = await mountSuspended(FileUpload, {
+        props: {
+          'multiple': true,
+          'onUpdate:modelValue': (value: unknown) => wrapper.setProps({ modelValue: value }),
+          ...props
+        },
+        slots: {
+          file: ({ index, removeFile }: { index: number, removeFile: (index: number) => void }) => h('button', { 'type': 'button', 'data-test': 'remove', 'onClick': () => removeFile(index) })
+        }
+      })
+      const input = wrapper.find('input[type="file"]')
+
+      const inputFiles = () => Array.from((input.element as HTMLInputElement).files ?? []).map(file => file.name)
+      // Replaces the input's files without a `change`, as a browser does when a listed file is picked again.
+      const setInput = (file: File) => {
+        const data = new DataTransfer()
+        data.items.add(file)
+        input.element.files = data.files
+      }
+
+      return {
+        wrapper,
+        inputFiles,
+        setInput,
+        modelNames: () => (wrapper.props('modelValue') ?? []).map((file: { name: string }) => file.name),
+        async pick(file: File) {
+          setInput(file)
+          await input.trigger('change')
+          await flushPromises()
+        },
+        async remove(index: number) {
+          await wrapper.findAll('[data-test="remove"]')[index].trigger('click')
+          await flushPromises()
+        }
+      }
+    }
+
+    it('removes the file from the input so it can be picked again', async () => {
+      const { pick, remove, inputFiles, modelNames } = await createUpload()
+
+      await pick(createFile('a.txt'))
+      await pick(createFile('b.txt'))
+      await remove(1)
+
+      expect(modelNames()).toEqual(['a.txt'])
+      expect(inputFiles()).toEqual(['a.txt'])
+    })
+
+    it('does not put custom file items on the input', async () => {
+      const { pick, remove, inputFiles, modelNames } = await createUpload({ modelValue: [{ name: 'existing.png' }] })
+
+      await pick(createFile('b.txt'))
+      await remove(1)
+
+      expect(modelNames()).toEqual(['existing.png'])
+      expect(inputFiles()).toEqual([])
+    })
+
+    it('removes the file from the input when it was picked twice', async () => {
+      const { pick, setInput, remove, inputFiles, modelNames } = await createUpload()
+
+      await pick(createFile('a.txt'))
+      await pick(createFile('b.txt'))
+      setInput(createFile('b.txt'))
+      await remove(1)
+
+      expect(modelNames()).toEqual(['a.txt'])
+      expect(inputFiles()).toEqual(['a.txt'])
+    })
+
+    it('keeps the input when a custom file item is removed', async () => {
+      const { setInput, remove, inputFiles, modelNames } = await createUpload({ modelValue: [{ name: 'first.png' }, { name: 'second.png' }] })
+
+      setInput(createFile('b.txt'))
+      await remove(1)
+
+      expect(modelNames()).toEqual(['first.png'])
+      expect(inputFiles()).toEqual(['b.txt'])
+    })
+
+    it('updates the input before emitting', async () => {
+      const changes: string[][] = []
+      const { pick, remove, inputFiles } = await createUpload({ onChange: () => changes.push(inputFiles()) })
+
+      await pick(createFile('a.txt'))
+      await pick(createFile('b.txt'))
+      await remove(1)
+
+      expect(changes.at(-1)).toEqual(['a.txt'])
+    })
+
+    it('does nothing when disabled', async () => {
+      const { wrapper, pick, remove, inputFiles, modelNames } = await createUpload()
+
+      await pick(createFile('a.txt'))
+      await pick(createFile('b.txt'))
+      await wrapper.setProps({ disabled: true })
+      await remove(1)
+
+      expect(modelNames()).toEqual(['a.txt', 'b.txt'])
+      expect(inputFiles()).toEqual(['b.txt'])
+    })
   })
 
   describe('dropzone', () => {
