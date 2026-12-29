@@ -146,7 +146,7 @@ export default defineLocale<Messages>({
     },
     inputNumber: {
       decrement: 'Azalt',
-      increment: 'Arttır',
+      increment: 'Artır',
       roledescription: 'sayı alanı'
     },
     inputRating: {
