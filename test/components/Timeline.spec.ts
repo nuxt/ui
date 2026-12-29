@@ -61,6 +61,26 @@ describe('Timeline', () => {
     ['with custom-wrapper slot', { props, slots: { 'custom-wrapper': () => 'Custom wrapper slot' } }]
   ])
 
+  it.each([
+    [false, ['active', undefined, undefined, undefined]],
+    [true, ['active', 'completed', 'completed', 'completed']]
+  ])('matches a numeric modelValue with the value of the items when reverse is %s', async (reverse, states) => {
+    const numericItems = items.map((item, index) => ({ ...item, value: index + 1 }))
+    const wrapper = await mountSuspended(Timeline, { props: { items: numericItems, modelValue: 1, reverse } })
+
+    expect(wrapper.findAll('[data-slot="item"]').map(item => item.attributes('data-state'))).toEqual(states)
+  })
+
+  it.each([
+    [false, ['completed', 'active', undefined, undefined]],
+    [true, [undefined, undefined, 'active', 'completed']]
+  ])('uses a numeric modelValue as the index without values when reverse is %s', async (reverse, states) => {
+    const indexItems = items.map(({ value, ...item }) => item)
+    const wrapper = await mountSuspended(Timeline, { props: { items: indexItems, modelValue: 1, reverse } })
+
+    expect(wrapper.findAll('[data-slot="item"]').map(item => item.attributes('data-state'))).toEqual(states)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Timeline, {
       props: {

@@ -116,9 +116,14 @@ const currentStepIndex = computed({
   get() {
     const value = modelValue.value ?? props.defaultValue
 
-    return ((typeof value === 'string')
-      ? props.items.findIndex(item => get(item, props.valueKey as string) === value)
-      : value) ?? 0
+    if (value == null) {
+      return 0
+    }
+
+    const index = props.items?.findIndex(item => get(item, props.valueKey as string) === value) ?? -1
+
+    // A number that isn't the value of an item is an index
+    return index === -1 && typeof value === 'number' ? value : index
   },
   set(value: number) {
     modelValue.value = get(props.items?.[value], props.valueKey as string) ?? value
