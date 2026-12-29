@@ -55,7 +55,7 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
+import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, onBeforeUpdate, shallowRef, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -91,9 +91,17 @@ const formOptions = inject(formOptionsInjectionKey, undefined)
 // Only `props.disabled` drives the dimmed styles, so the form's submit `loading` state doesn't make fields flicker.
 const controlDisabled = computed(() => props.disabled || formOptions?.value.disabled || undefined)
 
+// Slots aren't reactive, so their presence is read again before every update.
+const hasLabelSlot = shallowRef(!!slots.label)
+const hasErrorSlot = shallowRef(!!slots.error)
+onBeforeUpdate(() => {
+  hasLabelSlot.value = !!slots.label
+  hasErrorSlot.value = !!slots.error
+})
+
 // eslint-disable-next-line vue/no-dupe-keys
 const error = computed(() => props.error || formError.value?.message)
-const hasError = computed(() => props.error !== false && ((typeof error.value === 'string' && !!error.value) || !!slots.error))
+const hasError = computed(() => props.error !== false && ((typeof error.value === 'string' && !!error.value) || hasErrorSlot.value))
 
 const id = ref(useId())
 // Copies id's initial value to bind aria-attributes such as aria-describedby.
@@ -135,11 +143,11 @@ provide(formFieldInjectionKey, computed(() => ({
   eagerValidation: props.eagerValidation,
   validateOnInputDelay: props.validateOnInputDelay,
   errorPattern: props.errorPattern,
-  hint: props.label || slots.label ? props.hint : undefined,
+  hint: props.label || hasLabelSlot.value ? props.hint : undefined,
   description: props.description,
   help: hasError.value ? undefined : props.help,
   ariaId,
-  labelId: (props.label || !!slots.label) ? `${ariaId}-label` : undefined
+  labelId: (props.label || hasLabelSlot.value) ? `${ariaId}-label` : undefined
 }) as FormFieldInjectedOptions<FormFieldProps>))
 </script>
 

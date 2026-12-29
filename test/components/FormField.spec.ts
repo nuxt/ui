@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -130,6 +130,33 @@ describe('FormField', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  test.each([
+    ['error', { error: true }, 'v-0-0-error'],
+    ['label', { hint: 'somehint' }, 'v-0-0-hint']
+  ])('updates aria-describedby when a conditional %s slot is toggled', async (name, props, id) => {
+    const visible = ref(false)
+    const Parent = defineComponent({
+      setup() {
+        return () => h(UFormField, props, {
+          default: () => h(UInput),
+          ...(visible.value ? { [name]: () => 'Slot' } : {})
+        })
+      }
+    })
+
+    const wrapper = await mountSuspended(Parent)
+    const input = wrapper.find('input')
+    expect(input.attributes('aria-describedby')).toBeUndefined()
+
+    visible.value = true
+    await nextTick()
+    expect(input.attributes('aria-describedby')).toBe(id)
+
+    visible.value = false
+    await nextTick()
+    expect(input.attributes('aria-describedby')).toBeUndefined()
   })
 
   describe.each(inputComponents.map(inputComponent => [(inputComponent as any).__name, inputComponent]))('%s integration', async (name: string, inputComponent: any) => {
