@@ -118,7 +118,7 @@ catalog:
   motion-v: ^2.15.0
   nuxt: ^4.7.1
   nuxt-agent-discovery: ^0.9.0
-  nuxt-component-meta: ^0.19.1
+  nuxt-component-meta: ^0.19.0
   nuxt-llms: ^0.3.3
   nuxt-og-image: ^7.4.1
   nuxt-schema-org: ^7.2.0
@@ -154,7 +154,7 @@ catalog:
   vitest-axe: ^0.1.0
   vitest-environment-nuxt: ^2.0.0
   vue: ^3.5.48
-  vue-component-meta: ^3.4.5
+  vue-component-meta: ^3.4.3
   vue-component-type-helpers: ^3.4.5
   vue-router: ^5.7.7
   vue-tsc: ^3.4.5
