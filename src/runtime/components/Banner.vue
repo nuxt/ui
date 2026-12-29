@@ -108,9 +108,12 @@ const isVisible = ref(true)
 const hasPersistence = computed(() => !!props.id)
 
 onMounted(() => {
-  if (hasPersistence.value && typeof localStorage !== 'undefined') {
-    const isClosed = localStorage.getItem(id.value) === 'true'
-    isVisible.value = !isClosed
+  if (hasPersistence.value) {
+    try {
+      isVisible.value = localStorage.getItem(id.value) !== 'true'
+    } catch {
+      // Accessing `localStorage` throws when the browser blocks site data
+    }
   }
 })
 
@@ -142,7 +145,11 @@ useHead(() => {
 
 function onClose() {
   if (hasPersistence.value) {
-    localStorage.setItem(id.value, 'true')
+    try {
+      localStorage.setItem(id.value, 'true')
+    } catch {
+      // The banner still closes, it is only shown again on the next visit
+    }
     document.documentElement.style.setProperty(`--${id.value}-display`, 'none')
   }
   isVisible.value = false

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -58,5 +58,34 @@ describe('Banner', () => {
     })
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
+  })
+
+  describe('when storage is not accessible', () => {
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('renders when reading `localStorage` throws', async () => {
+      vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+        throw new DOMException('Access is denied for this document.', 'SecurityError')
+      })
+
+      const wrapper = await mountSuspended(Banner, { props: { id: 'blocked', title: 'Notice', close: true } })
+
+      expect(wrapper.text()).toContain('Notice')
+      expect(wrapper.attributes('style')).toBeUndefined()
+    })
+
+    it('closes when writing to `localStorage` throws', async () => {
+      const wrapper = await mountSuspended(Banner, { props: { id: 'blocked', title: 'Notice', close: true } })
+
+      vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+        throw new DOMException('Access is denied for this document.', 'SecurityError')
+      })
+      await wrapper.find('[data-slot="close"]').trigger('click')
+
+      expect(wrapper.emitted('close')).toHaveLength(1)
+      expect(wrapper.attributes('style')).toContain('display: none')
+    })
   })
 })
