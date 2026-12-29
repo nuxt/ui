@@ -61,6 +61,27 @@ describe('InputTime', () => {
     ['with separator slot', { slots: { separator: () => '=' } }]
   ])
 
+  test.each([false, true])('autofocus focuses the first segment with range %s', async (range) => {
+    const wrapper = await mountSuspended(InputTime, { props: { range, autofocus: true }, attachTo: document.body })
+
+    await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.find('[role="spinbutton"]').element))
+    wrapper.unmount()
+  })
+
+  it.each([false, true])('exposes the rendered segments in order with range %s', async (range) => {
+    const value = new Time(8, 15, 30)
+    const wrapper = await mountSuspended(InputTime, {
+      props: { range, granularity: 'second', modelValue: range ? { start: value, end: value } : value } as any
+    })
+
+    for (const granularity of ['second', 'minute', 'second'] as const) {
+      await wrapper.setProps({ granularity })
+
+      const inputs = (wrapper.vm as any).inputsRef.map((input: any) => input?.$el)
+      expect(inputs).toEqual(wrapper.findAll('[data-segment]').map(segment => segment.element))
+    }
+  })
+
   describe('emits', () => {
     test('update:modelValue event', async () => {
       const wrapper = await mountSuspended(InputTime)
