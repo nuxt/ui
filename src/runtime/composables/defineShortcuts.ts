@@ -10,6 +10,7 @@ type Handler = (e?: any) => void
 export interface ShortcutConfig {
   handler: Handler
   usingInput?: string | boolean
+  repeat?: boolean
 }
 
 export interface ShortcutsConfig {
@@ -25,6 +26,7 @@ interface Shortcut {
   handler: Handler
   enabled: boolean
   chained: boolean
+  repeat: boolean
   // KeyboardEvent attributes
   key: string
   ctrlKey: boolean
@@ -156,6 +158,10 @@ export function defineShortcuts(config: MaybeRef<ShortcutsConfig>, options: Shor
         if (shortcut.key !== chainedKey) {
           continue
         }
+        // Holding a key is one press, so its auto-repeat must not complete a chain like `h-h` that opts out of repeating.
+        if (e.repeat && !shortcut.repeat) {
+          continue
+        }
 
         if (shortcut.enabled) {
           // The chain completed, so the held-back standalone from its first key must not fire.
@@ -207,6 +213,16 @@ export function defineShortcuts(config: MaybeRef<ShortcutsConfig>, options: Shor
       // Without meta/ctrl, shift changes the key itself (e.g. / -> ?) so the check is skipped.
       if ((alphabetKey || shiftableKey || shortcut.shiftKey || (e.shiftKey && (e.metaKey || e.ctrlKey))) && e.shiftKey !== shortcut.shiftKey) {
         continue
+      }
+
+      // A held key: skip the handler if the shortcut opts out of repeating.
+      if (e.repeat && !shortcut.repeat) {
+        if (shortcut.enabled) {
+          // Keep blocking the default action (e.g. scrolling on ArrowDown), as the first press did.
+          e.preventDefault()
+        }
+        clearChainedInput()
+        return
       }
 
       // If this key also starts a chained shortcut, hold it back until the chain can complete.
@@ -325,6 +341,7 @@ export function defineShortcuts(config: MaybeRef<ShortcutsConfig>, options: Shor
         enabled = usingInput.value === (shortcutConfig as ShortcutConfig).usingInput
       }
       shortcut.enabled = enabled
+      shortcut.repeat = (shortcutConfig as ShortcutConfig).repeat ?? true
 
       return shortcut
     }).filter(Boolean) as Shortcut[]

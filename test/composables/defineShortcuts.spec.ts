@@ -322,6 +322,75 @@ describe('defineShortcuts', () => {
     })
   })
 
+  describe('repeat', () => {
+    it('triggers on held-down key presses by default', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ a: handler })
+
+      fireKeydown('a')
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a', { repeat: true })
+      expect(handler).toHaveBeenCalledTimes(3)
+    })
+
+    it('triggers once per key press with repeat: false', async () => {
+      const handler = vi.fn()
+      await registerShortcuts({ a: { handler, repeat: false } })
+
+      fireKeydown('a')
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a', { repeat: true })
+      fireKeydown('a')
+      expect(handler).toHaveBeenCalledTimes(2)
+    })
+
+    it('still prevents the default of an ignored repeat', async () => {
+      await registerShortcuts({ arrowdown: { handler: vi.fn(), repeat: false } })
+
+      const event = new KeyboardEvent('keydown', { key: 'ArrowDown', repeat: true, cancelable: true })
+      window.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(true)
+    })
+
+    it('does not complete a chain with a held key after an ignored repeat', async () => {
+      const a = vi.fn()
+      const ab = vi.fn()
+      await registerShortcuts({ 'a': { handler: a, repeat: false }, 'a-b': ab }, { chainDelay: 50 })
+
+      fireKeydown('a')
+      fireKeydown('a', { repeat: true })
+      expect(a).toHaveBeenCalledOnce()
+
+      await new Promise(resolve => setTimeout(resolve, 80))
+      fireKeydown('b')
+      expect(ab).not.toHaveBeenCalled()
+      expect(a).toHaveBeenCalledOnce()
+    })
+
+    it('does not let a held key complete a chain with repeat: false', async () => {
+      const hh = vi.fn()
+      await registerShortcuts({ 'h-h': { handler: hh, repeat: false } })
+
+      fireKeydown('h')
+      fireKeydown('h', { repeat: true })
+      fireKeydown('h', { repeat: true })
+      fireKeydown('h', { repeat: true })
+      expect(hh).not.toHaveBeenCalled()
+
+      fireKeydown('h')
+      expect(hh).toHaveBeenCalledOnce()
+    })
+
+    it('completes a chain with a held key by default', async () => {
+      const hh = vi.fn()
+      await registerShortcuts({ 'h-h': hh })
+
+      fireKeydown('h')
+      fireKeydown('h', { repeat: true })
+      expect(hh).toHaveBeenCalledOnce()
+    })
+  })
+
   describe('chained shortcuts', () => {
     it('g-i triggers when pressing g then i', async () => {
       const handler = vi.fn()
