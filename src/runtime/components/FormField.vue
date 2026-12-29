@@ -55,7 +55,7 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
+import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, onBeforeUpdate, shallowRef, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -83,14 +83,25 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.formField || {})
 
 const formErrors = inject<Ref<FormError[]> | null>(formErrorsInjectionKey, null)
 
+const formError = computed(() => formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern))))
+
 const formOptions = inject(formOptionsInjectionKey, undefined)
 
 // Matches what built-in controls resolve through `useFormField`, so custom controls bound to the slot stay in sync.
 // Only `props.disabled` drives the dimmed styles, so the form's submit `loading` state doesn't make fields flicker.
 const controlDisabled = computed(() => props.disabled || formOptions?.value.disabled || undefined)
 
+// Slots aren't reactive, so their presence is read again before every update.
+const hasLabelSlot = shallowRef(!!slots.label)
+const hasErrorSlot = shallowRef(!!slots.error)
+onBeforeUpdate(() => {
+  hasLabelSlot.value = !!slots.label
+  hasErrorSlot.value = !!slots.error
+})
+
 // eslint-disable-next-line vue/no-dupe-keys
-const error = computed(() => props.error || formErrors?.value?.find(error => error.name === props.name || (props.errorPattern && error.name?.match(props.errorPattern)))?.message)
+const error = computed(() => props.error || formError.value?.message)
+const hasError = computed(() => props.error !== false && ((typeof error.value === 'string' && !!error.value) || hasErrorSlot.value))
 
 const id = ref(useId())
 // Copies id's initial value to bind aria-attributes such as aria-describedby.
@@ -124,18 +135,19 @@ onBeforeUnmount(() => {
 provide(inputIdInjectionKey, id)
 
 provide(formFieldInjectionKey, computed(() => ({
-  error: error.value,
+  error: hasError.value ? error.value : undefined,
+  invalid: !!error.value || !!formError.value,
   name: props.name,
   size: props.size,
   disabled: props.disabled,
   eagerValidation: props.eagerValidation,
   validateOnInputDelay: props.validateOnInputDelay,
   errorPattern: props.errorPattern,
-  hint: props.hint,
+  hint: props.label || hasLabelSlot.value ? props.hint : undefined,
   description: props.description,
-  help: props.help,
+  help: hasError.value ? undefined : props.help,
   ariaId,
-  labelId: (props.label || !!slots.label) ? `${ariaId}-label` : undefined
+  labelId: (props.label || hasLabelSlot.value) ? `${ariaId}-label` : undefined
 }) as FormFieldInjectedOptions<FormFieldProps>))
 </script>
 
