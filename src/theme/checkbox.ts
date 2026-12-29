@@ -12,7 +12,9 @@ export const focusCard = (token: string) => `outline-${token}/25 has-focus-visib
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative flex items-start',
-    container: 'flex items-center',
+    // Keep an invisible character so the container always has a text baseline
+    // independent of the checked indicator, preventing horizontal `FormField` shift.
+    container: 'flex items-center before:content-[\'x\'] before:invisible before:w-0',
     base: 'rounded-sm ring ring-inset ring-accented overflow-hidden focus-visible:outline-none',
     indicator: 'flex items-center justify-center size-full text-inverted',
     icon: 'shrink-0',
