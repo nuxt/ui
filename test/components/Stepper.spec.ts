@@ -75,6 +75,22 @@ describe('Stepper', () => {
     expect(wrapper.findAll('[data-slot="item"]')[1]!.attributes('data-state')).toBe('active')
   })
 
+  it('matches a numeric modelValue with the value of the items', async () => {
+    const numericItems = items.map((item, index) => ({ ...item, value: index + 1 }))
+    const wrapper = await mountSuspended(Stepper, { props: { items: numericItems, modelValue: 1 } })
+    const states = () => wrapper.findAll('[data-slot="item"]').map(item => item.attributes('data-state'))
+
+    expect(states()).toEqual(['active', 'inactive', 'inactive'])
+
+    await wrapper.findAll('[data-slot="trigger"]')[1]!.trigger('mousedown', { button: 0 })
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[2]])
+
+    await wrapper.setProps({ modelValue: 2 })
+
+    expect(states()).toEqual(['completed', 'active', 'inactive'])
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Stepper, {
       props: {

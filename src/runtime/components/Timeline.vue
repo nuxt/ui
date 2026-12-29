@@ -103,15 +103,18 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.timeline || {}) 
 const currentStepIndex = computed(() => {
   const value = modelValue.value ?? props.defaultValue
 
-  if (typeof value === 'string') {
-    return props.items.findIndex(item => get(item, props.valueKey as string) === value) ?? -1
+  if (value == null) {
+    return -1
   }
 
-  if (props.reverse) {
-    return value != null ? props.items.length - 1 - value : -1
-  } else {
-    return value ?? -1
+  const index = props.items?.findIndex(item => get(item, props.valueKey as string) === value) ?? -1
+
+  // A number that isn't the value of an item is an index
+  if (index === -1 && typeof value === 'number') {
+    return props.reverse ? props.items.length - 1 - value : value
   }
+
+  return index
 })
 
 function getItemState(index: number): 'active' | 'completed' | undefined {
