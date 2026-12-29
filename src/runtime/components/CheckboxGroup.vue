@@ -28,6 +28,7 @@ export type CheckboxGroupItem = CheckboxGroupValue | {
 }
 
 export interface CheckboxGroupProps<T extends CheckboxGroupItem[] = CheckboxGroupItem[], VK extends GetItemKeys<T> = 'value'> extends Pick<CheckboxGroupRootProps, 'disabled' | 'loop' | 'max' | 'name' | 'required'>, Pick<CheckboxProps, 'color' | 'highlight' | 'indicator' | 'icon'> {
+  id?: string
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -113,7 +114,9 @@ const checkboxProps = useForwardProps(props, ['variant', 'indicator'])
 const getProxySlots = () => omit(slots, ['legend'])
 
 const { emitFormChange, emitFormInput, color: formFieldColor, highlight: formFieldHighlight, name, size: formFieldSize, id: _id, disabled: formFieldDisabled, ariaAttrs } = useFormField<CheckboxGroupProps<T>>(_props, { bind: false })
-const id = _id.value ?? useId()
+const fallbackId = useId()
+// eslint-disable-next-line vue/no-dupe-keys
+const id = computed(() => _id.value ?? fallbackId)
 
 // `color`, `size` and `highlight` are group-level only, they are not part of the item API, so
 // every child gets the group's resolved value. Resolving them here rather than at each binding
@@ -141,7 +144,7 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.checkboxGroup ||
 function normalizeItem(item: any) {
   if (item === null) {
     return {
-      id: `${id}:null`,
+      id: `${fallbackId}:null`,
       value: undefined,
       label: undefined
     }
@@ -149,7 +152,7 @@ function normalizeItem(item: any) {
 
   if (typeof item === 'string' || typeof item === 'number') {
     return {
-      id: `${id}:${item}`,
+      id: `${fallbackId}:${item}`,
       value: String(item),
       label: String(item)
     }
@@ -164,7 +167,7 @@ function normalizeItem(item: any) {
     value,
     label,
     description,
-    id: `${id}:${value}`
+    id: `${fallbackId}:${value}`
   }
 }
 

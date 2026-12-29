@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Ref, VNode } from 'vue'
+import type { ComputedRef, Ref, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/form-field'
 import type { ComponentConfig } from '../types/tv'
@@ -55,11 +55,11 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
+import { computed, ref, shallowRef, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
+import { formFieldInjectionKey, inputIdInjectionKey, groupIdsInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
 
@@ -96,17 +96,20 @@ const id = ref(useId())
 // Copies id's initial value to bind aria-attributes such as aria-describedby.
 // This is required for the RadioGroup component which unsets the id value.
 const ariaId = id.value
+// Set by the RadioGroup and alike instead of `id`, a label can't target them.
+const groupIds = shallowRef<ComputedRef<string>[]>([])
+const groupId = computed(() => groupIds.value[0]?.value)
 
 const formInputs = inject(formInputsInjectionKey, undefined)
 let formInput: { id?: string, pattern?: RegExp } | undefined
 function registerFormInput() {
   if (formInputs && props.name) {
-    formInput = { id: id.value, pattern: props.errorPattern }
+    formInput = { id: id.value ?? groupId.value, pattern: props.errorPattern }
     formInputs.value[props.name] = formInput
   }
 }
 
-watch(id, registerFormInput, { immediate: true })
+watch([id, groupId], registerFormInput, { immediate: true })
 // Registers again when another field with the same name unmounts.
 watch(() => props.name && formInputs?.value[props.name], (input) => {
   if (!input) {
@@ -122,6 +125,7 @@ onBeforeUnmount(() => {
 })
 
 provide(inputIdInjectionKey, id)
+provide(groupIdsInjectionKey, groupIds)
 
 provide(formFieldInjectionKey, computed(() => ({
   error: error.value,
