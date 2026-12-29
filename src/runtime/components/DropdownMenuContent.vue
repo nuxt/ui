@@ -60,7 +60,7 @@ type DropdownMenuContentSlots<
 <script setup lang="ts" generic="T extends ArrayOrNested<DropdownMenuItem>">
 import { computed, ref, toRef, useTemplateRef, watch } from 'vue'
 import { defu } from 'defu'
-import { DropdownMenuPortal, DropdownMenuContent, DropdownMenuItem as RekaDropdownMenuItem, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuCheckboxItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuFilter, injectDropdownMenuRootContext, useForwardPropsEmits } from 'reka-ui'
+import { DropdownMenuPortal, DropdownMenuContent, DropdownMenuItem as RekaDropdownMenuItem, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuFilter, injectDropdownMenuRootContext, useForwardPropsEmits } from 'reka-ui'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { FieldGroupReset } from '../composables/useFieldGroup'
@@ -77,7 +77,7 @@ import UInput from './Input.vue'
 import UKbd from './Kbd.vue'
 import UDropdownMenuContent from './DropdownMenuContent.vue'
 
-const DropdownMenu = { Portal: DropdownMenuPortal, Content: DropdownMenuContent, Item: RekaDropdownMenuItem, Group: DropdownMenuGroup, Separator: DropdownMenuSeparator, CheckboxItem: DropdownMenuCheckboxItem, ItemIndicator: DropdownMenuItemIndicator, Label: DropdownMenuLabel, Sub: DropdownMenuSub, SubContent: DropdownMenuSubContent, SubTrigger: DropdownMenuSubTrigger, Filter: DropdownMenuFilter }
+const DropdownMenu = { Portal: DropdownMenuPortal, Content: DropdownMenuContent, Item: RekaDropdownMenuItem, Group: DropdownMenuGroup, Separator: DropdownMenuSeparator, CheckboxItem: DropdownMenuCheckboxItem, RadioGroup: DropdownMenuRadioGroup, RadioItem: DropdownMenuRadioItem, ItemIndicator: DropdownMenuItemIndicator, Label: DropdownMenuLabel, Sub: DropdownMenuSub, SubContent: DropdownMenuSubContent, SubTrigger: DropdownMenuSubTrigger, Filter: DropdownMenuFilter }
 
 const props = defineProps<DropdownMenuContentProps<T>>()
 const emits = defineEmits<DropdownMenuContentEmits>()
@@ -85,7 +85,7 @@ const slots = defineSlots<DropdownMenuContentSlots<T>>()
 
 const { t, dir } = useLocale()
 const appConfig = useAppConfig()
-const { filterGroups } = useFilter()
+const { filter: filterItems, filterGroups } = useFilter()
 
 const _searchTerm = ref('')
 const searchTerm = computed({
@@ -131,6 +131,9 @@ const groups = computed(() => {
   return (isArrayOfArray(props.items) ? props.items : [props.items]) as DropdownMenuItem[][]
 })
 const isStructuralItem = (item: DropdownMenuItem) => !!item.type && ['label', 'separator'].includes(item.type)
+// Reka turns an `undefined` model value into `''`, which could match an option.
+const unsetValue: any = Symbol('unset')
+const getRadioOptions = (item: DropdownMenuItem) => (item.children?.flat() ?? []).filter(option => !isStructuralItem(option))
 
 const filteredGroups = computed(() => {
   if (!props.filter || props.ignoreFilter || !searchTerm.value) {
@@ -139,12 +142,23 @@ const filteredGroups = computed(() => {
 
   const fields = Array.isArray(props.filterFields) && props.filterFields.length ? props.filterFields : [props.labelKey] as string[]
 
-  return filterGroups(groups.value, searchTerm.value, {
-    fields,
-    isStructural: isStructuralItem
+  return groups.value.flatMap((group) => {
+    const items = group.flatMap((item) => {
+      if (item?.type !== 'radiogroup') return [item]
+
+      const children = filterItems(getRadioOptions(item), searchTerm.value, fields)
+      return children.length ? [{ ...item, children }] : []
+    })
+
+    // Keep radio groups in place alongside labels and separators during relevance sorting.
+    const isStructural = (item: DropdownMenuItem) => isStructuralItem(item) || item.type === 'radiogroup'
+    const matches = filterGroups([items], searchTerm.value, { fields, isStructural })
+    return !matches.length && items.some(item => item?.type === 'radiogroup')
+      ? [items.filter(item => item && isStructural(item))]
+      : matches
   })
 })
-const hasFilteredItems = computed(() => filteredGroups.value.some(group => group.some(item => !isStructuralItem(item))))
+const hasFilteredItems = computed(() => filteredGroups.value.some(group => group.some(item => item.type === 'radiogroup' ? getRadioOptions(item).length : !isStructuralItem(item))))
 </script>
 
 <template>
@@ -212,6 +226,28 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
                 <ReuseItemTemplate :item="item" :index="index" />
               </DropdownMenu.Label>
               <DropdownMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="ui.separator({ class: [uiOverride?.separator, item.ui?.separator, item.class] })" />
+              <template v-else-if="item.type === 'radiogroup'">
+                <DropdownMenu.RadioGroup
+                  v-if="getRadioOptions(item).length"
+                  :model-value="item.modelValue === undefined ? unsetValue : item.modelValue"
+                  :aria-label="get(item, props.labelKey as string)"
+                  data-slot="radioGroup"
+                  @update:model-value="item.onUpdateModelValue"
+                >
+                  <DropdownMenu.RadioItem
+                    v-for="(option, optionIndex) in getRadioOptions(item)"
+                    :key="optionIndex"
+                    :value="option.value"
+                    :disabled="!!(item.disabled || option.disabled)"
+                    :text-value="get(option, props.labelKey as string)"
+                    data-slot="item"
+                    :class="ui.item({ class: [uiOverride?.item, option.ui?.item, option.class], color: option.color })"
+                    @select="option.onSelect"
+                  >
+                    <ReuseItemTemplate :item="option" :index="optionIndex" />
+                  </DropdownMenu.RadioItem>
+                </DropdownMenu.RadioGroup>
+              </template>
               <DropdownMenu.Sub v-else-if="item?.children?.length" :open="item.open" :default-open="item.defaultOpen">
                 <DropdownMenu.SubTrigger
                   as="button"

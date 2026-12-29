@@ -119,9 +119,20 @@ describe('DropdownMenu', () => {
 
   const props = { open: true, portal: false, items }
 
+  const radioGroup = {
+    type: 'radiogroup',
+    label: 'Appearance',
+    modelValue: 1,
+    children: [
+      [{ label: 'Light', value: 1 }],
+      [{ label: 'Dark', value: 2 }]
+    ]
+  } satisfies DropdownMenuItem
+
   renderEach(DropdownMenu, [
     // Props
     ['with items', { props }],
+    ['with radio group items', { props: { ...props, items: [radioGroup] } }],
     ['with items with description', { props: { ...props, items: itemsWithDescription } }],
     ['with labelKey', { props: { ...props, labelKey: 'icon' } }],
     ['with descriptionKey', { props: { ...props, descriptionKey: 'description' } }],
@@ -145,6 +156,40 @@ describe('DropdownMenu', () => {
     ['with custom slot', { props, slots: { custom: () => 'Custom slot' } }]
   ])
 
+  it('renders and selects radio options in place', async () => {
+    const onSelect = vi.fn((event: Event) => event.preventDefault())
+    const onUpdateModelValue = vi.fn()
+    const options = radioGroup.children.flat()
+    const group = {
+      ...radioGroup,
+      title: 'Appearance options',
+      children: [options[0]!, { type: 'separator' as const }, { ...options[1]!, slot: 'choice', onSelect }],
+      onUpdateModelValue
+    }
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { ...props, labelKey: 'title', items: [group, { type: 'radiogroup', children: [[]] }] },
+      slots: { 'choice-label': () => 'Dark mode' }
+    })
+
+    const content = wrapper.get('[role="menu"]')
+    const radios = content.get('[role="group"][aria-label="Appearance options"]').findAll('[role="menuitemradio"]')
+    expect(radios.map(radio => radio.attributes('aria-checked'))).toEqual(['true', 'false'])
+    expect(radios[1]!.text()).toBe('Dark mode')
+    expect(content.find('[role="menuitem"][aria-haspopup]').exists()).toBe(false)
+    expect(content.text()).not.toContain('Appearance options')
+
+    await radios[1]!.trigger('click')
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(2)
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith(expect.any(Event))
+
+    await wrapper.setProps({ items: [{ ...group, modelValue: 2, disabled: true }] })
+    expect(radios.map(radio => radio.attributes('aria-checked'))).toEqual(['false', 'true'])
+    expect(radios.every(radio => radio.attributes('aria-disabled') === 'true')).toBe(true)
+
+    await wrapper.setProps({ items: [{ ...group, modelValue: undefined, children: [{ label: 'Empty', value: '' }, { label: 'Null', value: null }, { label: 'No value' }] }] })
+    expect(content.findAll('[role="menuitemradio"]').map(radio => radio.attributes('aria-checked'))).toEqual(['false', 'false', 'false'])
+  })
+
   it.each([
     [true, false],
     [false, true]
@@ -166,6 +211,53 @@ describe('DropdownMenu', () => {
         expect((content.element.parentElement as HTMLElement).style.display).toBe('none')
       }
     })
+  })
+
+  it('filters radio options in place using the configured fields', async () => {
+    const onUpdateModelValue = vi.fn()
+    const items: DropdownMenuItem[] = [{
+      label: 'Before',
+      description: 'Use compact mode'
+    }, {
+      ...radioGroup,
+      onUpdateModelValue,
+      children: [
+        [{ label: 'Light', value: 1, description: 'Compact' }],
+        [{ label: 'Dark', value: 2, description: 'Spacious' }]
+      ]
+    }, {
+      label: 'After',
+      description: 'Compact'
+    }]
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { ...props, filter: true, filterFields: ['description', 'label'], items }
+    })
+    const input = wrapper.get('input')
+    const radios = () => wrapper.findAll('[role="menuitemradio"]')
+
+    await input.setValue('compact')
+    expect(wrapper.findAll('[data-slot="itemLabel"]').map(item => item.text())).toEqual(['Before', 'Light', 'After'])
+    expect(radios()[0]!.attributes('aria-checked')).toBe('true')
+
+    await input.setValue('spacious')
+    expect(radios().map(radio => radio.attributes('aria-checked'))).toEqual(['false'])
+    await radios()[0]!.trigger('click')
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(2)
+
+    await input.setValue('Appearance')
+    expect(wrapper.find('[data-slot="radioGroup"]').exists()).toBe(false)
+    expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data')
+
+    await input.setValue('')
+    expect(radios().map(radio => radio.attributes('aria-checked'))).toEqual(['true', 'false'])
+  })
+
+  it('shows the empty state for a radio group without options when ignoring the filter', async () => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { ...props, filter: true, ignoreFilter: true, searchTerm: 'none', items: [{ ...radioGroup, children: [] }] }
+    })
+
+    expect(wrapper.get('[data-slot="empty"]').text()).toBe('No matching data')
   })
 
   it('focuses the filter input on reopen with unmountOnHide false', async () => {
