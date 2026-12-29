@@ -6,6 +6,11 @@ import type { FormFieldProps } from '../components/FormField.vue'
 import type { FormErrorWithId, FormEvent, FormInputEvents, FormFieldInjectedOptions, FormInjectedOptions } from '../types/form'
 import type { GetObjectField } from '../types/utils'
 
+export interface ParentInput {
+  emitFormChange: () => void
+  emitFormInput: () => void
+}
+
 type Props<T> = {
   id?: string
   name?: string
@@ -19,6 +24,13 @@ export const formOptionsInjectionKey: InjectionKey<ComputedRef<FormInjectedOptio
 export const formBusInjectionKey: InjectionKey<UseEventBusReturn<FormEvent<any>, string>> = Symbol('nuxt-ui.form-events')
 export const formStateInjectionKey: InjectionKey<ComputedRef<Record<string, any> | undefined>> = Symbol('nuxt-ui.form-state')
 export const formFieldInjectionKey: InjectionKey<ComputedRef<FormFieldInjectedOptions<FormFieldProps>> | undefined> = Symbol('nuxt-ui.form-field')
+/**
+ * Gives components rendered in an input's slots access to that input's form events.
+ *
+ * Inputs hide their `<UFormField>` from their slots, so a nested component can't notify the form by itself.
+ * A component that edits the same value as the input can inject this key to notify the form through the input.
+ */
+export const parentInputInjectionKey: InjectionKey<ParentInput | undefined> = Symbol('nuxt-ui.parent-input')
 export const inputIdInjectionKey: InjectionKey<Ref<string | undefined>> = Symbol('nuxt-ui.input-id')
 export const formInputsInjectionKey: InjectionKey<Ref<Record<string, { id?: string, pattern?: RegExp }>>> = Symbol('nuxt-ui.form-inputs')
 export const formLoadingInjectionKey: InjectionKey<Readonly<Ref<boolean>>> = Symbol('nuxt-ui.form-loading')
@@ -110,6 +122,11 @@ export function useFormField<T>(props?: Props<T>, opts?: { bind?: boolean, defer
   function emitFormInput() {
     emitFormEvent('input', formField?.value.name, { validate: false })
     return validateInput()
+  }
+
+  // Without a field, these functions do nothing. Skip them so nested components can still reach an input higher up that has one.
+  if (formField) {
+    provide(parentInputInjectionKey, { emitFormChange, emitFormInput })
   }
 
   return {
