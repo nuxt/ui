@@ -200,6 +200,7 @@ defineExpose({
     :id="id"
     :default-value="props.defaultValue"
     :model-value="props.modelValue"
+    keep-value-on-unparsable-input
     :min="props.min"
     :max="props.max"
     :step="props.step"
