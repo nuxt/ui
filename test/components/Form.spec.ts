@@ -432,6 +432,21 @@ describe('Form', () => {
     })
   })
 
+  describe('initial formatting', () => {
+    it('stays clean when an input formats its initial value on mount', async () => {
+      const wrapper: any = await renderForm({ fixture: 'FormMaskInitial' })
+      const form = wrapper.setupState.form.value
+      const state = wrapper.setupState.state
+
+      await flushPromises()
+
+      expect(state.code).toBe('12 34')
+      expect(form.dirty).toBe(false)
+      expect(form.dirtyFields.size).toBe(0)
+      expect(form.touchedFields.size).toBe(0)
+    })
+  })
+
   describe('validation timing', () => {
     const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 

@@ -112,6 +112,10 @@ const formRef = useTemplateRef('formRef')
 
 const bus = useEventBus<FormEvent<I>>(`form-${formId}`)
 
+// Events emitted while the form is mounting (for example a mask formatting an
+// initial value) are not user updates and should not mark fields as touched or dirty.
+let isMounted = false
+
 const parentBus = props.nested === true && inject(
   formBusInjectionKey,
   undefined
@@ -157,6 +161,8 @@ onMounted(async () => {
       return
     }
 
+    if (!isMounted) return
+
     if (event.track !== false) {
       if (event.type === 'blur') {
         blurredFields.add(event.name)
@@ -187,6 +193,10 @@ onMounted(async () => {
       nested: false,
       isCurrent: () => validationRuns.get(event.name) === run && epoch === startEpoch
     })
+  })
+
+  nextTick(() => {
+    isMounted = true
   })
 })
 
