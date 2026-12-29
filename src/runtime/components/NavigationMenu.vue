@@ -339,7 +339,21 @@ function getAccordionDefaultValue(list: NavigationMenuItem[], level = 0, listInd
   return props.type === 'single' ? indexes[0] : indexes
 }
 
-const trailingClicks = new WeakSet<Event>()
+const triggerClicks = new WeakSet<Event>()
+
+function onLinkSpace(e: KeyboardEvent) {
+  const link = e.currentTarget as HTMLElement
+  if (props.orientation !== 'horizontal' || !link.hasAttribute('href') || link.getAttribute('aria-expanded') !== 'false' || e.repeat || e.defaultPrevented) {
+    return
+  }
+
+  // Reka opens the menu by clicking the trigger on Space. Mark that click so the link stays on the current page.
+  e.preventDefault()
+  e.stopPropagation()
+  const click = new PointerEvent('click', { bubbles: true, cancelable: true })
+  triggerClicks.add(click)
+  link.dispatchEvent(click)
+}
 
 function onLinkTrailingClick(e: Event, item: NavigationMenuItem, trailingTrigger?: boolean) {
   if (!item.children?.length) {
@@ -347,7 +361,7 @@ function onLinkTrailingClick(e: Event, item: NavigationMenuItem, trailingTrigger
   }
 
   if (props.orientation === 'horizontal') {
-    trailingClicks.add(e)
+    triggerClicks.add(e)
   } else if (props.orientation === 'vertical' && !props.collapsed && trailingTrigger) {
     e.preventDefault()
     e.stopPropagation()
@@ -357,7 +371,7 @@ function onLinkTrailingClick(e: Event, item: NavigationMenuItem, trailingTrigger
 // Bound on the link so it runs after the trigger's click handler, which ignores prevented events,
 // and before `LinkBase` calls `navigate`.
 function onLinkClick(e: Event) {
-  if (trailingClicks.has(e)) {
+  if (triggerClicks.has(e)) {
     e.preventDefault()
   }
 }
@@ -435,6 +449,7 @@ function onLinkClick(e: Event) {
           :active="active || item.active"
           :disabled="item.disabled"
           @select="item.onSelect"
+          @keydown.space.self="onLinkSpace"
         >
           <UPopover v-if="props.orientation === 'vertical' && props.collapsed && item.children?.length && (!!props.popover || !!item.popover)" v-bind="{ ...popoverProps, ...(typeof item.popover === 'boolean' ? {} : item.popover || {}) }" :ui="{ content: ui.content({ class: [props.ui?.content, item.ui?.content] }) }">
             <ULinkBase v-bind="slotProps" data-slot="link" :class="ui.link({ class: [props.ui?.link, item.ui?.link, item.class], active: active || item.active, disabled: !!item.disabled, level: level > 0 })">

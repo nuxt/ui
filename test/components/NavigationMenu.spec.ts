@@ -188,6 +188,28 @@ describe('NavigationMenu', () => {
     expect(wrapper.find('[data-slot="link"]').attributes('data-state')).toBe('open')
   })
 
+  it('toggles a horizontal item with `to` on Space without navigating', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'horizontal',
+        items: [{ label: 'Group', to: 'https://nuxt.com', children: [{ label: 'Child', to: '/child' }] }]
+      }
+    })
+
+    const link = wrapper.find('[data-slot="link"]')
+    let event: Event | undefined
+    wrapper.element.addEventListener('click', (e: Event) => event = e)
+
+    await link.trigger('keydown', { key: ' ', keyCode: 32 })
+
+    expect(event?.defaultPrevented).toBe(true)
+    expect(link.attributes('data-state')).toBe('open')
+
+    await link.trigger('keydown', { key: ' ', keyCode: 32 })
+
+    expect(link.attributes('data-state')).toBe('closed')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(NavigationMenu, {
       props: {
