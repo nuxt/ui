@@ -80,7 +80,7 @@ export default defineEventHandler(async (event) => {
   const { messages } = await readBody(event)
 
   const result = streamText({
-    model: openai('gpt-5-nano'),
+    model: openai('gpt-5.6-luna'),
     instructions: 'You are a helpful assistant.',
     messages: await convertToModelMessages(messages)
   })
