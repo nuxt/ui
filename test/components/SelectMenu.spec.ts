@@ -683,6 +683,275 @@ describe('SelectMenu', () => {
     })
   })
 
+  describe('selected items missing from items', () => {
+    const users = [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }, { id: 3, name: 'Carol' }]
+    const baseProps = { items: users, valueKey: 'id', labelKey: 'name', ignoreFilter: true } as any
+
+    test('keeps the label with valueKey', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the labels with multiple', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, multiple: true, modelValue: [1, 2] } })
+
+      await wrapper.setProps({ items: [users[2]] })
+      expect(wrapper.text()).toBe('Alice, Bob')
+
+      await wrapper.setProps({ modelValue: [1, 2, 3] })
+      expect(wrapper.text()).toBe('Alice, Bob, Carol')
+
+      await wrapper.setProps({ items: [], modelValue: [2, 3] })
+      expect(wrapper.text()).toBe('Bob, Carol')
+    })
+
+    test('keeps the label with groups', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items: [[users[0]], [users[1]]], modelValue: 2 } })
+
+      await wrapper.setProps({ items: [[users[0]]] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test.each([
+      ['string', 'id'],
+      ['function', (a: any, b: any) => a.id === b.id]
+    ])('keeps the label with by as a %s', async (_, by) => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by, modelValue: { id: 1 } } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label when by is replaced by an equivalent function', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: (a: any, b: any) => a.id === b.id, modelValue: { id: 1 } } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      await wrapper.setProps({ by: (a: any, b: any) => a.id === b.id })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label with valueKey and by', async () => {
+      const items = [{ name: 'Alice', ref: { id: 1, rev: 1 } }, { name: 'Bob', ref: { id: 2, rev: 1 } }]
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items, valueKey: 'ref', by: 'id', modelValue: { id: 1, rev: 2 } } })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ items: [items[1]] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label of an item with a null value', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items: [{ id: null, name: 'None' }, ...users], modelValue: null } })
+      expect(wrapper.text()).toBe('None')
+
+      await wrapper.setProps({ items: users })
+      expect(wrapper.text()).toBe('None')
+    })
+
+    test('uses the label of the model value over the remembered item', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: 'id', modelValue: users[0] } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      await wrapper.setProps({ modelValue: { id: 1, name: 'Alicia' } })
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('uses the label added in place to the model value', async () => {
+      const modelValue = ref<any>({ id: 1 })
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, valueKey: undefined, by: 'id', modelValue: modelValue.value } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      modelValue.value.name = 'Alicia'
+      await flushPromises()
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('keeps the label when the value and items change together', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ modelValue: 2, items: [] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test('keeps the label when uncontrolled', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, defaultValue: 1 } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', 2)
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Bob')
+    })
+
+    test('forgets the value when a controlled model is reset', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: undefined, placeholder: 'Pick' } })
+
+      await wrapper.findComponent({ name: 'ListboxRoot' }).vm.$emit('update:modelValue', 1)
+      await wrapper.setProps({ modelValue: 1 })
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+
+      await wrapper.setProps({ modelValue: undefined })
+      expect(wrapper.text()).toBe('Pick')
+    })
+
+    test('keeps the label of a deselected item selected again', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ modelValue: 2 })
+      await wrapper.setProps({ items: [users[2]] })
+      expect(wrapper.text()).toBe('Bob')
+
+      await wrapper.setProps({ modelValue: 1 })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('keeps the label of a deselected item up to date', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ modelValue: 2 })
+      await wrapper.setProps({ items: [{ id: 1, name: 'Alicia' }, users[1]] })
+      await wrapper.setProps({ items: [users[2]] })
+      await wrapper.setProps({ modelValue: 1 })
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('forgets the items when the keys change', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ items: [{ code: 2, name: 'Berlin' }], valueKey: 'code' })
+      expect(wrapper.text()).toBe('1')
+
+      await wrapper.setProps({ modelValue: 2 })
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Berlin')
+    })
+
+    describe('with a by function that throws on other items', () => {
+      const byCode = (a: any, b: any) => a.code.toLowerCase() === b.code.toLowerCase()
+      const bySku = (a: any, b: any) => a.sku.toLowerCase() === b.sku.toLowerCase()
+      const props = { items: [{ code: 'a', label: 'Apple' }], by: byCode, modelValue: { code: 'a' } } as any
+
+      test('ignores the remembered items when items change', async () => {
+        const errorHandler = vi.fn()
+        const wrapper = mount(SelectMenu, { props, global: { config: { errorHandler } } })
+        expect(wrapper.text()).toBe('Apple')
+
+        await wrapper.setProps({ modelValue: undefined })
+        await wrapper.setProps({ items: [{ sku: 'x', label: 'Xylo' }], by: bySku })
+        expect(errorHandler).not.toHaveBeenCalled()
+      })
+
+      test('ignores the remembered items when displaying the label', async () => {
+        const errorHandler = vi.fn()
+        const wrapper = mount(SelectMenu, { props, global: { config: { errorHandler } } })
+
+        await wrapper.setProps({ items: [{ sku: 'x', label: 'Xylo' }], by: bySku, modelValue: { sku: 'y', label: 'Yuzu' } })
+        expect(errorHandler).not.toHaveBeenCalled()
+        expect(wrapper.text()).toBe('Yuzu')
+      })
+    })
+
+    describe('when selecting resets a custom search', () => {
+      // Like a remote search: the picked item is not in the `items` of an empty search term.
+      function mountSearch(props: Record<string, any>, onUpdateModelValue?: (value: any) => void) {
+        const modelValue = ref<any>(props.modelValue)
+        const Parent = defineComponent(() => {
+          const searchTerm = ref('Bo')
+          return () => h(SelectMenu as Component, {
+            ...baseProps,
+            ...props,
+            ...(onUpdateModelValue ? { 'modelValue': modelValue.value, 'onUpdate:modelValue': onUpdateModelValue } : {}),
+            'items': searchTerm.value ? users.filter(user => user.name.includes(searchTerm.value)) : [users[0]],
+            'searchTerm': searchTerm.value,
+            'onUpdate:searchTerm': (value: string) => { searchTerm.value = value },
+            'defaultOpen': true,
+            'portal': false
+          })
+        })
+
+        return { wrapper: mount(Parent, { attachTo: document.body }), modelValue }
+      }
+
+      const label = (wrapper: any) => wrapper.find('[data-slot="base"]').text()
+
+      test.each([
+        ['with a v-model starting as undefined', true, false],
+        ['with a v-model starting as undefined and multiple', true, true],
+        ['without v-model', false, false],
+        ['without v-model and multiple', false, true]
+      ])('keeps the label of the picked item %s', async (_, controlled, multiple) => {
+        const { wrapper, modelValue } = mountSearch({ multiple }, controlled ? value => modelValue.value = value : undefined)
+        await flushPromises()
+        await wrapper.find('[role="option"]').trigger('click')
+        await flushPromises()
+
+        expect(label(wrapper)).toBe('Bob')
+
+        wrapper.unmount()
+      })
+
+      test('keeps the label when the model value is updated later', async () => {
+        const { wrapper, modelValue } = mountSearch({ modelValue: 1 }, () => {})
+        await flushPromises()
+        await wrapper.find('[role="option"]').trigger('click')
+        await flushPromises()
+        expect(label(wrapper)).toBe('Alice')
+
+        modelValue.value = 2
+        await flushPromises()
+        expect(label(wrapper)).toBe('Bob')
+
+        wrapper.unmount()
+      })
+    })
+
+    test('keeps the label when labelKey changes', async () => {
+      const colors = [{ id: 1, en: 'Red', tr: 'Kırmızı' }, { id: 2, en: 'Blue', tr: 'Mavi' }]
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, items: colors, labelKey: 'en', modelValue: 1 } })
+
+      await wrapper.setProps({ items: [colors[1]] })
+      expect(wrapper.text()).toBe('Red')
+
+      await wrapper.setProps({ labelKey: 'tr' })
+      expect(wrapper.text()).toBe('Kırmızı')
+    })
+
+    test('keeps the item slot prop', async () => {
+      const wrapper = mount(SelectMenu, {
+        props: { ...baseProps, modelValue: 1 },
+        slots: { default: ({ item }: any) => item?.name ?? 'none' }
+      })
+
+      await wrapper.setProps({ items: [] })
+      expect(wrapper.text()).toBe('Alice')
+    })
+
+    test('prefers the current items', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1 } })
+
+      await wrapper.setProps({ items: [] })
+      await wrapper.setProps({ items: [{ id: 1, name: 'Alicia' }] })
+      expect(wrapper.text()).toBe('Alicia')
+    })
+
+    test('does not add the selected item to the list', async () => {
+      const wrapper = mount(SelectMenu, { props: { ...baseProps, modelValue: 1, open: true, portal: false } })
+
+      await wrapper.setProps({ items: [users[1]] })
+      expect(wrapper.findAll('[role="option"]').map(option => option.text())).toEqual(['Bob'])
+    })
+  })
+
   describe('form integration', async () => {
     async function createForm(validateOn?: FormInputEvents[]) {
       const wrapper = await renderForm({

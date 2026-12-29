@@ -60,6 +60,10 @@ const { data: users, status } = await useFetch('https://jsonplaceholder.typicode
 const value = ref('Apple')
 const valueMultiple = ref([fruits[0]!, vegetables[0]!])
 const statusKey = ref('todo')
+const statusKeys = ref(['todo', 'done'])
+
+const statusSearchTerm = ref('')
+const searchedStatuses = computed(() => statuses.filter(status => status.label.toLowerCase().includes(statusSearchTerm.value.toLowerCase())))
 </script>
 
 <template>
@@ -134,5 +138,15 @@ const statusKey = ref('todo')
         <UIcon v-if="item" :name="item.icon" :class="ui.leadingIcon()" />
       </template>
     </UInputMenu>
+    <UInputMenu
+      v-model="statusKeys"
+      v-model:search-term="statusSearchTerm"
+      :items="searchedStatuses"
+      value-key="value"
+      multiple
+      ignore-filter
+      :reset-search-term-on-select="false"
+      v-bind="props"
+    />
   </Matrix>
 </template>

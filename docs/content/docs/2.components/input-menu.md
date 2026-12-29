@@ -921,6 +921,10 @@ name: 'input-menu-ignore-filter-example'
 This example uses [`refDebounced`](https://vueuse.org/shared/refDebounced/#refdebounced) to debounce the API calls. The fetch is deferred with `immediate: false` so no request is made until the menu opens.
 ::
 
+::tip
+When your search removes a selected item from `items`, its label is still displayed. With `value-key`, the model only holds the value, so include the items selected initially in the first `items` you pass. Otherwise, the raw value is displayed instead of the label.
+::
+
 ### With filter fields
 
 Use the `filter-fields` prop with an array of fields to filter on. Defaults to `[labelKey]`.
