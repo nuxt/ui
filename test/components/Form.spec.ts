@@ -801,6 +801,131 @@ describe('Form', () => {
     expect(wrapper.html()).toContain('Error message')
   })
 
+  describe('errorPattern', async () => {
+    let wrapper: any
+    let form: any
+
+    beforeEach(async () => {
+      wrapper = await renderForm({
+        slotTemplate: `
+          <UFormField name="tags" :error-pattern="/^tags\\..+/">
+            <UInput v-model="state.tags" />
+          </UFormField>
+          <UFormField name="email">
+            <UInput v-model="state.email" />
+          </UFormField>
+        `
+      })
+      form = wrapper.vm
+      form.setErrors([
+        { name: 'tags.0', message: 'Error on tag' },
+        { name: 'email', message: 'Error on email' }
+      ])
+      await nextTick()
+    })
+
+    it('setErrors keeps errors matching the pattern of a field', async () => {
+      expect(form.getErrors()).toMatchObject([{ name: 'tags.0' }, { name: 'email' }])
+      expect(wrapper.html()).toContain('Error on tag')
+    })
+
+    it('setErrors with the name of a field replaces the errors matching its pattern', async () => {
+      form.setErrors([{ name: 'tags.1', message: 'Error on another tag' }], 'tags')
+
+      expect(form.getErrors()).toMatchObject([{ name: 'email' }, { name: 'tags.1' }])
+    })
+
+    it('clear on another field keeps errors matching the pattern', async () => {
+      form.clear('email')
+
+      expect(form.getErrors()).toMatchObject([{ name: 'tags.0' }])
+    })
+
+    it('clear with the name of a field clears errors matching its pattern', async () => {
+      form.clear('tags')
+
+      expect(form.getErrors()).toMatchObject([{ name: 'email' }])
+    })
+  })
+
+  it('does not duplicate nested form errors matching the pattern of a parent field', async () => {
+    const wrapper: any = await renderForm({
+      slotTemplate: `
+        <UFormField name="nested" :error-pattern="/^nested\\..+/">
+          <UForm nested name="nested">
+            <UFormField name="field">
+              <UInput v-model="state.field" />
+            </UFormField>
+          </UForm>
+        </UFormField>
+        <UFormField name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+      `
+    })
+    await flushPromises()
+
+    wrapper.vm.setErrors([
+      { name: 'nested.field', message: 'Error on nested field' },
+      { name: 'email', message: 'Error on email' }
+    ])
+    expect(wrapper.vm.getErrors()).toMatchObject([{ name: 'email' }, { name: 'nested.field' }])
+
+    wrapper.vm.clear('email')
+    expect(wrapper.vm.getErrors()).toMatchObject([{ name: 'nested.field' }])
+  })
+
+  it('does not duplicate unnamed nested form errors matching the pattern of a parent field', async () => {
+    const wrapper: any = await renderForm({
+      slotTemplate: `
+        <UFormField name="tags" :error-pattern="/^tags\\..+/">
+          <UForm nested>
+            <UFormField name="tags.0">
+              <UInput v-model="state.tag" />
+            </UFormField>
+          </UForm>
+        </UFormField>
+        <UFormField name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+      `
+    })
+    await flushPromises()
+
+    wrapper.vm.setErrors([
+      { name: 'tags.0', message: 'Error on nested tag' },
+      { name: 'tags.1', message: 'Error on parent tag' },
+      { name: 'email', message: 'Error on email' }
+    ])
+    expect(wrapper.vm.getErrors().map((error: any) => error.name)).toEqual(['tags.1', 'email', 'tags.0'])
+
+    wrapper.vm.clear('email')
+    wrapper.vm.clear('email')
+    expect(wrapper.vm.getErrors().map((error: any) => error.name)).toEqual(['tags.1', 'tags.0'])
+  })
+
+  it.each(['g', 'y'])('setErrors keeps every error matching a pattern with the %s flag', async (flag) => {
+    const wrapper: any = await renderForm({
+      slotVars: { pattern: new RegExp('^tags\\..+', flag) },
+      slotTemplate: `
+        <UFormField name="tags" :error-pattern="pattern">
+          <UInput v-model="state.tags" />
+        </UFormField>
+      `
+    })
+    const errors = [
+      { name: 'tags.0', message: 'Error on tag 0' },
+      { name: 'tags.1', message: 'Error on tag 1' },
+      { name: 'tags.2', message: 'Error on tag 2' }
+    ]
+
+    wrapper.vm.setErrors(errors)
+    expect(wrapper.vm.getErrors()).toMatchObject(errors)
+
+    wrapper.vm.clear('tags')
+    expect(wrapper.vm.getErrors()).toEqual([])
+  })
+
   it('works with empty fields', async () => {
     const wrapper = await renderForm({ fixture: 'FormEmptyFields' })
     const form = wrapper.setupState.form.value
