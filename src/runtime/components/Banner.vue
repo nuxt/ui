@@ -91,6 +91,11 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
+const neutralCloseVariant = computed(() => {
+  const close = props.close
+  return close && typeof close === 'object' && (close.color ?? 'neutral') === 'neutral' ? close.variant : undefined
+})
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.banner || {}) })({
   color: props.color,
@@ -202,7 +207,7 @@ function onClose() {
             :aria-label="t('banner.close')"
             v-bind="(typeof props.close === 'object' ? props.close : {})"
             data-slot="close"
-            :class="ui.close({ class: props.ui?.close })"
+            :class="ui.close({ neutralCloseVariant, class: props.ui?.close })"
             @click="onClose"
           />
         </slot>

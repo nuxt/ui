@@ -28,6 +28,26 @@ describe('Banner', () => {
     ['with close slot', { props, slots: { close: () => 'Close slot' } }]
   ])
 
+  it.each(['soft', 'subtle', 'outline'] as const)('keeps neutral %s close button colors', async (variant) => {
+    const wrapper = await mountSuspended(Banner, {
+      props: { ...props, close: { variant } }
+    })
+
+    const classes = wrapper.get('[data-slot="close"]').classes()
+    expect(classes).toContain('text-default')
+    expect(classes).toContain(variant === 'outline' ? 'hover:bg-elevated' : 'hover:bg-accented/75')
+    expect(classes).not.toContain('text-inverted')
+    expect(classes).not.toContain('focus-visible:bg-default/10')
+  })
+
+  it('allows overriding the close button color', async () => {
+    const wrapper = await mountSuspended(Banner, {
+      props: { ...props, close: { variant: 'soft' }, ui: { close: 'text-error' } }
+    })
+
+    expect(wrapper.get('[data-slot="close"]').classes()).toContain('text-error')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Banner, {
       props: {
