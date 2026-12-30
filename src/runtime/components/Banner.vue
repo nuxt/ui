@@ -70,7 +70,7 @@ export interface BannerEmits {
 import { computed, ref, onMounted, useId } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useHead, useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { injectThemeContext, useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
@@ -91,9 +91,18 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
+const { defaults } = injectThemeContext()
 const neutralCloseVariant = computed(() => {
-  const close = props.close
-  return close && typeof close === 'object' && (!('color' in close) || close.color === 'neutral') ? close.variant : undefined
+  const close = typeof props.close === 'object' ? props.close : {}
+  const button = defaults.value.button
+  const color = 'color' in close ? close.color ?? button?.color ?? appConfig.ui?.button?.defaultVariants?.color : 'neutral'
+  const variant = 'variant' in close ? close.variant ?? button?.variant ?? appConfig.ui?.button?.defaultVariants?.variant : 'ghost'
+
+  if (button?.active) {
+    return (close.activeColor ?? button.activeColor ?? color) === 'neutral' ? close.activeVariant ?? button.activeVariant ?? variant : undefined
+  }
+
+  return color === 'neutral' ? variant : undefined
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
