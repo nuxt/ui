@@ -40,6 +40,14 @@ describe('Banner', () => {
     expect(classes).not.toContain('focus-visible:bg-default/10')
   })
 
+  it('keeps the inverted close icon when color is explicitly undefined', async () => {
+    const wrapper = await mountSuspended(Banner, {
+      props: { ...props, color: 'neutral', close: { variant: 'outline', color: undefined } }
+    })
+
+    expect(wrapper.get('[data-slot="close"]').classes()).toContain('text-inverted')
+  })
+
   it('allows overriding the close button color', async () => {
     const wrapper = await mountSuspended(Banner, {
       props: { ...props, close: { variant: 'soft' }, ui: { close: 'text-error' } }
