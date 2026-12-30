@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { h } from 'vue'
+import { useAppConfig } from '#imports'
 import Theme from '../../src/runtime/components/Theme.vue'
 import Banner from '../../src/runtime/components/Banner.vue'
 
@@ -52,7 +53,7 @@ describe('Banner', () => {
 
   it.each([
     { button: { color: 'neutral' }, close: { variant: 'outline', color: undefined }, background: 'bg-default', text: 'text-default' },
-    { button: { active: true }, close: { variant: 'soft', activeVariant: 'solid' }, background: 'bg-inverted', text: 'text-inverted' }
+    { button: { active: true }, close: { variant: 'soft', activeVariant: 'solid' }, background: 'bg-elevated', text: 'text-default' }
   ] as const)('matches the close icon to the themed $background background', async ({ button, close, background, text }) => {
     const wrapper = await mountSuspended(Theme, {
       props: { props: { button } },
@@ -62,6 +63,23 @@ describe('Banner', () => {
     const classes = wrapper.get('[data-slot="close"]').classes()
     expect(classes).toContain(background)
     expect(classes).toContain(text)
+  })
+
+  it('keeps the close button inactive when buttons are active by default', async () => {
+    const { ui } = useAppConfig()
+    const button = ui.button
+    try {
+      ui.button = { ...button, defaultVariants: { ...button?.defaultVariants, active: true } }
+      const wrapper = await mountSuspended(Banner, {
+        props: { ...props, close: { variant: 'soft', activeVariant: 'solid' } }
+      })
+
+      const classes = wrapper.get('[data-slot="close"]').classes()
+      expect(classes).toContain('bg-elevated')
+      expect(classes).toContain('text-default')
+    } finally {
+      ui.button = button
+    }
   })
 
   it('allows overriding the close button color', async () => {
