@@ -98,10 +98,6 @@ const neutralCloseVariant = computed(() => {
   const color = 'color' in close ? close.color ?? button?.color ?? appConfig.ui?.button?.defaultVariants?.color : 'neutral'
   const variant = 'variant' in close ? close.variant ?? button?.variant ?? appConfig.ui?.button?.defaultVariants?.variant : 'ghost'
 
-  if (button?.active) {
-    return (close.activeColor ?? button.activeColor ?? color) === 'neutral' ? close.activeVariant ?? button.activeVariant ?? variant : undefined
-  }
-
   return color === 'neutral' ? variant : undefined
 })
 
@@ -215,6 +211,7 @@ function onClose() {
             variant="ghost"
             :aria-label="t('banner.close')"
             v-bind="(typeof props.close === 'object' ? props.close : {})"
+            :active="false"
             data-slot="close"
             :class="ui.close({ neutralCloseVariant, class: props.ui?.close })"
             @click="onClose"
