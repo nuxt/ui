@@ -93,7 +93,7 @@ const prefix = usePrefix()
 
 const neutralCloseVariant = computed(() => {
   const close = props.close
-  return close && typeof close === 'object' && (close.color ?? 'neutral') === 'neutral' ? close.variant : undefined
+  return close && typeof close === 'object' && (!('color' in close) || close.color === 'neutral') ? close.variant : undefined
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
