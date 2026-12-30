@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { ToastRootProps, ToastRootEmits } from 'reka-ui'
-import type { VNode } from 'vue'
+import type { FunctionalComponent, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/ui/toast'
 import type { AvatarProps } from './Avatar.vue'
@@ -123,6 +123,9 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.toast || {}) })(
   title: !!props.title || !!slots.title
 }))
 
+// `remaining` changes on every frame, reading it in here renders the progress bar without the rest of the toast.
+const ToastProgress: FunctionalComponent = (_, { slots }) => slots.default?.()
+
 const rootRef = useTemplateRef('rootRef')
 const height = ref(0)
 
@@ -142,7 +145,7 @@ defineExpose({
 <template>
   <ToastRoot
     ref="rootRef"
-    v-slot="{ remaining, duration: totalDuration, open }"
+    v-slot="slotProps"
     v-bind="rootProps"
     :data-orientation="props.orientation"
     data-slot="root"
@@ -223,14 +226,16 @@ defineExpose({
       </ToastClose>
     </div>
 
-    <UProgress
-      v-if="props.progress && open && remaining > 0 && totalDuration"
-      :model-value="remaining / totalDuration * 100"
-      :color="props.color"
-      v-bind="(typeof props.progress === 'object' ? props.progress as Partial<ProgressProps> : {})"
-      size="sm"
-      data-slot="progress"
-      :class="ui.progress({ class: props.ui?.progress })"
-    />
+    <ToastProgress v-if="props.progress && slotProps.open && slotProps.duration">
+      <UProgress
+        v-if="slotProps.remaining > 0"
+        :model-value="slotProps.remaining / slotProps.duration * 100"
+        :color="props.color"
+        v-bind="(typeof props.progress === 'object' ? props.progress as Partial<ProgressProps> : {})"
+        size="sm"
+        data-slot="progress"
+        :class="ui.progress({ class: props.ui?.progress })"
+      />
+    </ToastProgress>
   </ToastRoot>
 </template>
