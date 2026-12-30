@@ -171,36 +171,36 @@ exports[`CheckboxGroup > renders with description correctly 1`] = `
   <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
     <!--v-if-->
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:1-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:1" data-slot="label" class="block font-medium text-default">Option 1</label>
-        <p data-slot="description" class="text-muted">Description 0</p>
+        <p id="v-0:1-checkbox-description" data-slot="description" class="text-muted">Description 0</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:2-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:2" data-slot="label" class="block font-medium text-default">Option 2</label>
-        <p data-slot="description" class="text-muted">Description 1</p>
+        <p id="v-0:2-checkbox-description" data-slot="description" class="text-muted">Description 1</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:3-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:3" data-slot="label" class="block font-medium text-default">Option 3</label>
-        <p data-slot="description" class="text-muted">Description 2</p>
+        <p id="v-0:3-checkbox-description" data-slot="description" class="text-muted">Description 2</p>
       </div>
     </div>
   </fieldset>
@@ -213,36 +213,36 @@ exports[`CheckboxGroup > renders with description slot correctly 1`] = `
   <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
     <!--v-if-->
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:1-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:1" data-slot="label" class="block font-medium text-default">Option 1</label>
-        <p data-slot="description" class="text-muted">Description slot</p>
+        <p id="v-0:1-checkbox-description" data-slot="description" class="text-muted">Description slot</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:2-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:2" data-slot="label" class="block font-medium text-default">Option 2</label>
-        <p data-slot="description" class="text-muted">Description slot</p>
+        <p id="v-0:2-checkbox-description" data-slot="description" class="text-muted">Description slot</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:3-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:3" data-slot="label" class="block font-medium text-default">Option 3</label>
-        <p data-slot="description" class="text-muted">Description slot</p>
+        <p id="v-0:3-checkbox-description" data-slot="description" class="text-muted">Description slot</p>
       </div>
     </div>
   </fieldset>
@@ -255,36 +255,36 @@ exports[`CheckboxGroup > renders with descriptionKey correctly 1`] = `
   <fieldset data-slot="fieldset" class="flex gap-x-2 flex-col flex-wrap gap-y-1">
     <!--v-if-->
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:1-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:1" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:1" data-slot="label" class="block font-medium text-default">Option 1</label>
-        <p data-slot="description" class="text-muted">1</p>
+        <p id="v-0:1-checkbox-description" data-slot="description" class="text-muted">1</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:2-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:2" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:2" data-slot="label" class="block font-medium text-default">Option 2</label>
-        <p data-slot="description" class="text-muted">2</p>
+        <p id="v-0:2-checkbox-description" data-slot="description" class="text-muted">2</p>
       </div>
     </div>
     <div data-slot="item" class="relative flex items-start flex-row">
-      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
+      <div data-slot="container" class="flex items-center h-5"><button data-slot="base" aria-describedby="v-0:3-checkbox-description" class="rounded-sm ring ring-inset ring-accented overflow-hidden size-4 outline-primary/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-primary" id="v-0:3" role="checkbox" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-reka-collection-item="" tabindex="-1" data-orientation="vertical">
           <!---->
         </button>
         <!--v-if-->
       </div>
       <div data-slot="wrapper" class="w-full ms-2 text-sm">
         <!--v-if--><label for="v-0:3" data-slot="label" class="block font-medium text-default">Option 3</label>
-        <p data-slot="description" class="text-muted">3</p>
+        <p id="v-0:3-checkbox-description" data-slot="description" class="text-muted">3</p>
       </div>
     </div>
   </fieldset>

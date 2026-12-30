@@ -58,11 +58,11 @@ exports[`Switch > renders with defaultValue correctly 1`] = `
 
 exports[`Switch > renders with description correctly 1`] = `
 "<div data-slot="root" class="relative flex items-start">
-  <div data-slot="container" class="flex items-center h-5"><button id="v-0-0" role="switch" type="button" aria-checked="false" aria-required="false" data-state="unchecked" data-slot="base" class="group/switch inline-flex items-center shrink-0 rounded-full border-2 border-transparent focus-visible:outline-3 data-[state=unchecked]:bg-accented transition-[background] duration-200 ease-out data-[state=checked]:bg-primary outline-primary/25 w-9" value="on"><span data-state="unchecked" data-slot="thumb" class="group relative pointer-events-none rounded-full bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center size-4 group-active/switch:w-5 data-[state=checked]:ms-4 data-[state=checked]:group-active/switch:ms-3"></span></button>
+  <div data-slot="container" class="flex items-center h-5"><button id="v-0-0" role="switch" type="button" aria-checked="false" aria-required="false" data-state="unchecked" aria-describedby="v-0-0-switch-description" data-slot="base" class="group/switch inline-flex items-center shrink-0 rounded-full border-2 border-transparent focus-visible:outline-3 data-[state=unchecked]:bg-accented transition-[background] duration-200 ease-out data-[state=checked]:bg-primary outline-primary/25 w-9" value="on"><span data-state="unchecked" data-slot="thumb" class="group relative pointer-events-none rounded-full bg-default shadow-lg ring-0 transition-[margin,width] duration-200 ease-out motion-reduce:transition-none flex items-center justify-center size-4 group-active/switch:w-5 data-[state=checked]:ms-4 data-[state=checked]:group-active/switch:ms-3"></span></button>
     <!--v-if-->
   </div>
   <div data-slot="wrapper" class="ms-2 text-sm"><label for="v-0-0" data-slot="label" class="block font-medium text-default">Label</label>
-    <p data-slot="description" class="text-muted">Description</p>
+    <p id="v-0-0-switch-description" data-slot="description" class="text-muted">Description</p>
   </div>
 </div>"
 `;
