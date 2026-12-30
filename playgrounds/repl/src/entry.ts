@@ -32,3 +32,4 @@ export function install(app: App) {
 export default { install }
 
 export * from '../../../src/runtime/composables'
+export * from '../../../src/runtime/utils/ai'

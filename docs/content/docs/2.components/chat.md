@@ -46,36 +46,36 @@ Install the required dependencies:
 ::::code-group{sync="pm"}
 
 ```bash [pnpm]
-pnpm add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
+pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [yarn]
-yarn add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
+yarn add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [npm]
-npm install ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
+npm install ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ```bash [bun]
-bun add ai @ai-sdk/vue @comark/nuxt @comark/plugin-shiki
+bun add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 ```
 
 ::::
 
-Add `@comark/nuxt` to your modules:
+Add `@comark/vue` to your modules:
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
-    '@comark/nuxt'
+    '@comark/vue'
   ]
 })
 ```
 
 ::::note
-[`@comark/nuxt`](https://comark.dev/rendering/nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause. It also automatically enables Nuxt UI's [prose components](/docs/typography) so your content is styled to match your theme.
+[`@comark/vue`](https://comark.dev/rendering/vue#nuxt) provides the `Markdown` component used to render AI responses as streaming Markdown, it incrementally renders tokens as they arrive, avoiding the flicker and re-parsing that traditional Markdown renderers cause. It also automatically enables Nuxt UI's [prose components](/docs/typography) so your content is styled to match your theme.
 ::::
 
 :::
