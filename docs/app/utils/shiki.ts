@@ -1,6 +1,6 @@
 import type { ShikiTransformer } from '@shikijs/types'
-import { defaultGetForegroundColor, transformerColorHighlight } from 'shiki-transformer-color-highlight'
-import { transformerIconHighlight } from 'shiki-transformer-icon-highlight'
+import { defaultGetForegroundColor, transformerColorHighlight } from '@shikijs/transformers/color-highlight'
+import { transformerInlayIconify } from '@shikijs/transformers/inlay-iconify'
 
 // The content pipeline turns a swatch's inline style into a generated class,
 // so this names it for the dark mode rule in main.css to skip
@@ -21,7 +21,14 @@ const transformerColorHighlightClass = (): ShikiTransformer => ({
 export const shikiTransformers = (): ShikiTransformer[] => [
   // A bare name is a Tailwind palette here (`primary: violet`), which the CSS
   // keyword of the same name doesn't match, so only literal values get a swatch
-  transformerColorHighlight({ getForegroundColor: color => /^[a-z]+$/i.test(color) ? null : defaultGetForegroundColor(color) }) as ShikiTransformer,
-  transformerIconHighlight(),
+  transformerColorHighlight({ getForegroundColor: color => /^[a-z]+$/i.test(color) ? null : defaultGetForegroundColor(color) }),
+  // An `<i>` as the dark mode rule in main.css resets the background of every span
+  transformerInlayIconify({
+    elementTag: 'i',
+    getElementProps: (_name, { collection, icon }) => ({
+      class: 'shiki-icon-highlight',
+      style: `--shiki-icon-url:url(https://api.iconify.design/${collection}/${icon}.svg?color=%23000)`
+    })
+  }),
   transformerColorHighlightClass()
 ]
