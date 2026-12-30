@@ -356,18 +356,26 @@ const { results: fuseResults } = useFuse<typeof items.value[number]>(fuseSearchT
 
 const throttledFuseResults = refThrottled(fuseResults, 16, true)
 
-function processGroupItems(group: G, items: (T & { matches?: FuseResult<T>['matches'] })[]) {
+function processGroupItems(group: G, items: (T & { matches?: FuseResult<T>['matches'], refIndex?: number })[]) {
   let processedItems = items
 
   if (group?.postFilter && typeof group.postFilter === 'function') {
     processedItems = group.postFilter(fuseSearchTerm.value, processedItems)
   }
 
+  const refIndexes = new Set<number>()
+
   return {
     ...group,
     items: processedItems.slice(0, fuse.value.resultLimit).map((item) => {
+      const refIndex = item.refIndex !== undefined && !refIndexes.has(item.refIndex) ? item.refIndex : undefined
+      if (refIndex !== undefined) {
+        refIndexes.add(refIndex)
+      }
+
       return {
         ...item,
+        refIndex,
         labelHtml: item.labelHtml ?? highlight<T>(item, fuseSearchTerm.value, props.labelKey!, undefined, fuse.value.fuseOptions?.useTokenSearch),
         suffixHtml: item.suffixHtml ?? highlight<T>(item, fuseSearchTerm.value, 'suffix' as GetItemKeys<T>, [props.labelKey!], fuse.value.fuseOptions?.useTokenSearch),
         descriptionHtml: item.descriptionHtml ?? highlight<T>(item, fuseSearchTerm.value, props.descriptionKey as GetItemKeys<T>, [props.labelKey!, 'suffix' as GetItemKeys<T>], fuse.value.fuseOptions?.useTokenSearch)
@@ -380,16 +388,16 @@ const filteredGroups = computed(() => {
   const currentGroups = groups.value
 
   const groupsById = throttledFuseResults.value.reduce((acc, result) => {
-    const { item, matches } = result
+    const { item, matches, refIndex } = result
     if (!item.group) {
       return acc
     }
 
     acc[item.group] ||= []
-    acc[item.group]?.push({ ...item, matches })
+    acc[item.group]?.push({ ...item, matches, refIndex })
 
     return acc
-  }, {} as Record<string, (T & { matches?: FuseResult<T>['matches'] })[]>)
+  }, {} as Record<string, (T & { matches?: FuseResult<T>['matches'], refIndex?: number })[]>)
 
   if (props.preserveGroupOrder) {
     const processedGroups: Array<ReturnType<typeof processGroupItems>> = []
@@ -532,7 +540,7 @@ function onSelect(e: Event, item: T) {
   <DefineItemTemplate v-slot="{ item, index, group }">
     <ULink v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item)" custom>
       <ListboxItem
-        :value="props.valueKey ? get(item, props.valueKey as string) : omit(item, ['matches' as any, 'group' as any, 'onSelect', 'labelHtml', 'suffixHtml', 'descriptionHtml', 'children'])"
+        :value="props.valueKey ? get(item, props.valueKey as string) : omit(item, ['matches' as any, 'group' as any, 'refIndex' as any, 'onSelect', 'labelHtml', 'suffixHtml', 'descriptionHtml', 'children'])"
         :disabled="item.disabled"
         as-child
         @select="onSelect($event, item as T)"
@@ -674,7 +682,7 @@ function onSelect(e: Event, item: T) {
 
             <ReuseItemTemplate
               v-for="(item, index) in group.items"
-              :key="`group-${group.id}-${index}`"
+              :key="`group-${group.id}-${item.refIndex ?? `index-${index}`}`"
               :item="item"
               :index="index"
               :group="(group as CommandPaletteGroup)"
