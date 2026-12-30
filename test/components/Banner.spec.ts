@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { h } from 'vue'
+import Theme from '../../src/runtime/components/Theme.vue'
 import Banner from '../../src/runtime/components/Banner.vue'
 
 describe('Banner', () => {
@@ -46,6 +48,20 @@ describe('Banner', () => {
     })
 
     expect(wrapper.get('[data-slot="close"]').classes()).toContain('text-inverted')
+  })
+
+  it.each([
+    { button: { color: 'neutral' }, close: { variant: 'outline', color: undefined }, background: 'bg-default', text: 'text-default' },
+    { button: { active: true }, close: { variant: 'soft', activeVariant: 'solid' }, background: 'bg-inverted', text: 'text-inverted' }
+  ] as const)('matches the close icon to the themed $background background', async ({ button, close, background, text }) => {
+    const wrapper = await mountSuspended(Theme, {
+      props: { props: { button } },
+      slots: { default: () => [h(Banner, { ...props, close })] }
+    })
+
+    const classes = wrapper.get('[data-slot="close"]').classes()
+    expect(classes).toContain(background)
+    expect(classes).toContain(text)
   })
 
   it('allows overriding the close button color', async () => {
