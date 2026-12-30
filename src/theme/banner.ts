@@ -21,6 +21,17 @@ export default (options: Required<ModuleOptions>) => ({
         root: 'bg-inverted'
       }
     },
+    neutralCloseVariant: {
+      soft: {
+        close: 'text-default hover:bg-accented/75 focus-visible:bg-elevated'
+      },
+      subtle: {
+        close: 'text-default hover:bg-accented/75 focus-visible:bg-elevated'
+      },
+      outline: {
+        close: 'text-default hover:bg-elevated focus-visible:bg-default'
+      }
+    },
     to: {
       true: {
         root: 'outline-(--ui-bg)/25 -outline-offset-3 has-[>a:focus-visible]:outline-3'
