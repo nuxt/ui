@@ -7,7 +7,7 @@ import theme from '#build/ui/tabs'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { IconProps } from './Icon.vue'
-import type { DynamicSlots, GetItemKeys } from '../types/utils'
+import type { DynamicSlots, GetItemKeys, GetItemValue } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
 type Tabs = ComponentConfig<typeof theme, AppConfig, 'tabs'>
@@ -38,13 +38,19 @@ export interface TabsItem {
   [key: string]: any
 }
 
-export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<TabsRootProps<string | number>, 'defaultValue' | 'modelValue' | 'activationMode' | 'unmountOnHide'> {
+type TabsItemValue<V> = [V] extends [never] ? string : Extract<V, string | number> | (undefined extends V ? string : never)
+
+type TabsValue<T extends TabsItem, VK extends GetItemKeys<T>> = T extends TabsItem ? TabsItemValue<GetItemValue<T, VK & GetItemKeys<T>>> : never
+
+export interface TabsProps<T extends TabsItem = TabsItem, VK extends GetItemKeys<T> = 'value'> extends Pick<TabsRootProps<string | number>, 'defaultValue' | 'activationMode' | 'unmountOnHide'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
    */
   as?: any
   items?: T[]
+  /** The controlled value of the tab to activate. Can be bind as `v-model`. */
+  modelValue?: TabsValue<T, VK>
   /**
    * @defaultValue 'primary'
    */
@@ -71,7 +77,7 @@ export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<TabsRootP
    * The key used to get the value from the item.
    * @defaultValue 'value'
    */
-  valueKey?: GetItemKeys<T>
+  valueKey?: VK
   /**
    * The key used to get the label from the item.
    * @defaultValue 'label'
@@ -81,7 +87,7 @@ export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<TabsRootP
   ui?: Tabs['slots']
 }
 
-export interface TabsEmits extends TabsRootEmits<string | number> {}
+export interface TabsEmits<T extends TabsItem = TabsItem, VK extends GetItemKeys<T> = 'value'> extends TabsRootEmits<TabsValue<T, VK>> {}
 
 type SlotProps<T extends TabsItem> = (props: { item: T, index: number, ui: Tabs['ui'] }) => VNode[]
 
@@ -96,7 +102,7 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 
 </script>
 
-<script setup lang="ts" generic="T extends TabsItem">
+<script setup lang="ts" generic="T extends TabsItem, VK extends GetItemKeys<T> = 'value'">
 import { ref, computed } from 'vue'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -108,18 +114,18 @@ import UIcon from './Icon.vue'
 import UAvatar from './Avatar.vue'
 import UBadge from './Badge.vue'
 
-const _props = withDefaults(defineProps<TabsProps<T>>(), {
+const _props = withDefaults(defineProps<TabsProps<T, VK>>(), {
   content: true,
   defaultValue: '0',
   orientation: 'horizontal',
   unmountOnHide: true,
-  valueKey: 'value',
+  valueKey: 'value' as never,
   labelKey: 'label'
 })
-const emits = defineEmits<TabsEmits>()
+const emits = defineEmits<TabsEmits<T, VK>>()
 const slots = defineSlots<TabsSlots<T>>()
 
-const props = useComponentProps<TabsProps<T>>('tabs', _props)
+const props = useComponentProps<TabsProps<T, VK>>('tabs', _props)
 
 const appConfig = useAppConfig() as Tabs['AppConfig']
 
