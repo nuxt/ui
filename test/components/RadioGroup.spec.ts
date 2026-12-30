@@ -89,6 +89,31 @@ describe('RadioGroup', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  describe('keyboard navigation', () => {
+    test.each([
+      ['horizontal', 'ArrowDown'],
+      ['horizontal', 'ArrowRight'],
+      ['vertical', 'ArrowRight'],
+      ['vertical', 'ArrowDown']
+    ])('%s orientation moves to the next item with %s', async (orientation, key) => {
+      const wrapper = mount(RadioGroup, {
+        props: { items, orientation: orientation as any, defaultValue: '1' },
+        attachTo: document.body
+      })
+      await flushPromises()
+
+      const radios = wrapper.findAll('[role="radio"]')
+      ;(radios[0]!.element as HTMLElement).focus()
+      await flushPromises()
+      await radios[0]!.trigger('keydown', { key })
+      await flushPromises()
+
+      expect(document.activeElement).toBe(radios[1]!.element)
+
+      wrapper.unmount()
+    })
+  })
+
   describe('emits', () => {
     test('update:modelValue event', async () => {
       const wrapper = mount(RadioGroup, { props: { items: ['Option 1', 'Option 2'] } })
