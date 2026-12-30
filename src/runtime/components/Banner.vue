@@ -140,6 +140,8 @@ useHead(() => {
   }
 })
 
+const closeProps = computed(() => typeof props.close === 'object' ? props.close : {})
+
 function onClose() {
   if (hasPersistence.value) {
     localStorage.setItem(id.value, 'true')
@@ -200,9 +202,9 @@ function onClose() {
             color="neutral"
             variant="ghost"
             :aria-label="t('banner.close')"
-            v-bind="(typeof props.close === 'object' ? props.close : {})"
+            v-bind="closeProps"
             data-slot="close"
-            :class="ui.close({ class: props.ui?.close })"
+            :class="ui.close({ class: [!closeProps.variant ? 'text-inverted hover:bg-default/10 focus-visible:bg-default/10' : undefined, props.ui?.close] })"
             @click="onClose"
           />
         </slot>
