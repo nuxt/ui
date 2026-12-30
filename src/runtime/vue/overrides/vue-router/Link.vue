@@ -65,12 +65,12 @@ export interface LinkSlots {
 import { computed } from 'vue'
 import { defu } from 'defu'
 import { isEqual } from 'ohash/utils'
-import { useForwardProps, Slot } from 'reka-ui'
+import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
-import { useRoute, RouterLink } from 'vue-router'
+import { useRoute, useLink } from 'vue-router'
 import { useAppConfig } from '#imports'
 import { tv } from '../../../utils/tv'
-import { mergeClasses, omit } from '../../../utils'
+import { mergeClasses } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
 import ULinkBase from '../../../components/LinkBase.vue'
 
@@ -87,8 +87,6 @@ defineSlots<LinkSlots>()
 const route = useRoute()
 
 const appConfig = useAppConfig() as Link['AppConfig']
-
-const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel'])))
 
 const ui = computed(() => tv({
   extend: theme,
@@ -116,6 +114,21 @@ const isExternal = computed(() => {
   return typeof to.value === 'string' && hasProtocol(to.value, { acceptRelative: true })
 })
 
+const isInternal = computed(() => !isExternal.value && !!to.value)
+
+// unused when not internal, but dev devtools resolve it eagerly
+const link = useLink({
+  get to() {
+    return isInternal.value ? to.value! : ''
+  },
+  get replace() {
+    return props.replace
+  },
+  get viewTransition() {
+    return props.viewTransition
+  }
+})
+
 const hasTarget = computed(() => !!props.target && props.target !== '_self')
 
 const rel = computed(() => {
@@ -137,14 +150,16 @@ const rel = computed(() => {
   return null
 })
 
-function isLinkActive({ route: linkRoute, isActive, isExactActive }: any) {
+const isLinkActive = computed(() => {
   if (props.active !== undefined) {
     return props.active
   }
 
-  if (!to.value) {
+  if (!isInternal.value) {
     return false
   }
+
+  const linkRoute = link.route.value
 
   if (props.exactQuery === 'partial') {
     if (!isPartiallyEqual(linkRoute.query, route.query)) return false
@@ -156,97 +171,49 @@ function isLinkActive({ route: linkRoute, isActive, isExactActive }: any) {
     return false
   }
 
-  if (props.exact && isExactActive) {
-    return true
+  return props.exact ? link.isExactActive.value : link.isActive.value
+})
+
+const linkProps = computed(() => {
+  if (!isInternal.value) {
+    return {
+      as: props.as,
+      type: props.type,
+      disabled: props.disabled,
+      href: to.value as string | undefined,
+      rel: rel.value,
+      target: props.target,
+      isExternal: isExternal.value
+    }
   }
 
-  if (!props.exact && isActive) {
-    return true
+  return {
+    ...(props.exact && link.isExactActive.value ? { 'aria-current': props.ariaCurrentValue } : {}),
+    as: props.as,
+    type: props.type,
+    disabled: props.disabled,
+    href: link.href.value,
+    navigate: link.navigate,
+    rel: rel.value,
+    target: props.target,
+    isExternal: isExternal.value
   }
+})
 
-  return false
-}
-
-function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
-  const active = isLinkActive({ route, isActive, isExactActive })
-
+const linkClass = computed(() => {
   if (props.raw) {
-    return [props.class, active ? props.activeClass : props.inactiveClass]
+    return [props.class, isLinkActive.value ? props.activeClass : props.inactiveClass]
   }
 
-  return ui.value({ class: props.class, active, disabled: props.disabled })
-}
+  return ui.value({ class: props.class, active: isLinkActive.value, disabled: props.disabled })
+})
 </script>
 
-<!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <RouterLink v-if="!isExternal && !!to" v-slot="{ href, navigate, route: linkRoute, isActive, isExactActive }" v-bind="routerLinkProps" :to="to" custom>
-    <Slot v-if="custom">
-      <slot
-        v-bind="{
-          ...$attrs,
-          ...(exact && isExactActive ? { 'aria-current': props.ariaCurrentValue } : {}),
-          as,
-          type,
-          disabled,
-          href,
-          navigate,
-          rel,
-          target,
-          isExternal,
-          active: isLinkActive({ route: linkRoute, isActive, isExactActive })
-        }"
-      />
-    </Slot>
-    <ULinkBase
-      v-else
-      v-bind="{
-        ...$attrs,
-        ...(exact && isExactActive ? { 'aria-current': props.ariaCurrentValue } : {}),
-        as,
-        type,
-        disabled,
-        href,
-        navigate,
-        rel,
-        target,
-        isExternal
-      }"
-      :class="resolveLinkClass({ route: linkRoute, isActive, isExactActive })"
-    >
-      <slot :active="isLinkActive({ route: linkRoute, isActive, isExactActive })" />
-    </ULinkBase>
-  </RouterLink>
-
-  <Slot v-else-if="custom">
-    <slot
-      v-bind="{
-        ...$attrs,
-        as,
-        type,
-        disabled,
-        href: to,
-        rel,
-        target,
-        active: active ?? false,
-        isExternal
-      }"
-    />
+  <Slot v-if="custom">
+    <slot v-bind="{ ...$attrs, ...linkProps, active: isLinkActive }" />
   </Slot>
-  <ULinkBase
-    v-else
-    v-bind="{
-      ...$attrs,
-      as,
-      type,
-      disabled,
-      href: (to as string),
-      rel,
-      target,
-      isExternal
-    }"
-    :class="resolveLinkClass()"
-  >
-    <slot :active="active ?? false" />
+  <ULinkBase v-else v-bind="{ ...$attrs, ...linkProps }" :class="linkClass">
+    <slot :active="isLinkActive" />
   </ULinkBase>
 </template>
