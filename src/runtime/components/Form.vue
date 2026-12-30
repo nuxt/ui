@@ -415,10 +415,17 @@ function filterErrorsByTarget(currentErrors: FormErrorWithId[], target: keyof I 
   return currentErrors.filter(error => !matches(error))
 }
 
+function isNestedError(error: FormError): boolean {
+  return Array.from(nestedForms.value.values()).some(form => form.name
+    ? error.name?.startsWith(form.name + '.')
+    : form.api.getErrors().some(e => e.name === error.name && e.message === error.message)
+  )
+}
+
 function isLocalError(error: FormError): boolean {
   if (!error.name || inputs.value[error.name]) return true
   // A field can wrap a nested form and match its errors, these are collected from the nested form
-  if (Array.from(nestedForms.value.values()).some(form => form.name && error.name!.startsWith(form.name + '.'))) return false
+  if (isNestedError(error)) return false
   return nameMatcher(Object.keys(inputs.value) as (keyof O)[])(error)
 }
 
@@ -427,9 +434,6 @@ const api = {
   errors,
 
   setErrors(errs: FormError[], name?: keyof I | string | RegExp) {
-    // Handle local errors
-    const localErrors = resolveErrorIds(errs.filter(isLocalError))
-
     // Handle nested form errors
     const nestedErrors: FormErrorWithId[] = []
     for (const form of nestedForms.value.values()) {
@@ -439,6 +443,9 @@ const api = {
         nestedErrors.push(...getFormErrors(form as any))
       }
     }
+
+    // Handle local errors, once the nested forms hold theirs
+    const localErrors = resolveErrorIds(errs.filter(isLocalError))
 
     if (name) {
       const keepErrors = filterErrorsByTarget(errors.value, name)

@@ -875,6 +875,35 @@ describe('Form', () => {
     expect(wrapper.vm.getErrors()).toMatchObject([{ name: 'nested.field' }])
   })
 
+  it('does not duplicate unnamed nested form errors matching the pattern of a parent field', async () => {
+    const wrapper: any = await renderForm({
+      slotTemplate: `
+        <UFormField name="tags" :error-pattern="/^tags\\..+/">
+          <UForm nested>
+            <UFormField name="tags.0">
+              <UInput v-model="state.tag" />
+            </UFormField>
+          </UForm>
+        </UFormField>
+        <UFormField name="email">
+          <UInput v-model="state.email" />
+        </UFormField>
+      `
+    })
+    await flushPromises()
+
+    wrapper.vm.setErrors([
+      { name: 'tags.0', message: 'Error on nested tag' },
+      { name: 'tags.1', message: 'Error on parent tag' },
+      { name: 'email', message: 'Error on email' }
+    ])
+    expect(wrapper.vm.getErrors().map((error: any) => error.name)).toEqual(['tags.1', 'email', 'tags.0'])
+
+    wrapper.vm.clear('email')
+    wrapper.vm.clear('email')
+    expect(wrapper.vm.getErrors().map((error: any) => error.name)).toEqual(['tags.1', 'tags.0'])
+  })
+
   it.each(['g', 'y'])('setErrors keeps every error matching a pattern with the %s flag', async (flag) => {
     const wrapper: any = await renderForm({
       slotVars: { pattern: new RegExp('^tags\\..+', flag) },
