@@ -875,6 +875,28 @@ describe('Form', () => {
     expect(wrapper.vm.getErrors()).toMatchObject([{ name: 'nested.field' }])
   })
 
+  it.each(['g', 'y'])('setErrors keeps every error matching a pattern with the %s flag', async (flag) => {
+    const wrapper: any = await renderForm({
+      slotVars: { pattern: new RegExp('^tags\\..+', flag) },
+      slotTemplate: `
+        <UFormField name="tags" :error-pattern="pattern">
+          <UInput v-model="state.tags" />
+        </UFormField>
+      `
+    })
+    const errors = [
+      { name: 'tags.0', message: 'Error on tag 0' },
+      { name: 'tags.1', message: 'Error on tag 1' },
+      { name: 'tags.2', message: 'Error on tag 2' }
+    ]
+
+    wrapper.vm.setErrors(errors)
+    expect(wrapper.vm.getErrors()).toMatchObject(errors)
+
+    wrapper.vm.clear('tags')
+    expect(wrapper.vm.getErrors()).toEqual([])
+  })
+
   it('works with empty fields', async () => {
     const wrapper = await renderForm({ fixture: 'FormEmptyFields' })
     const form = wrapper.setupState.form.value

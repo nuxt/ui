@@ -402,7 +402,8 @@ function nameMatcher(names: (keyof O)[]): (error: FormErrorWithId) => boolean {
   return (error) => {
     if (!error.name) return false
     if (nameSet.has(error.name)) return true
-    return patterns.some(pattern => pattern.test(error.name!))
+    // Unlike `test`, `search` ignores the `lastIndex` of global and sticky patterns
+    return patterns.some(pattern => error.name!.search(pattern) !== -1)
   }
 }
 
