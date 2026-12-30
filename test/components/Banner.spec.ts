@@ -69,7 +69,8 @@ describe('Banner', () => {
     const { ui } = useAppConfig()
     const button = ui.button
     try {
-      ui.button = { ...button, defaultVariants: { ...button?.defaultVariants, active: true } }
+      const defaultVariants = { ...button?.defaultVariants, active: true }
+      ui.button = { ...button, defaultVariants }
       const wrapper = await mountSuspended(Banner, {
         props: { ...props, close: { variant: 'soft', activeVariant: 'solid' } }
       })
