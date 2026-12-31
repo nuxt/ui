@@ -25,6 +25,11 @@ export default (options: Required<ModuleOptions>) => ({
       true: {
         root: 'outline-(--ui-bg)/25 -outline-offset-3 has-[>a:focus-visible]:outline-3'
       }
+    },
+    defaultClose: {
+      true: {
+        close: 'text-inverted hover:bg-default/10 focus-visible:bg-default/10'
+      }
     }
   },
   compoundVariants: [...(options.theme.colors || []).map((color: string) => ({

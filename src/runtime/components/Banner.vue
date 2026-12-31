@@ -91,10 +91,13 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
+const closeProps = computed(() => typeof props.close === 'object' ? props.close : {})
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.banner || {}) })({
   color: props.color,
-  to: !!props.to
+  to: !!props.to,
+  defaultClose: !closeProps.value.variant
 }))
 
 const instanceId = useId()
@@ -139,8 +142,6 @@ useHead(() => {
     }]
   }
 })
-
-const closeProps = computed(() => typeof props.close === 'object' ? props.close : {})
 
 function onClose() {
   if (hasPersistence.value) {
@@ -204,7 +205,7 @@ function onClose() {
             :aria-label="t('banner.close')"
             v-bind="closeProps"
             data-slot="close"
-            :class="ui.close({ class: [!closeProps.variant ? 'text-inverted hover:bg-default/10 focus-visible:bg-default/10' : undefined, props.ui?.close] })"
+            :class="ui.close({ class: props.ui?.close })"
             @click="onClose"
           />
         </slot>
