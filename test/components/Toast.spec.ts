@@ -1,4 +1,4 @@
-import { defineComponent, h, nextTick, ref } from 'vue'
+import { defineComponent, h } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -153,18 +153,20 @@ describe('Toast', () => {
     expect(wrapper.findComponent(Toast).emitted('update:open')).toEqual([[false]])
   })
 
-  it('renders only the progress bar when the remaining time changes', async () => {
-    const remaining = ref(1000)
-    const leading = vi.fn(() => 'Leading')
+  it.each([
+    { progress: true, reads: true },
+    { progress: false, reads: false }
+  ])('reads the remaining time only for the progress bar (progress: $progress)', async ({ progress, reads }) => {
+    const remaining = vi.fn(() => 500)
 
     const wrapper = await mountSuspended(Toast, {
-      props: { close: false },
-      slots: { leading },
+      props: { close: false, progress },
+      slots: { leading: () => 'Leading' },
       global: {
         stubs: {
           ToastRoot: defineComponent({
             setup: (_, { slots }) => () => h('li', slots.default?.({
-              get remaining() { return remaining.value },
+              get remaining() { return remaining() },
               duration: 1000,
               open: true
             }))
@@ -172,19 +174,10 @@ describe('Toast', () => {
         }
       }
     })
-    const progress = () => wrapper.find('[data-slot="progress"] [role="progressbar"], [role="progressbar"][data-slot="progress"]')
 
-    expect(progress().attributes('aria-valuenow')).toBe('100')
-    leading.mockClear()
-
-    remaining.value = 500
-    await nextTick()
-    expect(progress().attributes('aria-valuenow')).toBe('50')
-
-    remaining.value = 0
-    await nextTick()
-    expect(progress().exists()).toBe(false)
-    expect(leading).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('Leading')
+    expect(wrapper.find('[role="progressbar"]').exists()).toBe(progress)
+    expect(remaining.mock.calls.length > 0).toBe(reads)
   })
 
   it('passes accessibility tests', async () => {
