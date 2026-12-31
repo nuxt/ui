@@ -91,6 +91,22 @@ describe('highlight', () => {
       expect(result?.replace(/^\.\.\./, '')).not.toMatch(LONE_SURROGATE)
     })
 
+    it('never splits an escaped character, at any truncation boundary', () => {
+      // `Research &amp; ` used to be cut inside the entity and show up as `...mp; `
+      const results = Array.from({ length: 40 }, (_, i) => highlightAfterFiller('&', 1 + i)!)
+
+      for (const result of results) {
+        expect(result).toMatch(/^(?:\.\.\.)?(?:&amp;)+<mark>match<\/mark>$/)
+      }
+    })
+
+    it('counts an escaped character as one', () => {
+      const amp = highlightAfterFiller('&', 50)
+      const letter = highlightAfterFiller('a', 50)
+
+      expect(amp?.replaceAll('&amp;', 'a')).toBe(letter)
+    })
+
     it('still truncates a long prefix down to an ellipsis', () => {
       const result = highlightAfterFiller('a', 50)
 
