@@ -50,3 +50,12 @@ export function isPartiallyEqual(item1: any, item2: any) {
 
   return isEqual(item1Filtered, item2Filtered)
 }
+
+export function getSameOriginPath(href: string, origin: string) {
+  try {
+    const url = new URL(href, origin).href
+    return url.startsWith(`${origin}/`) ? url.slice(origin.length) : undefined
+  } catch {
+    return undefined
+  }
+}
