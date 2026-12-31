@@ -91,7 +91,7 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
-const closeProps = computed(() => typeof props.close === 'object' ? props.close : {})
+const closeProps = computed(() => props.close && typeof props.close === 'object' ? props.close : {})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.banner || {}) })({
