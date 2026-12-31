@@ -79,7 +79,7 @@ exports[`Banner > renders with close correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
     </div>
-    <div data-slot="right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 active:bg-elevated outline-inverted/25 focus-visible:outline-3 hover:disabled:bg-transparent hover:aria-disabled:bg-transparent p-1.5 text-inverted hover:bg-default/10 focus-visible:bg-default/10 -me-1.5 lg:me-0"><span class="iconify i-lucide:x shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
+    <div data-slot="right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 active:bg-elevated outline-inverted/25 focus-visible:outline-3 hover:disabled:bg-transparent hover:aria-disabled:bg-transparent p-1.5 -me-1.5 lg:me-0 text-inverted hover:bg-default/10 focus-visible:bg-default/10"><span class="iconify i-lucide:x shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
         <!--v-if-->
         <!--v-if-->
       </button></div>
@@ -98,6 +98,24 @@ exports[`Banner > renders with close slot correctly 1`] = `
       <!--v-if-->
     </div>
     <div data-slot="right" class="lg:flex-1 flex items-center justify-end">Close slot</div>
+  </div>
+</div>"
+`;
+
+exports[`Banner > renders with close variant soft correctly 1`] = `
+"<div class="banner relative z-50 w-full transition-colors bg-primary" data-banner-id="banner-banner" data-slot="root">
+  <!--v-if-->
+  <div class="w-full max-w-(--ui-container) mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 h-12" data-slot="container">
+    <div data-slot="left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
+    <div data-slot="center" class="flex items-center gap-1.5 min-w-0">
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <div data-slot="right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="close" aria-label="Close" class="rounded-md font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors text-sm gap-1.5 text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 outline-inverted/25 focus-visible:outline-3 disabled:bg-elevated aria-disabled:bg-elevated p-1.5 -me-1.5 lg:me-0"><span class="iconify i-lucide:x shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
+        <!--v-if-->
+        <!--v-if-->
+      </button></div>
   </div>
 </div>"
 `;

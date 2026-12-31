@@ -10,7 +10,7 @@ export default (options: Required<ModuleOptions>) => ({
     icon: 'size-5 shrink-0 text-inverted pointer-events-none',
     title: 'text-sm text-inverted font-medium truncate',
     actions: 'flex gap-1.5 shrink-0 isolate',
-    close: 'text-inverted hover:bg-default/10 focus-visible:bg-default/10 -me-1.5 lg:me-0'
+    close: '-me-1.5 lg:me-0'
   },
   variants: {
     color: {
@@ -24,6 +24,11 @@ export default (options: Required<ModuleOptions>) => ({
     to: {
       true: {
         root: 'outline-(--ui-bg)/25 -outline-offset-3 has-[>a:focus-visible]:outline-3'
+      }
+    },
+    defaultClose: {
+      true: {
+        close: 'text-inverted hover:bg-default/10 focus-visible:bg-default/10'
       }
     }
   },

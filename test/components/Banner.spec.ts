@@ -13,6 +13,7 @@ describe('Banner', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with icon', { props: { ...props, title: 'Title', icon: 'i-lucide-rocket' } }],
     ['with close', { props: { ...props, close: true } }],
+    ['with close variant soft', { props: { ...props, close: { variant: 'soft' } } }],
     ['with actions', { props: { ...props, title: 'Title', icon: 'i-lucide-rocket', actions: [{ label: 'Learn more', trailingIcon: 'i-lucide-arrow-right' }] } }],
     ['with to', { props: { ...props, to: '/getting-started' } }],
     ['with target', { props: { ...props, to: 'https://nuxt.com', target: '_blank' } }],
