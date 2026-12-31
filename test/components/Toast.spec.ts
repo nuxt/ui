@@ -153,6 +153,33 @@ describe('Toast', () => {
     expect(wrapper.findComponent(Toast).emitted('update:open')).toEqual([[false]])
   })
 
+  it.each([
+    { progress: true, reads: true },
+    { progress: false, reads: false }
+  ])('reads the remaining time only for the progress bar (progress: $progress)', async ({ progress, reads }) => {
+    const remaining = vi.fn(() => 500)
+
+    const wrapper = await mountSuspended(Toast, {
+      props: { close: false, progress },
+      slots: { leading: () => 'Leading' },
+      global: {
+        stubs: {
+          ToastRoot: defineComponent({
+            setup: (_, { slots }) => () => h('li', slots.default?.({
+              get remaining() { return remaining() },
+              duration: 1000,
+              open: true
+            }))
+          })
+        }
+      }
+    })
+
+    expect(wrapper.text()).toContain('Leading')
+    expect(wrapper.find('[role="progressbar"]').exists()).toBe(progress)
+    expect(remaining.mock.calls.length > 0).toBe(reads)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(ToastWrapper, {
       props: {

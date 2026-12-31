@@ -142,7 +142,7 @@ defineExpose({
 <template>
   <ToastRoot
     ref="rootRef"
-    v-slot="{ remaining, duration: totalDuration, open }"
+    v-slot="slotProps"
     v-bind="rootProps"
     :data-orientation="props.orientation"
     data-slot="root"
@@ -224,8 +224,8 @@ defineExpose({
     </div>
 
     <UProgress
-      v-if="props.progress && open && remaining > 0 && totalDuration"
-      :model-value="remaining / totalDuration * 100"
+      v-if="props.progress && slotProps.open && slotProps.duration && slotProps.remaining > 0"
+      :model-value="slotProps.remaining / slotProps.duration * 100"
       :color="props.color"
       v-bind="(typeof props.progress === 'object' ? props.progress as Partial<ProgressProps> : {})"
       size="sm"
