@@ -72,11 +72,13 @@ export interface LinkSlots {
 import { computed } from 'vue'
 import { defu } from 'defu'
 import { useForwardProps, Slot } from 'reka-ui'
+import { useMounted } from '@vueuse/core'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
 import { useAppConfig } from '#imports'
 import { tv } from '../../../utils/tv'
 import { mergeClasses, omit } from '../../../utils'
+import { getSameOriginPath } from '../../../utils/link'
 import ULinkBase from './LinkBase.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -90,6 +92,7 @@ const props = withDefaults(defineProps<LinkProps>(), {
 defineSlots<LinkSlots>()
 
 const page = usePage()
+const mounted = useMounted()
 
 const appConfig = useAppConfig() as Link['AppConfig']
 
@@ -109,6 +112,14 @@ const ui = computed(() => tv({
 
 const href = computed(() => props.to ?? props.href)
 
+const path = computed(() => {
+  if (typeof href.value !== 'string' || !hasProtocol(href.value, { acceptRelative: true })) {
+    return href.value
+  }
+
+  return mounted.value ? getSameOriginPath(href.value, window.location.origin) : undefined
+})
+
 const isExternal = computed(() => {
   if (props.target === '_blank') {
     return true
@@ -122,7 +133,7 @@ const isExternal = computed(() => {
     return false
   }
 
-  return typeof href.value === 'string' && hasProtocol(href.value, { acceptRelative: true })
+  return path.value === undefined
 })
 
 const hasTarget = computed(() => !!props.target && props.target !== '_self')
@@ -151,15 +162,17 @@ const isLinkActive = computed(() => {
     return props.active
   }
 
-  if (!href.value) {
+  const url = isExternal.value ? href.value : path.value
+
+  if (!url) {
     return false
   }
 
-  if (props.exact && page.url === href.value) {
+  if (props.exact && page.url === url) {
     return true
   }
 
-  if (!props.exact && page.url.startsWith(href.value)) {
+  if (!props.exact && page.url.startsWith(url)) {
     return true
   }
 
