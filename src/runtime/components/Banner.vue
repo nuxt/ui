@@ -205,7 +205,7 @@ function onClose() {
             :aria-label="t('banner.close')"
             v-bind="closeProps"
             data-slot="close"
-            :class="ui.close({ class: props.ui?.close })"
+            :class="ui.close({ class: [appConfig.ui?.banner?.slots?.close, props.ui?.close] })"
             @click="onClose"
           />
         </slot>
