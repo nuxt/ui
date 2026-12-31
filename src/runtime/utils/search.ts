@@ -13,17 +13,19 @@ function escapeHTML(str: string): string {
   return str.replace(/[&<>"']/g, char => htmlEscapes[char]!)
 }
 
+// Split escaped HTML into the characters a reader sees: a code point or a whole entity.
+// Cutting inside `&amp;` or between the surrogates of an emoji would leave broken text behind.
+function splitChars(html: string): string[] {
+  return html.match(/&[^;]*;|./gsu) ?? []
+}
+
 function truncateHTMLFromStart(html: string, maxLength: number) {
   let truncated = ''
   let totalLength = 0
   let insideTag = false
 
-  // Iterate through the HTML string in reverse order, one code point at a time.
-  // Indexing by UTF-16 code unit would slice an astral character (emoji, most
-  // CJK extension blocks) in half when the truncation boundary lands between
-  // its surrogates, emitting an unpaired surrogate that renders as `�`.
-  // `<` and `>` are always single code units, so tag tracking is unaffected.
-  const chars = Array.from(html)
+  // Iterate through the HTML string in reverse order, one character at a time.
+  const chars = splitChars(html)
 
   for (let i = chars.length - 1; i >= 0; i--) {
     const char = chars[i]!
@@ -102,10 +104,8 @@ export function highlight<T>(item: T & { matches?: FuseResult<T>['matches'] }, s
 
     const markIndex = content.indexOf('<mark>')
     if (markIndex !== -1) {
-      // Measure the budget in code points too, so it stays in the same units as
-      // the counter inside `truncateHTMLFromStart`. Identical to `.length` for
-      // BMP-only content.
-      content = truncateHTMLFromStart(content, Array.from(content.slice(markIndex)).length)
+      // Measure the budget in the same units as the counter inside `truncateHTMLFromStart`.
+      content = truncateHTMLFromStart(content, splitChars(content.slice(markIndex)).length)
     }
 
     return content
