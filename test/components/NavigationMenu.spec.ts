@@ -1,5 +1,6 @@
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
+import { nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import type { AppConfig } from '@nuxt/schema'
@@ -186,6 +187,75 @@ describe('NavigationMenu', () => {
 
     expect(event?.defaultPrevented).toBe(true)
     expect(wrapper.find('[data-slot="link"]').attributes('data-state')).toBe('open')
+  })
+
+  it('does not add a dropdown to a horizontal item whose content slot renders nothing', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'horizontal',
+        modelValue: 'item-1',
+        items: [{ label: 'Products', children: [{ label: 'A' }] }, { label: 'Pricing', to: '/pricing' }]
+      },
+      slots: {
+        'item-content': '<template #item-content="{ item }"><span v-if="item.children">More info...</span></template>'
+      }
+    })
+
+    const [products, pricing] = wrapper.findAll('[data-slot="link"]')
+    expect(products!.attributes('aria-expanded')).toBe('false')
+    expect(pricing!.attributes('aria-expanded')).toBeUndefined()
+    expect(pricing!.find('[data-slot="linkTrailingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="content"]').exists()).toBe(false)
+  })
+
+  it('opens a dropdown for a horizontal item without children from the shared content slot', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'horizontal',
+        modelValue: 'item-0',
+        items: [{ label: 'Docs' }]
+      },
+      slots: {
+        'item-content': () => 'Docs content'
+      }
+    })
+
+    expect(wrapper.find('[data-slot="link"]').attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('[data-slot="content"]').text()).toContain('Docs content')
+  })
+
+  it('keeps the dropdown of a horizontal item with its own content slot that renders nothing', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'horizontal',
+        items: [{ label: 'Docs', slot: 'docs' }]
+      },
+      slots: {
+        'docs-content': '<template #docs-content><span v-if="false">Docs content</span></template>'
+      }
+    })
+
+    expect(wrapper.find('[data-slot="link"]').attributes('aria-expanded')).toBe('false')
+  })
+
+  it('adds a dropdown once the shared content slot renders something', async () => {
+    const ready = ref(false)
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: {
+        orientation: 'horizontal',
+        items: [{ label: 'Docs' }]
+      },
+      slots: {
+        'item-content': () => ready.value ? 'Docs content' : []
+      }
+    })
+
+    expect(wrapper.find('[data-slot="link"]').attributes('aria-expanded')).toBeUndefined()
+
+    ready.value = true
+    await nextTick()
+
+    expect(wrapper.find('[data-slot="link"]').attributes('aria-expanded')).toBe('false')
   })
 
   it('passes accessibility tests', async () => {
