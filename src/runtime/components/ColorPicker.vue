@@ -147,6 +147,8 @@ function useColorDraggable(targetElement: MaybeRefOrGetter<HTMLElement | null>,
 
   function start(event: PointerEvent) {
     if (toValue(disabled)) return event.preventDefault()
+    // Ctrl+click opens the context menu on macOS but reports the primary button
+    if (event.button !== 0 || event.ctrlKey) return
 
     const container = toValue(containerElement)
 
