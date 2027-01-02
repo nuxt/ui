@@ -5,6 +5,8 @@ export interface LocaleSelectItem {
   code: string
   /** The label of the locale, falls back to its `code`. */
   name?: string
+  /** The language tag used for the flag, falls back to its `code`. */
+  language?: string
   [key: string]: any
 }
 
@@ -33,6 +35,7 @@ const selectMenuProps = useForwardProps(reactiveOmit(props, 'locales'))
 const modelValue = defineModel<string>({ required: true })
 
 const items = computed(() => props.locales?.map(locale => locale.name ? locale : { ...locale, name: locale.code }))
+const language = computed(() => props.locales?.find(locale => locale.code === modelValue.value)?.language || modelValue.value)
 
 function getEmojiFlag(locale: string): string {
   const languageToCountry: Record<string, string> = {
@@ -105,13 +108,13 @@ function getEmojiFlag(locale: string): string {
   >
     <template #leading>
       <span v-if="modelValue" class="size-5 text-center">
-        {{ getEmojiFlag(modelValue) }}
+        {{ getEmojiFlag(language) }}
       </span>
     </template>
 
     <template #item-leading="{ item }">
       <span class="size-5 text-center">
-        {{ getEmojiFlag(item.code) }}
+        {{ getEmojiFlag(item.language || item.code) }}
       </span>
     </template>
   </USelectMenu>

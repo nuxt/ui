@@ -38,4 +38,18 @@ describe('LocaleSelect', () => {
 
     expect(wrapper.text()).toContain(label)
   })
+
+  it('renders the flag of the `language` of an i18n locale', async () => {
+    const wrapper = await mountSuspended(LocaleSelect, {
+      props: {
+        modelValue: 'uk',
+        locales: [{ code: 'uk', language: 'en-GB', name: 'English (UK)' }],
+        open: true,
+        portal: false
+      }
+    })
+
+    // In the trigger and in the item
+    expect(wrapper.text().match(/🇬🇧/gu)).toHaveLength(2)
+  })
 })
