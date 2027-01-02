@@ -1,13 +1,23 @@
 <script lang="ts">
 import type { SelectMenuProps } from '../SelectMenu.vue'
-import type { Locale } from '../../types/locale'
 
-export interface LocaleSelectProps extends Omit<SelectMenuProps<Locale<any>[], 'code', false>, 'items' | 'modelValue'> {
-  locales?: Locale<any>[]
+export interface LocaleSelectItem {
+  code: string
+  /** The label of the locale, falls back to its `code`. */
+  name?: string
+  /** The language tag used for the flag, falls back to its `code`. */
+  language?: string
+  [key: string]: any
+}
+
+export interface LocaleSelectProps extends Omit<SelectMenuProps<LocaleSelectItem[], 'code', false>, 'items' | 'modelValue'> {
+  /** The locales to choose from, either from `@nuxt/ui/locale` or from your i18n configuration. */
+  locales?: LocaleSelectItem[]
 }
 </script>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import USelectMenu from '../SelectMenu.vue'
@@ -23,6 +33,9 @@ const props = withDefaults(defineProps<LocaleSelectProps>(), {
 const selectMenuProps = useForwardProps(reactiveOmit(props, 'locales'))
 
 const modelValue = defineModel<string>({ required: true })
+
+const items = computed(() => props.locales?.map(locale => locale.name ? locale : { ...locale, name: locale.code }))
+const language = computed(() => props.locales?.find(locale => locale.code === modelValue.value)?.language || modelValue.value)
 
 function getEmojiFlag(locale: string): string {
   const languageToCountry: Record<string, string> = {
@@ -91,17 +104,17 @@ function getEmojiFlag(locale: string): string {
   <USelectMenu
     v-model="modelValue"
     v-bind="{ ...selectMenuProps, ...$attrs }"
-    :items="locales"
+    :items="items"
   >
     <template #leading>
       <span v-if="modelValue" class="size-5 text-center">
-        {{ getEmojiFlag(modelValue) }}
+        {{ getEmojiFlag(language) }}
       </span>
     </template>
 
     <template #item-leading="{ item }">
       <span class="size-5 text-center">
-        {{ getEmojiFlag(item.code) }}
+        {{ getEmojiFlag(item.language || item.code) }}
       </span>
     </template>
   </USelectMenu>

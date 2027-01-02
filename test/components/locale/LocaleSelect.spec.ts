@@ -18,4 +18,38 @@ describe('LocaleSelect', () => {
 
     expect(wrapper.text()).toContain(flag)
   })
+
+  it.each([
+    ['en-US', 'English (US)'],
+    ['fr', 'fr']
+  ])('renders the label of the %s i18n locale', async (code, label) => {
+    // Same shape as the `LocaleObject` of `@nuxtjs/i18n`
+    const i18nLocales: { [key: string]: unknown, code: 'en-US' | 'fr', name?: string, dir?: 'ltr' | 'rtl' | 'auto' }[] = [
+      { code: 'en-US', name: 'English (US)', dir: 'auto' },
+      { code: 'fr' }
+    ]
+
+    const wrapper = await mountSuspended(LocaleSelect, {
+      props: {
+        modelValue: code,
+        locales: i18nLocales
+      }
+    })
+
+    expect(wrapper.text()).toContain(label)
+  })
+
+  it('renders the flag of the `language` of an i18n locale', async () => {
+    const wrapper = await mountSuspended(LocaleSelect, {
+      props: {
+        modelValue: 'uk',
+        locales: [{ code: 'uk', language: 'en-GB', name: 'English (UK)' }],
+        open: true,
+        portal: false
+      }
+    })
+
+    // In the trigger and in the item
+    expect(wrapper.text().match(/🇬🇧/gu)).toHaveLength(2)
+  })
 })

@@ -61,19 +61,17 @@ const locale = ref('en')
 ::framework-only
 #nuxt
 ::div
-You can use it with Nuxt i18n:
+You can use it with Nuxt i18n by passing the `locales` of your `i18n` config :badge{label="Soon" class="align-text-top"}
 
 ```vue
 <script setup lang="ts">
-import { de, en, fr } from '@nuxt/ui/locale'
-
-const { locale, setLocale } = useI18n()
+const { locale, locales, setLocale } = useI18n()
 </script>
 
 <template>
   <ULocaleSelect
     :model-value="locale"
-    :locales="[de, en, fr]"
+    :locales="locales"
     @update:model-value="setLocale($event)"
   />
 </template>
