@@ -5,6 +5,7 @@ export interface LocaleSelectItem {
   code: string
   /** The label of the locale, falls back to its `code`. */
   name?: string
+  [key: string]: any
 }
 
 export interface LocaleSelectProps extends Omit<SelectMenuProps<LocaleSelectItem[], 'code', false>, 'items' | 'modelValue'> {
