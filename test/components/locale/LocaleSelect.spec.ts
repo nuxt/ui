@@ -18,4 +18,24 @@ describe('LocaleSelect', () => {
 
     expect(wrapper.text()).toContain(flag)
   })
+
+  it.each([
+    ['en-US', 'English (US)'],
+    ['fr', 'fr']
+  ])('renders the label of the %s i18n locale', async (code, label) => {
+    // Same shape as the `LocaleObject` of `@nuxtjs/i18n`
+    const i18nLocales: { [key: string]: unknown, code: 'en-US' | 'fr', name?: string, dir?: 'ltr' | 'rtl' | 'auto' }[] = [
+      { code: 'en-US', name: 'English (US)', dir: 'auto' },
+      { code: 'fr' }
+    ]
+
+    const wrapper = await mountSuspended(LocaleSelect, {
+      props: {
+        modelValue: code,
+        locales: i18nLocales
+      }
+    })
+
+    expect(wrapper.text()).toContain(label)
+  })
 })
